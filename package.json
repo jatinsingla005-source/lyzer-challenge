@@ -1,0 +1,62 @@
+{
+  "name": "tarnfield-ledger",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.43.0",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "playwright": "^1.66.1",
+    "railway": "^3.26.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.web node_modules/next/dist/bin/next dev",
+    "worker": "node --env-file-if-exists=.env.worker --import tsx --watch src/worker/main.ts",
+    "build": "next build",
+    "start": "next start",
+    "start:worker": "node --import tsx src/worker/main.ts",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit --project components",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "tsx scripts/prepare-test-database.ts && playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.worker --import tsx scripts/migrate.ts",
+    "env:check": "tsx scripts/env-check.ts",
+    "scenarios": "tsx scripts/scenarios.ts",
+    "verify": "tsx scripts/verify.ts"
+  }
+}
