@@ -1,0 +1,14 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets. Only the names in .env.example are committed.
+.env*
+!.env.example
+
+test-results/
+playwright-report/
+.vitest-attachments/
+**/__screenshots__/
+.DS_Store
