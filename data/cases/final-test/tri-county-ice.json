@@ -1,0 +1,45 @@
+{
+  "id": "tri-county-ice",
+  "set": "final-test",
+  "type": "above_authority",
+  "layout": "C",
+  "receivedOn": "2026-11-30",
+  "broker": "halden-brokerage",
+  "insured": {
+    "name": "Tri-County Ice and Packaging Inc.",
+    "business": "Making of bagged ice and paper cups",
+    "owner": "Rosalind Teller"
+  },
+  "coverStart": "2027-02-15",
+  "annualSales": 20700000,
+  "locations": [
+    {
+      "address": "6100 Frost Street, Evansville, IN 47711",
+      "state": "IN",
+      "buildingType": "Insulated metal panel",
+      "yearBuilt": 2014,
+      "floorArea": 83000,
+      "use": "Ice and packaging plant",
+      "sprinklers": true,
+      "buildingValue": 11200000,
+      "contentsValue": 5600000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Stonegate Property",
+    "date": "2026-11-20",
+    "from": "2021-11-01"
+  },
+  "email": {
+    "subject": "Tri-County Ice and Packaging",
+    "body": "Hi,\n\nTri-County has a single plant in Evansville that makes ice and paper cups. It was built in 2014 and has no claims."
+  },
+  "expected": {
+    "fails": [
+      "R02"
+    ],
+    "group": "needs_referral",
+    "reason": "The Evansville plant is valued at $16,800,000, above the $15,000,000 limit for one location."
+  }
+}

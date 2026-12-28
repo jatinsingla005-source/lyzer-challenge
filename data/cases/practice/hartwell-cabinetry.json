@@ -1,0 +1,52 @@
+{
+  "id": "hartwell-cabinetry",
+  "set": "practice",
+  "type": "above_authority",
+  "layout": "B",
+  "receivedOn": "2026-11-04",
+  "broker": "halden-brokerage",
+  "insured": {
+    "name": "Hartwell Cabinetry Co.",
+    "business": "Making of wooden kitchen cabinets",
+    "owner": "Louise Hartwell"
+  },
+  "coverStart": "2027-01-31",
+  "annualSales": 9900000,
+  "locations": [
+    {
+      "address": "415 Joiner Street, Knoxville, TN 37917",
+      "state": "TN",
+      "buildingType": "Masonry",
+      "yearBuilt": 1999,
+      "floorArea": 46000,
+      "use": "Workshop and showroom",
+      "sprinklers": true,
+      "buildingValue": 4500000,
+      "contentsValue": 2300000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2026-05-06",
+      "amount": 165000,
+      "cause": "Fire in the spray booth",
+      "status": "open"
+    }
+  ],
+  "history": {
+    "insurer": "Corbel Mutual",
+    "date": "2026-10-28",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Hartwell Cabinetry, January 31",
+    "body": "Hi,\n\nHartwell makes kitchen cabinets in Knoxville. They had a spray booth fire this May, and that claim is still being settled. Full details attached."
+  },
+  "expected": {
+    "fails": [
+      "R03"
+    ],
+    "group": "needs_referral",
+    "reason": "The open spray booth fire claim of $165,000 is above the $100,000 limit."
+  }
+}

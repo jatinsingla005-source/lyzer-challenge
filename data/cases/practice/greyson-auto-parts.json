@@ -1,0 +1,63 @@
+{
+  "id": "greyson-auto-parts",
+  "set": "practice",
+  "type": "contradictory",
+  "layout": "B",
+  "receivedOn": "2026-10-27",
+  "broker": "halden-brokerage",
+  "insured": {
+    "name": "Greyson Auto Parts Inc.",
+    "business": "Wholesale of car parts",
+    "owner": "Leon Greyson"
+  },
+  "coverStart": "2027-01-10",
+  "annualSales": 22300000,
+  "locations": [
+    {
+      "address": "3300 Motor Drive, Lansing, MI 48911",
+      "state": "MI",
+      "buildingType": "Tilt-up concrete",
+      "yearBuilt": 2003,
+      "floorArea": 64000,
+      "use": "Distribution warehouse",
+      "sprinklers": true,
+      "buildingValue": 6900000,
+      "contentsValue": 4400000
+    },
+    {
+      "address": "909 Dixie Highway, Saginaw, MI 48601",
+      "state": "MI",
+      "buildingType": "Masonry",
+      "yearBuilt": 1995,
+      "floorArea": 30000,
+      "use": "Warehouse and counter sales",
+      "sprinklers": true,
+      "buildingValue": 3100000,
+      "contentsValue": 2000000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Harrowgate Insurance",
+    "date": "2026-10-16",
+    "from": "2021-10-01"
+  },
+  "differences": {
+    "application": {
+      "changed": {
+        "values.total": 14600000
+      }
+    }
+  },
+  "email": {
+    "subject": "Greyson Auto Parts",
+    "body": "Hello,\n\nGreyson Auto Parts, two warehouses in Michigan. No claims to report. Documents attached, start date January 10."
+  },
+  "expected": {
+    "fails": [
+      "X01"
+    ],
+    "group": null,
+    "reason": "The application states a total of $14,600,000, but the location values add up to $16,400,000."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ironwood-climbing-gyms",
+  "set": "final-test",
+  "type": "missing_information",
+  "layout": "C",
+  "receivedOn": "2026-11-18",
+  "broker": "westmere-insurance",
+  "insured": {
+    "name": "Ironwood Climbing Gyms Inc.",
+    "business": "Indoor climbing gyms",
+    "owner": "Marcus Thiel"
+  },
+  "coverStart": "2027-03-01",
+  "annualSales": 2900000,
+  "locations": [
+    {
+      "address": "56 Boulder Way, Cincinnati, OH 45202",
+      "state": "OH",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2018,
+      "floorArea": 17000,
+      "use": "Climbing gym",
+      "sprinklers": true,
+      "buildingValue": 3000000,
+      "contentsValue": 850000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2024-08-08",
+      "amount": 11300,
+      "cause": "Water leak in the changing rooms",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Harrowgate Insurance",
+    "date": "2026-07-01",
+    "from": "2021-07-01"
+  },
+  "email": {
+    "subject": "Ironwood Climbing Gyms",
+    "body": "Hi,\n\nIronwood runs a climbing gym in Cincinnati, and we would like terms for March 1. The claims history is from the summer, but nothing has changed."
+  },
+  "expected": {
+    "fails": [
+      "C05"
+    ],
+    "group": null,
+    "reason": "The claims history is 140 days old. The guide asks for one from the last 90 days."
+  }
+}

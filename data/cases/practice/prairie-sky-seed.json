@@ -1,0 +1,56 @@
+{
+  "id": "prairie-sky-seed",
+  "set": "practice",
+  "type": "outside_appetite",
+  "layout": "A",
+  "receivedOn": "2026-10-30",
+  "broker": "carrow-partners",
+  "insured": {
+    "name": "Prairie Sky Seed Company",
+    "business": "Cleaning and bagging of crop seed",
+    "owner": "Dale Whitcomb"
+  },
+  "coverStart": "2027-01-20",
+  "annualSales": 13700000,
+  "locations": [
+    {
+      "address": "1800 Elevator Road, Ames, IA 50010",
+      "state": "IA",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2005,
+      "floorArea": 41000,
+      "use": "Seed plant",
+      "sprinklers": true,
+      "buildingValue": 4600000,
+      "contentsValue": 3000000
+    },
+    {
+      "address": "520 Grain Street, Salina, KS 67401",
+      "state": "KS",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2012,
+      "floorArea": 35000,
+      "use": "Seed plant",
+      "sprinklers": true,
+      "buildingValue": 3900000,
+      "contentsValue": 2600000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-10-22",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Prairie Sky Seed: Iowa and Kansas",
+    "body": "Dear team,\n\nPrairie Sky Seed has two seed plants, one in Ames and one in Salina. Both are fairly new and neither has had a claim."
+  },
+  "expected": {
+    "fails": [
+      "A01"
+    ],
+    "group": "likely_decline",
+    "reason": "The Salina location is in Kansas, which is outside the states the guide covers."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "stanton-textile-rental",
+  "set": "worked-examples",
+  "type": "contradictory",
+  "layout": "A",
+  "receivedOn": "2026-10-09",
+  "broker": "westmere-insurance",
+  "insured": {
+    "name": "Stanton Textile Rental Co.",
+    "business": "Rental and laundry of hotel linen",
+    "owner": "Imani Stanton"
+  },
+  "coverStart": "2027-02-01",
+  "annualSales": 5600000,
+  "locations": [
+    {
+      "address": "88 Weaver Street, Akron, OH 44310",
+      "state": "OH",
+      "buildingType": "Masonry",
+      "yearBuilt": 1978,
+      "lastMajorUpdate": {
+        "year": 2016,
+        "work": "roof and wiring"
+      },
+      "floorArea": 33000,
+      "use": "Commercial laundry",
+      "sprinklers": true,
+      "buildingValue": 3300000,
+      "contentsValue": 1700000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-09-28",
+    "from": "2021-09-01"
+  },
+  "differences": {
+    "application": {
+      "changed": {
+        "location.1.yearBuilt": 1987
+      }
+    }
+  },
+  "email": {
+    "subject": "Submission for Stanton Textile Rental",
+    "body": "Good morning,\n\nPlease find attached a submission for Stanton Textile Rental. The roof and wiring were replaced in 2016."
+  },
+  "expected": {
+    "fails": [
+      "X04"
+    ],
+    "missing": [
+      "J01"
+    ],
+    "group": null,
+    "reason": "The application says the building dates from 1987. The values spreadsheet says 1978."
+  }
+}

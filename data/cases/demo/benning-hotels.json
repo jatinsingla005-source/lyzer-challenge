@@ -1,0 +1,96 @@
+{
+  "id": "benning-hotels",
+  "set": "demo",
+  "type": "above_authority",
+  "layout": "A",
+  "receivedOn": "2026-12-28",
+  "broker": "carrow-partners",
+  "insured": {
+    "name": "Benning Hotels Group LLC",
+    "business": "Hotels with restaurants and meeting rooms",
+    "owner": "Alicia Benning"
+  },
+  "coverStart": "2027-06-01",
+  "annualSales": 38700000,
+  "locations": [
+    {
+      "address": "100 Riverfront Plaza, Louisville, KY 40202",
+      "state": "KY",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 2008,
+      "floorArea": 92000,
+      "use": "Hotel",
+      "sprinklers": true,
+      "buildingValue": 12100000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "2525 Monument Street, Indianapolis, IN 46204",
+      "state": "IN",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 2012,
+      "floorArea": 88000,
+      "use": "Hotel",
+      "sprinklers": true,
+      "buildingValue": 11700000,
+      "contentsValue": 1600000
+    },
+    {
+      "address": "41 Market Square, Pittsburgh, PA 15222",
+      "state": "PA",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 1998,
+      "floorArea": 79000,
+      "use": "Hotel",
+      "sprinklers": true,
+      "buildingValue": 10900000,
+      "contentsValue": 1500000
+    },
+    {
+      "address": "780 Lakeside Terrace, Madison, WI 53703",
+      "state": "WI",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 2016,
+      "floorArea": 74000,
+      "use": "Hotel",
+      "sprinklers": true,
+      "buildingValue": 10200000,
+      "contentsValue": 1300000
+    },
+    {
+      "address": "1900 Grand Avenue, Des Moines, IA 50309",
+      "state": "IA",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 2004,
+      "floorArea": 70000,
+      "use": "Hotel",
+      "sprinklers": true,
+      "buildingValue": 9600000,
+      "contentsValue": 1200000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2022-07-14",
+      "amount": 62500,
+      "cause": "Kitchen fire, put out by the sprinklers",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Harrowgate Insurance",
+    "date": "2026-12-14",
+    "from": "2021-12-01"
+  },
+  "email": {
+    "subject": "Benning Hotels: five properties, $62m",
+    "body": "Dear Maya,\n\nWe are pleased to send you Benning Hotels, a group of five well-kept properties across five states. The total insured value is $62m and cover is due to start on June 1.\n\nThe usual three documents are attached."
+  },
+  "expected": {
+    "fails": [
+      "R01"
+    ],
+    "group": "needs_referral",
+    "reason": "The total insured value of $62,000,000 is above the underwriter's $25,000,000 authority."
+  }
+}

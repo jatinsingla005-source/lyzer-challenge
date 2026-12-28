@@ -1,0 +1,45 @@
+{
+  "id": "starfall-displays",
+  "set": "practice",
+  "type": "outside_appetite",
+  "layout": "B",
+  "receivedOn": "2026-11-02",
+  "broker": "pike-and-lowe",
+  "insured": {
+    "name": "Starfall Displays Inc.",
+    "business": "Storage and sale of fireworks for public events",
+    "owner": "Bruno Castell"
+  },
+  "coverStart": "2027-04-01",
+  "annualSales": 3600000,
+  "locations": [
+    {
+      "address": "6600 Quarry Road, Lima, OH 45801",
+      "state": "OH",
+      "buildingType": "Reinforced concrete",
+      "yearBuilt": 2008,
+      "floorArea": 15000,
+      "use": "Warehouse",
+      "sprinklers": true,
+      "buildingValue": 1700000,
+      "contentsValue": 1200000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Harrowgate Insurance",
+    "date": "2026-10-26",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Starfall Displays",
+    "body": "Hi,\n\nStarfall runs displays for city events. They have one modern warehouse outside Lima, with no claims."
+  },
+  "expected": {
+    "fails": [
+      "A02"
+    ],
+    "group": "likely_decline",
+    "reason": "The business stores and sells fireworks, which the guide excludes."
+  }
+}

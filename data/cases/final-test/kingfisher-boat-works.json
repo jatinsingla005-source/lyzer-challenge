@@ -1,0 +1,52 @@
+{
+  "id": "kingfisher-boat-works",
+  "set": "final-test",
+  "type": "contradictory",
+  "layout": "C",
+  "receivedOn": "2026-11-23",
+  "broker": "carrow-partners",
+  "insured": {
+    "name": "Kingfisher Boat Works LLC",
+    "business": "Repair and winter storage of pleasure boats",
+    "owner": "Elaine Marsh"
+  },
+  "coverStart": "2027-03-10",
+  "annualSales": 5400000,
+  "locations": [
+    {
+      "address": "80 Marina Road, Port Clinton, OH 43452",
+      "state": "OH",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2001,
+      "floorArea": 34000,
+      "use": "Boat store and workshop",
+      "sprinklers": false,
+      "buildingValue": 3600000,
+      "contentsValue": 2400000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Corbel Mutual",
+    "date": "2026-11-13",
+    "from": "2021-11-01"
+  },
+  "differences": {
+    "application": {
+      "changed": {
+        "location.1.sprinklers": true
+      }
+    }
+  },
+  "email": {
+    "subject": "Kingfisher Boat Works",
+    "body": "Dear underwriter,\n\nKingfisher repairs and stores boats on Lake Erie. The client is keen to have cover in place by March 10."
+  },
+  "expected": {
+    "fails": [
+      "X04"
+    ],
+    "group": null,
+    "reason": "The application says the building has sprinklers. The values spreadsheet says it has none."
+  }
+}

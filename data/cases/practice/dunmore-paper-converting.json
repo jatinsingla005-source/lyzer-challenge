@@ -1,0 +1,63 @@
+{
+  "id": "dunmore-paper-converting",
+  "set": "practice",
+  "type": "above_authority",
+  "layout": "A",
+  "receivedOn": "2026-11-03",
+  "broker": "westmere-insurance",
+  "insured": {
+    "name": "Dunmore Paper Converting LLC",
+    "business": "Converting of paper into tissue and napkins",
+    "owner": "Fiona Dunmore"
+  },
+  "coverStart": "2027-02-10",
+  "annualSales": 31500000,
+  "locations": [
+    {
+      "address": "10 Mill Island, Green Bay, WI 54303",
+      "state": "WI",
+      "buildingType": "Tilt-up concrete",
+      "yearBuilt": 2006,
+      "floorArea": 130000,
+      "use": "Converting plant",
+      "sprinklers": true,
+      "buildingValue": 12600000,
+      "contentsValue": 5100000
+    },
+    {
+      "address": "845 River Road, Appleton, WI 54914",
+      "state": "WI",
+      "buildingType": "Tilt-up concrete",
+      "yearBuilt": 2010,
+      "floorArea": 34000,
+      "use": "Warehouse",
+      "sprinklers": true,
+      "buildingValue": 3200000,
+      "contentsValue": 1500000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2024-03-17",
+      "amount": 71000,
+      "cause": "Fire in a dust collector",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Stonegate Property",
+    "date": "2026-10-27",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Dunmore Paper Converting",
+    "body": "Good morning,\n\nDunmore Paper Converting makes tissue products in Wisconsin. There was one dust fire in 2024, which the sprinklers controlled."
+  },
+  "expected": {
+    "fails": [
+      "R02"
+    ],
+    "group": "needs_referral",
+    "reason": "The Green Bay location is valued at $17,700,000, above the $15,000,000 limit for one location."
+  }
+}

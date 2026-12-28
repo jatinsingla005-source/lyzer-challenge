@@ -1,0 +1,65 @@
+{
+  "id": "alder-street-pharmacy",
+  "set": "practice",
+  "type": "clean",
+  "layout": "A",
+  "receivedOn": "2026-10-20",
+  "broker": "halden-brokerage",
+  "insured": {
+    "name": "Alder Street Pharmacy Group Inc.",
+    "business": "Retail pharmacies",
+    "owner": "Nadia Ferro"
+  },
+  "coverStart": "2027-01-01",
+  "annualSales": 12400000,
+  "locations": [
+    {
+      "address": "55 Alder Street, Ann Arbor, MI 48104",
+      "state": "MI",
+      "buildingType": "Masonry",
+      "yearBuilt": 2001,
+      "floorArea": 11000,
+      "use": "Pharmacy",
+      "sprinklers": true,
+      "buildingValue": 1900000,
+      "contentsValue": 1100000
+    },
+    {
+      "address": "1207 Washtenaw Avenue, Ypsilanti, MI 48197",
+      "state": "MI",
+      "buildingType": "Masonry",
+      "yearBuilt": 1974,
+      "lastMajorUpdate": {
+        "year": 2018,
+        "work": "full refurbishment"
+      },
+      "floorArea": 9500,
+      "use": "Pharmacy",
+      "sprinklers": false,
+      "buildingValue": 1300000,
+      "contentsValue": 800000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2022-04-05",
+      "amount": 9200,
+      "cause": "Break-in",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-10-08",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Alder Street Pharmacy Group",
+    "body": "Hi,\n\nTwo pharmacies in Michigan, both owned by the Alder Street group. The Ypsilanti shop is older, but it was fully refurbished in 2018.\n\nWe need terms by the end of the month."
+  },
+  "expected": {
+    "fails": [],
+    "group": "strong_fit",
+    "reason": "Every rule passes. The older building had a full refurbishment in 2018."
+  }
+}

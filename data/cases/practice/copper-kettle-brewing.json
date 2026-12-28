@@ -1,0 +1,65 @@
+{
+  "id": "copper-kettle-brewing",
+  "set": "practice",
+  "type": "missing_information",
+  "layout": "A",
+  "receivedOn": "2026-10-26",
+  "broker": "pike-and-lowe",
+  "insured": {
+    "name": "Copper Kettle Brewing LLC",
+    "business": "Brewing of beer, with a taproom",
+    "owner": "Owen Pascoe"
+  },
+  "coverStart": "2027-02-01",
+  "annualSales": 5200000,
+  "locations": [
+    {
+      "address": "18 Brewery Lane, Asheford, PA 17003",
+      "state": "PA",
+      "buildingType": "Masonry",
+      "yearBuilt": 2010,
+      "floorArea": 19000,
+      "use": "Brewery and taproom",
+      "sprinklers": true,
+      "buildingValue": 2800000,
+      "contentsValue": 1900000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2025-02-20",
+      "amount": 12700,
+      "cause": "Boiler breakdown",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-10-19",
+    "from": "2021-10-01"
+  },
+  "differences": {
+    "application": {
+      "leftOut": [
+        "cover.startDate"
+      ]
+    },
+    "email": {
+      "leftOut": [
+        "cover.startDate"
+      ]
+    }
+  },
+  "email": {
+    "subject": "Copper Kettle Brewing",
+    "body": "Hi,\n\nCopper Kettle is a small brewery with a taproom, and we'd like to move them to you when their cover ends. Details attached."
+  },
+  "expected": {
+    "fails": [],
+    "missing": [
+      "C02"
+    ],
+    "group": null,
+    "reason": "No document gives the date cover should start."
+  }
+}

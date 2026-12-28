@@ -1,0 +1,63 @@
+{
+  "id": "vesper-hill-winery",
+  "set": "final-test",
+  "type": "contradictory",
+  "layout": "C",
+  "receivedOn": "2026-11-19",
+  "broker": "orchard-risk",
+  "insured": {
+    "name": "Vesper Hill Winery LLC",
+    "business": "Winemaking, with a tasting room",
+    "owner": "Claudia Renn"
+  },
+  "coverStart": "2027-04-01",
+  "annualSales": 4700000,
+  "locations": [
+    {
+      "address": "7300 Vineyard Road, Traverse City, MI 49686",
+      "state": "MI",
+      "buildingType": "Timber frame",
+      "yearBuilt": 2009,
+      "floorArea": 18000,
+      "use": "Winery",
+      "sprinklers": true,
+      "buildingValue": 2900000,
+      "contentsValue": 1600000
+    },
+    {
+      "address": "12 Cellar Lane, Suttons Bay, MI 49682",
+      "state": "MI",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2015,
+      "floorArea": 9000,
+      "use": "Barrel store",
+      "sprinklers": true,
+      "buildingValue": 1300000,
+      "contentsValue": 1100000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-11-11",
+    "from": "2021-11-01"
+  },
+  "differences": {
+    "application": {
+      "changed": {
+        "values.total": 7900000
+      }
+    }
+  },
+  "email": {
+    "subject": "Vesper Hill Winery",
+    "body": "Hello,\n\nVesper Hill has a winery and a separate barrel store near Traverse City. Everything you need should be attached."
+  },
+  "expected": {
+    "fails": [
+      "X01"
+    ],
+    "group": null,
+    "reason": "The application states a total of $7,900,000, but the location values add up to $6,900,000."
+  }
+}

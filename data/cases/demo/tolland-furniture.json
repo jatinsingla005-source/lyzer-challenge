@@ -1,0 +1,52 @@
+{
+  "id": "tolland-furniture",
+  "set": "demo",
+  "type": "outside_appetite",
+  "layout": "B",
+  "receivedOn": "2026-12-28",
+  "broker": "pike-and-lowe",
+  "insured": {
+    "name": "Tolland Furniture Makers Inc.",
+    "business": "Manufacture of foam upholstery for sofas and chairs",
+    "owner": "Greg Tolland"
+  },
+  "coverStart": "2027-04-01",
+  "annualSales": 11200000,
+  "locations": [
+    {
+      "address": "1455 Mill Race Road, Grand Rapids, MI 49504",
+      "state": "MI",
+      "buildingType": "Masonry",
+      "yearBuilt": 1996,
+      "floorArea": 55000,
+      "use": "Upholstery factory",
+      "sprinklers": true,
+      "buildingValue": 5300000,
+      "contentsValue": 2700000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2024-09-03",
+      "amount": 27800,
+      "cause": "Water damage to stock",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-12-10",
+    "from": "2021-12-01"
+  },
+  "email": {
+    "subject": "Tolland Furniture",
+    "body": "Maya,\n\nOne for you to look at: Tolland Furniture in Grand Rapids. A family furniture maker with a good record.\n\nApplication, values and claims are attached."
+  },
+  "expected": {
+    "fails": [
+      "A02"
+    ],
+    "group": "likely_decline",
+    "reason": "The business makes foam upholstery, which the guide excludes."
+  }
+}

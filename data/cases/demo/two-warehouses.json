@@ -1,0 +1,73 @@
+{
+  "id": "two-warehouses",
+  "set": "demo",
+  "type": "contradictory",
+  "layout": "A",
+  "receivedOn": "2026-12-28",
+  "broker": "pike-and-lowe",
+  "insured": {
+    "name": "Marrow Creek Warehousing LLC",
+    "business": "Warehousing of boxed household goods for retailers",
+    "owner": "Denise Falk"
+  },
+  "coverStart": "2027-04-15",
+  "annualSales": 6800000,
+  "locations": [
+    {
+      "address": "5060 Logistics Boulevard, Indianapolis, IN 46241",
+      "state": "IN",
+      "buildingType": "Tilt-up concrete",
+      "yearBuilt": 2006,
+      "floorArea": 61000,
+      "use": "Warehouse",
+      "sprinklers": true,
+      "buildingValue": 6400000,
+      "contentsValue": 2100000
+    },
+    {
+      "address": "330 Rail Yard Road, Lafayette, IN 47905",
+      "state": "IN",
+      "buildingType": "Tilt-up concrete",
+      "yearBuilt": 1999,
+      "floorArea": 40000,
+      "use": "Warehouse",
+      "sprinklers": true,
+      "buildingValue": 3900000,
+      "contentsValue": 1500000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Corbel Mutual",
+    "date": "2026-12-17",
+    "from": "2021-11-30"
+  },
+  "differences": {
+    "application": {
+      "changed": {
+        "values.total": 12900000
+      }
+    }
+  },
+  "email": {
+    "subject": "Two warehouses",
+    "body": "Maya,\n\nTwo warehouses for you, both in Indiana: Marrow Creek Warehousing. No claims in the last five years.\n\nEverything should be attached. Cover would start on April 15."
+  },
+  "reply": {
+    "body": "Hi,\n\nGood catch. The location values are right. The total on the application was a typing mistake, and it should be $13,900,000.",
+    "answers": {
+      "values.total": 13900000
+    }
+  },
+  "expected": {
+    "fails": [
+      "X01"
+    ],
+    "group": null,
+    "reason": "The application states a total of $12,900,000, but the location values add up to $13,900,000.",
+    "afterReply": {
+      "fails": [],
+      "group": "strong_fit"
+    }
+  }
+}

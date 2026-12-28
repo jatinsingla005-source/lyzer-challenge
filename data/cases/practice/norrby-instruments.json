@@ -1,0 +1,43 @@
+{
+  "id": "norrby-instruments",
+  "set": "practice",
+  "type": "clean",
+  "layout": "B",
+  "receivedOn": "2026-10-21",
+  "broker": "carrow-partners",
+  "insured": {
+    "name": "Norrby Instruments Inc.",
+    "business": "Assembly of laboratory instruments",
+    "owner": "Astrid Norrby"
+  },
+  "coverStart": "2027-02-01",
+  "annualSales": 17800000,
+  "locations": [
+    {
+      "address": "4000 Research Parkway, Madison, WI 53719",
+      "state": "WI",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2015,
+      "floorArea": 36000,
+      "use": "Assembly and offices",
+      "sprinklers": true,
+      "buildingValue": 6700000,
+      "contentsValue": 4900000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Harrowgate Insurance",
+    "date": "2026-10-12",
+    "from": "2021-10-01"
+  },
+  "email": {
+    "subject": "Property quote request: Norrby Instruments",
+    "body": "Dear underwriter,\n\nNorrby Instruments would like a property quote from February 1. The site is modern, clean and well protected."
+  },
+  "expected": {
+    "fails": [],
+    "group": "strong_fit",
+    "reason": "Every rule passes. One modern sprinklered building with no claims."
+  }
+}

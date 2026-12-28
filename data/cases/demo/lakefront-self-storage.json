@@ -1,0 +1,61 @@
+{
+  "id": "lakefront-self-storage",
+  "set": "demo",
+  "type": "clean",
+  "layout": "A",
+  "receivedOn": "2026-12-28",
+  "broker": "westmere-insurance",
+  "insured": {
+    "name": "Lakefront Self Storage LLC",
+    "business": "Self-storage units rented by the month",
+    "owner": "Marianne Oduya"
+  },
+  "coverStart": "2027-04-01",
+  "annualSales": 2150000,
+  "locations": [
+    {
+      "address": "4410 Harbor View Drive, Mentor, OH 44060",
+      "state": "OH",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2009,
+      "floorArea": 42000,
+      "use": "Self-storage units",
+      "sprinklers": true,
+      "buildingValue": 5400000,
+      "contentsValue": 650000
+    },
+    {
+      "address": "918 Lakeshore Avenue, Sandusky, OH 44870",
+      "state": "OH",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2014,
+      "floorArea": 31000,
+      "use": "Self-storage units and rental office",
+      "sprinklers": true,
+      "buildingValue": 4100000,
+      "contentsValue": 480000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2024-02-11",
+      "amount": 18400,
+      "cause": "Burst pipe in the rental office",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Corbel Mutual",
+    "date": "2026-12-18",
+    "from": "2021-12-01"
+  },
+  "email": {
+    "subject": "New submission: Lakefront Self Storage",
+    "body": "Hi Maya,\n\nPlease find a new submission for Lakefront Self Storage. Two storage sites on the lake, both modern and sprinklered, and one small water claim in 2024.\n\nThe application, values and claims history are attached. Could you let us have a quote by Friday?"
+  },
+  "expected": {
+    "fails": [],
+    "group": "strong_fit",
+    "reason": "Every rule passes. Two modern sprinklered buildings, one small closed claim and a complete file."
+  }
+}

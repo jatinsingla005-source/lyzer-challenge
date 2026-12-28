@@ -1,0 +1,45 @@
+{
+  "id": "hollis-marine-supply",
+  "set": "final-test",
+  "type": "outside_appetite",
+  "layout": "C",
+  "receivedOn": "2026-11-25",
+  "broker": "westmere-insurance",
+  "insured": {
+    "name": "Hollis Marine Supply Co.",
+    "business": "Wholesale of ropes, paint and fittings for boats",
+    "owner": "Annette Hollis"
+  },
+  "coverStart": "2027-02-20",
+  "annualSales": 9100000,
+  "locations": [
+    {
+      "address": "5 Ferry Street, Buffalo, NY 14201",
+      "state": "NY",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2003,
+      "floorArea": 26000,
+      "use": "Warehouse",
+      "sprinklers": true,
+      "buildingValue": 2900000,
+      "contentsValue": 2500000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-11-17",
+    "from": "2021-11-01"
+  },
+  "email": {
+    "subject": "Hollis Marine Supply",
+    "body": "Hello,\n\nHollis Marine supplies boatyards around the Great Lakes from one warehouse in Buffalo. No claims in over ten years."
+  },
+  "expected": {
+    "fails": [
+      "A01"
+    ],
+    "group": "likely_decline",
+    "reason": "The only location is in New York, which is outside the states the guide covers."
+  }
+}

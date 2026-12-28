@@ -1,0 +1,98 @@
+{
+  "id": "delmar-print-works",
+  "set": "demo",
+  "type": "missing_information",
+  "layout": "B",
+  "receivedOn": "2026-12-28",
+  "broker": "halden-brokerage",
+  "insured": {
+    "name": "Delmar Print Works, Inc.",
+    "business": "Commercial printing of catalogs, brochures and packaging",
+    "owner": "Curtis Delmar"
+  },
+  "coverStart": "2027-04-01",
+  "annualSales": 21500000,
+  "locations": [
+    {
+      "address": "2200 Commerce Parkway, Columbus, OH 43207",
+      "state": "OH",
+      "buildingType": "Masonry",
+      "yearBuilt": 2003,
+      "floorArea": 52000,
+      "use": "Printing plant and head office",
+      "sprinklers": true,
+      "buildingValue": 4900000,
+      "contentsValue": 2300000
+    },
+    {
+      "address": "715 Foundry Street, Akron, OH 44308",
+      "state": "OH",
+      "buildingType": "Masonry",
+      "yearBuilt": 1994,
+      "floorArea": 44000,
+      "use": "Bindery and finishing",
+      "sprinklers": true,
+      "buildingValue": 4200000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "1380 Miller Lane, Dayton, OH 45414",
+      "state": "OH",
+      "buildingType": "Steel frame",
+      "yearBuilt": 2011,
+      "floorArea": 38000,
+      "use": "Paper store and dispatch",
+      "sprinklers": true,
+      "buildingValue": 3500000,
+      "contentsValue": 1600000
+    }
+  ],
+  "claims": [
+    {
+      "date": "2023-08-19",
+      "amount": 41200,
+      "cause": "Forklift damage to a press",
+      "status": "closed"
+    }
+  ],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-12-15",
+    "from": "2021-12-01"
+  },
+  "differences": {
+    "application": {
+      "leftOut": [
+        "location.2.yearBuilt"
+      ]
+    },
+    "values": {
+      "leftOut": [
+        "location.2.yearBuilt"
+      ]
+    }
+  },
+  "email": {
+    "subject": "Delmar Print Works, $18.4m, three locations",
+    "body": "Hi Maya,\n\nDelmar Print Works is looking for property cover from April 1. They have three locations in Ohio, with a total insured value of $18.4m.\n\nThe application, statement of values and claims history are attached. The client has asked for terms by the end of the week."
+  },
+  "reply": {
+    "body": "Hi,\n\nSorry about that. The Akron building was built in 1994.\n\nLet me know if you need anything else.",
+    "answers": {
+      "location.2.yearBuilt": 1994
+    }
+  },
+  "expected": {
+    "fails": [],
+    "missing": [
+      "C04",
+      "J01"
+    ],
+    "group": null,
+    "reason": "Akron's year built is missing, so the building-age rule can't be checked until the broker answers.",
+    "afterReply": {
+      "fails": [],
+      "group": "strong_fit"
+    }
+  }
+}

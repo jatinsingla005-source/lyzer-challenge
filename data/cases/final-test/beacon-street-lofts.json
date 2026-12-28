@@ -1,0 +1,45 @@
+{
+  "id": "beacon-street-lofts",
+  "set": "final-test",
+  "type": "needs_judgment",
+  "layout": "C",
+  "receivedOn": "2026-12-02",
+  "broker": "orchard-risk",
+  "insured": {
+    "name": "Beacon Street Lofts LLC",
+    "business": "Letting of loft offices",
+    "owner": "Conrad Yates"
+  },
+  "coverStart": "2027-03-01",
+  "annualSales": 3100000,
+  "locations": [
+    {
+      "address": "500 Beacon Street, Milwaukee, WI 53202",
+      "state": "WI",
+      "buildingType": "Steel frame",
+      "yearBuilt": 1994,
+      "floorArea": 46000,
+      "use": "Offices",
+      "sprinklers": false,
+      "buildingValue": 7400000,
+      "contentsValue": 600000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Brayfield Casualty",
+    "date": "2026-11-24",
+    "from": "2021-11-15"
+  },
+  "email": {
+    "subject": "Beacon Street Lofts, Milwaukee",
+    "body": "Hi there,\n\nPlease see attached for Beacon Street Lofts, an office building near the lake. It is fully let and has no claims."
+  },
+  "expected": {
+    "fails": [
+      "J03"
+    ],
+    "group": "needs_judgment",
+    "reason": "The building is valued at $7,400,000 and has no sprinklers."
+  }
+}

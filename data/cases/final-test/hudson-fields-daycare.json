@@ -1,0 +1,70 @@
+{
+  "id": "hudson-fields-daycare",
+  "set": "final-test",
+  "type": "missing_information",
+  "layout": "C",
+  "receivedOn": "2026-11-17",
+  "broker": "larkspur-insurance",
+  "insured": {
+    "name": "Hudson Fields Daycare LLC",
+    "business": "Daycare centers",
+    "owner": "Tessa Muldoon"
+  },
+  "coverStart": "2027-01-20",
+  "annualSales": 3300000,
+  "locations": [
+    {
+      "address": "404 Garden Street, Naperville, IL 60540",
+      "state": "IL",
+      "buildingType": "Masonry",
+      "yearBuilt": 2005,
+      "floorArea": 12000,
+      "use": "Daycare center",
+      "sprinklers": true,
+      "buildingValue": 2200000,
+      "contentsValue": 350000
+    },
+    {
+      "address": "2121 Elm Avenue, Aurora, IL 60505",
+      "state": "IL",
+      "buildingType": "Timber frame",
+      "yearBuilt": 1989,
+      "floorArea": 10500,
+      "use": "Daycare center",
+      "sprinklers": true,
+      "buildingValue": 1600000,
+      "contentsValue": 280000
+    }
+  ],
+  "claims": [],
+  "history": {
+    "insurer": "Corbel Mutual",
+    "date": "2026-11-10",
+    "from": "2021-11-01"
+  },
+  "differences": {
+    "application": {
+      "leftOut": [
+        "location.2.yearBuilt"
+      ]
+    },
+    "values": {
+      "leftOut": [
+        "location.2.yearBuilt"
+      ]
+    }
+  },
+  "email": {
+    "subject": "Hudson Fields Daycare",
+    "body": "Hi,\n\nTwo daycare centers in the western suburbs. They have good management and no claims. Start date January 20."
+  },
+  "expected": {
+    "fails": [],
+    "missing": [
+      "C04",
+      "J01"
+    ],
+    "group": null,
+    "reason": "The Aurora center's year built is missing."
+  }
+}
