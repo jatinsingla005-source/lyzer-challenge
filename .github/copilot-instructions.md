@@ -4,7 +4,8 @@ You are building Tarnfield Ledger, called "Ledger" in the app. BUILD_PLAN.md is 
 source of truth. If a request conflicts with it, stop and ask.
 
 ## How to work
-- Work on one phase at a time. Do not start the next one.
+- Work on one phase at a time. Do not start the next one, unless my prompt says
+  "fast-track mode". Then follow the rules under "Fast track" in BUILD_PLAN.md.
 - Before coding, list the files you will change and the tests you will add.
 - Write failing tests first. Never weaken, skip or delete a test to make it pass.
 - Make small commits with clear messages.

@@ -1,9 +1,14 @@
 import { globSync, readFileSync } from "node:fs";
 import { findScenarios, findTestedIds } from "./lib/scenarios";
 
-const scenarios = findScenarios(readFileSync("BUILD_PLAN.md", "utf8"));
+// The plan's fast track leaves out live email, which moves these to "Launch".
+const movedToLaunch = new Set(["S07", "S09", "S43"]);
+
+const scenarios = findScenarios(readFileSync("BUILD_PLAN.md", "utf8")).map((scenario) =>
+  movedToLaunch.has(scenario.id) ? { ...scenario, when: "Launch" } : scenario,
+);
 const tested = findTestedIds(
-  globSync("tests/**/*.test.{ts,tsx}")
+  globSync("tests/**/*.{test,spec}.{ts,tsx}")
     .map((file) => readFileSync(file, "utf8"))
     .join("\n"),
 );

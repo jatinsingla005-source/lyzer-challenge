@@ -20,10 +20,11 @@
 ## 0. How to use this file
 
 1. Create an empty repo and add this file at the root as `BUILD_PLAN.md`.
-2. Work through the phases in section 11 **in order**. Each has a prompt to paste into Copilot, tests to pass and a gate.
-3. **Do not start a phase until the previous gate passes.** If you run short of time, use the cut list in section 13. Don't skip tests.
-4. Start a new Copilot chat for each phase. A fresh chat follows the plan better than a long one.
-5. After each phase, do the **explain-back**: say out loud what was built and why. The brief says you should be able to explain everything you ship.
+2. **In a hurry? Use the fast track below** instead of steps 3 to 5. Step 6 still applies.
+3. Work through the phases in section 11 **in order**. Each has a prompt to paste into Copilot, tests to pass and a gate.
+4. **Do not start a phase until the previous gate passes.** If you run short of time, use the cut list in section 13. Don't skip tests.
+5. Start a new Copilot chat for each phase. A fresh chat follows the plan better than a long one.
+6. After each phase, do the **explain-back**: say out loud what was built and why. The brief says you should be able to explain everything you ship.
 
 **Before you start, check these five things:**
 
@@ -86,6 +87,80 @@ Every other setting has a safe default, so Copilot shouldn't ask about it.
 - Never paste a key or password into a Copilot chat, this file or the repo.
 - Copilot never opens or prints the `.env` files. It uses `env:check`, which shows only "missing", "set" or "works".
 - If a key is ever exposed, cancel it, create a new one and update both places.
+
+---
+
+## Fast track: build it in one go
+
+Use this **instead of** the ten separate prompts in section 11. It has four prompts. Copilot moves from phase to phase by itself and stops only when it has to.
+
+### What the fast track leaves out
+These override the rest of the plan. List them in the README.
+
+| Left out | What you get instead |
+| --- | --- |
+| Live email (Phase 5A) | The sample emails and replies, clearly labelled as samples, plus **"Upload a submission"** so anyone can try their own files. No domain or email account needed |
+| 24 practice and 24 final test files | 16 of each, in the same mix. 46 submissions in total. The grouping target becomes 15 of 16 |
+| Editing agent guidance | The core instructions and guidance, read-only |
+| Inviting people | The six demo people, plus reassigning files |
+| Emailed alerts and password resets | Problems show on `/api/health` and in the Railway logs. The six demo people sign in with one click, so there are no passwords to reset |
+| Comparing models | The Checker on and off comparison only |
+
+Scenarios in section 15 that need live email (S07, S09, S43) move to "Launch".
+
+### Do this first, before any prompt
+1. Create an empty GitHub repo and add this file.
+2. Create a Railway account on the Hobby plan and connect it to the repo.
+3. Create a Claude API key with a spend limit, as described in section 0. Keep it ready for Copilot's card.
+
+### Upload a submission (fast track only)
+An assistant pastes an email and adds up to 10 PDF, XLSX or TXT files. It enters through the same inbox adapter as every other email, so the same checks, limits and agents apply. It counts towards the workspace's daily limit on live runs. The form says: "Use invented data only." To answer a query on an uploaded file, the assistant uses the same form with "This is a reply" chosen.
+
+### The rules for every fast-track prompt
+- Do the phases in order. **When a gate passes, commit and carry on** without waiting for me.
+- Ask for everything you need from me in one message at the start.
+- After that, stop only if: something is needed from me, the same gate has failed twice, money is about to be spent on evals, or live data would be deleted.
+- Never skip or weaken a test to keep moving. Never fake a missing key.
+- If you run low on context, commit, write `PROGRESS.md` with what is done, what is left and any known problems, then tell me to open a new chat.
+
+### Prompt 1: foundations
+```text
+Read BUILD_PLAN.md fully, including "Fast track", which overrides the rest.
+Work in fast-track mode. Do Phases 0, 1 and 2 using their steps in section 11.
+First, send me one message with every card you will need for all four prompts,
+including the Claude API key. Finish with PROGRESS.md and the output of verify.
+```
+
+### Prompt 2: the core
+```text
+Read BUILD_PLAN.md and PROGRESS.md. Work in fast-track mode. Do Phase 3 only.
+Include "Upload a submission" as described in Fast track.
+This phase matters most. Deploy it, then prove on the live site that Delmar goes
+from email to decision, using real model calls. Finish with PROGRESS.md, the
+output of verify and the exact steps for me to try it myself.
+```
+
+**Stop here and try it yourself.** Everything after this builds on it.
+
+### Prompt 3: agents and screens
+```text
+Read BUILD_PLAN.md and PROGRESS.md. Work in fast-track mode. Do Phases 4 and 5.
+Skip Phase 5A. Take a screenshot of every screen at 1440, 1024 and 390 pixels wide
+and check each against the checklist in section 8. Fix what fails before you
+finish. End with PROGRESS.md and the output of verify.
+```
+
+### Prompt 4: training, checks and README
+```text
+Read BUILD_PLAN.md and PROGRESS.md. Work in fast-track mode. Do Phases 6 and 7.
+Before each eval round, tell me the expected cost and wait for my yes. Every score
+must come from a real saved run. End with the table of section 15 scenarios, the
+output of verify, and a list of anything unfinished that you removed.
+```
+
+Then do Phase 8 yourself: record the video and submit.
+
+**Before you record,** open the product as each of the six people and do the explain-backs in section 11 out loud. The brief says you should be able to explain everything you ship.
 
 ---
 
@@ -1407,14 +1482,14 @@ Assumes 160 working hours a month with 70% spent on new submissions, rounded up.
 
 Cut in this order, and list each cut in the README. **Cutting means removing it from the product**, not leaving a half-working version:
 
-1. Agent guidance screen: show the core instructions and guidance as read-only
-2. People screen: keep the seeded people and reassigning, drop invitations
-3. Comparing models: keep the Checker comparison
-4. Rules screen: keep the read-only rules and version, drop drafting and approval
-5. Policy system screen: keep the API and a confirmation message
-6. Training set: reduce practice and final test from 24 to 16 each, keeping the mix
-7. Senior underwriter's own queue: show referred files in the shared one
-8. Live email: keep the sample emails, and say plainly that they are samples
+1. Live email: keep the sample emails, and say plainly that they are samples
+2. Agent guidance screen: show the core instructions and guidance as read-only
+3. People screen: keep the seeded people and reassigning, drop invitations
+4. Comparing models: keep the Checker comparison
+5. Rules screen: keep the read-only rules and version, drop drafting and approval
+6. Policy system screen: keep the API and a confirmation message
+7. Training set: reduce practice and final test from 24 to 16 each, keeping the mix
+8. Senior underwriter's own queue: show referred files in the shared one
 
 **Never cut:** source checking, permissions, the audit record, the decision screen, the Delmar journey, workspaces, "Prepare by hand" or real eval runs.
 
@@ -1545,7 +1620,8 @@ You are building Tarnfield Ledger, called "Ledger" in the app. BUILD_PLAN.md is 
 source of truth. If a request conflicts with it, stop and ask.
 
 ## How to work
-- Work on one phase at a time. Do not start the next one.
+- Work on one phase at a time. Do not start the next one, unless my prompt says
+  "fast-track mode". Then follow the rules under "Fast track" in BUILD_PLAN.md.
 - Before coding, list the files you will change and the tests you will add.
 - Write failing tests first. Never weaken, skip or delete a test to make it pass.
 - Make small commits with clear messages.
