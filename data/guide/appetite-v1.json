@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "rules": {
+    "C01": { "title": "Business named", "explanation": "The insured's legal name and what the business does are given.", "settings": {} },
+    "C02": { "title": "Cover start date", "explanation": "The date cover starts is given and isn't in the past.", "settings": {} },
+    "C03": { "title": "Annual sales", "explanation": "Annual sales are given.", "settings": {} },
+    "C04": { "title": "Location details", "explanation": "Every location has an address, building type, year built, floor area, use, sprinkler answer, building value and contents value.", "settings": {} },
+    "C05": { "title": "Claims history", "explanation": "The claims history covers {years} years and is dated within the last {maxAgeDays} days.", "settings": { "years": 5, "maxAgeDays": 90 } },
+    "X01": { "title": "Values add up", "explanation": "The location values add up to the stated total.", "settings": {} },
+    "X02": { "title": "Claims match", "explanation": "The claims on the application match the claims history for the last {years} years.", "settings": { "years": 5 } },
+    "X03": { "title": "Name matches", "explanation": "The insured's name is the same in every document.", "settings": {} },
+    "X04": { "title": "One answer per fact", "explanation": "No required fact has two different values, such as two building ages.", "settings": {} },
+    "A01": { "title": "States we cover", "explanation": "All locations are in {states}.", "settings": { "states": ["OH", "MI", "IN", "IL", "WI", "PA", "KY", "TN", "MO", "IA", "MN", "WV"] } },
+    "A02": {
+      "title": "Business we cover",
+      "explanation": "The business isn't one we exclude: {excluded}.",
+      "settings": {
+        "excluded": [
+          { "name": "foam or upholstery manufacturing", "words": [["foam", "upholster"], ["manufactur", "make", "making", "produc", "fabricat"]] },
+          { "name": "fireworks", "words": [["firework", "pyrotechnic"]] },
+          { "name": "explosives", "words": [["explosive"]] },
+          { "name": "bulk chemicals", "words": [["chemical"], ["bulk"]] },
+          { "name": "nightclubs", "words": [["nightclub", "night club"]] }
+        ]
+      }
+    },
+    "A03": { "title": "Largest risk we take", "explanation": "Total insured value is {max:money} or less.", "settings": { "max": 100000000 } },
+    "R01": { "title": "Total value within authority", "explanation": "Total insured value is {max:money} or less.", "settings": { "max": 25000000 } },
+    "R02": { "title": "Single location within authority", "explanation": "No single location is above {max:money}.", "settings": { "max": 15000000 } },
+    "R03": { "title": "Open claims within authority", "explanation": "No open claim is above {max:money}.", "settings": { "max": 100000 } },
+    "J01": { "title": "Building age", "explanation": "No building is over {maxAgeYears} years old without a major update in the last {updatedWithinYears} years.", "settings": { "maxAgeYears": 40, "updatedWithinYears": 20 } },
+    "J02": { "title": "Claims record", "explanation": "Fewer than {fewerThan} claims in {years} years, and under {totalUnder:money} in total.", "settings": { "years": 5, "fewerThan": 3, "totalUnder": 250000 } },
+    "J03": { "title": "Sprinklers in large buildings", "explanation": "Any building valued above {sprinklersAbove:money} has sprinklers.", "settings": { "sprinklersAbove": 5000000 } },
+    "J04": { "title": "Building value per square foot", "explanation": "Building value is at least {minPerSquareFoot:money} per square foot.", "settings": { "minPerSquareFoot": 90 } },
+    "K01": { "title": "Only one broker", "explanation": "No other broker sent the same business in the last {days} days.", "settings": { "days": 90 } },
+    "K02": { "title": "Authorised broker", "explanation": "The broker is on our authorised list.", "settings": {} },
+    "K03": { "title": "Sanctions check", "explanation": "Neither the business nor its owner matches the sanctions list.", "settings": {} }
+  }
+}
