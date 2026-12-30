@@ -240,6 +240,4 @@ Not on the live site yet. It needs `npm run deploy`.
 - **Five minutes is our choice.** The plan says to use the measured time. Below five minutes it only shows how fast someone clicked through samples, so the page says why it's left out.
 - **Delmar and Kessler keep their January 2027 dates**, because the broker's email states them and every fact shown has to match its source.
 - **Files prepared before this change** don't have the AI's recommendation in their record.
-
-### Still open
-- No sample shows a serious concern or an open disagreement. That needs a new sample and a small paid run to save its answers, and the plan fixes the demo at eight.
+- **The demo stays at eight samples**, as the plan says. So no sample shows a serious concern or an open disagreement between the agents. The README lists this as a known limit.
