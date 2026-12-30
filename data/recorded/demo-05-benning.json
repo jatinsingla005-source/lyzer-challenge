@@ -1,6 +1,6 @@
 {
- "hash": "fc0c5f9f23e95572ee58fb9f78633144ea897be0287aedbbbcbc64763c74d4fd",
- "recordedAt": "2026-12-29T11:53:47.826Z",
+ "hash": "36abbb3309f11aff801085aacb1f5c2c4c6a627a2b50bad00153f850419c5de1",
+ "recordedAt": "2026-12-30T23:53:01.172Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
  "promptVersion": "reader-2",
@@ -11,7 +11,47 @@
      "key": "insured.name",
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
-     "source": "D1-P1-L4",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Benning Hotels Inc",
+     "value": "Benning Hotels Inc",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Benning Hotels Inc",
+     "value": "Benning Hotels Inc",
+     "source": "D3-S1-D2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Benning Hotels Inc",
+     "value": "Benning Hotels Inc",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Benning Hotels Inc",
+     "value": "Benning Hotels Inc",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Cordelia Benning",
+     "value": "Cordelia Benning",
+     "source": "D1-P1-L9",
      "unit": "one",
      "unitSource": null
     },
@@ -19,31 +59,39 @@
      "key": "insured.operations",
      "printed": "Owner and operator of five mid-priced hotels",
      "value": "Owner and operator of five mid-priced hotels",
-     "source": "D1-P1-L5",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.owner",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D1-P1-L6",
+     "source": "D1-P1-L11",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "insured.annualSales",
-     "printed": "$38,400,000",
-     "value": "38400000",
-     "source": "D1-P1-L7",
+     "printed": "$19,800,000",
+     "value": "19800000",
+     "source": "D1-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "cover.start",
-     "printed": "April 1, 2027",
+     "printed": "04/01/2027",
      "value": "2027-04-01",
-     "source": "D1-P1-L9",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "4/1/2027",
+     "value": "2027-04-01",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "4/1/2027",
+     "value": "2027-04-01",
+     "source": "E1-L5",
      "unit": "one",
      "unitSource": null
     },
@@ -51,207 +99,7 @@
      "key": "values.statedTotal",
      "printed": "$62,000,000",
      "value": "62000000",
-     "source": "D1-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.address",
-     "printed": "200 Riverfront Pl, Cincinnati, OH 45202",
-     "value": "200 Riverfront Pl, Cincinnati, OH 45202",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.state",
-     "printed": "OH",
-     "value": "OH",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.construction",
-     "printed": "Fire resistive",
-     "value": "Fire resistive",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.yearBuilt",
-     "printed": "2004",
-     "value": "2004",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "Hotel",
-     "value": "Hotel",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.address",
-     "printed": "915 Galt Terrace, Louisville, KY 40202",
-     "value": "915 Galt Terrace, Louisville, KY 40202",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.state",
-     "printed": "KY",
-     "value": "KY",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.construction",
-     "printed": "Fire resistive",
-     "value": "Fire resistive",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.yearBuilt",
-     "printed": "2009",
-     "value": "2009",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.use",
-     "printed": "Hotel",
-     "value": "Hotel",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.3.address",
-     "printed": "48 Foundry Crossing, Pittsburgh, PA 15222",
-     "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
      "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.3.state",
-     "printed": "PA",
-     "value": "PA",
-     "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.3.construction",
-     "printed": "Fire resistive",
-     "value": "Fire resistive",
-     "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.3.yearBuilt",
-     "printed": "1997",
-     "value": "1997",
-     "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.3.use",
-     "printed": "Hotel",
-     "value": "Hotel",
-     "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.4.address",
-     "printed": "1330 Speedway Ct, Indianapolis, IN 46222",
-     "value": "1330 Speedway Ct, Indianapolis, IN 46222",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.4.state",
-     "printed": "IN",
-     "value": "IN",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.4.construction",
-     "printed": "Fire resistive",
-     "value": "Fire resistive",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.4.yearBuilt",
-     "printed": "2011",
-     "value": "2011",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.4.use",
-     "printed": "Hotel",
-     "value": "Hotel",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.5.address",
-     "printed": "77 Lyric Ave, Nashville, TN 37203",
-     "value": "77 Lyric Ave, Nashville, TN 37203",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.5.state",
-     "printed": "TN",
-     "value": "TN",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.5.construction",
-     "printed": "Fire resistive",
-     "value": "Fire resistive",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.5.yearBuilt",
-     "printed": "2016",
-     "value": "2016",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.5.use",
-     "printed": "Hotel",
-     "value": "Hotel",
-     "source": "D1-P1-L19",
      "unit": "one",
      "unitSource": null
     },
@@ -259,7 +107,7 @@
      "key": "application.claims.count",
      "printed": "2",
      "value": "2",
-     "source": "D1-P1-L21",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
@@ -267,31 +115,23 @@
      "key": "application.claims.total",
      "printed": "$133,900",
      "value": "133900",
-     "source": "D1-P1-L22",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Benning Hotels Inc",
-     "value": "Benning Hotels Inc",
-     "source": "D2-P1-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.from",
-     "printed": "December 15, 2021",
-     "value": "2021-12-15",
-     "source": "D2-P1-L4",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.valuedOn",
-     "printed": "December 15, 2026",
+     "printed": "12/15/2026",
      "value": "2026-12-15",
-     "source": "D2-P1-L5",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/15/2021",
+     "value": "2021-12-15",
+     "source": "D2-P1-L3",
      "unit": "one",
      "unitSource": null
     },
@@ -299,31 +139,23 @@
      "key": "history.claims.count",
      "printed": "2",
      "value": "2",
-     "source": "D2-P1-L6",
+     "source": "D2-P1-L21",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.1.date",
-     "printed": "January 6, 2023",
+     "printed": "01/06/2023",
      "value": "2023-01-06",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.cause",
-     "printed": "Frozen pipe, guest rooms flooded",
-     "value": "Frozen pipe, guest rooms flooded",
-     "source": "D2-P1-L9",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.amount",
+     "printed": "92,600",
+     "value": "92600",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
@@ -331,39 +163,31 @@
      "key": "history.claims.1.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.amount",
-     "printed": "$92,600",
-     "value": "92600",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.cause",
+     "printed": "Frozen pipe, guest rooms flooded",
+     "value": "Frozen pipe, guest rooms flooded",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.2.date",
-     "printed": "June 17, 2025",
+     "printed": "06/17/2025",
      "value": "2025-06-17",
-     "source": "D2-P1-L10",
+     "source": "D2-P1-L16",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.2.cause",
-     "printed": "Kitchen fire",
-     "value": "Kitchen fire",
-     "source": "D2-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.2.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L10",
+     "key": "history.claims.2.amount",
+     "printed": "41,300",
+     "value": "41300",
+     "source": "D2-P1-L16",
      "unit": "one",
      "unitSource": null
     },
@@ -371,79 +195,407 @@
      "key": "history.claims.2.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L10",
+     "source": "D2-P1-L16",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.2.amount",
-     "printed": "$41,300",
-     "value": "41300",
-     "source": "D2-P1-L10",
+     "key": "history.claims.2.cause",
+     "printed": "Kitchen fire",
+     "value": "Kitchen fire",
+     "source": "D2-P1-L16",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Benning Hotels Inc",
-     "value": "Benning Hotels Inc",
-     "source": "D3-S1-B2",
+     "key": "locations.1.address",
+     "printed": "200 Riverfront Pl, Cincinnati, OH 45202",
+     "value": "200 Riverfront Pl, Cincinnati, OH 45202",
+     "source": "D1-P2-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Hotel",
+     "value": "Hotel",
+     "source": "D1-P2-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Fire resistive",
+     "value": "Fire resistive",
+     "source": "D1-P2-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2004",
+     "value": "2004",
+     "source": "D1-P2-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "43,700",
+     "value": "43700",
+     "source": "D1-P2-L6",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "locations.1.sprinklers",
-     "printed": "full sprinklers",
+     "printed": "Yes",
      "value": "yes",
-     "source": "E1-L3",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$11,800,000",
+     "value": "11800000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,200,000",
+     "value": "2200000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2022",
+     "value": "2022",
+     "source": "D1-P2-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "915 Galt Terrace, Louisville, KY 40202",
+     "value": "915 Galt Terrace, Louisville, KY 40202",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "KY",
+     "value": "KY",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Hotel",
+     "value": "Hotel",
+     "source": "D1-P2-L14",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Fire resistive",
+     "value": "Fire resistive",
+     "source": "D1-P2-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "2009",
+     "value": "2009",
+     "source": "D1-P2-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.floorArea",
+     "printed": "43,100",
+     "value": "43100",
+     "source": "D1-P2-L17",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "locations.2.sprinklers",
-     "printed": "full sprinklers",
+     "printed": "Yes",
      "value": "yes",
-     "source": "E1-L3",
+     "source": "D1-P2-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.buildingValue",
+     "printed": "$11,300,000",
+     "value": "11300000",
+     "source": "D1-P2-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.contentsValue",
+     "printed": "$2,200,000",
+     "value": "2200000",
+     "source": "D1-P2-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.lastUpdateYear",
+     "printed": "2023",
+     "value": "2023",
+     "source": "D1-P2-L19",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.address",
+     "printed": "48 Foundry Crossing, Pittsburgh, PA 15222",
+     "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
+     "source": "D1-P2-L24",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.state",
+     "printed": "PA",
+     "value": "PA",
+     "source": "D1-P2-L24",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.use",
+     "printed": "Hotel",
+     "value": "Hotel",
+     "source": "D1-P2-L25",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.construction",
+     "printed": "Fire resistive",
+     "value": "Fire resistive",
+     "source": "D1-P2-L26",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.yearBuilt",
+     "printed": "1997",
+     "value": "1997",
+     "source": "D1-P2-L27",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.floorArea",
+     "printed": "41,600",
+     "value": "41600",
+     "source": "D1-P2-L28",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "locations.3.sprinklers",
-     "printed": "full sprinklers",
+     "printed": "Yes",
      "value": "yes",
-     "source": "E1-L3",
+     "source": "D1-P2-L28",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.buildingValue",
+     "printed": "$10,400,000",
+     "value": "10400000",
+     "source": "D1-P2-L29",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.contentsValue",
+     "printed": "$2,100,000",
+     "value": "2100000",
+     "source": "D1-P2-L29",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.lastUpdateYear",
+     "printed": "2017",
+     "value": "2017",
+     "source": "D1-P2-L30",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.address",
+     "printed": "1330 Speedway Ct, Indianapolis, IN 46222",
+     "value": "1330 Speedway Ct, Indianapolis, IN 46222",
+     "source": "D1-P2-L35",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P2-L35",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.use",
+     "printed": "Hotel",
+     "value": "Hotel",
+     "source": "D1-P2-L36",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.construction",
+     "printed": "Fire resistive",
+     "value": "Fire resistive",
+     "source": "D1-P2-L37",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.yearBuilt",
+     "printed": "2011",
+     "value": "2011",
+     "source": "D1-P2-L38",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.floorArea",
+     "printed": "38,300",
+     "value": "38300",
+     "source": "D1-P2-L39",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "locations.4.sprinklers",
-     "printed": "full sprinklers",
+     "printed": "Yes",
      "value": "yes",
-     "source": "E1-L3",
+     "source": "D1-P2-L39",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.buildingValue",
+     "printed": "$9,700,000",
+     "value": "9700000",
+     "source": "D1-P2-L40",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.contentsValue",
+     "printed": "$1,900,000",
+     "value": "1900000",
+     "source": "D1-P2-L40",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.lastUpdateYear",
+     "printed": "2024",
+     "value": "2024",
+     "source": "D1-P2-L41",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.address",
+     "printed": "77 Lyric Ave, Nashville, TN 37203",
+     "value": "77 Lyric Ave, Nashville, TN 37203",
+     "source": "D1-P3-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.state",
+     "printed": "TN",
+     "value": "TN",
+     "source": "D1-P3-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.use",
+     "printed": "Hotel",
+     "value": "Hotel",
+     "source": "D1-P3-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.construction",
+     "printed": "Fire resistive",
+     "value": "Fire resistive",
+     "source": "D1-P3-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.yearBuilt",
+     "printed": "2016",
+     "value": "2016",
+     "source": "D1-P3-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.floorArea",
+     "printed": "30,200",
+     "value": "30200",
+     "source": "D1-P3-L6",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "locations.5.sprinklers",
-     "printed": "full sprinklers",
+     "printed": "Yes",
      "value": "yes",
-     "source": "E1-L3",
+     "source": "D1-P3-L6",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Benning Hotels Inc",
-     "value": "Benning Hotels Inc",
-     "source": "E1-L4",
+     "key": "locations.5.buildingValue",
+     "printed": "$8,700,000",
+     "value": "8700000",
+     "source": "D1-P3-L7",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "cover.start",
-     "printed": "April 1, 2027",
-     "value": "2027-04-01",
-     "source": "E1-L4",
+     "key": "locations.5.contentsValue",
+     "printed": "$1,700,000",
+     "value": "1700000",
+     "source": "D1-P3-L7",
      "unit": "one",
      "unitSource": null
     }
@@ -455,57 +607,65 @@
      "fields": [
       {
        "field": "address",
-       "at": "A"
-      },
-      {
-       "field": "state",
-       "at": "B"
-      },
-      {
-       "field": "construction",
-       "at": "C"
-      },
-      {
-       "field": "yearBuilt",
        "at": "D"
       },
       {
-       "field": "floorArea",
+       "field": "state",
        "at": "E"
       },
       {
-       "field": "sprinklers",
-       "at": "F"
-      },
-      {
-       "field": "buildingValue",
+       "field": "use",
        "at": "G"
       },
       {
+       "field": "construction",
+       "at": "I"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "K"
+      },
+      {
+       "field": "lastUpdateYear",
+       "at": "L"
+      },
+      {
+       "field": "floorArea",
+       "at": "M"
+      },
+      {
+       "field": "sprinklers",
+       "at": "N"
+      },
+      {
+       "field": "buildingValue",
+       "at": "P"
+      },
+      {
        "field": "contentsValue",
-       "at": "H"
+       "at": "Q"
       }
      ],
      "locations": [
       {
        "number": 1,
-       "at": "6"
-      },
-      {
-       "number": 2,
        "at": "7"
       },
       {
-       "number": 3,
+       "number": 2,
        "at": "8"
       },
       {
-       "number": 4,
+       "number": 3,
        "at": "9"
       },
       {
-       "number": 5,
+       "number": 4,
        "at": "10"
+      },
+      {
+       "number": 5,
+       "at": "11"
       }
      ],
      "unit": "one",
@@ -518,7 +678,7 @@
   }
  ],
  "usage": {
-  "inputTokens": 5046,
-  "outputTokens": 4074
+  "inputTokens": 9587,
+  "outputTokens": 6138
  }
 }

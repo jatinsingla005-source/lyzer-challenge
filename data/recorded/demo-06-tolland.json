@@ -1,6 +1,6 @@
 {
- "hash": "6c211db05bee19fb7f388aaae0a8cd645e44de1096b5581a9a6ab302eff0746a",
- "recordedAt": "2026-12-29T11:54:00.601Z",
+ "hash": "fb8b39f7a3c62c53d47c1361f5e5193fee94e5837d3198cc3797ac08844ca840",
+ "recordedAt": "2026-12-30T23:53:39.605Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
  "promptVersion": "reader-2",
@@ -16,10 +16,42 @@
      "unitSource": null
     },
     {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "D3-S1-D2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
      "key": "insured.owner",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D1-P1-L8",
+     "printed": "Everett Tolland",
+     "value": "Everett Tolland",
+     "source": "D1-P1-L9",
      "unit": "one",
      "unitSource": null
     },
@@ -27,7 +59,7 @@
      "key": "insured.operations",
      "printed": "Makes foam cushions and upholstered seating for furniture stores",
      "value": "Makes foam cushions and upholstered seating for furniture stores",
-     "source": "D1-P1-L9",
+     "source": "D1-P1-L11",
      "unit": "one",
      "unitSource": null
     },
@@ -40,66 +72,26 @@
      "unitSource": null
     },
     {
-     "key": "application.claims.count",
-     "printed": "1",
-     "value": "1",
-     "source": "D1-P1-L12",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "application.claims.total",
-     "printed": "$27,900",
-     "value": "27900",
-     "source": "D1-P1-L13",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.address",
-     "printed": "1845 Bristol Park Dr, Elkhart, IN 46514",
-     "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.state",
-     "printed": "IN",
-     "value": "IN",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "Factory",
-     "value": "Factory",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.construction",
-     "printed": "Masonry non-combustible",
-     "value": "Masonry non-combustible",
+     "key": "cover.start",
+     "printed": "02/20/2027",
+     "value": "2027-02-20",
      "source": "D1-P1-L17",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.1.yearBuilt",
-     "printed": "1999",
-     "value": "1999",
-     "source": "D1-P1-L18",
+     "key": "cover.start",
+     "printed": "2/20/2027",
+     "value": "2027-02-20",
+     "source": "E1-L1",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "cover.start",
-     "printed": "02/20/2027",
+     "printed": "2/20/2027",
      "value": "2027-02-20",
-     "source": "D1-P1-L21",
+     "source": "E1-L5",
      "unit": "one",
      "unitSource": null
     },
@@ -107,23 +99,23 @@
      "key": "values.statedTotal",
      "printed": "$6,600,000",
      "value": "6600000",
-     "source": "D1-P1-L22",
+     "source": "D1-P1-L17",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Tolland Furniture Company",
-     "value": "Tolland Furniture Company",
-     "source": "D2-P1-L3",
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L42",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.from",
-     "printed": "11/15/2021",
-     "value": "2021-11-15",
-     "source": "D2-P1-L4",
+     "key": "application.claims.total",
+     "printed": "$27,900",
+     "value": "27900",
+     "source": "D1-P1-L42",
      "unit": "one",
      "unitSource": null
     },
@@ -131,7 +123,15 @@
      "key": "history.valuedOn",
      "printed": "11/20/2026",
      "value": "2026-11-20",
-     "source": "D2-P1-L5",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "11/15/2021",
+     "value": "2021-11-15",
+     "source": "D2-P1-L3",
      "unit": "one",
      "unitSource": null
     },
@@ -139,15 +139,7 @@
      "key": "history.claims.count",
      "printed": "1",
      "value": "1",
-     "source": "D2-P1-L6",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.amount",
-     "printed": "$27,900",
-     "value": "27900",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L19",
      "unit": "one",
      "unitSource": null
     },
@@ -155,7 +147,15 @@
      "key": "history.claims.1.date",
      "printed": "08/29/2024",
      "value": "2024-08-29",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L12",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "27,900",
+     "value": "27900",
+     "source": "D2-P1-L12",
      "unit": "one",
      "unitSource": null
     },
@@ -163,7 +163,7 @@
      "key": "history.claims.1.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L12",
      "unit": "one",
      "unitSource": null
     },
@@ -171,39 +171,111 @@
      "key": "history.claims.1.cause",
      "printed": "Small fire in cutting room",
      "value": "Small fire in cutting room",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L12",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L9",
+     "key": "locations.1.address",
+     "printed": "1845 Bristol Park Dr, Elkhart, IN 46514",
+     "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Tolland Furniture Company",
-     "value": "Tolland Furniture Company",
-     "source": "D3-S1-B2",
+     "key": "locations.1.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Tolland Furniture Company",
-     "value": "Tolland Furniture Company",
-     "source": "E1-L4",
+     "key": "locations.1.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "E1-L1",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "cover.start",
-     "printed": "February 20, 2027",
-     "value": "2027-02-20",
-     "source": "E1-L4",
+     "key": "locations.1.use",
+     "printed": "Factory",
+     "value": "Factory",
+     "source": "D1-P2-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "1999",
+     "value": "1999",
+     "source": "D1-P2-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "31,800",
+     "value": "31800",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "fully sprinklered",
+     "value": "yes",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,200,000",
+     "value": "4200000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,400,000",
+     "value": "2400000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2015",
+     "value": "2015",
+     "source": "D1-P2-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2015",
+     "value": "2015",
+     "source": "D1-P2-L9",
      "unit": "one",
      "unitSource": null
     }
@@ -214,42 +286,50 @@
      "layout": "rows",
      "fields": [
       {
-       "field": "state",
-       "at": "A"
-      },
-      {
        "field": "address",
        "at": "B"
       },
       {
-       "field": "buildingValue",
+       "field": "state",
        "at": "C"
       },
       {
-       "field": "contentsValue",
+       "field": "floorArea",
        "at": "D"
       },
       {
-       "field": "floorArea",
-       "at": "F"
+       "field": "yearBuilt",
+       "at": "E"
       },
       {
        "field": "construction",
        "at": "G"
       },
       {
-       "field": "yearBuilt",
-       "at": "H"
+       "field": "use",
+       "at": "I"
+      },
+      {
+       "field": "lastUpdateYear",
+       "at": "J"
       },
       {
        "field": "sprinklers",
-       "at": "I"
+       "at": "K"
+      },
+      {
+       "field": "buildingValue",
+       "at": "M"
+      },
+      {
+       "field": "contentsValue",
+       "at": "N"
       }
      ],
      "locations": [
       {
        "number": 1,
-       "at": "6"
+       "at": "8"
       }
      ],
      "unit": "one",
@@ -262,7 +342,7 @@
   }
  ],
  "usage": {
-  "inputTokens": 4402,
-  "outputTokens": 2080
+  "inputTokens": 7047,
+  "outputTokens": 3208
  }
 }

@@ -1,6 +1,6 @@
 {
- "hash": "d5c55d672fe2170992db94b881036666b602686c74790394503f2c5a011e0940",
- "recordedAt": "2026-12-29T11:52:57.927Z",
+ "hash": "80a41538f86bfa85548f921ca4515e8d14b34b68722b4531e35ca2dc879e47ba",
+ "recordedAt": "2026-12-30T23:47:41.245Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
  "promptVersion": "reader-2",
@@ -11,7 +11,47 @@
      "key": "insured.name",
      "printed": "Lakefront Self Storage LLC",
      "value": "Lakefront Self Storage LLC",
-     "source": "D1-P1-L4",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Lakefront Self Storage LLC",
+     "value": "Lakefront Self Storage LLC",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Lakefront Self Storage LLC",
+     "value": "Lakefront Self Storage LLC",
+     "source": "D3-S1-D2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Lakefront Self Storage LLC",
+     "value": "Lakefront Self Storage LLC",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Lakefront Self Storage LLC",
+     "value": "Lakefront Self Storage LLC",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Marian Tolbert",
+     "value": "Marian Tolbert",
+     "source": "D1-P1-L9",
      "unit": "one",
      "unitSource": null
     },
@@ -19,15 +59,7 @@
      "key": "insured.operations",
      "printed": "Self-storage units rented to households and small businesses",
      "value": "Self-storage units rented to households and small businesses",
-     "source": "D1-P1-L5",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.owner",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D1-P1-L6",
+     "source": "D1-P1-L11",
      "unit": "one",
      "unitSource": null
     },
@@ -35,15 +67,31 @@
      "key": "insured.annualSales",
      "printed": "$1,900,000",
      "value": "1900000",
-     "source": "D1-P1-L7",
+     "source": "D1-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "cover.start",
-     "printed": "February 15, 2027",
+     "printed": "02/15/2027",
      "value": "2027-02-15",
-     "source": "D1-P1-L9",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/15/2027",
+     "value": "2027-02-15",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/15/2027",
+     "value": "2027-02-15",
+     "source": "E1-L5",
      "unit": "one",
      "unitSource": null
     },
@@ -51,87 +99,7 @@
      "key": "values.statedTotal",
      "printed": "$8,800,000",
      "value": "8800000",
-     "source": "D1-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.address",
-     "printed": "410 Harbor Point Rd, Sandusky, OH 44870",
-     "value": "410 Harbor Point Rd, Sandusky, OH 44870",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.state",
-     "printed": "OH",
-     "value": "OH",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.construction",
-     "printed": "Masonry non-combustible",
-     "value": "Masonry non-combustible",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.yearBuilt",
-     "printed": "2008",
-     "value": "2008",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "Self-storage",
-     "value": "Self-storage",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.address",
-     "printed": "2275 Cable Line Rd, Huron, OH 44839",
-     "value": "2275 Cable Line Rd, Huron, OH 44839",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.state",
-     "printed": "OH",
-     "value": "OH",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.construction",
-     "printed": "Masonry non-combustible",
-     "value": "Masonry non-combustible",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.yearBuilt",
-     "printed": "2015",
-     "value": "2015",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.use",
-     "printed": "Self-storage",
-     "value": "Self-storage",
-     "source": "D1-P1-L16",
+     "source": "D1-P1-L17",
      "unit": "one",
      "unitSource": null
     },
@@ -139,7 +107,7 @@
      "key": "application.claims.count",
      "printed": "1",
      "value": "1",
-     "source": "D1-P1-L18",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
@@ -147,31 +115,23 @@
      "key": "application.claims.total",
      "printed": "$14,200",
      "value": "14200",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Lakefront Self Storage LLC",
-     "value": "Lakefront Self Storage LLC",
-     "source": "D2-P1-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.from",
-     "printed": "December 1, 2021",
-     "value": "2021-12-01",
-     "source": "D2-P1-L4",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.valuedOn",
-     "printed": "December 2, 2026",
+     "printed": "12/02/2026",
      "value": "2026-12-02",
-     "source": "D2-P1-L5",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
      "unit": "one",
      "unitSource": null
     },
@@ -179,31 +139,23 @@
      "key": "history.claims.count",
      "printed": "1",
      "value": "1",
-     "source": "D2-P1-L6",
+     "source": "D2-P1-L20",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.1.date",
-     "printed": "July 20, 2023",
+     "printed": "07/20/2023",
      "value": "2023-07-20",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.cause",
-     "printed": "Wind damage to roof edge",
-     "value": "Wind damage to roof edge",
-     "source": "D2-P1-L9",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.amount",
+     "printed": "14,200",
+     "value": "14200",
+     "source": "D2-P1-L10",
      "unit": "one",
      "unitSource": null
     },
@@ -211,39 +163,207 @@
      "key": "history.claims.1.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.amount",
-     "printed": "$14,200",
-     "value": "14200",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.cause",
+     "printed": "Wind damage to roof edge",
+     "value": "Wind damage to roof edge",
+     "source": "D2-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Lakefront Self Storage LLC",
-     "value": "Lakefront Self Storage LLC",
-     "source": "D3-S1-B2",
+     "key": "history.claims.1.claimant",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D2-P1-L12",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Lakefront Self Storage LLC",
-     "value": "Lakefront Self Storage LLC",
-     "source": "E1-L4",
+     "key": "locations.1.address",
+     "printed": "410 Harbor Point Rd, Sandusky, OH 44870",
+     "value": "410 Harbor Point Rd, Sandusky, OH 44870",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "cover.start",
-     "printed": "February 15, 2027",
-     "value": "2027-02-15",
-     "source": "E1-L4",
+     "key": "locations.1.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "Ohio",
+     "value": "OH",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Self-storage",
+     "value": "Self-storage",
+     "source": "D1-P2-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2008",
+     "value": "2008",
+     "source": "D1-P2-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "38,500",
+     "value": "38500",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "all sprinklered",
+     "value": "yes",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,620,000",
+     "value": "4620000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$380,000",
+     "value": "380000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2021",
+     "value": "2021",
+     "source": "D1-P2-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "2275 Cable Line Rd, Huron, OH 44839",
+     "value": "2275 Cable Line Rd, Huron, OH 44839",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "Ohio",
+     "value": "OH",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Self-storage",
+     "value": "Self-storage",
+     "source": "D1-P2-L14",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "2015",
+     "value": "2015",
+     "source": "D1-P2-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.floorArea",
+     "printed": "27,400",
+     "value": "27400",
+     "source": "D1-P2-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.sprinklers",
+     "printed": "all sprinklered",
+     "value": "yes",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.buildingValue",
+     "printed": "$3,565,000",
+     "value": "3565000",
+     "source": "D1-P2-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.contentsValue",
+     "printed": "$235,000",
+     "value": "235000",
+     "source": "D1-P2-L18",
      "unit": "one",
      "unitSource": null
     }
@@ -255,58 +375,71 @@
      "fields": [
       {
        "field": "address",
-       "at": "A"
-      },
-      {
-       "field": "state",
-       "at": "B"
-      },
-      {
-       "field": "construction",
-       "at": "C"
-      },
-      {
-       "field": "yearBuilt",
        "at": "D"
       },
       {
-       "field": "floorArea",
+       "field": "state",
        "at": "E"
       },
       {
-       "field": "sprinklers",
-       "at": "F"
-      },
-      {
-       "field": "buildingValue",
+       "field": "use",
        "at": "G"
       },
       {
+       "field": "construction",
+       "at": "I"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "K"
+      },
+      {
+       "field": "lastUpdateYear",
+       "at": "L"
+      },
+      {
+       "field": "floorArea",
+       "at": "M"
+      },
+      {
+       "field": "sprinklers",
+       "at": "N"
+      },
+      {
+       "field": "buildingValue",
+       "at": "P"
+      },
+      {
        "field": "contentsValue",
-       "at": "H"
+       "at": "Q"
       }
      ],
      "locations": [
       {
        "number": 1,
-       "at": "6"
+       "at": "7"
       },
       {
        "number": 2,
-       "at": "7"
+       "at": "8"
       }
      ],
      "unit": "one",
      "unitSource": null
     }
    ],
-   "unclear": [],
+   "unclear": [
+    {
+     "source": "D2-P1-L11",
+     "text": "The loss run mentions building C and repairs to all buildings, but the application and value schedule list only building 1 at each location, so the number of buildings covered by each entry should be confirmed."
+    }
+   ],
    "instructions": [],
    "businesses": []
   }
  ],
  "usage": {
-  "inputTokens": 4547,
-  "outputTokens": 2536
+  "inputTokens": 7507,
+  "outputTokens": 4140
  }
 }

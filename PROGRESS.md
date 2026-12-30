@@ -244,7 +244,7 @@ Not on the live site yet. It needs `npm run deploy`.
 
 ## Demo submissions rebuilt as full broker papers
 
-**Not finished.** The new papers are ready, but the agents' saved answers still describe the old ones. Until `npm run data:record` has been run with a key, 32 tests that start from the saved answers fail. They all pass with the old papers, whose answers match. `npm run deploy` refuses to upload while they do.
+**Recording done.** On 31 December 2026 `npm run data:record` saved the agents' real answers to the new papers. Every answer matched the answer key, and the run cost $1.99.
 
 | Change | Test |
 | --- | --- |

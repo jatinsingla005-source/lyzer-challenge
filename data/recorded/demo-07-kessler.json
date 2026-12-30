@@ -1,6 +1,6 @@
 {
- "hash": "076870cc0e854ad5b8cbb3b1c99cd502be71e8a162d19b9fc3704638f7608558",
- "recordedAt": "2026-12-29T13:16:58.882Z",
+ "hash": "20989046d881b3d3151b32913f5e45baaecfe640d21e677af63eb36a4cf8dff0",
+ "recordedAt": "2026-12-30T23:54:36.946Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
  "promptVersion": "reader-2",
@@ -11,7 +11,55 @@
      "key": "insured.name",
      "printed": "Kessler Machine Shop Inc",
      "value": "Kessler Machine Shop Inc",
-     "source": "D1-P1-L4",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "D3-S1-D2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop",
+     "value": "Kessler Machine Shop",
+     "source": "E1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Ronald Kessler",
+     "value": "Ronald Kessler",
+     "source": "D1-P1-L9",
      "unit": "one",
      "unitSource": null
     },
@@ -19,15 +67,7 @@
      "key": "insured.operations",
      "printed": "Precision machining of steel and aluminum parts",
      "value": "Precision machining of steel and aluminum parts",
-     "source": "D1-P1-L5",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.owner",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D1-P1-L6",
+     "source": "D1-P1-L11",
      "unit": "one",
      "unitSource": null
     },
@@ -35,15 +75,39 @@
      "key": "insured.annualSales",
      "printed": "$14,000,000",
      "value": "14000000",
-     "source": "D1-P1-L7",
+     "source": "D1-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "cover.start",
-     "printed": "February 5, 2027",
+     "printed": "02/05/2027",
      "value": "2027-02-05",
-     "source": "D1-P1-L9",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/5/2027",
+     "value": "2027-02-05",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/5/2027",
+     "value": "2027-02-05",
+     "source": "E1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "broker.answerBy",
+     "printed": "1/6/2027",
+     "value": "2027-01-06",
+     "source": "E1-L6",
      "unit": "one",
      "unitSource": null
     },
@@ -51,55 +115,7 @@
      "key": "values.statedTotal",
      "printed": "$9,800,000",
      "value": "9800000",
-     "source": "D1-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.address",
-     "printed": "3390 Holland Works Rd, Saginaw, MI 48601",
-     "value": "3390 Holland Works Rd, Saginaw, MI 48601",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.state",
-     "printed": "MI",
-     "value": "MI",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.construction",
-     "printed": "Joisted masonry",
-     "value": "Joisted masonry",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.yearBuilt",
-     "printed": "1961",
-     "value": "1961",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.lastUpdateYear",
-     "printed": "1998",
-     "value": "1998",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "Machine shop",
-     "value": "Machine shop",
-     "source": "D1-P1-L15",
+     "source": "D1-P1-L17",
      "unit": "one",
      "unitSource": null
     },
@@ -107,7 +123,7 @@
      "key": "application.claims.count",
      "printed": "3",
      "value": "3",
-     "source": "D1-P1-L17",
+     "source": "D1-P1-L41",
      "unit": "one",
      "unitSource": null
     },
@@ -115,31 +131,23 @@
      "key": "application.claims.total",
      "printed": "$146,500",
      "value": "146500",
-     "source": "D1-P1-L18",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Kessler Machine Shop Inc",
-     "value": "Kessler Machine Shop Inc",
-     "source": "D2-P1-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.from",
-     "printed": "December 1, 2021",
-     "value": "2021-12-01",
-     "source": "D2-P1-L4",
+     "source": "D1-P1-L41",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.valuedOn",
-     "printed": "December 8, 2026",
+     "printed": "12/08/2026",
      "value": "2026-12-08",
-     "source": "D2-P1-L5",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
      "unit": "one",
      "unitSource": null
     },
@@ -147,31 +155,23 @@
      "key": "history.claims.count",
      "printed": "3",
      "value": "3",
-     "source": "D2-P1-L6",
+     "source": "D2-P1-L23",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.1.date",
-     "printed": "July 19, 2022",
+     "printed": "07/19/2022",
      "value": "2022-07-19",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.cause",
-     "printed": "Roof leak over stock room",
-     "value": "Roof leak over stock room",
-     "source": "D2-P1-L9",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.amount",
+     "printed": "46,300",
+     "value": "46300",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
@@ -179,39 +179,31 @@
      "key": "history.claims.1.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L9",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.1.amount",
-     "printed": "$46,300",
-     "value": "46300",
-     "source": "D2-P1-L9",
+     "key": "history.claims.1.cause",
+     "printed": "Roof leak over stock room",
+     "value": "Roof leak over stock room",
+     "source": "D2-P1-L8",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.2.date",
-     "printed": "March 8, 2024",
+     "printed": "03/08/2024",
      "value": "2024-03-08",
-     "source": "D2-P1-L10",
+     "source": "D2-P1-L14",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.2.cause",
-     "printed": "Roof leak over machines",
-     "value": "Roof leak over machines",
-     "source": "D2-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.2.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L10",
+     "key": "history.claims.2.amount",
+     "printed": "61,800",
+     "value": "61800",
+     "source": "D2-P1-L14",
      "unit": "one",
      "unitSource": null
     },
@@ -219,39 +211,31 @@
      "key": "history.claims.2.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L10",
+     "source": "D2-P1-L14",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.2.amount",
-     "printed": "$61,800",
-     "value": "61800",
-     "source": "D2-P1-L10",
+     "key": "history.claims.2.cause",
+     "printed": "Roof leak over machines",
+     "value": "Roof leak over machines",
+     "source": "D2-P1-L14",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.claims.3.date",
-     "printed": "October 2, 2025",
+     "printed": "10/02/2025",
      "value": "2025-10-02",
-     "source": "D2-P1-L11",
+     "source": "D2-P1-L18",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.3.cause",
-     "printed": "Electrical fire in control panel",
-     "value": "Electrical fire in control panel",
-     "source": "D2-P1-L11",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.3.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L11",
+     "key": "history.claims.3.amount",
+     "printed": "38,400",
+     "value": "38400",
+     "source": "D2-P1-L18",
      "unit": "one",
      "unitSource": null
     },
@@ -259,47 +243,111 @@
      "key": "history.claims.3.status",
      "printed": "Closed",
      "value": "closed",
-     "source": "D2-P1-L11",
+     "source": "D2-P1-L18",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "history.claims.3.amount",
-     "printed": "$38,400",
-     "value": "38400",
-     "source": "D2-P1-L11",
+     "key": "history.claims.3.cause",
+     "printed": "Electrical fire in control panel",
+     "value": "Electrical fire in control panel",
+     "source": "D2-P1-L18",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Kessler Machine Shop Inc",
-     "value": "Kessler Machine Shop Inc",
-     "source": "D3-S1-B2",
+     "key": "locations.1.address",
+     "printed": "3390 Holland Works Rd, Saginaw, MI 48601",
+     "value": "3390 Holland Works Rd, Saginaw, MI 48601",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Kessler Machine Shop Inc",
-     "value": "Kessler Machine Shop Inc",
-     "source": "E1-L4",
+     "key": "locations.1.state",
+     "printed": "MI",
+     "value": "MI",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "cover.start",
-     "printed": "February 5, 2027",
-     "value": "2027-02-05",
-     "source": "E1-L4",
+     "key": "locations.1.use",
+     "printed": "Machine shop",
+     "value": "Machine shop",
+     "source": "D1-P2-L3",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "broker.answerBy",
-     "printed": "January 6, 2027",
-     "value": "2027-01-06",
-     "source": "E1-L6",
+     "key": "locations.1.construction",
+     "printed": "Joisted masonry",
+     "value": "Joisted masonry",
+     "source": "D1-P2-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "1961",
+     "value": "1961",
+     "source": "D1-P2-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "52,500",
+     "value": "52500",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "fully sprinklered",
+     "value": "yes",
+     "source": "E1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$6,900,000",
+     "value": "6900000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,900,000",
+     "value": "2900000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L9",
      "unit": "one",
      "unitSource": null
     }
@@ -311,54 +359,67 @@
      "fields": [
       {
        "field": "address",
-       "at": "A"
-      },
-      {
-       "field": "state",
-       "at": "B"
-      },
-      {
-       "field": "construction",
-       "at": "C"
-      },
-      {
-       "field": "yearBuilt",
        "at": "D"
       },
       {
-       "field": "floorArea",
+       "field": "state",
        "at": "E"
       },
       {
-       "field": "sprinklers",
-       "at": "F"
-      },
-      {
-       "field": "buildingValue",
+       "field": "use",
        "at": "G"
       },
       {
+       "field": "construction",
+       "at": "I"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "K"
+      },
+      {
+       "field": "lastUpdateYear",
+       "at": "L"
+      },
+      {
+       "field": "floorArea",
+       "at": "M"
+      },
+      {
+       "field": "sprinklers",
+       "at": "N"
+      },
+      {
+       "field": "buildingValue",
+       "at": "P"
+      },
+      {
        "field": "contentsValue",
-       "at": "H"
+       "at": "Q"
       }
      ],
      "locations": [
       {
        "number": 1,
-       "at": "6"
+       "at": "7"
       }
      ],
      "unit": "one",
      "unitSource": null
     }
    ],
-   "unclear": [],
+   "unclear": [
+    {
+     "source": "E1-L9",
+     "text": "The broker floats a $25,000 deductible to help reach a target premium of about $48,000, while the application requests $10,000, so the deductible to quote should be confirmed."
+    }
+   ],
    "instructions": [],
    "businesses": []
   }
  ],
  "usage": {
-  "inputTokens": 4474,
-  "outputTokens": 2925
+  "inputTokens": 7475,
+  "outputTokens": 4116
  }
 }

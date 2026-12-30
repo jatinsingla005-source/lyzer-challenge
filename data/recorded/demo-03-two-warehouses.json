@@ -1,6 +1,6 @@
 {
- "hash": "26a295d94d70d9c4e7f0c9b4a22d30ade3374cb331cb913dca9432b9d7a88c80",
- "recordedAt": "2026-12-29T11:53:11.254Z",
+ "hash": "7367988e12436223a3c44e2306020bc897c71b0ddae0c8f9ed04186e444be679",
+ "recordedAt": "2026-12-30T23:49:35.983Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
  "promptVersion": "reader-2",
@@ -11,15 +11,31 @@
      "key": "insured.name",
      "printed": "Kestrel Lane Storage LLC",
      "value": "Kestrel Lane Storage LLC",
-     "source": "D1-P1-L4",
+     "source": "D1-P1-L7",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.operations",
-     "printed": "Third-party warehousing of boxed household goods",
-     "value": "Third-party warehousing of boxed household goods",
-     "source": "D1-P1-L5",
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "D3-S1-D2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "E1-L4",
      "unit": "one",
      "unitSource": null
     },
@@ -27,7 +43,15 @@
      "key": "insured.owner",
      "printed": "Dominic Farrow",
      "value": "Dominic Farrow",
-     "source": "D1-P1-L6",
+     "source": "D1-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Third-party warehousing of boxed household goods",
+     "value": "Third-party warehousing of boxed household goods",
+     "source": "D1-P1-L11",
      "unit": "one",
      "unitSource": null
     },
@@ -35,15 +59,23 @@
      "key": "insured.annualSales",
      "printed": "$6,800,000",
      "value": "6800000",
-     "source": "D1-P1-L7",
+     "source": "D1-P1-L10",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "cover.start",
-     "printed": "March 1, 2027",
+     "printed": "03/01/2027",
      "value": "2027-03-01",
-     "source": "D1-P1-L9",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "3/1/2027",
+     "value": "2027-03-01",
+     "source": "E1-L5",
      "unit": "one",
      "unitSource": null
     },
@@ -51,87 +83,7 @@
      "key": "values.statedTotal",
      "printed": "$10,250,000",
      "value": "10250000",
-     "source": "D1-P1-L10",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.address",
-     "printed": "7411 Kestrel Ln, Fort Wayne, IN 46818",
-     "value": "7411 Kestrel Ln, Fort Wayne, IN 46818",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.state",
-     "printed": "IN",
-     "value": "IN",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.construction",
-     "printed": "Non-combustible steel",
-     "value": "Non-combustible steel",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.yearBuilt",
-     "printed": "2006",
-     "value": "2006",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "Warehouse",
-     "value": "Warehouse",
-     "source": "D1-P1-L15",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.address",
-     "printed": "2904 Sagamore Way, Indianapolis, IN 46241",
-     "value": "2904 Sagamore Way, Indianapolis, IN 46241",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.state",
-     "printed": "IN",
-     "value": "IN",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.construction",
-     "printed": "Non-combustible steel",
-     "value": "Non-combustible steel",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.yearBuilt",
-     "printed": "2012",
-     "value": "2012",
-     "source": "D1-P1-L16",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.2.use",
-     "printed": "Warehouse",
-     "value": "Warehouse",
-     "source": "D1-P1-L16",
+     "source": "D1-P1-L17",
      "unit": "one",
      "unitSource": null
     },
@@ -139,7 +91,7 @@
      "key": "application.claims.count",
      "printed": "0",
      "value": "0",
-     "source": "D1-P1-L18",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
@@ -147,31 +99,23 @@
      "key": "application.claims.total",
      "printed": "$0",
      "value": "0",
-     "source": "D1-P1-L19",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Kestrel Lane Storage LLC",
-     "value": "Kestrel Lane Storage LLC",
-     "source": "D2-P1-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.from",
-     "printed": "December 1, 2021",
-     "value": "2021-12-01",
-     "source": "D2-P1-L4",
+     "source": "D1-P1-L40",
      "unit": "one",
      "unitSource": null
     },
     {
      "key": "history.valuedOn",
-     "printed": "December 10, 2026",
+     "printed": "12/10/2026",
      "value": "2026-12-10",
-     "source": "D2-P1-L5",
+     "source": "D2-P1-L2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
      "unit": "one",
      "unitSource": null
     },
@@ -179,31 +123,167 @@
      "key": "history.claims.count",
      "printed": "0",
      "value": "0",
-     "source": "D2-P1-L6",
+     "source": "D2-P1-L17",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Kestrel Lane Storage LLC",
-     "value": "Kestrel Lane Storage LLC",
-     "source": "D3-S1-B2",
+     "key": "locations.1.address",
+     "printed": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+     "value": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Kestrel Lane Storage LLC",
-     "value": "Kestrel Lane Storage LLC",
-     "source": "E1-L4",
+     "key": "locations.1.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P2-L2",
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "cover.start",
-     "printed": "March 1, 2027",
-     "value": "2027-03-01",
-     "source": "E1-L4",
+     "key": "locations.1.use",
+     "printed": "Warehouse",
+     "value": "Warehouse",
+     "source": "D1-P2-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P2-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2006",
+     "value": "2006",
+     "source": "D1-P2-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "33,600",
+     "value": "33600",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,100,000",
+     "value": "4100000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$1,300,000",
+     "value": "1300000",
+     "source": "D1-P2-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2020",
+     "value": "2020",
+     "source": "D1-P2-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.lastUpdateYear",
+     "printed": "2020",
+     "value": "2020",
+     "source": "D1-P2-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "2904 Sagamore Way, Indianapolis, IN 46241",
+     "value": "2904 Sagamore Way, Indianapolis, IN 46241",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P2-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Warehouse",
+     "value": "Warehouse",
+     "source": "D1-P2-L14",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P2-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "2012",
+     "value": "2012",
+     "source": "D1-P2-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.floorArea",
+     "printed": "25,900",
+     "value": "25900",
+     "source": "D1-P2-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.buildingValue",
+     "printed": "$3,000,000",
+     "value": "3000000",
+     "source": "D1-P2-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.contentsValue",
+     "printed": "$1,250,000",
+     "value": "1250000",
+     "source": "D1-P2-L18",
      "unit": "one",
      "unitSource": null
     }
@@ -215,45 +295,53 @@
      "fields": [
       {
        "field": "address",
-       "at": "A"
-      },
-      {
-       "field": "state",
-       "at": "B"
-      },
-      {
-       "field": "construction",
-       "at": "C"
-      },
-      {
-       "field": "yearBuilt",
        "at": "D"
       },
       {
-       "field": "floorArea",
+       "field": "state",
        "at": "E"
       },
       {
-       "field": "sprinklers",
-       "at": "F"
-      },
-      {
-       "field": "buildingValue",
+       "field": "use",
        "at": "G"
       },
       {
+       "field": "construction",
+       "at": "I"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "K"
+      },
+      {
+       "field": "lastUpdateYear",
+       "at": "L"
+      },
+      {
+       "field": "floorArea",
+       "at": "M"
+      },
+      {
+       "field": "sprinklers",
+       "at": "N"
+      },
+      {
+       "field": "buildingValue",
+       "at": "P"
+      },
+      {
        "field": "contentsValue",
-       "at": "H"
+       "at": "Q"
       }
      ],
      "locations": [
       {
        "number": 1,
-       "at": "6"
+       "at": "7"
       },
       {
        "number": 2,
-       "at": "7"
+       "at": "8"
       }
      ],
      "unit": "one",
@@ -266,7 +354,7 @@
   }
  ],
  "usage": {
-  "inputTokens": 4462,
-  "outputTokens": 2097
+  "inputTokens": 7312,
+  "outputTokens": 3232
  }
 }
