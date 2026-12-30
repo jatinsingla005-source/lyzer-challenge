@@ -1,8 +1,8 @@
-import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, max } from "drizzle-orm";
 import { prepareMaterial } from "@/agents/reader/material";
 import { openFacts } from "@/domain/facts";
 import { gapsIn } from "@/domain/gaps";
-import { explainRule } from "@/domain/guide";
+import { explainRule, type Guide } from "@/domain/guide";
 import type { Person } from "@/domain/people";
 import { can, visibilityOf } from "@/domain/permissions";
 import { shapeOf, similarCases } from "@/domain/similar-cases";
@@ -21,6 +21,7 @@ import {
   fileOpenings,
   guideVersions,
   notes,
+  recommendations,
   resolutions,
   submissions,
   users,
@@ -267,6 +268,38 @@ export async function readFile(db: Database, person: Person, id: string): Promis
   );
 }
 
+/** What the agents recommended for each file's current round, by file. Only the last revision counts. */
+async function recommendedFor(db: Queryable, workspaceId: string) {
+  const rows = await db
+    .select({ submissionId: recommendations.submissionId, recommendation: recommendations.recommendation })
+    .from(recommendations)
+    .innerJoin(submissions, and(eq(submissions.id, recommendations.submissionId), eq(submissions.preparation, recommendations.preparation)))
+    .where(eq(recommendations.workspaceId, workspaceId))
+    .orderBy(asc(recommendations.revision));
+  return new Map(rows.map(({ submissionId, recommendation }) => [submissionId, recommendation]));
+}
+
+/** When the broker last wrote about each file. */
+async function lastHeard(db: Queryable, workspaceId: string) {
+  const rows = await db
+    .select({ submissionId: emails.submissionId, at: max(emails.createdAt) })
+    .from(emails)
+    .where(and(eq(emails.workspaceId, workspaceId), eq(emails.status, "received"), isNotNull(emails.submissionId)))
+    .groupBy(emails.submissionId);
+  return new Map(rows.map(({ submissionId, at }) => [submissionId, at]));
+}
+
+/** The rulebooks these files were prepared with. A file keeps its own when the rules change. */
+async function guidesFor(db: Queryable, workspaceId: string, files: readonly Submission[]) {
+  const used = [...new Set(files.flatMap(({ guideVersionId }) => guideVersionId ?? []))];
+  if (!used.length) return new Map<string, Guide>();
+  const rows = await db
+    .select({ id: guideVersions.id, content: guideVersions.content })
+    .from(guideVersions)
+    .where(and(eq(guideVersions.workspaceId, workspaceId), inArray(guideVersions.id, used)));
+  return new Map(rows.map(({ id, content }) => [id, content]));
+}
+
 /** Every file this person may see, most pressing first. */
 export async function listFiles(db: Database, person: Person): Promise<Queue> {
   const { workspaceId } = person;
@@ -280,7 +313,13 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
       const nameOf = await namesIn(tx, workspaceId);
       const timeZone = await timeZoneOf(tx, workspaceId);
       const decided = await tx
-        .select({ id: decisions.id, submissionId: decisions.submissionId, decidedBy: decisions.decidedBy })
+        .select({
+          id: decisions.id,
+          submissionId: decisions.submissionId,
+          decidedBy: decisions.decidedBy,
+          kind: decisions.kind,
+          decidedAt: decisions.decidedAt,
+        })
         .from(decisions)
         .where(and(eq(decisions.workspaceId, workspaceId), isNull(decisions.replacedAt)));
       const told = await tx
@@ -294,12 +333,17 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
       const decisionOf = new Map(decided.map((decision) => [decision.submissionId, decision]));
       const replied = new Set(told.map(({ decisionId }) => decisionId));
       const openedAt = new Map(openings.map((opening) => [opening.submissionId, opening.openedAt]));
+      const recommended = await recommendedFor(tx, workspaceId);
+      const heard = await lastHeard(tx, workspaceId);
+      const guides = await guidesFor(tx, workspaceId, files);
       const now = new Date();
       const today = localDate(now, timeZone);
 
       const summaries = files.map((file): FileSummary => {
         const decision = decisionOf.get(file.id);
         const opened = openedAt.get(file.id);
+        const wrote = heard.get(file.id);
+        const rulebook = file.guideVersionId ? guides.get(file.guideVersionId) : undefined;
         return {
           id: file.id,
           reference: file.reference,
@@ -315,6 +359,10 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
           isNew: !opened || opened < file.statusSince,
           policy: file.policyState,
           closedReason: file.closedReason,
+          standsOut: rulebook ? file.failedRules.map((ruleId) => rulebook.rules[ruleId].title) : [],
+          recommends: recommended.get(file.id) ?? null,
+          decision: decision?.kind ?? null,
+          newMessage: Boolean(decision && wrote && wrote > decision.decidedAt && (!opened || opened < wrote)),
         };
       });
       return queueFor(person, summaries);

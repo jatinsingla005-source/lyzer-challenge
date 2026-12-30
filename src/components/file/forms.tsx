@@ -327,3 +327,18 @@ export function ShowNames({ file }: { file: FileRef }) {
     </div>
   );
 }
+
+/** What the broker said by phone. It becomes a source like any other. */
+export const PhoneNote = ({ file }: { file: FileRef }) => (
+  <ReasonAction
+    file={file}
+    action="add_note"
+    input={{ kind: "phone" }}
+    field="text"
+    label="Add a phone note"
+    title="Add a phone note"
+    description="Write what the broker told you. The file is read again with it, and facts from it are marked as a phone note."
+    reasonLabel="What did they say?"
+    submit="Save note"
+  />
+);

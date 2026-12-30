@@ -1,3 +1,4 @@
+import type { IsoDate } from "./dates";
 import { type Group, GROUPS } from "./grouping";
 import type { Role } from "./people";
 import type { FileRow } from "./views";
@@ -7,7 +8,11 @@ export interface DecisionQueue {
   toDecide: { group: Group | null; files: FileRow[] }[];
   /** Decided, but the broker hasn't been told. */
   toReply: FileRow[];
-  others: FileRow[];
+  /** Somebody else has these, and some will come back. */
+  elsewhere: FileRow[];
+  finished: FileRow[];
+  /** Decided by this person, and the broker has written since. */
+  wroteAgain: FileRow[];
 }
 
 /** A value nobody knows yet goes first, because it could be large. */
@@ -15,15 +20,42 @@ const size = ({ details }: FileRow) => details?.totalValue ?? Infinity;
 const byDeadlineThenSize = (a: FileRow, b: FileRow) =>
   a.deadline.localeCompare(b.deadline) || (size(a) === size(b) ? a.reference.localeCompare(b.reference) : size(b) - size(a));
 
+const isFinished = ({ status, details }: FileRow) => status === "closed" || (status === "decided" && !details?.replyNotSent);
+
 export function decisionQueue(role: Role, files: readonly FileRow[]): DecisionQueue {
   const waitsFor = role === "senior_underwriter" ? "with_senior" : "with_underwriter";
   const deciding = files.filter(({ status }) => status === waitsFor);
   const toReply = files.filter(({ details, mine }) => mine && details?.replyNotSent);
+  const others = files.filter((file) => !deciding.includes(file) && !toReply.includes(file));
   return {
     toDecide: [...GROUPS, null]
       .map((group) => ({ group, files: deciding.filter(({ details }) => (details?.group ?? null) === group).sort(byDeadlineThenSize) }))
       .filter((each) => each.files.length > 0),
     toReply,
-    others: files.filter((file) => !deciding.includes(file) && !toReply.includes(file)),
+    elsewhere: others.filter((file) => !isFinished(file)),
+    finished: others.filter(isFinished),
+    wroteAgain: files.filter(({ details, mine }) => mine && details?.newMessage),
+  };
+}
+
+export interface QueueSummary {
+  waiting: number;
+  urgent: number;
+  /** The total insured value of the files to decide, without the ones nobody knows yet. */
+  value: number;
+  unknownValues: number;
+  nextDue: IsoDate | null;
+}
+
+/** What is waiting for this person's decision, in figures. */
+export function summaryOf({ toDecide }: Pick<DecisionQueue, "toDecide">): QueueSummary {
+  const files = toDecide.flatMap((each) => each.files);
+  const values = files.map(({ details }) => details?.totalValue ?? null);
+  return {
+    waiting: files.length,
+    urgent: files.filter(({ urgent }) => urgent).length,
+    value: values.reduce<number>((total, value) => total + (value ?? 0), 0),
+    unknownValues: values.filter((value) => value === null).length,
+    nextDue: files.map(({ deadline }) => deadline).sort()[0] ?? null,
   };
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { type Handover, handoverOf } from "@/domain/handover";
 import { factLabel } from "@/domain/labels";
 import { draftComplete, draftReminder } from "@/domain/letters";
 import { sourceName } from "@/domain/query";
@@ -6,9 +8,11 @@ import type { AuditLine } from "@/server/files/read";
 import { Badge } from "../ui/badge";
 import { ErrorState, Loading, Skeleton } from "../ui/states";
 import { AgentActivity, latestStep, Progress } from "./advice";
-import { ClickAction, EnterFacts, ReasonAction, SettleFact, SplitFile } from "./forms";
+import { Decided } from "./decided";
+import { ClickAction, EnterFacts, PhoneNote, ReasonAction, SettleFact, SplitFile } from "./forms";
+import { Asked } from "./handover";
 import { LetterForm, SendToUnderwriter, SimulateReply } from "./letter";
-import { RefreshWhilePreparing } from "./live";
+import { RefreshWhilePreparing, Viewing } from "./live";
 import { Conversation, Documents, Facts, FileHeader, HowPrepared, More, Noticed, Section, Timeline } from "./parts";
 
 const GAP_NAMES = { missing: "Missing", disagree: "Doesn't match", out_of_date: "Out of date", unreadable: "Can't be read" } as const;
@@ -50,7 +54,7 @@ function Gaps({ file }: { file: FullView }) {
 }
 
 /** What this person should do next, in one place at the top. */
-function NextStep({ file, signedBy }: { file: FullView; signedBy: string }) {
+function NextStep({ file, handover, signedBy }: { file: FullView; handover: Handover | null; signedBy: string }) {
   const { status, actions } = file;
   if (status === "received" || status === "preparing") {
     return (
@@ -97,7 +101,17 @@ function NextStep({ file, signedBy }: { file: FullView; signedBy: string }) {
       {status === "waiting_for_broker" && (
         <Section title="Waiting for the broker" id="waiting">
           <p>We&apos;ve asked {file.brokerContact}. The file is read again as soon as a reply arrives.</p>
-          {file.sampleReply && <SimulateReply fileId={file.id} />}
+          {file.sampleReply ? (
+            <SimulateReply fileId={file.id} />
+          ) : (
+            <p className="text-sm text-ink-muted">
+              If the broker phones, add a phone note under Emails and notes. If you have their email,{" "}
+              <Link href="/submissions/new" className="text-brand underline underline-offset-4">
+                upload it as a reply
+              </Link>
+              .
+            </p>
+          )}
           {actions.includes("send_email") && (
             <More title="Send a reminder">
               <LetterForm
@@ -113,6 +127,7 @@ function NextStep({ file, signedBy }: { file: FullView; signedBy: string }) {
           )}
         </Section>
       )}
+      {handover?.kind === "asked" && <Asked file={file} handover={handover} written={letter !== undefined} signedBy={signedBy} />}
       {status === "needs_information" && letter && actions.includes("send_email") && (
         <Section title="Ask the broker" id="query">
           {letter.status === "failed" && <p className="text-bad">This email didn&apos;t go out last time. Nothing was lost.</p>}
@@ -143,6 +158,12 @@ function NextStep({ file, signedBy }: { file: FullView; signedBy: string }) {
           />
         </Section>
       )}
+      {status === "with_underwriter" && (
+        <Section title={`With ${file.people.underwriter ?? "an underwriter"}`} id="with-decider">
+          <p>There&apos;s nothing for you to do now. The decision appears here once it&apos;s made, and any question comes back to you.</p>
+        </Section>
+      )}
+      {status === "decided" && <Decided file={file} signedBy={signedBy} />}
     </div>
   );
 }
@@ -152,8 +173,10 @@ const canSplit = ({ actions, documents }: FullView) => actions.includes("split_f
 export function PrepareFile({ file, record, signedBy }: { file: FullView; record: readonly AuditLine[] | null; signedBy: string }) {
   const businesses = file.reading?.businesses ?? [];
   const working = file.status === "received" || file.status === "preparing";
+  const handover = handoverOf(file, record ?? []);
   return (
     <div className="grid gap-8">
+      <Viewing fileId={file.id} />
       <FileHeader file={file} line={file.brokerFirm} />
       <Progress file={file} />
       <HowPrepared file={file} />
@@ -164,7 +187,7 @@ export function PrepareFile({ file, record, signedBy }: { file: FullView; record
           <SplitFile file={file} documents={file.documents.filter(({ replaced }) => !replaced)} />
         </div>
       )}
-      <NextStep file={file} signedBy={signedBy} />
+      <NextStep file={file} handover={handover} signedBy={signedBy} />
       {!working && (
         <>
           <Noticed file={file} />
@@ -182,19 +205,7 @@ export function PrepareFile({ file, record, signedBy }: { file: FullView; record
         <More title="Emails and notes">
           <Conversation file={file} />
           <div className="flex flex-wrap gap-3">
-            {file.actions.includes("add_note") && (
-              <ReasonAction
-                file={file}
-                action="add_note"
-                input={{ kind: "phone" }}
-                field="text"
-                label="Add a phone note"
-                title="Add a phone note"
-                description="Write what the broker told you. The file is read again with it, and facts from it are marked as a phone note."
-                reasonLabel="What did they say?"
-                submit="Save note"
-              />
-            )}
+            {file.actions.includes("add_note") && handover?.kind !== "asked" && <PhoneNote file={file} />}
           </div>
         </More>
         <More title="Activity">

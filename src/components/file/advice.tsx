@@ -4,7 +4,7 @@ import { AGENT_NAMES, ROLE_NAMES } from "@/domain/people";
 import { formatDate } from "@/domain/dates";
 import type { SimilarCase } from "@/domain/similar-cases";
 import type { Status } from "@/domain/statuses";
-import type { Concern, FullView } from "@/domain/views";
+import type { Concern, FullView, Recommendation } from "@/domain/views";
 import { formatMoment } from "@/domain/working-time";
 import { Badge, type Tone } from "../ui/badge";
 import { AcknowledgeConcern } from "./forms";
@@ -57,9 +57,25 @@ export function ConcernItem({ file, concern: { id, severity, text, sources } }: 
   );
 }
 
+const Reasons = ({ file, reasons }: { file: FullView; reasons: Recommendation["reasons"] }) => (
+  <ul className="grid list-disc gap-3 pl-5">
+    {reasons.map(({ text, sources }) => (
+      <li key={text}>
+        <span className="wrap-anywhere">{text}</span>
+        <Cited file={file} sources={sources} />
+      </li>
+    ))}
+  </ul>
+);
+
+/** The strongest reasons stay in view, so the decision below them does too. */
+const REASONS_SHOWN = 2;
+
 export function Advice({ file }: { file: FullView }) {
   const { recommendation } = file;
   if (!recommendation) return null;
+  const first = recommendation.reasons.slice(0, REASONS_SHOWN);
+  const rest = recommendation.reasons.slice(REASONS_SHOWN);
   return (
     <Section title="Agent recommends" id="advice">
       <p className="text-2xl font-semibold">{RECOMMENDED[recommendation.recommendation]}</p>
@@ -67,14 +83,17 @@ export function Advice({ file }: { file: FullView }) {
         <p>This has been done, so {file.people.senior} decides now. The agent doesn&apos;t say whether to quote or decline.</p>
       )}
       <h3 className="font-medium">Why</h3>
-      <ul className="grid list-disc gap-3 pl-5">
-        {recommendation.reasons.map(({ text, sources }) => (
-          <li key={text}>
-            <span className="wrap-anywhere">{text}</span>
-            <Cited file={file} sources={sources} />
-          </li>
-        ))}
-      </ul>
+      <Reasons file={file} reasons={first} />
+      {rest.length > 0 && (
+        <details>
+          <summary className="min-h-6 cursor-pointer">
+            {rest.length} more {rest.length === 1 ? "reason" : "reasons"}
+          </summary>
+          <div className="pt-3">
+            <Reasons file={file} reasons={rest} />
+          </div>
+        </details>
+      )}
     </Section>
   );
 }

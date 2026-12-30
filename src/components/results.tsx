@@ -3,6 +3,7 @@ import { STATUS_NAMES, STATUSES } from "@/domain/statuses";
 import type { SavedRun } from "@/evals/run";
 import type { teamResults } from "@/server/results";
 import { Accuracy } from "./accuracy";
+import { Figure } from "./figure";
 import { Table, TableCell, TableHeader, TableRow } from "./ui/table";
 import { Tabs } from "./ui/tabs";
 
@@ -18,16 +19,6 @@ const shortTime = (minutes: number) => (minutes < 1 ? "Under a minute" : `${(Mat
 
 const NOT_YET = "Not measured yet";
 
-function Figure({ label, value, note }: { label: string; value: string; note: string }) {
-  return (
-    <div className="grid content-start gap-1 border-t border-line pt-3">
-      <dt className="text-sm font-medium">{label}</dt>
-      <dd className={value === NOT_YET ? "min-h-9 pt-1" : "text-2xl font-semibold tabular-nums"}>{value}</dd>
-      <dd className="text-sm text-ink-muted">{note}</dd>
-    </div>
-  );
-}
-
 function Performance({ results }: { results: Results }) {
   const { firstResponseMinutes, decisionMinutes, comparedWithAgent, differedFromAgent, agentCostDollars, files } = results;
   const rows = capacityRows(decisionMinutes);
@@ -39,16 +30,19 @@ function Performance({ results }: { results: Results }) {
       <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         <Figure
           label="First response to the broker"
+          quiet={firstResponseMinutes === null}
           value={firstResponseMinutes === null ? NOT_YET : workingTime(firstResponseMinutes)}
           note="Average working time until we ask a question or give an answer"
         />
         <Figure
           label="Time to decide"
+          quiet={decisionMinutes === null}
           value={decisionMinutes === null ? NOT_YET : shortTime(decisionMinutes)}
           note="Average time spent on a file. Time away from the screen isn't counted"
         />
         <Figure
           label="Decided differently from the AI"
+          quiet={comparedWithAgent === 0}
           value={comparedWithAgent === 0 ? NOT_YET : `${differedFromAgent} of ${comparedWithAgent}`}
           note="People are free to disagree. Decisions the AI passed to a senior underwriter aren't counted"
         />

@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, isNotNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { handoverOf } from "@/domain/handover";
+import { draftQuestion } from "@/domain/letters";
 import type { Status } from "@/domain/statuses";
 import { type PolicySystem, standInPolicySystem } from "@/policy-system";
 import { auditTrail } from "@/server/audit";
@@ -333,6 +335,45 @@ describe("deciding", () => {
     expect(await act(db, people.underwriter, "ask_for_more", file, { questions: "What are the roof details?" })).toMatchObject({ status: "needs_information" });
     const view = await readFile(db, people.assistant, file.id);
     expect(view).toMatchObject({ notes: [{ text: "What are the roof details?", by: people.underwriter.name }] });
+    if (view.level !== "full") throw new Error("The assistant sees the whole file.");
+    expect(handoverOf(view, await readAudit(db, people.assistant, file.id))).toMatchObject({ kind: "asked", by: people.underwriter.name, text: "What are the roof details?" });
+
+    // The question goes to the broker, and the answer comes back to the same underwriter.
+    const draft = draftQuestion("What are the roof details?", { contact: view.brokerContact, insured: view.insuredName, signedBy: people.assistant.name });
+    expect(draft.text).toContain("What are the roof details?");
+    expect(await act(db, people.assistant, "send_email", file, { kind: "query", ...draft })).toMatchObject({ status: "waiting_for_broker" });
+    await replyTo(file, { text: "The roof was replaced in 2024." });
+    await prepare(db, file);
+    expect(await act(db, people.assistant, "send_to_underwriter", file, {})).toMatchObject({ status: "with_underwriter", underwriterId: people.underwriter.id });
+    const back = await readFile(db, people.underwriter, file.id);
+    if (back.level !== "full") throw new Error("The underwriter sees the whole file.");
+    expect(handoverOf(back, await readAudit(db, people.underwriter, file.id))).toMatchObject({
+      kind: "returned",
+      question: { text: "What are the roof details?" },
+      messages: [{ text: "The roof was replaced in 2024." }],
+    });
+  });
+
+  it("shows an underwriter why each file needs them, what the agents recommend and what was decided", async () => {
+    const { file, people } = await newWorkspace(db);
+    const { preparation } = await sentFile(db, people.assistant, file, above);
+    const advice = { workspaceId: file.workspaceId, submissionId: file.id, finding: "Large", reasons: [], concerns: [], checker: { status: "agreed" as const, points: [] } };
+    await db.insert(recommendations).values([
+      { ...advice, preparation, revision: 1, recommendation: "quote" },
+      { ...advice, preparation, revision: 2, recommendation: "refer" },
+    ]);
+    const row = async (person = people.underwriter) => (await listFiles(db, person)).files[0]!;
+    expect(await row()).toMatchObject({ isNew: true, details: { standsOut: ["Total value for an underwriter"], recommends: "refer", decision: null, newMessage: false } });
+    await recordViewing(db, people.underwriter, file.id);
+    expect(await row()).toMatchObject({ isNew: false });
+
+    await act(db, people.underwriter, "decline", file, { reason: "Too large" });
+    expect(await row()).toMatchObject({ details: { decision: "decline", newMessage: false } });
+    expect(await row(people.assistant)).toMatchObject({ isNew: true, details: { decision: "decline" } });
+    await replyTo(file);
+    expect(await row()).toMatchObject({ details: { newMessage: true } });
+    await recordViewing(db, people.underwriter, file.id);
+    expect(await row()).toMatchObject({ details: { newMessage: false } });
   });
 
   it("S35 saves the first of two decisions and tells the second person what happened", async () => {

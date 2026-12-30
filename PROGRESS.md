@@ -244,7 +244,7 @@ Not on the live site yet. It needs `npm run deploy`.
 
 ## Demo submissions rebuilt as full broker papers
 
-**Not finished.** The new papers are ready, but the agents' saved answers still describe the old ones. Until `npm run data:record` has been run with a key, 13 tests that check the saved answers fail, along with others that start from them. `npm run deploy` refuses to upload while they do.
+**Not finished.** The new papers are ready, but the agents' saved answers still describe the old ones. Until `npm run data:record` has been run with a key, 32 tests that start from the saved answers fail. They all pass with the old papers, whose answers match. `npm run deploy` refuses to upload while they do.
 
 | Change | Test |
 | --- | --- |
@@ -262,3 +262,23 @@ Not on the live site yet. It needs `npm run deploy`.
 - **Floor areas are smaller**, so building values are believable for 2026. Totals are the same, except Benning's annual sales, which were too high for 448 rooms.
 - **Each building shows one renovation year.** Real papers may give several, and the agents haven't been tested on that.
 - **Addresses are in one column.** Real schedules often split the street, city and ZIP, which the product can't join yet.
+
+## The underwriter's side, and every hand-off
+
+Not on the live site yet.
+
+| Change | Test |
+| --- | --- |
+| Decisions opens with what is waiting, its total value, the next reply due and the brokers still to tell | `tests/unit/screens.test.ts`, `tests/e2e/handoffs.spec.ts` |
+| Each file shows what stands out, what the agents recommend and whether it's new | `tests/integration/files.test.ts`, `tests/e2e/handoffs.spec.ts` |
+| The assistant and the underwriter have their own ways in, at `/assistant` and `/underwriter` | `tests/e2e/handoffs.spec.ts` |
+| S31: an underwriter's question reaches the assistant with an email to the broker already written, and the answer comes back beside the question | `tests/unit/handover.test.ts`, `tests/integration/files.test.ts`, `tests/e2e/handoffs.spec.ts` |
+| The senior underwriter sees who referred a file and why | `tests/unit/handover.test.ts` |
+| S39: a broker's message after a decision is marked in the list and shown on the file | `tests/unit/handover.test.ts`, `tests/integration/files.test.ts` |
+| The assistant sees what was decided, except on a referred file, where the plan shows only its status | `tests/integration/files.test.ts` |
+| In the demo, an empty Decisions page can send the finished samples, and a file page offers to carry on as whoever has it now | `tests/e2e/handoffs.spec.ts` |
+
+### Decisions to check
+- **Quote, decline and refer are on the file, not in the list.** The plan puts the decision beside the evidence, and serious concerns must be acknowledged first.
+- **"Send Maya's finished samples" is a shortcut for a visitor's own clicks.** It signs in as the assistant, uses the normal send action, and signs back in. The server gives it no extra permission, and the record shows Maya sent them.
+- **Only the two strongest reasons show at first** under "Agent recommends", so the decision is close to the top. The rest are one click away.

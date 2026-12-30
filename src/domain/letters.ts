@@ -29,6 +29,14 @@ export const draftDecision = (kind: "quote" | "decline", conditions: string | nu
         "If anything about the business changes, you're welcome to send it to us again.",
       ]);
 
+/** An underwriter's question for the broker. It's written for a colleague, so the assistant checks the wording before it goes. */
+export const draftQuestion = (questions: string, details: LetterDetails): Draft =>
+  write(details, "a question", [
+    `We're reviewing ${details.insured}, and we need a little more information before we can decide:`,
+    questions.trim(),
+    "You can reply to this email with the answer or any documents that show it.",
+  ]);
+
 export const draftReminder = (details: LetterDetails): Draft =>
   write(details, "a reminder", [
     `We're still waiting for the details we asked for about ${details.insured}, and we can't finish our review without them.`,

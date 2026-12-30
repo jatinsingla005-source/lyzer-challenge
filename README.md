@@ -10,13 +10,15 @@ All people, businesses and documents in this project are invented.
 
 Choose a person on the first page. You get your own copy of the product, so nothing you do affects other visitors. To change person, choose "Switch role". Your work stays. "Start again" gives you a fresh set of samples.
 
-Start as Maya, because a file only reaches Daniel once she sends it.
+Start as Maya to follow a submission from the broker's email. To go straight to deciding, start as Daniel and choose "Send Maya's finished samples", because a file only reaches an underwriter once the assistant sends it. When the next step is somebody else's, the file page offers to carry on as them.
+
+The two main roles also have their own links: `/assistant` and `/underwriter`.
 
 | Continue as | Try this |
 | --- | --- |
 | Maya Brooks, Assistant | Open **Delmar Print Works**. Send the drafted questions, choose "Simulate broker reply", then send the file to an underwriter. Send **Kessler** and **Benning** too |
-| Daniel Reyes, Underwriter | Open **Kessler** under Decisions. Read the concerns, click a fact to see where it's printed, and decide |
-| Ellen Park, Senior underwriter | Decide a file Daniel referred to her, such as **Benning**, which is above his authority |
+| Daniel Reyes, Underwriter | See what is waiting, what stands out in each file and what the agents recommend. Open **Kessler**, click a source to see where a fact is printed, then quote, decline or refer it. Or ask for more information, and carry on as Maya |
+| Ellen Park, Senior underwriter | Decide a file Daniel referred, such as **Benning**, which is above Daniel's authority |
 | Thomas Reed, Compliance lead | Open Records and export the full history of any file. No sample is on hold, so the Holds page says how to make one |
 | Dana Whitfield, Head of Underwriting Operations | Draft a rule change and see which files it would affect. Read how the agents scored under Results, then Accuracy |
 | Victoria Lane, Chief Underwriting Officer | Approve the rule change Dana drafted. Nobody can approve their own |

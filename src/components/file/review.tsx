@@ -2,16 +2,17 @@ import { formatDate } from "@/domain/dates";
 import { openFacts } from "@/domain/facts";
 import { categoryOf } from "@/domain/guide";
 import { fullDollars, showValue } from "@/domain/labels";
-import { draftDecision, draftReferred } from "@/domain/letters";
+import { handoverOf } from "@/domain/handover";
+import { draftReferred } from "@/domain/letters";
 import type { FullView, RuleView } from "@/domain/views";
-import { formatMoment } from "@/domain/working-time";
 import type { AuditLine } from "@/server/files/read";
 import { GroupBadge, StatusBadge } from "../status-badge";
 import { Badge } from "../ui/badge";
 import { Advice, AgentActivity, ConcernItem, latestStep, Progress, SecondCheck, SimilarCases } from "./advice";
 import { ReasonAction } from "./forms";
 import { DecisionForm } from "./decision";
-import { LetterForm } from "./letter";
+import { Decided } from "./decided";
+import { WhyHere } from "./handover";
 import { RefreshWhilePreparing, Viewing } from "./live";
 import { Conversation, Documents, Facts, FileHeader, HowPrepared, More, Noticed, Section, Timeline } from "./parts";
 import { Sources } from "./sources";
@@ -125,53 +126,6 @@ function Finding({ file }: { file: FullView }) {
   );
 }
 
-function Decided({ file, signedBy }: { file: FullView; signedBy: string }) {
-  const decision = file.decisions.findLast(({ current }) => current);
-  if (!decision) return null;
-  const letter = file.emails.findLast(({ decisionId, status }) => decisionId === decision.id && status !== "sent");
-  const written = draftDecision(decision.kind, decision.conditions, { contact: file.brokerContact, insured: file.insuredName, signedBy });
-  return (
-    <div className="grid gap-8">
-      <Section title={decision.kind === "quote" ? "Decision: Quote" : "Decision: Decline"} id="decided">
-        <p className="whitespace-pre-line wrap-anywhere">{decision.reason}</p>
-        {decision.conditions && <p>Conditions: {decision.conditions}</p>}
-        <p className="text-sm text-ink-muted">
-          {decision.by}, {formatMoment(decision.at)}
-        </p>
-        {file.policy === "pending" && <p className="text-sm">The policy system hasn&apos;t confirmed this yet. We keep trying.</p>}
-        {file.policy === "recorded" && <p className="text-sm">Recorded in the policy system.</p>}
-        {file.policy === "on_hold" && <p className="text-sm">The policy system put this on hold.</p>}
-        {file.replyNotSent ? <Badge tone="warn">Reply not sent</Badge> : <Badge tone="good">The broker has been told</Badge>}
-      </Section>
-      {file.replyNotSent && file.actions.includes("send_decision_email") && (
-        <Section title="Tell the broker" id="reply">
-          {letter?.status === "failed" && <p className="text-bad">This email didn&apos;t go out last time. Nothing was lost.</p>}
-          <p className="text-sm text-ink-muted">Your reason isn&apos;t in this email. Add anything the broker should know.</p>
-          <LetterForm
-            key={decision.id}
-            file={file}
-            action="send_decision_email"
-            emailId={letter?.id}
-            draft={letter ? { subject: letter.subject, text: letter.text } : written}
-            to={file.brokerEmail}
-          />
-        </Section>
-      )}
-      {file.actions.includes("reopen") && (
-        <div>
-          <ReasonAction
-            file={file}
-            action="reopen"
-            label="Reopen this decision"
-            title="Reopen this decision"
-            description="The first decision stays in the record, and you can then record a new one."
-          />
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Hold({ file }: { file: FullView }) {
   return (
     <Section title="Possible sanctions match" id="hold">
@@ -260,6 +214,7 @@ export function ReviewFile({ file, record, signedBy, back }: { file: FullView; r
       {file.status === "closed" && <p>This file is closed. {file.closedReason}</p>}
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[3fr_2fr]">
         <div className="grid content-start gap-8">
+          <WhyHere handover={handoverOf(file, record ?? [])} reader={signedBy} />
           {working ? <p>The AI agents are working on this. This page updates by itself.{latestStep(file) && ` Latest step: ${latestStep(file)}.`}</p> : <Finding file={file} />}
           <Attention file={file} />
           <SecondCheck file={file} />

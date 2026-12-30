@@ -1,12 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { decisionQueue } from "@/domain/decision-queue";
+import { formatDate } from "@/domain/dates";
+import { decisionQueue, type DecisionQueue as Waiting, summaryOf } from "@/domain/decision-queue";
 import type { Group } from "@/domain/grouping";
+import { isNewsForAssistant } from "@/domain/handover";
+import { fullDollars } from "@/domain/labels";
 import type { Role } from "@/domain/people";
 import type { Status } from "@/domain/statuses";
 import type { Queue } from "@/domain/views";
 import type { listOtherEmails } from "@/server/files/sorting";
 import { RefreshWhilePreparing } from "./file/live";
+import { Figure } from "./figure";
 import { countOf, FileTable } from "./file-table";
 import { OtherEmails } from "./other-emails";
 import { GroupBadge } from "./status-badge";
@@ -63,6 +67,7 @@ export function AssistantQueue({ queue: { files }, emails }: { queue: Queue; ema
                 files={rows}
                 caption={soonest(rows.length)}
                 waiting={value === "waiting"}
+                markNew={({ status }) => isNewsForAssistant(status)}
                 hide={value === "sent" ? [] : statuses.length > 1 ? ["assigned"] : ["status", "assigned"]}
               />
             ) : (
@@ -92,12 +97,42 @@ const WHY: Record<Group, string> = {
   strong_fit: "Nothing found against it",
 };
 
+function Overview({ queue }: { queue: Waiting }) {
+  const { waiting, urgent, value, unknownValues, nextDue } = summaryOf(queue);
+  const replies = queue.toReply.length;
+  return (
+    <dl className="grid gap-x-8 gap-y-6 pb-2 sm:grid-cols-2 lg:grid-cols-4">
+      <Figure label="Waiting for your decision" value={String(waiting)} note={urgent ? `${urgent} urgent` : "None urgent"} />
+      <Figure
+        label="Total insured value"
+        value={fullDollars(value)}
+        note={unknownValues ? `Without ${unknownValues} whose value isn't known yet` : "Of the files waiting for you"}
+      />
+      <Figure label="Next reply due" value={nextDue ? formatDate(nextDue) : "None"} note="The soonest date a broker expects an answer" />
+      <Figure label="Brokers still to tell" value={String(replies)} note={replies ? "You've decided, but the email hasn't gone" : "Every decision has been sent"} />
+    </dl>
+  );
+}
+
 /** What an underwriter decides next, in the order to do it. */
-export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue; hint?: string | undefined }) {
-  const { toDecide, toReply, others } = decisionQueue(role, queue.files);
+export function DecisionQueue({ role, queue, hint, fill }: { role: Role; queue: Queue; hint?: string | undefined; fill?: ReactNode }) {
+  const mine = decisionQueue(role, queue.files);
+  const { toDecide, toReply, elsewhere, finished, wroteAgain } = mine;
   const waiting = toDecide.reduce((total, { files }) => total + files.length, 0);
   return (
     <ListPage title="Decisions">
+      {queue.files.length > 0 && <Overview queue={mine} />}
+      {wroteAgain.length > 0 && (
+        <ul className="grid gap-1">
+          {wroteAgain.map(({ id, insuredName, reference }) => (
+            <li key={id}>
+              <Link href={`/submissions/${id}`} className="inline-flex min-h-6 items-center font-medium text-brand underline underline-offset-4">
+                The broker wrote about {insuredName ?? reference} after your decision
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <Tabs
         label="Files by next step"
         defaultValue={waiting === 0 && toReply.length > 0 ? "reply" : "decide"}
@@ -110,6 +145,8 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
               <FileTable
                 caption={waiting === 1 ? countOf(1) : `${countOf(waiting)}. In each group, the soonest deadline is first, then the largest value.`}
                 hide={["status", "assigned"]}
+                advice
+                markNew={() => true}
                 groups={toDecide.map(({ group, files }) => ({
                   key: group ?? "none",
                   heading: (
@@ -122,7 +159,7 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
                 }))}
               />
             ) : (
-              <EmptyState title="Nothing to decide">
+              <EmptyState title="Nothing to decide" action={fill}>
                 {role === "senior_underwriter"
                   ? "Files appear here when an underwriter refers them to you."
                   : "Files appear here once the assistant sends them to you."}
@@ -141,13 +178,23 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
             ),
           },
           {
-            value: "others",
-            label: "Everything else",
-            count: others.length,
-            content: others.length ? (
-              <FileTable files={others} caption={soonest(others.length)} />
+            value: "elsewhere",
+            label: "With others",
+            count: elsewhere.length,
+            content: elsewhere.length ? (
+              <FileTable files={elsewhere} caption={soonest(elsewhere.length)} />
             ) : (
-              <EmptyState title="Nothing here">Files that others are working on, and finished ones, appear here.</EmptyState>
+              <EmptyState title="Nothing here">Files you&apos;ve referred, or sent back with a question, appear here.</EmptyState>
+            ),
+          },
+          {
+            value: "finished",
+            label: "Finished",
+            count: finished.length,
+            content: finished.length ? (
+              <FileTable files={finished} caption={soonest(finished.length)} />
+            ) : (
+              <EmptyState title="Nothing here yet">Files appear here once the broker has been told, or the file is closed.</EmptyState>
             ),
           },
         ]}

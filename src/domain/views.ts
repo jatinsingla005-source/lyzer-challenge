@@ -247,6 +247,13 @@ export interface FileSummary {
   isNew: boolean;
   policy: FileRecord["policy"];
   closedReason: string | null;
+  /** The names of the checks it didn't pass. */
+  standsOut: string[];
+  recommends: Recommendation["recommendation"] | null;
+  /** The current decision. */
+  decision: "quote" | "decline" | null;
+  /** The broker has written since the decision, and the viewer hasn't opened the file since then. */
+  newMessage: boolean;
 }
 
 export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receivedAt" | "deadline" | "urgent" | "waitingDays" | "isNew"> & {
@@ -255,7 +262,7 @@ export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receive
   mine: boolean;
   insuredName?: string;
   /** Only for people who can see the whole file. */
-  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason"> & {
+  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason" | "standsOut" | "recommends" | "decision" | "newMessage"> & {
     totalValue: number | null;
     replyNotSent: boolean;
   };
@@ -295,6 +302,10 @@ export function queueFor(person: Person, files: readonly FileSummary[]): Queue {
               group: file.group,
               policy: file.policy,
               closedReason: file.closedReason,
+              standsOut: file.standsOut,
+              recommends: file.recommends,
+              decision: file.decision,
+              newMessage: file.newMessage,
               totalValue: file.access.totalValue,
               replyNotSent: status === "decided" && !file.access.replySent,
             },

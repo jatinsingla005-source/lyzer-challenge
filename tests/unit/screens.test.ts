@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { dollarsFrom } from "@/domain/amounts";
 import { capacityRows, peopleNeeded } from "@/domain/capacity";
 import { differsFromAdvice } from "@/domain/advice";
-import { decisionQueue } from "@/domain/decision-queue";
+import { decisionQueue, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
 import { linksFor } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
@@ -27,7 +27,7 @@ const row = (reference: string, changes: Partial<Omit<FileRow, "details">> = {},
   statusName: "With underwriter",
   mine: true,
   insuredName: "Café Noir Bakery",
-  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, ...details },
+  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, standsOut: [], recommends: null, decision: null, newMessage: false, ...details },
   ...changes,
 });
 
@@ -51,20 +51,44 @@ describe("the order of the decision queue", () => {
   });
 
   it("gives a senior underwriter only what was referred to them", () => {
-    const { toDecide, others } = decisionQueue("senior_underwriter", [row("theirs"), row("referred", { status: "with_senior" })]);
+    const { toDecide, elsewhere } = decisionQueue("senior_underwriter", [row("theirs"), row("referred", { status: "with_senior" })]);
     expect(toDecide.flatMap(({ files }) => files.map(({ reference }) => reference))).toEqual(["referred"]);
-    expect(others.map(({ reference }) => reference)).toEqual(["theirs"]);
+    expect(elsewhere.map(({ reference }) => reference)).toEqual(["theirs"]);
   });
 
   it("S42 keeps a decided file in the queue of the person who decided until the broker is told", () => {
     const decided = { status: "decided", statusName: "Decided" } as const;
-    const { toReply, others } = decisionQueue("underwriter", [
+    const { toReply, elsewhere, finished } = decisionQueue("underwriter", [
       row("not-told", decided, { replyNotSent: true }),
       row("told", decided),
       row("somebody-elses", { ...decided, mine: false }, { replyNotSent: true }),
     ]);
     expect(toReply.map(({ reference }) => reference)).toEqual(["not-told"]);
-    expect(others.map(({ reference }) => reference)).toEqual(["told", "somebody-elses"]);
+    expect(elsewhere.map(({ reference }) => reference)).toEqual(["somebody-elses"]);
+    expect(finished.map(({ reference }) => reference)).toEqual(["told"]);
+  });
+
+  it("S31, S39 keeps files that will come back apart from finished ones, and points out a new message", () => {
+    const queue = decisionQueue("underwriter", [
+      row("sent-back", { status: "needs_information" }),
+      row("asked", { status: "waiting_for_broker" }),
+      row("closed", { status: "closed" }),
+      row("wrote-again", { status: "decided" }, { newMessage: true }),
+    ]);
+    expect(queue.elsewhere.map(({ reference }) => reference)).toEqual(["sent-back", "asked"]);
+    expect(queue.finished.map(({ reference }) => reference)).toEqual(["closed", "wrote-again"]);
+    expect(queue.wroteAgain.map(({ reference }) => reference)).toEqual(["wrote-again"]);
+  });
+
+  it("adds up what is waiting, and says when a value isn't known", () => {
+    const queue = decisionQueue("underwriter", [
+      row("one", { deadline: "2027-01-05" }, { totalValue: 6_600_000 }),
+      row("two", { deadline: "2027-01-04", urgent: true }, { totalValue: 9_800_000 }),
+      row("three", {}, { totalValue: null }),
+      row("elsewhere", { status: "with_senior", deadline: "2026-12-01" }, { totalValue: 1 }),
+    ]);
+    expect(summaryOf(queue)).toEqual({ waiting: 3, urgent: 1, value: 16_400_000, unknownValues: 1, nextDue: "2026-12-30" });
+    expect(summaryOf(decisionQueue("underwriter", []))).toEqual({ waiting: 0, urgent: 0, value: 0, unknownValues: 0, nextDue: null });
   });
 });
 
