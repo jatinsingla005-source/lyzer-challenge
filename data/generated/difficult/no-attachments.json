@@ -1,0 +1,12 @@
+{
+  "messageId": "<difficult-no-attachments@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T10:00:00-05:00",
+  "subject": "New submission: Whitmore Stamping LLC",
+  "text": "Good morning,\n\nPlease quote property cover for Whitmore Stamping LLC. Cover should start on February 1, 2027.\n\nThe forms will follow.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": []
+}

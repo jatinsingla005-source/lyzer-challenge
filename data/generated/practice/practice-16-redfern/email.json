@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-16-redfern@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-13T10:51:00-05:00",
+  "subject": "Redfern Laundry Services",
+  "text": "Hi,\n\nAttached is an industrial laundry in Akron serving hotels and hospitals.\n\nThe insured is Redfern Laundry Services Inc. Cover should start on January 31, 2027.\n\nRegards,\nRosa Delgado\nStillwater Risk Services",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

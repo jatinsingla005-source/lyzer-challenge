@@ -1,0 +1,528 @@
+{
+  "id": "example-05-northfield",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "20b9a92f6b55e5447a850c8fb11b9352f65836031eada66609cb07aaf442e671",
+      "size": 11710
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "63fd43283c4da70d349c34983e701c3c6d2ebc2a55d56d32ee85a38f3a4bb8c9",
+      "size": 7250
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "757c15cb44d7ebeaa46e7f345b890706f80a95c816cf6b7a11586bfa5462be5b",
+      "size": 5577
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Northfield Clinics Inc",
+      "place": {
+        "page": 1,
+        "line": "Legal name Northfield Clinics Inc",
+        "printed": "Northfield Clinics Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Owner of three outpatient medical buildings",
+      "place": {
+        "page": 1,
+        "line": "What the business does Owner of three outpatient medical buildings",
+        "printed": "Owner of three outpatient medical buildings"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 44000000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $44,000,000",
+        "printed": "$44,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "Cover start date February 1, 2027",
+        "printed": "February 1, 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 34200000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $34,200,000",
+        "printed": "$34,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "600 Marquette Park Dr, Minneapolis, MN 55403",
+      "place": {
+        "page": 1,
+        "line": "1 600 Marquette Park Dr, Minneapolis, MN 55403 Fire resistive 2012 - Medical offices",
+        "printed": "600 Marquette Park Dr, Minneapolis, MN 55403"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "1 600 Marquette Park Dr, Minneapolis, MN 55403 Fire resistive 2012 - Medical offices",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2012,
+      "place": {
+        "page": 1,
+        "line": "1 600 Marquette Park Dr, Minneapolis, MN 55403 Fire resistive 2012 - Medical offices",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Medical offices",
+      "place": {
+        "page": 1,
+        "line": "1 600 Marquette Park Dr, Minneapolis, MN 55403 Fire resistive 2012 - Medical offices",
+        "printed": "Medical offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "1215 Bluff View Rd, Rochester, MN 55902",
+      "place": {
+        "page": 1,
+        "line": "2 1215 Bluff View Rd, Rochester, MN 55902 Fire resistive 2008 - Medical offices",
+        "printed": "1215 Bluff View Rd, Rochester, MN 55902"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "2 1215 Bluff View Rd, Rochester, MN 55902 Fire resistive 2008 - Medical offices",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2008,
+      "place": {
+        "page": 1,
+        "line": "2 1215 Bluff View Rd, Rochester, MN 55902 Fire resistive 2008 - Medical offices",
+        "printed": "2008"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Medical offices",
+      "place": {
+        "page": 1,
+        "line": "2 1215 Bluff View Rd, Rochester, MN 55902 Fire resistive 2008 - Medical offices",
+        "printed": "Medical offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "340 Regent Mill St, Madison, WI 53715",
+      "place": {
+        "page": 1,
+        "line": "3 340 Regent Mill St, Madison, WI 53715 Fire resistive 2017 - Medical offices",
+        "printed": "340 Regent Mill St, Madison, WI 53715"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "3 340 Regent Mill St, Madison, WI 53715 Fire resistive 2017 - Medical offices",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 2017,
+      "place": {
+        "page": 1,
+        "line": "3 340 Regent Mill St, Madison, WI 53715 Fire resistive 2017 - Medical offices",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Medical offices",
+      "place": {
+        "page": 1,
+        "line": "3 340 Regent Mill St, Madison, WI 53715 Fire resistive 2017 - Medical offices",
+        "printed": "Medical offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 58200,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $58,200",
+        "printed": "$58,200"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Northfield Clinics Inc",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "600 Marquette Park Dr, Minneapolis, MN 55403",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "1215 Bluff View Rd, Rochester, MN 55902",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "340 Regent Mill St, Madison, WI 53715",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MN",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "MN",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "WI",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2012,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2008,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 2017,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 79000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 68000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 64000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 10270000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 8840000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 8320000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2500000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 2110000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 2160000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Northfield Clinics Inc",
+      "place": {
+        "page": 1,
+        "line": "Insured Northfield Clinics Inc",
+        "printed": "Northfield Clinics Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-01",
+      "place": {
+        "page": 1,
+        "line": "History starts November 1, 2021",
+        "printed": "November 1, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-06",
+      "place": {
+        "page": 1,
+        "line": "Correct as of November 6, 2026",
+        "printed": "November 6, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2025-01-27",
+      "place": {
+        "page": 1,
+        "line": "January 27, 2025 Burst sprinkler pipe Dr. Helen Osei Closed $58,200",
+        "printed": "January 27, 2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "January 27, 2025 Burst sprinkler pipe Dr. Helen Osei Closed $58,200",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 58200,
+      "place": {
+        "page": 1,
+        "line": "January 27, 2025 Burst sprinkler pipe Dr. Helen Osei Closed $58,200",
+        "printed": "$58,200"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Northfield Clinics Inc",
+      "place": {
+        "line": "The insured is Northfield Clinics Inc. Cover should start on February 1, 2027.",
+        "printed": "Northfield Clinics Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "line": "The insured is Northfield Clinics Inc. Cover should start on February 1, 2027.",
+        "printed": "February 1, 2027"
+      }
+    }
+  ]
+}

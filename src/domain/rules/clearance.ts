@@ -1,25 +1,66 @@
 import { daysBetween } from "../dates";
-import { businessName } from "../facts";
-import { fail, missing, pass, type Rule } from "./outcomes";
+import type { FactBook } from "../facts";
+import { businessKey, containsName, words } from "../names";
+import type { RecentSubmission, SanctionsEntry } from "../registers";
+import { locationKey } from "./shared";
+import { combine, type Rule, type RuleContext, when } from "./types";
 
-export const K01: Rule<"K01"> = (facts, { days }, { asOf, broker, otherSubmissions }) => {
-  const names = facts.every("insured.name").map((name) => businessName(String(name)));
-  if (names.length === 0) return missing("insured.name");
-  const duplicate = otherSubmissions.some((other) => {
-    const age = daysBetween(other.receivedOn, asOf);
-    return other.brokerId !== broker?.id && age >= 0 && age <= days && names.includes(businessName(other.insuredName));
+const addressKey = (address: string) => words(address).join(" ");
+
+/** Every name seen is checked, including ones the documents disagree about. */
+const namesOf = (facts: FactBook): string[] =>
+  [...facts.observed("insured.name"), facts.value("insured.name") ?? []].flat().map(String);
+
+/** Matches on name or address, so a slightly different name doesn't hide a repeat. */
+export function duplicatesOf(facts: FactBook, { asOf, brokerFirm, guide, registers }: RuleContext): RecentSubmission[] {
+  const names = new Set(namesOf(facts).map(businessKey));
+  const addresses = new Set(
+    facts.locations.flatMap((location) => facts.text(locationKey(location, "address")) ?? []).map(addressKey),
+  );
+  return registers.recentSubmissions.filter((earlier) => {
+    const age = daysBetween(earlier.receivedOn, asOf);
+    return (
+      age >= 0 &&
+      age <= guide.rules.K01.values.days &&
+      businessKey(earlier.brokerFirm) !== businessKey(brokerFirm) &&
+      (names.has(businessKey(earlier.insuredName)) || earlier.addresses.some((address) => addresses.has(addressKey(address))))
+    );
   });
-  return duplicate ? fail("insured.name") : pass;
+}
+
+export const K01: Rule = (facts, context) => {
+  const named = namesOf(facts).length > 0;
+  const duplicate = duplicatesOf(facts, context).length > 0;
+  return combine([
+    {
+      keys: ["insured.name", ...facts.locations.map((location) => locationKey(location, "address"))],
+      passes: duplicate ? false : named ? true : undefined,
+    },
+  ]);
 };
 
-export const K02: Rule<"K02"> = (_facts, _settings, { broker }) => (broker?.authorised ? pass : fail("broker"));
+/** The broker comes from the email, not from a fact in the documents. */
+export const K02: Rule = (_facts, { brokerFirm, registers }) => {
+  const known = registers.brokers.some(({ authorised, firm }) => authorised && businessKey(firm) === businessKey(brokerFirm));
+  return { outcome: known ? "pass" : "fail", factsUsed: [], problems: [] };
+};
 
-/** Every name is checked, even one that is still contradicted. A listed name matches inside a longer one. */
-export const K03: Rule<"K03"> = (facts, _settings, { sanctionedNames }) => {
-  if (facts.every("insured.name").length === 0) return missing("insured.name");
-  const listed = sanctionedNames.map((name) => ` ${businessName(name)} `);
-  const matches = ["insured.name", "insured.owner"].filter((key) =>
-    facts.every(key).some((name) => listed.some((entry) => ` ${businessName(String(name))} `.includes(entry))),
+export function sanctionsMatches(names: string[], list: readonly SanctionsEntry[]): SanctionsEntry[] {
+  return list.filter((entry) =>
+    [entry.name, ...entry.aliases].some((listed) => names.some((name) => containsName(name, listed))),
   );
-  return matches.length > 0 ? fail(...matches) : pass;
+}
+
+/** The names on the sanctions list that this file might match. */
+export const matchedNames = (facts: FactBook, list: readonly SanctionsEntry[]) =>
+  sanctionsMatches(namesOf(facts), list).map(({ name }) => name);
+
+export const K03: Rule = (facts, { registers }) => {
+  const names = namesOf(facts);
+  return combine([
+    {
+      keys: ["insured.name"],
+      passes: when(names.length ? names : undefined, () => !matchedNames(facts, registers.sanctions).length),
+    },
+  ]);
 };

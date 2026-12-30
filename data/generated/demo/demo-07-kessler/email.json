@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-07-kessler@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T10:15:00-05:00",
+  "subject": "Kessler Machine Shop - quote needed",
+  "text": "Hi all,\n\nNew submission for Kessler Machine Shop, a family business in Saginaw.\n\nThe insured is Kessler Machine Shop Inc. Cover should start on February 5, 2027.\n\nThey know the building is older. They keep it well and are open to an inspection.\n\nThe client needs an answer by January 6, 2027.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

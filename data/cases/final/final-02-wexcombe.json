@@ -1,0 +1,52 @@
+{
+  "id": "final-02-wexcombe",
+  "set": "final",
+  "type": "clean",
+  "layout": "C",
+  "title": "Wexcombe Instruments",
+  "receivedAt": "2026-11-17T14:19:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Wexcombe Instruments LLC",
+    "owner": "Priya Raman",
+    "operations": "Assembles thermometers and pressure gauges",
+    "annualSales": 18700000
+  },
+  "coverStart": "2027-01-20",
+  "locations": [
+    {
+      "address": "72 Meridian Research Pkwy, Ann Arbor, MI 48108",
+      "state": "MI",
+      "construction": "Fire resistive",
+      "yearBuilt": 2016,
+      "floorArea": 50000,
+      "use": "Assembly and testing",
+      "sprinklers": "yes",
+      "buildingValue": 7250000,
+      "contentsValue": 5400000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-11-10",
+    "from": "2021-11-10",
+    "claims": []
+  },
+  "email": {
+    "subject": "Submission: Wexcombe Instruments",
+    "body": [
+      "Hello,",
+      "Wexcombe assembles precision instruments in a modern building near Ann Arbor. Papers enclosed."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "A large but modern building with full sprinklers and no claims. Every rule passes."
+  }
+}

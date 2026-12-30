@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-14-verity@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-10T09:33:00-05:00",
+  "subject": "Verity Sporting Goods - new business",
+  "text": "Hi all,\n\nAttached is a large sporting goods store in Peoria.\n\nThe insured is Verity Sporting Goods Inc. Cover should start on January 20, 2027.\n\nRegards,\nHugh Marsden\nLinden Grove Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-15-harlow@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-12T13:47:00-05:00",
+  "subject": "Harlow & Finch Books",
+  "text": "Hello,\n\nPlease see the attached submission for an established bookstore in Bloomington.\n\nThe insured is Harlow & Finch Books LLC. Cover should start on February 1, 2027.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

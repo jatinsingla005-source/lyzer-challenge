@@ -1,0 +1,69 @@
+{
+  "id": "practice-04-ironbridge",
+  "set": "practice",
+  "type": "missing",
+  "layout": "B",
+  "title": "Ironbridge Bakery",
+  "receivedAt": "2026-10-20T08:15:00-04:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Ironbridge Bakery LLC",
+    "owner": "Stefan Kowal",
+    "operations": "Wholesale bakery supplying grocery stores",
+    "annualSales": 12300000
+  },
+  "coverStart": "2026-12-20",
+  "locations": [
+    {
+      "address": "360 Butler Forge St, Pittsburgh, PA 15201",
+      "state": "PA",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1997,
+      "floorArea": 38000,
+      "use": "Bakery",
+      "sprinklers": "yes",
+      "buildingValue": 4370000,
+      "contentsValue": 2700000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-10-02",
+    "from": "2021-10-01",
+    "claims": [
+      {
+        "date": "2024-10-30",
+        "cause": "Oven fire",
+        "claimant": "Stefan Kowal",
+        "amount": 64900,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Ironbridge Bakery",
+    "body": [
+      "Hi team,",
+      "Ironbridge is a busy wholesale bakery in Pittsburgh. The application and values are attached.",
+      "We have asked their insurer for the claims history and will send it on."
+    ]
+  },
+  "notSent": [
+    "claims"
+  ],
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [],
+    "missing": [
+      "C05",
+      "X02",
+      "R03",
+      "J02"
+    ],
+    "reason": "The claims history was not attached, so the claims rules can't be checked."
+  }
+}

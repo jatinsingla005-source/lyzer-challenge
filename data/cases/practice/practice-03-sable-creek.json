@@ -1,0 +1,68 @@
+{
+  "id": "practice-03-sable-creek",
+  "set": "practice",
+  "type": "missing",
+  "layout": "A",
+  "title": "Sable Creek Dental Lab",
+  "receivedAt": "2026-10-19T10:27:00-04:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Sable Creek Dental Lab Inc",
+    "owner": "Naomi Fitch",
+    "operations": "Makes crowns and dentures for dental practices",
+    "annualSales": 5100000
+  },
+  "coverStart": "2026-12-10",
+  "locations": [
+    {
+      "address": "77 Orchard Bluff Ct, Lexington, KY 40509",
+      "state": "KY",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2005,
+      "floorArea": 16000,
+      "use": "Laboratory",
+      "sprinklers": "yes",
+      "buildingValue": 1920000,
+      "contentsValue": 1350000
+    },
+    {
+      "address": "902 Tobacco Barn Rd, Frankfort, KY 40601",
+      "state": "KY",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1991,
+      "floorArea": 11000,
+      "use": "Laboratory and office",
+      "sprinklers": "partial",
+      "buildingValue": 1155000,
+      "contentsValue": 640000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-10-05",
+    "from": "2021-10-05",
+    "claims": []
+  },
+  "email": {
+    "subject": "Sable Creek Dental Lab - two labs",
+    "body": [
+      "Hello,",
+      "Attached are the papers for a dental laboratory with two sites in Kentucky."
+    ]
+  },
+  "leftOut": [
+    "locations.2.sprinklers"
+  ],
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [],
+    "missing": [
+      "C04"
+    ],
+    "reason": "No document says whether the Frankfort building has sprinklers."
+  }
+}

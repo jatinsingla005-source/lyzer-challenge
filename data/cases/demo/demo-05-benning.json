@@ -1,0 +1,114 @@
+{
+  "id": "demo-05-benning",
+  "set": "demo",
+  "type": "above_authority",
+  "layout": "A",
+  "title": "Benning Hotels",
+  "receivedAt": "2026-12-29T08:47:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Benning Hotels Inc",
+    "owner": "Cordelia Benning",
+    "operations": "Owner and operator of five mid-priced hotels",
+    "annualSales": 38400000
+  },
+  "coverStart": "2027-04-01",
+  "locations": [
+    {
+      "address": "200 Riverfront Pl, Cincinnati, OH 45202",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 2004,
+      "floorArea": 98000,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 11800000,
+      "contentsValue": 2200000
+    },
+    {
+      "address": "915 Galt Terrace, Louisville, KY 40202",
+      "state": "KY",
+      "construction": "Fire resistive",
+      "yearBuilt": 2009,
+      "floorArea": 94000,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 11300000,
+      "contentsValue": 2200000
+    },
+    {
+      "address": "48 Foundry Crossing, Pittsburgh, PA 15222",
+      "state": "PA",
+      "construction": "Fire resistive",
+      "yearBuilt": 1997,
+      "floorArea": 86000,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 10400000,
+      "contentsValue": 2100000
+    },
+    {
+      "address": "1330 Speedway Ct, Indianapolis, IN 46222",
+      "state": "IN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2011,
+      "floorArea": 80000,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 9700000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "77 Lyric Ave, Nashville, TN 37203",
+      "state": "TN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2016,
+      "floorArea": 72000,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 8700000,
+      "contentsValue": 1700000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-12-15",
+    "from": "2021-12-15",
+    "claims": [
+      {
+        "date": "2023-01-06",
+        "cause": "Frozen pipe, guest rooms flooded",
+        "claimant": "Cordelia Benning",
+        "amount": 92600,
+        "status": "closed"
+      },
+      {
+        "date": "2025-06-17",
+        "cause": "Kitchen fire",
+        "claimant": "Cordelia Benning",
+        "amount": 41300,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Benning Hotels - five hotels, $62m",
+    "body": [
+      "Good morning,",
+      "Attached is the Benning Hotels portfolio: five hotels in five states, all with full sprinklers.",
+      "The program renews in the spring and we would like Tarnfield to be one of the first to see it."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $62m is above the $25m an underwriter can approve. No single location is above $15m."
+  }
+}

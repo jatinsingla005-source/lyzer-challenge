@@ -1,0 +1,55 @@
+{
+  "id": "example-04-corvane",
+  "set": "example",
+  "type": "outside_appetite",
+  "layout": "B",
+  "title": "Corvane Chemical Supply",
+  "receivedAt": "2026-11-16T10:10:00-05:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Corvane Chemical Supply LLC",
+    "owner": "Philip Corvane",
+    "operations": "Bulk storage and resale of industrial chemicals and solvents",
+    "annualSales": 19800000
+  },
+  "coverStart": "2027-01-20",
+  "locations": [
+    {
+      "address": "1 Kanawha Terminal Rd, Charleston, WV 25303",
+      "state": "WV",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2007,
+      "floorArea": 36000,
+      "use": "Chemical warehouse and tank yard",
+      "sprinklers": "yes",
+      "buildingValue": 4500000,
+      "contentsValue": 3900000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-11-02",
+    "from": "2021-11-01",
+    "claims": []
+  },
+  "email": {
+    "subject": "Corvane Chemical Supply",
+    "body": [
+      "Hi,",
+      "Attached is a chemical supplier in Charleston with a clean record.",
+      "They have strong safety procedures and would like terms before the holidays."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A02"
+    ],
+    "missing": [],
+    "reason": "It stores bulk chemicals, which Tarnfield doesn't cover. The clean record doesn't change that."
+  }
+}

@@ -3,6 +3,7 @@
 **Ledger** is a working product that turns a broker's email into a decision-ready file, so an underwriter can quote, decline or refer sooner and with better evidence.
 
 - **Due:** Thursday, 31 December 2026, 5:29 PM IST. One submission only. Aim to submit by 3:00 PM.
+- **Repo:** https://github.com/jatinsingla005-source/lyzer-challenge.git
 - **Built with:** GitHub Copilot in agent mode, using Claude Opus.
 - **Facts about models, prices and hosting** were checked on 29 December 2026.
 
@@ -19,7 +20,7 @@
 
 ## 0. How to use this file
 
-1. Create an empty repo and add this file at the root as `BUILD_PLAN.md`.
+1. Clone the repo, `git clone https://github.com/jatinsingla005-source/lyzer-challenge.git`, and add this file at the root as `BUILD_PLAN.md`.
 2. **In a hurry? Use the fast track below** instead of steps 3 to 5. Step 6 still applies.
 3. Work through the phases in section 11 **in order**. Each has a prompt to paste into Copilot, tests to pass and a gate.
 4. **Do not start a phase until the previous gate passes.** If you run short of time, use the cut list in section 13. Don't skip tests.
@@ -109,8 +110,8 @@ These override the rest of the plan. List them in the README.
 Scenarios in section 15 that need live email (S07, S09, S43) move to "Launch".
 
 ### Do this first, before any prompt
-1. Create an empty GitHub repo and add this file.
-2. Create a Railway account on the Hobby plan and connect it to the repo.
+1. Clone the repo, `git clone https://github.com/jatinsingla005-source/lyzer-challenge.git`, and add this file at the root as `BUILD_PLAN.md`.
+2. Create a Railway account on the Hobby plan and connect it to [`jatinsingla005-source/lyzer-challenge`](https://github.com/jatinsingla005-source/lyzer-challenge).
 3. Create a Claude API key with a spend limit, as described in section 0. Keep it ready for Copilot's card.
 
 ### Upload a submission (fast track only)
@@ -958,7 +959,8 @@ Read BUILD_PLAN.md fully. Implement Phase 0 only.
    works for each variable and never prints a value. Then add /api/health,
    which checks the database and the worker's last heartbeat.
 6. Add a CI workflow for lint, typecheck, unit, integration and browser tests.
-7. Add configuration to deploy web and worker on Railway from one repo.
+7. Add configuration to deploy web and worker on Railway from one repo,
+   jatinsingla005-source/lyzer-challenge.
 
 Do not build any product feature. List anything you were unsure about.
 Finish by running `verify` and showing me the output.
@@ -1319,7 +1321,7 @@ Read sections 9, 14 and 15 of BUILD_PLAN.md. Implement Phase 7 only. No new feat
 - [ ] Two visitors using the product together never see each other's changes
 - [ ] Killing the worker mid-run leads to a retry, with no duplicate emails or decisions
 - [ ] With the model API blocked, demo cases still open and new runs show a clear message
-- [ ] A fresh clone runs by following only the README
+- [ ] A fresh clone of `https://github.com/jatinsingla005-source/lyzer-challenge.git` runs by following only the README
 - [ ] No secrets in the repo **or its history**
 - [ ] The live site works in a private window, in Chrome and Safari
 
@@ -1368,7 +1370,7 @@ The old steps are our reading of the brief, so call them that. Correct them if D
 
 **Before you submit**
 - [ ] Live link and test account work in a private window
-- [ ] GitHub repo is accessible to reviewers, with assumptions in the README
+- [ ] GitHub repo [`jatinsingla005-source/lyzer-challenge`](https://github.com/jatinsingla005-source/lyzer-challenge) is accessible to reviewers, with assumptions in the README
 - [ ] Video is under 10:00 and under 500 MB, or shared as a link that opens without signing in
 - [ ] LinkedIn profile link is ready
 - [ ] API credit and hosting will last at least 14 days

@@ -1,0 +1,63 @@
+{
+  "id": "practice-05-gull-harbor",
+  "set": "practice",
+  "type": "missing",
+  "layout": "A",
+  "title": "Gull Harbor Marine Supply",
+  "receivedAt": "2026-10-22T16:20:00-04:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Gull Harbor Marine Supply Inc",
+    "owner": "Edith Vanterpool",
+    "operations": "Retailer of boat parts, rope and safety gear",
+    "annualSales": 4600000
+  },
+  "coverStart": "2026-12-18",
+  "locations": [
+    {
+      "address": "19 Breakwater Ln, Duluth, MN 55802",
+      "state": "MN",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1989,
+      "floorArea": 21000,
+      "use": "Store and stock room",
+      "sprinklers": "yes",
+      "buildingValue": 2310000,
+      "contentsValue": 1480000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-06-30",
+    "from": "2021-06-30",
+    "claims": [
+      {
+        "date": "2022-02-15",
+        "cause": "Ice damage to gutters",
+        "claimant": "Edith Vanterpool",
+        "amount": 8300,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Gull Harbor Marine Supply - quote please",
+    "body": [
+      "Hello,",
+      "Attached is a marine supplies store on the Duluth waterfront.",
+      "The owner has run it since the building was new."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "C05"
+    ],
+    "missing": [],
+    "reason": "The claims history is dated 30 June 2026. That is 114 days old, and the limit is 90."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "demo-04-orrin",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "b83a58197d8265e65f59b263f6e1503d5881d56cf78004a8255ceb6d9f7951a8",
+      "size": 9599
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "33dd4b4a19c99c9ee6b272a61ae3d13d3be7c6088f3b74f4a1b4f26b597b826f",
+      "size": 7060
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "067870a9a64bfc09c178862804e15a1ec9434dbf0112509a653deb9eb2938add",
+      "size": 5648
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Orrin Cold Storage Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Orrin Cold Storage Inc",
+        "printed": "Orrin Cold Storage Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Refrigerated warehousing for dairy and frozen food producers",
+      "place": {
+        "page": 1,
+        "line": "Nature of operations Refrigerated warehousing for dairy and frozen food producers",
+        "printed": "Refrigerated warehousing for dairy and frozen food producers"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 11200000,
+      "place": {
+        "page": 1,
+        "line": "Gross annual revenue $11,200,000",
+        "printed": "$11,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses reported 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Total paid and reserved $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+      "place": {
+        "page": 1,
+        "line": "Premises 1 5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+        "printed": "5600 Kinnick Yard Rd, Milwaukee, WI 53207"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Refrigerated warehouse",
+      "place": {
+        "page": 1,
+        "line": "Occupied as Refrigerated warehouse",
+        "printed": "Refrigerated warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "Construction class Masonry non-combustible",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2003,
+      "place": {
+        "page": 1,
+        "line": "Built in 2003",
+        "printed": "2003"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-10",
+      "place": {
+        "page": 1,
+        "line": "Proposed effective date 02/10/2027",
+        "printed": "02/10/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 11500000,
+      "place": {
+        "page": 1,
+        "line": "Total sum insured $11,500,000",
+        "printed": "$11,500,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Orrin Cold Storage Inc",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "WI",
+      "place": {
+        "sheet": "SOV",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 8400000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3100000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 78000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2003,
+      "place": {
+        "sheet": "SOV",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Orrin Cold Storage Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Orrin Cold Storage Inc",
+        "printed": "Orrin Cold Storage Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-01",
+      "place": {
+        "page": 1,
+        "line": "Experience period from 12/01/2021",
+        "printed": "12/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-04",
+      "place": {
+        "page": 1,
+        "line": "Valuation date 12/04/2026",
+        "printed": "12/04/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses in period 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 310000,
+      "place": {
+        "page": 1,
+        "line": "$310,000 02/11/2024 Closed Ammonia leak from refrigeration plant Midtown Dairy Cooperative",
+        "printed": "$310,000"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-02-11",
+      "place": {
+        "page": 1,
+        "line": "$310,000 02/11/2024 Closed Ammonia leak from refrigeration plant Midtown Dairy Cooperative",
+        "printed": "02/11/2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "$310,000 02/11/2024 Closed Ammonia leak from refrigeration plant Midtown Dairy Cooperative",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Orrin Cold Storage Inc",
+      "place": {
+        "line": "The insured is Orrin Cold Storage Inc. Cover should start on February 10, 2027.",
+        "printed": "Orrin Cold Storage Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-10",
+      "place": {
+        "line": "The insured is Orrin Cold Storage Inc. Cover should start on February 10, 2027.",
+        "printed": "February 10, 2027"
+      }
+    }
+  ]
+}

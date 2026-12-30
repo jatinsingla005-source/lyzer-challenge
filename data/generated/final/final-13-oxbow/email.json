@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-13-oxbow@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-04T09:15:00-05:00",
+  "subject": "Oxbow Tool and Die",
+  "text": "Hello,\n\nEnclosed is a long-established tool and die shop in Rockford with skilled staff.\n\nThe insured is Oxbow Tool and Die Inc. Cover should start on February 25, 2027.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

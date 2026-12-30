@@ -1,0 +1,13 @@
+{
+  "messageId": "<demo-04-orrin-reply@halden.example.com>",
+  "inReplyTo": "<demo-04-orrin-query@tarnfield.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T23:33:00.000Z",
+  "subject": "Re: Orrin Cold Storage - new business",
+  "text": "Thank you for checking.\n\nThe claims history is correct. The client forgot the ammonia leak when they filled in the application. There was one claim, for $310,000, and it is closed.\n\nThey have since replaced the valve set and added leak detection.\n\nTom Averill\nHalden Brokerage",
+  "attachments": []
+}

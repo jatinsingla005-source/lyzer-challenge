@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-06-hatherly@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-19T15:48:00-05:00",
+  "subject": "Hatherly Packaging",
+  "text": "Hi team,\n\nNew submission: a box maker in Battle Creek.\n\nThe insured is Hatherly Packaging Inc. Cover should start on February 8, 2027.\n\nThe owner is getting quotes for fire protection work, but nothing is agreed yet.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,23 +1,19 @@
-import { expect, test } from "vitest";
-import { describeHealth, workerStatus } from "@/domain/health";
+import { expect, it } from "vitest";
+import { backupHealth, workerHealth } from "@/domain/health";
 
-test("a worker with a recent heartbeat is up", () => {
-  expect(workerStatus(5)).toBe("up");
+it.each([
+  [null, "never-started"],
+  [0, "ok"],
+  [60, "ok"],
+  [60.1, "stopped"],
+])("a heartbeat %s seconds old means %s", (age, expected) => {
+  expect(workerHealth(age)).toBe(expected);
 });
 
-test("a worker is down once it has missed three heartbeats", () => {
-  expect(workerStatus(30)).toBe("up");
-  expect(workerStatus(31)).toBe("down");
-});
-
-test("a worker that has never reported is down", () => {
-  expect(workerStatus(null)).toBe("down");
-});
-
-test.each([
-  ["up", "up", "ok"],
-  ["up", "down", "degraded"],
-  ["down", "unknown", "down"],
-] as const)("database %s and worker %s is %s overall", (database, worker, expected) => {
-  expect(describeHealth(database, worker)).toBe(expected);
+it.each([
+  [null, "none"],
+  [30 * 3_600, "ok"],
+  [30 * 3_600 + 1, "late"],
+])("a backup %s seconds old is %s", (age, expected) => {
+  expect(backupHealth(age)).toBe(expected);
 });

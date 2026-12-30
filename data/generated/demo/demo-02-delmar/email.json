@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-02-delmar@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T10:41:00-05:00",
+  "subject": "Delmar Print Works, three Ohio locations",
+  "text": "Good morning,\n\nAttached is a new submission for Delmar Print Works. They print catalogs and packaging from three Ohio sites.\n\nThe insured is Delmar Print Works Inc. Cover should start on February 1, 2027.\n\nLet me know if you need anything else. Happy to chase the client.\n\nThe client needs an answer by January 5, 2027.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

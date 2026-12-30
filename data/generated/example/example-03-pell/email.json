@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-03-pell@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-12T14:33:00-05:00",
+  "subject": "Pell River Millwork, La Crosse",
+  "text": "Dear team,\n\nPlease consider Pell River Millwork for property cover.\n\nThe insured is Pell River Millwork Inc. Cover should start on January 15, 2027.\n\nThey have a sprinkler system throughout and a dust collection program.\n\nRegards,\nRosa Delgado\nStillwater Risk Services",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

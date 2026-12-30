@@ -1,0 +1,274 @@
+{
+  "id": "final-14-meadowlark",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "87008d890262b751ebad3fb0dc2b9f0677b79570aa3e07c96a9fee2205e8f838",
+      "size": 9901
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "6d036822089a7fb54bcd5072ec3dd106e48f0b7711613b3f670ca950c6f5d33a",
+      "size": 7137
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "a8fad6635d3914cbd2f34bd0cb499383adbdd6fc0e7613ad73601be892bf6121",
+      "size": 3872
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-15",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 15 Feb 2027",
+        "printed": "15 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 3800000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 3,800,000",
+        "printed": "USD 3,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 0",
+        "printed": "USD 0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Store",
+      "place": {
+        "page": 1,
+        "line": "1 Store 2000 - Masonry non-combustible 2828 Walnut Grove Rd, Ames, IA 50010",
+        "printed": "Store"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2000,
+      "place": {
+        "page": 1,
+        "line": "1 Store 2000 - Masonry non-combustible 2828 Walnut Grove Rd, Ames, IA 50010",
+        "printed": "2000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Store 2000 - Masonry non-combustible 2828 Walnut Grove Rd, Ames, IA 50010",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "2828 Walnut Grove Rd, Ames, IA 50010",
+      "place": {
+        "page": 1,
+        "line": "1 Store 2000 - Masonry non-combustible 2828 Walnut Grove Rd, Ames, IA 50010",
+        "printed": "2828 Walnut Grove Rd, Ames, IA 50010"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Meadowlark Music Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Meadowlark Music Inc",
+        "printed": "Meadowlark Music Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Sells and rents pianos and band instruments",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Sells and rents pianos and band instruments",
+        "printed": "Sells and rents pianos and band instruments"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 4900000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 4,900,000",
+        "printed": "USD 4,900,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Meadowlark Music Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "2828 Walnut Grove Rd, Ames, IA 50010",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IA",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2100000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1700000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 20000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Meadowlark Music Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Meadowlark Music Inc",
+        "printed": "Meadowlark Music Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-30",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 30 Nov 2021",
+        "printed": "30 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-30",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 30 Nov 2026",
+        "printed": "30 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Meadowlark Music Inc",
+      "place": {
+        "line": "The insured is Meadowlark Music Inc. Cover should start on February 15, 2027.",
+        "printed": "Meadowlark Music Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-15",
+      "place": {
+        "line": "The insured is Meadowlark Music Inc. Cover should start on February 15, 2027.",
+        "printed": "February 15, 2027"
+      }
+    }
+  ]
+}

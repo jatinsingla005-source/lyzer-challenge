@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-03-thistle@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-18T08:38:00-05:00",
+  "subject": "Thistle Lane Nurseries",
+  "text": "Good morning,\n\nPlease review the enclosed papers for a family garden center in Brookfield.\n\nThe insured is Thistle Lane Nurseries Inc.\n\nThey have not settled on dates yet.\n\nRegards,\nHugh Marsden\nLinden Grove Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-09-velvet@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-30T10:36:00-05:00",
+  "subject": "Velvet Hour, Indianapolis",
+  "text": "Dear team,\n\nEnclosed is an entertainment venue in Indianapolis that has traded for over 20 years.\n\nThe insured is Velvet Hour Entertainment LLC. Cover should start on February 1, 2027.\n\nRegards,\nColin Baird\nFairmount Commercial Brokers",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

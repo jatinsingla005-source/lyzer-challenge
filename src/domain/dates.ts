@@ -1,25 +1,28 @@
 import { z } from "zod";
 
-const dayInMs = 86_400_000;
-
-/** A calendar date with no time or zone, such as "2027-03-01". */
+/** A calendar date with no time, such as "2027-01-06". These sort correctly as text. */
 export const isoDate = z.iso.date();
+export type IsoDate = z.infer<typeof isoDate>;
 
-const toUtc = (date: string) => new Date(`${date}T00:00:00Z`);
-const fromUtc = (date: Date) => date.toISOString().slice(0, 10);
+const DAY = 86_400_000;
+const toDate = (date: IsoDate) => new Date(`${date}T00:00:00Z`);
+const toIso = (date: Date): IsoDate => date.toISOString().slice(0, 10);
 
-export const yearOf = (date: string) => toUtc(date).getUTCFullYear();
+export const yearOf = (date: IsoDate) => toDate(date).getUTCFullYear();
 
-export const daysBetween = (from: string, to: string) =>
-  Math.round((toUtc(to).getTime() - toUtc(from).getTime()) / dayInMs);
+/** Whole days from the first date to the second. Negative if the second is earlier. */
+export const daysBetween = (from: IsoDate, to: IsoDate) =>
+  Math.round((toDate(to).getTime() - toDate(from).getTime()) / DAY);
 
-export const addDays = (date: string, days: number) => fromUtc(new Date(toUtc(date).getTime() + days * dayInMs));
-
-/** 29 February moves to 28 February when the target year has none. */
-export function addYears(date: string, years: number): string {
-  const moved = toUtc(date);
-  const month = moved.getUTCMonth();
-  moved.setUTCFullYear(moved.getUTCFullYear() + years);
-  if (moved.getUTCMonth() !== month) moved.setUTCDate(0);
-  return fromUtc(moved);
+/** The same day some years earlier. 29 February becomes 28 February when needed. */
+export function yearsBefore(date: IsoDate, years: number): IsoDate {
+  const start = toDate(date);
+  const result = toDate(date);
+  result.setUTCFullYear(start.getUTCFullYear() - years);
+  if (result.getUTCMonth() !== start.getUTCMonth()) result.setUTCDate(0);
+  return toIso(result);
 }
+
+/** "February 1, 2027". */
+export const formatDate = (date: IsoDate) =>
+  toDate(date).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });

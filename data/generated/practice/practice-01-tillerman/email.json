@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-01-tillerman@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-13T09:41:00-04:00",
+  "subject": "Tillerman Desk and Chair",
+  "text": "Hello,\n\nAttached is an office furniture retailer with a showroom and a warehouse.\n\nThe insured is Tillerman Desk and Chair Inc. Cover should start on December 1, 2026.\n\nThey sell finished goods only and do no manufacturing.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

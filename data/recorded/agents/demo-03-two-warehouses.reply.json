@@ -1,0 +1,361 @@
+[
+ {
+  "hash": "6f45e615c37d372aa1c5fffa2fab0d2268e33f937002607c1dfee9490f38a40f",
+  "recordedAt": "2026-12-29T13:42:06.956Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01FJAWscmqNZoA9rADRUYMPc",
+     "name": "find_similar_cases",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Compare with past decisions"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01DBVBdnCFRB8vZBqkhznKCj",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read broker emails for context",
+      "from": "E1-L1",
+      "count": 20
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01Xj6uTJs2rR1MpiAZtMpHKg",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read broker's follow-up about values",
+      "from": "E2-L1",
+      "count": 20
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_016rrqGZcDTGaTt2jwxuAZxQ",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read application for other details",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01FJAWscmqNZoA9rADRUYMPc",
+     "name": "find_similar_cases",
+     "input": {
+      "why": "Compare with past decisions"
+     }
+    },
+    {
+     "id": "toolu_01DBVBdnCFRB8vZBqkhznKCj",
+     "name": "read_lines",
+     "input": {
+      "why": "Read broker emails for context",
+      "from": "E1-L1",
+      "count": 20
+     }
+    },
+    {
+     "id": "toolu_01Xj6uTJs2rR1MpiAZtMpHKg",
+     "name": "read_lines",
+     "input": {
+      "why": "Read broker's follow-up about values",
+      "from": "E2-L1",
+      "count": 20
+     }
+    },
+    {
+     "id": "toolu_016rrqGZcDTGaTt2jwxuAZxQ",
+     "name": "read_lines",
+     "input": {
+      "why": "Read application for other details",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 6246,
+    "outputTokens": 356,
+    "cacheWriteTokens": 6242,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "6cf39f75c55809ab28be44d79e696f8e96ad328cfdbb92fdf404f668c2f956d5",
+  "recordedAt": "2026-12-29T13:42:09.919Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSyQYKEAgkGAI4AUIIdGhpbmtpbmcSDFZ6CSksAkAzxyGglhoMcDOEyzGGdJRIqms0IjC0eYJjdXF8Y9krrvAWIrlaNw+ZtofhYs7duWoaEhljxI3cAwJbETbXXVZs3tAalIUq5gVgUF203f9IOWy9ojwyge0q/NgzyaJkeLVljEWkMhFyV2daIIsUYV0h4ikUm+/TpNUNRE9QE1vzhDQsZwMXEb40yXEzdMiON98sJ57pNH2DyqUd4/myYF4V8quHJST/tC7FhHWN/4/Z+AKNU69JsBdesETPgs8TjUicCSIe7gK7G2mztIBc4ujVUwnFo+AvJ2jLwYp2RqPHli7UsCGBd+i522k6wk3JZXYgN5iBu8TAyiIsJrcNo9gfeU+T5zl2IvudnT7oAPEjFexJvsUArzVFa4BRjItWwprd536IZ9aWtkSfISByZ23eE4CJWSAZt+Mq2RDm7vbNqI+TvlM+0qPf6sdaIOoi1ESU6SBplGCYOC77dof3BmI+IFu6rIAE6Y19aUdgBZLcL9h6eWVW3uf1ZJcizAGYCkfAUur1pIHuPVpAKEJS0hVTdKiSpPGIRGmGf4GiB9BY27MefFlcai1HxwkLHyxRYi0QQfAxka+Esyn2u4nUOtMZoQtul6ZUHWGG/jLB3TmBkaO3EjMFdhXjzwd/MTuSUjEM6MTFs+wbRpEKw1o3PSKIPWsaVgtpPtvblvkwBxDMt/55g6KTAeQ9imR5EsDYNQTUQJt0H5PNPMJysZ2FDJPk8GIqlJynQTFQek4xG59xvX1eAx7fzUO00RlAy/jahIL4mFPhBbHhkFArY2FGdXRtwK4GRGxxJYLAC8KVqOroEO31r5KHnQgxWhEJVMvqScam+AU6JD4yuXhBawuceGLQdvJ9C5guPOx1wchrXv9RXTShKM35z09Kh51pDJFXwukezBvHFF+QOC5jkYnTrlzwxTn7IdDLn+aon///X/2xNm2Q30pmNSJoMFxNQF/WtAGFybba3he/GQGT265Is0OTyWk2mig8PdkMvG2ExoKv4va6H4pQ0p2yspeNXyHulvvoe3zz2+yz8bYXLYur01ftC9xkjELkPJL+OFw5W0xxZVFV0QmVJq+jNoNprXC7GAE="
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_0128X1AeKGxNPNq7Se87DiNw",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check claims history for notes or gaps",
+      "from": "D2-P1-L1",
+      "count": 20
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_011CujfeY82Tgy5h8zoZst87",
+     "name": "search_submission",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the values schedule for notes",
+      "words": "Kestrel"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_0193JPHSQ1Rvix2XKbL6dvVP",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read the values schedule",
+      "from": "D3-S1-A1",
+      "count": 40
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_0128X1AeKGxNPNq7Se87DiNw",
+     "name": "read_lines",
+     "input": {
+      "why": "Check claims history for notes or gaps",
+      "from": "D2-P1-L1",
+      "count": 20
+     }
+    },
+    {
+     "id": "toolu_011CujfeY82Tgy5h8zoZst87",
+     "name": "search_submission",
+     "input": {
+      "why": "Check the values schedule for notes",
+      "words": "Kestrel"
+     }
+    },
+    {
+     "id": "toolu_0193JPHSQ1Rvix2XKbL6dvVP",
+     "name": "read_lines",
+     "input": {
+      "why": "Read the values schedule",
+      "from": "D3-S1-A1",
+      "count": 40
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 8034,
+    "outputTokens": 367,
+    "cacheWriteTokens": 1790,
+    "cacheReadTokens": 6242
+   }
+  }
+ },
+ {
+  "hash": "c409faafa661da3293958dc74b34e4960ad30e1d6bc07aeeb4c2300d4ff79a02",
+  "recordedAt": "2026-12-29T13:42:12.859Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSgQoKEAgkGAI4AUIIdGhpbmtpbmcSDBlDeeYfay7FFUbchBoMDgvjeGk514LgG+0BIjBPwpeeRbBxBpnxvGlaFCm6xwi+Zr3vKTtKQWKZDvCFH2NU6wDxx7d+FKj8noKpnZoqngk+VlL62B7z1lrmfolurWzLh4ocGm60fP/SdgW8reSKuw0LY6c1Paqor0Jb9jWYY7XlkTN1WCyhQ/qkpGlixlv3wmgzGgtvlj9PnPHHpiN5m1vd/L4XaXNtIV8LHJH8B4JKmXg60AiKMwb6HJDlQsNmx0lgUOA8qtfDKHF0qQjGW46Szv9vCTR+Cwc+j8g2/AGBvxTXLHqj5AsgIu/F49FuCn+GwmjbUY1j9Kqg6yT10IM1aJaatTk98njGefE+7kJHKpHaCRJpcV4dCn53/QhKf+N8JPgDTmYie1Wss/i+OcCh1h/nup7y8Px1i5m3/3IfHmDMweRMyw/XkFIG31XHXo6oMnj6cdUkvjsY4/un2XCqAUkRM+O6hkbOjG8D2ZRV1et1Qk8/7ie8byOf7yGCdc+fuO0jCVZPN4DgLZ94Q3UtehQpfz8jyYPjXoXbZqyKT/96l4dbEa6QOYTBrnA1UExR4t/wD5iPe2h2qjHot0uUrE+OqMQIuzVIlQpkKl0KR52a2GtddM4XQCJ6RbedY6J6V/chrHipCpkfCKYjAowTLJfrrC9WIhmDe3s2A1GsIDXMPDDA+9vXnFaPAzmdPP52IVBCTHCYNSh11N/OR9JYcR9Lg+kWw7mbk9of3eyKkfRE9y6DyCKj9NRKSsVV8Zk8Aj39BYL6bgJ/LjfN/cmvcIRU5lF5x/eRIPNSdQn++LflhJKrAKyDRyo8qg71oZCrG9Q/nk3+F29cT6UmivD+j58PygBC/NRW+XAjyxhR1vy2JSkQ+UMQBIv3pQqoESH187/dZ3T7OC7flF8LjsBCUmJN4OJOHDRqigi7wPLy44nh1RZeDJ1Lz82M8pzZ90vb2yXvnFvkV3aRrFybQ3kLaxvfxS8fLw4IAglBgE+7LPfW7DSOmTfcS3riXPBGIRrk7gOXIpAdBwVN4Lrrd092DTFuY1HoxmnNkdfnxLIFMshRDITINPlGAFuamxmQQeSkgIhWo1PajVvc2u+9Lq3kXSoXfsnRPb6wdjlCfDfrNc81tP1XB/SF3Wc3tR76J8ygjzbpvK/UaAu894ehInBgIrB7/3pNB+GDPWzzMVIG32O7Tc1FmXnDAC9dNyzknfboufy0zTUMvTDuUp0mgFgXPelSyTzmBAGuFAu/JWfsM/EXhqhj5sT1oi0LCW7Ncc0+Hhsd17zhUmJcmnws5V8XZ3sXXBRdGGryFlVNimQz2aCvtZAYIIUmVKX89rDCZjo7DxREB3jsIAzeZv2ZYRWyXfEVykUUR8oKvmTW9OoIe/RdRd0c8Gxg3InR9AF2QxBdfTE8LxcyHPLHXTeEp4e26PNSduNb0nwPrj6kof16kd9TIMX4wgNyvBTQAmnDZQ0tC0lZP7QSFIJzgFPTO9Tly4EWi+yD10mtA+H+IVChN0cRmQ52OKeEUZiEloevp7pU62gmJakaCUGD/opeB6K1BfdhpKPHJB/P1lEff30SUGe+Y0RlT+iC3N+SosalNoMJ8e+r1qhjUJcq9mzP8chu8vbJrpLhN1QPHvJbN3bK0TPWDXhofsBkoTCrWJIxlRln1HD2SC35r6Ii79kYAQ=="
+    },
+    {
+     "type": "text",
+     "text": "{\"finding\":\"Two sprinklered steel warehouses built in 2006 and 2012, storing boxed household goods, with no claims in the history provided.\",\"recommendation\":\"quote\",\"reasons\":[{\"text\":\"The claims history from December 1, 2021 to December 10, 2026 shows no claims, matching the application, so there is no sign of a repeating problem.\",\"sources\":[\"history.claims.count\",\"history.from\",\"history.valuedOn\",\"application.claims.count\",\"X02\",\"J02\"]},{\"text\":\"Both buildings are non-combustible steel with sprinklers and are 20 and 14 years old, which points to a sound fire and age profile.\",\"sources\":[\"locations.1.construction\",\"locations.2.construction\",\"locations.1.sprinklers\",\"locations.2.sprinklers\",\"locations.1.yearBuilt\",\"locations.2.yearBuilt\",\"J01\"]},{\"text\":\"The total value of $9,650,000 is well within our limits, and the broker confirmed that the higher figure on the application was last year's total.\",\"sources\":[\"values.statedTotal\",\"E2-L3\",\"X01\",\"R01\",\"A03\"]},{\"text\":\"Foxcombe Moving and Storage, a household storage business in Indiana with one $12,000 claim, was quoted and then had no claims.\",\"sources\":[\"P21\",\"insured.operations\",\"history.claims.count\"]}],\"concerns\":[{\"severity\":\"low\",\"text\":\"The claims history runs only to December 10, 2026, so consider asking for confirmation of no new losses before cover starts on March 1, 2027.\",\"sources\":[\"history.valuedOn\",\"cover.start\"]},{\"severity\":\"low\",\"text\":\"The documents mark sprinklers only as \\\"Yes\\\", so they do not show whether each building is covered throughout or when the systems were last inspected.\",\"sources\":[\"locations.1.sprinklers\",\"locations.2.sprinklers\",\"D3-S1-F6\",\"D3-S1-F7\"]},{\"severity\":\"low\",\"text\":\"The application leaves the last major update blank for both buildings, so the current condition of roofs, wiring and heating is unknown.\",\"sources\":[\"D1-P1-L14\",\"D1-P1-L15\",\"D1-P1-L16\"]}]}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 9388,
+    "outputTokens": 902,
+    "cacheWriteTokens": 1354,
+    "cacheReadTokens": 8032
+   }
+  }
+ },
+ {
+  "hash": "4c66b369fcbe277056dc9704986905c5199f3836547d122b74c2e9c7c38597ec",
+  "recordedAt": "2026-12-29T13:42:19.213Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01X61858U5tKmx6xjxDMYFSX",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the application for blanks and unmentioned risks",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01Me1tj1SYJj3iHbvmn7cfhE",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check what the broker confirmed about the total",
+      "from": "E2-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01GF6Sn9AfXZRVSjTZr2nHxT",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the broker's first email for risks",
+      "from": "E1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01WSGLabG24rjagnthbSWhSw",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the claims history and its notes",
+      "from": "D2-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_017138g8EKnvZYdrcJbXMNkC",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check sprinkler entries and notes in the schedule",
+      "from": "D3-S1-A1",
+      "count": 40
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01X61858U5tKmx6xjxDMYFSX",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the application for blanks and unmentioned risks",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01Me1tj1SYJj3iHbvmn7cfhE",
+     "name": "read_lines",
+     "input": {
+      "why": "Check what the broker confirmed about the total",
+      "from": "E2-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01GF6Sn9AfXZRVSjTZr2nHxT",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the broker's first email for risks",
+      "from": "E1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01WSGLabG24rjagnthbSWhSw",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the claims history and its notes",
+      "from": "D2-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_017138g8EKnvZYdrcJbXMNkC",
+     "name": "read_lines",
+     "input": {
+      "why": "Check sprinkler entries and notes in the schedule",
+      "from": "D3-S1-A1",
+      "count": 40
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 6478,
+    "outputTokens": 529,
+    "cacheWriteTokens": 6474,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "c5d0ad9ceef12efbbb1380ba8de0790e4e1bddb3dd926778e3df846c83a9b7f0",
+  "recordedAt": "2026-12-29T13:42:23.635Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDF8tpxgkR9tbxelJVxoMDxxlXT4MmHAw+LL5IjCgSFAUC77a61g3EW2jBHWvaC25Q/UjJJ5Vh7gkuEh+EnvYwXZTXtkWTG68wwWF144q2AXX0cObqa8DnIwarX28dFntCx7DToBvkCE6aJHYPCw3rVkovQ+Q/aplW96sJWjhcNwquB4e/VmENk3cloRnkWQtEM7pnG3p7nwCFYV372TKr0MlCKtX/t4UM+NIjTebaPg2HkqJl8o7Pjd/ah811Pv1Mk7WemSCfIy+pq6u6rXNPpuoaIFrfu9uZpEH9nJwMi3q9Ce7aClPHa3HAsAd4q6FpTB84q5yZBtp0XPJRQVTQ+phVWIBYfkUMWaj5xtiLu9cfXqeCTpUjE2JCssYa4DGcKXf1QUQ0z7/6uh6uuHinweS/bh5m9CPSDi2snReOz9NdVjRR27i1/y0ByY6gLfINVcqRB7sIRHBvzHG0pU7anfVsvFSS6cCvS8qnNNXfvqRav9C8OWmCF9zUPJnd8t1vzqe2r1XoNkBEKHL6UfB6+ACutlVLS0C5jgLRwr6yNGv1KRn6KCqb6wI7WNonHJnXsHKLlEvtuFa8Ev4fhEejJ6tdfL5Nsky9JKHk4Xx9remueVzvxFYDAV0uAXeyU9T8bNZ45HV1Mo3xWcXDPob/5YpJafqKe1sAqoigyNgrdO5Mvo7sYgZorPFyw6uCYurr1Kd7f/xU5ev8cIR3Ec/y5t6AxVLKZAkIelSryfrY23/FvsNhkcyd61py0+jurCau3wb/TbcsvtIZprmb+tMgIaXIUiLW0lrEPPllxqNZVCqA9fjmkqErEqy3BcU0kQ060cWpwXOd+Q6/B5LhkluVWJKWKHNe/pYK/DqdSqUZ3O7aWLl2EX2xi2NTS/bYY4gpYsu4QUxCmorZUDEaiGGQI9t+ibas/WM027A8MyM0YwdMQoH9+DlvDpVEtNtxG8jcmy82hy1BBWitcuAgAs3sNQ067EGtxSTklDjg4LqXAR61uZfSA0onl48wYmRyQG7Lxhct6aNztjq9CkaI0uxXnGq+7Ohox7rviaP5mJkVdTsPYmkVmzGThgB"
+    },
+    {
+     "type": "text",
+     "text": "{\"verdicts\":[{\"claim\":\"Reason 1\",\"supported\":true,\"why\":\"The insurer's history shows no claims from December 1, 2021 to December 10, 2026, and the application also gives zero claims.\"},{\"claim\":\"Reason 2\",\"supported\":true,\"why\":\"The application and schedule show non-combustible steel buildings from 2006 and 2012, both marked as having sprinklers, which reasonably supports a favorable view.\"},{\"claim\":\"Reason 3\",\"supported\":true,\"why\":\"The broker's reply says the application used last year's total and confirms $9,650,000, which is below both the $25m referral level and $100m maximum.\"},{\"claim\":\"Reason 4\",\"supported\":true,\"why\":\"The past case shows an Indiana household storage business with one $12,000 claim that was quoted and had no claims afterward.\"},{\"claim\":\"Concern 1\",\"supported\":true,\"why\":\"The history is correct only as of December 10, 2026, leaving a gap before the requested March 1, 2027 start.\"},{\"claim\":\"Concern 2\",\"supported\":true,\"why\":\"The schedule says only \\\"Yes\\\" for sprinklers at each building, and nothing in the documents describes the extent of coverage or inspection dates.\"},{\"claim\":\"Concern 3\",\"supported\":true,\"why\":\"The application shows only a dash for the last major update at both buildings, and no document describes the condition of roofs, wiring or heating.\"}],\"missed\":[],\"agrees\":true,\"why\":\"Every rule passed, the total was settled by the broker, and the open questions about sprinklers, updates and recent losses don't outweigh a clean record and modern buildings.\"}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 8624,
+    "outputTokens": 599,
+    "cacheWriteTokens": 2148,
+    "cacheReadTokens": 6474
+   }
+  }
+ }
+]

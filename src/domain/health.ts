@@ -1,16 +1,18 @@
-export const heartbeatIntervalSeconds = 10;
-const missedHeartbeatsAllowed = 3;
+export const WORKER_STALE_AFTER_SECONDS = 60;
 
-export type DatabaseStatus = "up" | "down";
-export type WorkerStatus = "up" | "down" | "unknown";
-export type OverallStatus = "ok" | "degraded" | "down";
+export type WorkerHealth = "ok" | "stopped" | "never-started";
 
-export function workerStatus(secondsSinceHeartbeat: number | null): WorkerStatus {
-  if (secondsSinceHeartbeat === null) return "down";
-  return secondsSinceHeartbeat <= heartbeatIntervalSeconds * missedHeartbeatsAllowed ? "up" : "down";
+export function workerHealth(secondsSinceHeartbeat: number | null): WorkerHealth {
+  if (secondsSinceHeartbeat === null) return "never-started";
+  return secondsSinceHeartbeat <= WORKER_STALE_AFTER_SECONDS ? "ok" : "stopped";
 }
 
-export function describeHealth(database: DatabaseStatus, worker: WorkerStatus): OverallStatus {
-  if (database === "down") return "down";
-  return worker === "up" ? "ok" : "degraded";
+/** A nightly backup and a few hours to spare. */
+export const BACKUP_LATE_AFTER_SECONDS = 30 * 60 * 60;
+
+export type BackupHealth = "ok" | "late" | "none";
+
+export function backupHealth(secondsSinceBackup: number | null): BackupHealth {
+  if (secondsSinceBackup === null) return "none";
+  return secondsSinceBackup <= BACKUP_LATE_AFTER_SECONDS ? "ok" : "late";
 }

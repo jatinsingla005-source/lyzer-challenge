@@ -1,0 +1,62 @@
+{
+  "id": "final-11-garrick",
+  "set": "final",
+  "type": "above_authority",
+  "layout": "C",
+  "title": "Garrick Paint and Glass",
+  "receivedAt": "2026-12-02T14:08:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Garrick Paint and Glass Inc",
+    "owner": "Leonard Garrick",
+    "operations": "Sells paint, mirrors and replacement windows",
+    "annualSales": 9600000
+  },
+  "coverStart": "2027-02-20",
+  "locations": [
+    {
+      "address": "2255 Ridge Kiln Rd, Erie, PA 16509",
+      "state": "PA",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1993,
+      "floorArea": 32000,
+      "use": "Store and glass shop",
+      "sprinklers": "yes",
+      "buildingValue": 3200000,
+      "contentsValue": 1850000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-11-24",
+    "from": "2021-11-24",
+    "claims": [
+      {
+        "date": "2026-08-17",
+        "cause": "Fire in glass shop",
+        "claimant": "Leonard Garrick",
+        "amount": 142000,
+        "status": "open"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Garrick Paint and Glass, Erie",
+    "body": [
+      "Hello,",
+      "Enclosed is a paint and glass store in Erie. The shop is trading as normal."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R03"
+    ],
+    "missing": [],
+    "reason": "There is an open claim of $142,000, above the $100,000 limit for open claims."
+  }
+}

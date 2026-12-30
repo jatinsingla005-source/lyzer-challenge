@@ -1,0 +1,54 @@
+[
+ {
+  "hash": "e1e14b568462ff377ba20a926008e7dac7a068f77168e70982eb77e1a54d37cf",
+  "recordedAt": "2026-12-29T13:15:15.435Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_015ELZHofj9itqFsBHnp66C2",
+     "name": "request_send_email",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "We need the year built for one building.",
+      "subject": "Delmar Print Works Inc: one detail needed",
+      "opening": "Thank you for sending over Delmar Print Works Inc. Could you help us with the item below?",
+      "questions": [
+       {
+        "number": 1,
+        "text": "For 655 Tireworks Blvd, Akron, OH 44311: we still need the year built. What year was the building built?"
+       }
+      ],
+      "closing": "Thank you for your help."
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_015ELZHofj9itqFsBHnp66C2",
+     "name": "request_send_email",
+     "input": {
+      "why": "We need the year built for one building.",
+      "subject": "Delmar Print Works Inc: one detail needed",
+      "opening": "Thank you for sending over Delmar Print Works Inc. Could you help us with the item below?",
+      "questions": [
+       {
+        "number": 1,
+        "text": "For 655 Tireworks Blvd, Akron, OH 44311: we still need the year built. What year was the building built?"
+       }
+      ],
+      "closing": "Thank you for your help."
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 951,
+    "outputTokens": 248,
+    "cacheWriteTokens": 947,
+    "cacheReadTokens": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-10-summerlin@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-01T09:22:00-05:00",
+  "subject": "Summerlin Office Parks - eight buildings",
+  "text": "Good morning,\n\nEnclosed is a high-quality office portfolio across six states. We are approaching a small number of insurers.\n\nThe insured is Summerlin Office Parks Inc. Cover should start on March 1, 2027.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

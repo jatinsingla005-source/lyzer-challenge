@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-04-pemberton@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-19T10:02:00-05:00",
+  "subject": "Pemberton Freight Terminal, Joliet and Gary",
+  "text": "Dear team,\n\nEnclosed are the details for a freight operator with terminals in Joliet and Gary.\n\nThe insured is Pemberton Freight Terminal LLC. Cover should start on February 1, 2027.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

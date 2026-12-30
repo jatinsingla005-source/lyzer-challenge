@@ -1,0 +1,304 @@
+{
+  "id": "final-05-juniper",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "f804c759c11a2eebe506f883e9bfee1e2fc0225c5f309b0df74c9713a17ebe08",
+      "size": 9832
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "59ff5218b00ce22da05abb9d8dc17d6c1775e2f4e2ea28f2eb5474da30369107",
+      "size": 7118
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "567210ddec4001ee0ca99079b1cb06fb2da4e26d1c563fc6f0061e7252ff6c28",
+      "size": 5446
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-25",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 25 Jan 2027",
+        "printed": "25 Jan 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 3970000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 3,970,000",
+        "printed": "USD 3,970,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 28600,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 28,600",
+        "printed": "USD 28,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Theater",
+      "place": {
+        "page": 1,
+        "line": "1 Theater 1987 - Joisted masonry 31 Juniper St, Covington, KY 41011",
+        "printed": "Theater"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1987,
+      "place": {
+        "page": 1,
+        "line": "1 Theater 1987 - Joisted masonry 31 Juniper St, Covington, KY 41011",
+        "printed": "1987"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 1,
+        "line": "1 Theater 1987 - Joisted masonry 31 Juniper St, Covington, KY 41011",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "31 Juniper St, Covington, KY 41011",
+      "place": {
+        "page": 1,
+        "line": "1 Theater 1987 - Joisted masonry 31 Juniper St, Covington, KY 41011",
+        "printed": "31 Juniper St, Covington, KY 41011"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Juniper Street Theater Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Juniper Street Theater Inc",
+        "printed": "Juniper Street Theater Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Live theater and rehearsal rooms",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Live theater and rehearsal rooms",
+        "printed": "Live theater and rehearsal rooms"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 3800000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 3,800,000",
+        "printed": "USD 3,800,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Juniper Street Theater Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "31 Juniper St, Covington, KY 41011",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "KY",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3120000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 850000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1987,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 24000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Juniper Street Theater Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Juniper Street Theater Inc",
+        "printed": "Juniper Street Theater Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2023-11-11",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 11 Nov 2023",
+        "printed": "11 Nov 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-11",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 11 Nov 2026",
+        "printed": "11 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-09-19",
+      "place": {
+        "page": 1,
+        "line": "When 19 Sep 2024",
+        "printed": "19 Sep 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 28600,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 28,600",
+        "printed": "USD 28,600"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Juniper Street Theater Inc",
+      "place": {
+        "line": "The insured is Juniper Street Theater Inc. Cover should start on January 25, 2027.",
+        "printed": "Juniper Street Theater Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-25",
+      "place": {
+        "line": "The insured is Juniper Street Theater Inc. Cover should start on January 25, 2027.",
+        "printed": "January 25, 2027"
+      }
+    }
+  ]
+}

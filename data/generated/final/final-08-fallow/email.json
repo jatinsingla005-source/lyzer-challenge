@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-08-fallow@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-25T13:13:00-05:00",
+  "subject": "Fallow Field Cider",
+  "text": "Hello,\n\nEnclosed is a craft cider maker with a mill and tasting room outside Traverse City.\n\nThe insured is Fallow Field Cider LLC. Cover should start on February 10, 2027.\n\nRegards,\nRosa Delgado\nStillwater Risk Services",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

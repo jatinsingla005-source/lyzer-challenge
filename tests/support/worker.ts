@@ -1,0 +1,36 @@
+import { readFileSync } from "node:fs";
+import { z } from "zod";
+import { requireVariable } from "@/config/environment";
+import { PREPARE_FILE, webQueue } from "@/server/jobs/queues";
+import { startWorker } from "@/worker/run";
+import { adviceFor, briefOf, scriptedAgents, standInAgents } from "./agents";
+
+/** The real worker for the browser tests, with recorded replies in place of the models. */
+// Other tests leave files waiting, and they would be prepared first.
+const queue = await webQueue();
+await queue.deleteQueuedJobs(PREPARE_FILE);
+await queue.stop();
+// Once Delmar's broker has replied, its real recording is set aside: the stand-in Analyst has a serious concern and the Checker objects to one point.
+const agents = scriptedAgents({
+  analyst: [
+    (request) => {
+      const advice = adviceFor(briefOf(request));
+      if (!briefOf(request).includes("Delmar")) return advice;
+      const concern = { severity: "high" as const, text: "The roof at Akron has never been inspected.", sources: ["locations.2.yearBuilt"] };
+      return { ...advice, concerns: [concern, ...advice.concerns] };
+    },
+  ],
+  checker: [
+    (request) => {
+      const claims = [...briefOf(request).matchAll(/^((?:Reason|Concern) \d+): /gm)].map(([, claim]) => claim!);
+      return { verdicts: claims.map((claim) => ({ claim, supported: claim !== "Reason 1", why: "The application says more than this." })) };
+    },
+  ],
+});
+const service = standInAgents(agents.turn);
+const answered = z.array(z.object({ hash: z.string() })).parse(JSON.parse(readFileSync("data/recorded/agents/demo-02-delmar.reply.json", "utf8")));
+const recorded = new Map(service.analysis!.recorded);
+for (const { hash } of answered) recorded.delete(hash);
+const worker = await startWorker(requireVariable("DATABASE_URL"), { ...service, analysis: { ...service.analysis!, recorded } });
+console.log("Worker started.");
+process.on("SIGTERM", () => void worker.stop().then(() => process.exit(0)));

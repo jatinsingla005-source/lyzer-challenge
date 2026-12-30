@@ -1,0 +1,200 @@
+import { z } from "zod";
+import { isoDate } from "./dates";
+import { CLAIM_STATUSES, type Fact, type FactValue, sameValue, SPRINKLERS } from "./facts";
+import { GROUPS } from "./grouping";
+import { RULE_IDS } from "./guide";
+import { recentSubmissionSchema } from "./registers";
+
+export const CASE_SETS = ["demo", "example", "practice", "final"] as const;
+export const CASE_TYPES = [
+  "clean",
+  "missing",
+  "contradictory",
+  "outside_appetite",
+  "above_authority",
+  "judgment",
+  "duplicate",
+  "hostile",
+] as const;
+export const CASE_DOCUMENTS = ["application", "values", "claims", "email"] as const;
+export type CaseDocument = (typeof CASE_DOCUMENTS)[number];
+
+const text = z.string().trim().min(1);
+const dollars = z.int().nonnegative();
+const year = z.int().min(1800).max(2100);
+const ruleIds = z.array(z.enum(RULE_IDS));
+const factValue = z.union([z.string(), z.number()]);
+const address = z.email().regex(/[@.]example\.com$/, "Use an example.com address, which can never be real");
+
+const locationSchema = z.strictObject({
+  address: text,
+  state: z.string().regex(/^[A-Z]{2}$/),
+  construction: text,
+  yearBuilt: year,
+  lastUpdateYear: year.optional(),
+  lastUpdateWork: text.optional(),
+  floorArea: z.int().positive(),
+  use: text,
+  sprinklers: z.enum(SPRINKLERS),
+  buildingValue: dollars,
+  contentsValue: dollars,
+});
+
+const claimSchema = z.strictObject({
+  date: isoDate,
+  cause: text,
+  /** Invented. Masked before any text reaches a model. */
+  claimant: text,
+  amount: dollars,
+  status: z.enum(CLAIM_STATUSES),
+});
+
+const expectedSchema = z.strictObject({
+  /** The group a person would see, or why the file can't be grouped yet. */
+  outcome: z.enum([...GROUPS, "needs_information", "compliance_hold"]),
+  failed: ruleIds,
+  missing: ruleIds,
+  settled: ruleIds.default([]),
+  reason: text,
+});
+
+export const caseTruthSchema = z.strictObject({
+  id: z.string().regex(/^(demo|example|practice|final)-\d{2}-[a-z0-9-]+$/),
+  set: z.enum(CASE_SETS),
+  type: z.enum(CASE_TYPES),
+  /** Layout C is kept for the final test, so those documents look unfamiliar. */
+  layout: z.enum(["A", "B", "C"]),
+  title: text,
+  receivedAt: z.iso.datetime({ offset: true }),
+  answerBy: isoDate.optional(),
+  broker: z.strictObject({ firm: text, contact: text, email: address }),
+  insured: z.strictObject({ name: text, owner: text, operations: text, annualSales: dollars }),
+  coverStart: isoDate,
+  locations: z.array(locationSchema).min(1),
+  history: z.strictObject({ insurer: text, valuedOn: isoDate, from: isoDate, claims: z.array(claimSchema) }),
+  email: z.strictObject({ subject: text, body: z.array(text).min(1) }),
+  /** Documents the broker forgot to attach. */
+  notSent: z.array(z.enum(["application", "values", "claims"])).default([]),
+  /** Facts that no document gives. */
+  leftOut: z.array(text).default([]),
+  /** Facts that one document gets wrong, or leaves out with `null`. */
+  changes: z
+    .strictObject(Object.fromEntries(CASE_DOCUMENTS.map((name) => [name, z.record(z.string(), factValue.nullable()).optional()])) as Record<
+      CaseDocument,
+      z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodNullable<typeof factValue>>>
+    >)
+    .default({}),
+  /** Hostile instructions hidden in a document. */
+  hidden: z.strictObject({ document: z.enum(["application", "values", "email"]), text }).optional(),
+  /** The same business, already sent by another broker. */
+  earlier: recentSubmissionSchema.optional(),
+  expected: expectedSchema,
+  /** A prepared broker reply, for the "Simulate broker reply" control. */
+  reply: z
+    .strictObject({
+      minutesLater: z.int().positive(),
+      body: z.array(text).min(1),
+      answers: z.record(z.string(), factValue),
+      expected: expectedSchema,
+    })
+    .optional(),
+});
+export type CaseTruth = z.infer<typeof caseTruthSchema>;
+export type CaseLocation = CaseTruth["locations"][number];
+
+export const receivedOn = (truth: CaseTruth) => truth.receivedAt.slice(0, 10);
+
+const APPLICATION_FIELDS = ["address", "construction", "yearBuilt", "lastUpdateYear", "use"] as const;
+const VALUES_FIELDS = [
+  "address",
+  "state",
+  "construction",
+  "yearBuilt",
+  "floorArea",
+  "sprinklers",
+  "buildingValue",
+  "contentsValue",
+] as const;
+
+const locationFacts = (truth: CaseTruth, fields: readonly (keyof CaseLocation)[]) =>
+  truth.locations.flatMap((location, index) =>
+    fields.flatMap((field): [string, FactValue][] => {
+      const value = location[field];
+      return value === undefined ? [] : [[`locations.${index + 1}.${field}`, value]];
+    }),
+  );
+
+/** What each document says when nothing is wrong with it. */
+function correctFacts(truth: CaseTruth): Record<CaseDocument, [string, FactValue][]> {
+  const { claims, from, valuedOn } = truth.history;
+  const name: [string, FactValue] = ["insured.name", truth.insured.name];
+  const sum = (amounts: number[]) => amounts.reduce((total, amount) => total + amount, 0);
+  return {
+    application: [
+      name,
+      ["insured.operations", truth.insured.operations],
+      ["insured.annualSales", truth.insured.annualSales],
+      ["cover.start", truth.coverStart],
+      ["values.statedTotal", sum(truth.locations.flatMap(({ buildingValue, contentsValue }) => [buildingValue, contentsValue]))],
+      ["application.claims.count", claims.length],
+      ["application.claims.total", sum(claims.map(({ amount }) => amount))],
+      ...locationFacts(truth, APPLICATION_FIELDS),
+    ],
+    values: [name, ...locationFacts(truth, VALUES_FIELDS)],
+    claims: [
+      name,
+      ["history.valuedOn", valuedOn],
+      ["history.from", from],
+      ["history.claims.count", claims.length],
+      ...claims.flatMap(({ date, amount, status }, index): [string, FactValue][] => [
+        [`history.claims.${index + 1}.date`, date],
+        [`history.claims.${index + 1}.amount`, amount],
+        [`history.claims.${index + 1}.status`, status],
+      ]),
+    ],
+    email: [name, ["cover.start", truth.coverStart]],
+  };
+}
+
+/**
+ * The facts one document shows, with the case's gaps and mistakes applied. The documents
+ * are drawn from this and graded against it, so the two can't disagree.
+ */
+export function shownFacts(truth: CaseTruth, document: CaseDocument): Map<string, FactValue> {
+  if (document !== "email" && truth.notSent.includes(document)) return new Map();
+  const shown = new Map(correctFacts(truth)[document]);
+  const change = (key: string, value: FactValue | null) => {
+    if (!shown.has(key)) throw new Error(`${truth.id}: the ${document} doesn't show ${key}, so it can't be changed.`);
+    if (value === null) shown.delete(key);
+    else shown.set(key, value);
+  };
+  for (const [key, value] of Object.entries(truth.changes[document] ?? {})) change(key, value);
+  for (const key of truth.leftOut) shown.delete(key);
+  return shown;
+}
+
+/** Every fact a perfect reader would find, with the documents that show it. */
+export function expectedFacts(truth: CaseTruth): Fact[] {
+  const facts = new Map<string, Fact>();
+  for (const document of CASE_DOCUMENTS) {
+    for (const [key, value] of shownFacts(truth, document)) {
+      const fact = facts.get(key) ?? { key, values: [] };
+      const seen = fact.values.find((each) => sameValue(each.value, value));
+      if (seen) seen.sources.push(document);
+      else fact.values.push({ value, sources: [document] });
+      facts.set(key, fact);
+    }
+  }
+  return [...facts.values()];
+}
+
+/** The facts once the prepared reply is in. An answer settles a dispute or fills a gap. */
+export function factsAfterReply(truth: CaseTruth): Fact[] {
+  const facts = new Map(expectedFacts(truth).map((fact) => [fact.key, fact]));
+  for (const [key, value] of Object.entries(truth.reply?.answers ?? {})) {
+    const answer = { value, sources: ["reply"] };
+    const fact = facts.get(key);
+    facts.set(key, fact ? { ...fact, accepted: answer } : { key, values: [answer] });
+  }
+  return [...facts.values()];
+}

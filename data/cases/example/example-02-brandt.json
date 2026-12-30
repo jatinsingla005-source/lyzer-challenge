@@ -1,0 +1,69 @@
+{
+  "id": "example-02-brandt",
+  "set": "example",
+  "type": "missing",
+  "layout": "B",
+  "title": "Brandt Auto Parts",
+  "receivedAt": "2026-11-10T11:05:00-05:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Brandt Auto Parts LLC",
+    "owner": "Oscar Brandt",
+    "operations": "Distributor of new car parts to repair shops",
+    "annualSales": 9900000
+  },
+  "coverStart": "2027-01-10",
+  "locations": [
+    {
+      "address": "230 Cedar Axle Rd, Davenport, IA 52802",
+      "state": "IA",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2010,
+      "floorArea": 29000,
+      "use": "Warehouse and trade counter",
+      "sprinklers": "yes",
+      "buildingValue": 2900000,
+      "contentsValue": 2300000
+    },
+    {
+      "address": "88 Quarry St, Moline, IL 61265",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1993,
+      "floorArea": 18000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 1710000,
+      "contentsValue": 1100000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-10-28",
+    "from": "2021-10-28",
+    "claims": []
+  },
+  "email": {
+    "subject": "Brandt Auto Parts - please quote",
+    "body": [
+      "Hi there,",
+      "Attached is a two-site parts distributor.",
+      "The client is easy to reach if there are questions."
+    ]
+  },
+  "leftOut": [
+    "insured.annualSales"
+  ],
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [],
+    "missing": [
+      "C03"
+    ],
+    "reason": "No document gives annual sales."
+  }
+}

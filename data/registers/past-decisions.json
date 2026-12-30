@@ -1,0 +1,736 @@
+[
+  {
+    "id": "P01",
+    "insuredName": "Harmon Tooling",
+    "operations": "Machine shop making brackets",
+    "states": [
+      "MI"
+    ],
+    "totalValue": 8700000,
+    "oldestBuilding": 1964,
+    "claimsCount": 2,
+    "claimsTotal": 91000,
+    "issue": "Old building with an old roof",
+    "decision": "quote",
+    "conditions": "Roof inspection within 60 days",
+    "reason": "The business was well run and the roof was the only real concern.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-03-14",
+    "whatHappenedNext": "One later leak claim, $31,000, before the roof was fixed."
+  },
+  {
+    "id": "P02",
+    "insuredName": "Bexley Metal Stamping",
+    "operations": "Stamps metal parts for appliances",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 11200000,
+    "oldestBuilding": 1958,
+    "claimsCount": 4,
+    "claimsTotal": 212000,
+    "issue": "Old building and frequent claims",
+    "decision": "decline",
+    "reason": "Four claims with the same cause, and no plan to fix it.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-04-20",
+    "whatHappenedNext": "Another insurer covered it. We heard of a large fire in 2024."
+  },
+  {
+    "id": "P03",
+    "insuredName": "Cobden Gear Works",
+    "operations": "Makes industrial gears",
+    "states": [
+      "IL"
+    ],
+    "totalValue": 9400000,
+    "oldestBuilding": 1971,
+    "claimsCount": 1,
+    "claimsTotal": 18000,
+    "issue": "Building over 40 years old, wiring from 1990",
+    "decision": "quote",
+    "conditions": "Electrical survey before cover starts",
+    "reason": "One small claim and good housekeeping. The survey dealt with the wiring risk.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-05-09",
+    "whatHappenedNext": "The survey found two faults. Both were fixed. No claims since."
+  },
+  {
+    "id": "P04",
+    "insuredName": "Alder Street Bindery",
+    "operations": "Bookbinding and finishing",
+    "states": [
+      "PA"
+    ],
+    "totalValue": 5300000,
+    "oldestBuilding": 1949,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Old building, roof from 2001",
+    "decision": "quote",
+    "reason": "The owner showed photos and invoices for steady upkeep.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-06-01",
+    "whatHappenedNext": "Renewed twice with no claims."
+  },
+  {
+    "id": "P05",
+    "insuredName": "Winslow Cold Chain",
+    "operations": "Refrigerated warehouse",
+    "states": [
+      "WI"
+    ],
+    "totalValue": 13800000,
+    "oldestBuilding": 1999,
+    "claimsCount": 1,
+    "claimsTotal": 420000,
+    "issue": "One large ammonia claim",
+    "decision": "quote",
+    "conditions": "Leak detection and a yearly plant inspection",
+    "reason": "The cause was found and the plant was replaced.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-07-18",
+    "whatHappenedNext": "No claims in three years."
+  },
+  {
+    "id": "P06",
+    "insuredName": "Farrier Ice and Storage",
+    "operations": "Cold storage and ice making",
+    "states": [
+      "MN"
+    ],
+    "totalValue": 10100000,
+    "oldestBuilding": 1985,
+    "claimsCount": 2,
+    "claimsTotal": 365000,
+    "issue": "Two ammonia leaks",
+    "decision": "decline",
+    "reason": "The second leak had the same cause as the first, and the plant was not replaced.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-08-02",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P07",
+    "insuredName": "Lowmoor Paper Tubes",
+    "operations": "Makes cardboard tubes",
+    "states": [
+      "IN"
+    ],
+    "totalValue": 7900000,
+    "oldestBuilding": 1997,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "No sprinklers in a $5.6m building",
+    "decision": "quote",
+    "conditions": "Sprinklers installed within 12 months",
+    "reason": "The owner had already signed a contract for the work.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-08-29",
+    "whatHappenedNext": "Sprinklers were working within nine months."
+  },
+  {
+    "id": "P08",
+    "insuredName": "Pinder Pallet Company",
+    "operations": "Makes and repairs wooden pallets",
+    "states": [
+      "KY"
+    ],
+    "totalValue": 6600000,
+    "oldestBuilding": 2001,
+    "claimsCount": 1,
+    "claimsTotal": 54000,
+    "issue": "No sprinklers in a $5.1m building full of wood",
+    "decision": "decline",
+    "reason": "High fire load, no sprinklers and no plan to add them.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-09-13",
+    "whatHappenedNext": "The building had a serious fire in 2025."
+  },
+  {
+    "id": "P09",
+    "insuredName": "Whitlock Hosiery Mill",
+    "operations": "Knits socks",
+    "states": [
+      "TN"
+    ],
+    "totalValue": 8200000,
+    "oldestBuilding": 1952,
+    "claimsCount": 1,
+    "claimsTotal": 22000,
+    "issue": "Old mill, last updated 1994",
+    "decision": "quote",
+    "conditions": "Roof and wiring inspection within 90 days",
+    "reason": "Steady business with a good maintenance record.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-10-05",
+    "whatHappenedNext": "The inspection led to $80,000 of repairs. No claims."
+  },
+  {
+    "id": "P10",
+    "insuredName": "Garland Toy Warehouse",
+    "operations": "Toy distributor",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 12500000,
+    "oldestBuilding": 2008,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Same business from two brokers",
+    "decision": "quote",
+    "reason": "The client confirmed in writing which broker acts for it.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2023-10-24",
+    "whatHappenedNext": "Renewed with the same broker."
+  },
+  {
+    "id": "P11",
+    "insuredName": "Stanmore Lodging",
+    "operations": "Owner of three hotels",
+    "states": [
+      "OH",
+      "IN"
+    ],
+    "totalValue": 41000000,
+    "oldestBuilding": 2002,
+    "claimsCount": 2,
+    "claimsTotal": 118000,
+    "issue": "Total above underwriter authority",
+    "decision": "quote",
+    "reason": "Modern buildings with full sprinklers, spread over three cities.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2023-11-15",
+    "whatHappenedNext": "One small kitchen fire, $24,000."
+  },
+  {
+    "id": "P12",
+    "insuredName": "Tidewell Hotels",
+    "operations": "Owner of six hotels",
+    "states": [
+      "PA",
+      "OH"
+    ],
+    "totalValue": 88000000,
+    "oldestBuilding": 1979,
+    "claimsCount": 5,
+    "claimsTotal": 640000,
+    "issue": "Large total and frequent water claims",
+    "decision": "decline",
+    "reason": "Too many water claims across old plumbing, at a size where one more would hurt.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2023-12-06",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P13",
+    "insuredName": "Ashgrove Retirement Homes",
+    "operations": "Assisted-living homes",
+    "states": [
+      "MI"
+    ],
+    "totalValue": 33500000,
+    "oldestBuilding": 2006,
+    "claimsCount": 1,
+    "claimsTotal": 47000,
+    "issue": "Total above underwriter authority",
+    "decision": "quote",
+    "conditions": "Yearly sprinkler test records",
+    "reason": "Good fire protection and trained staff on site at all hours.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2024-01-17",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P14",
+    "insuredName": "Penhallow Server Halls",
+    "operations": "Data center",
+    "states": [
+      "IA"
+    ],
+    "totalValue": 24100000,
+    "oldestBuilding": 2015,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "One location above $15m",
+    "decision": "quote",
+    "reason": "A single large site, but very well protected.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2024-02-08",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P15",
+    "insuredName": "Quillfeather Bedding",
+    "operations": "Makes foam mattresses",
+    "states": [
+      "IN"
+    ],
+    "totalValue": 9800000,
+    "oldestBuilding": 2004,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Foam manufacturing",
+    "decision": "decline",
+    "reason": "Foam manufacturing is excluded, whatever the record.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-02-27",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P16",
+    "insuredName": "Sparrow Hill Pyrotechnics",
+    "operations": "Fireworks importer",
+    "states": [
+      "MO"
+    ],
+    "totalValue": 4400000,
+    "oldestBuilding": 2010,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Fireworks",
+    "decision": "decline",
+    "reason": "Fireworks are excluded.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-03-12",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P17",
+    "insuredName": "Montrose Solvents",
+    "operations": "Bulk solvent storage",
+    "states": [
+      "WV"
+    ],
+    "totalValue": 15900000,
+    "oldestBuilding": 1993,
+    "claimsCount": 1,
+    "claimsTotal": 35000,
+    "issue": "Bulk chemicals",
+    "decision": "decline",
+    "reason": "Bulk chemicals are excluded.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-03-28",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P18",
+    "insuredName": "Bramble Lane Grocers",
+    "operations": "Three grocery stores",
+    "states": [
+      "IL"
+    ],
+    "totalValue": 14300000,
+    "oldestBuilding": 1998,
+    "claimsCount": 2,
+    "claimsTotal": 58000,
+    "issue": "Building value $72 per square foot",
+    "decision": "quote",
+    "conditions": "Values raised to $95 per square foot",
+    "reason": "The client agreed the buildings were undervalued.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-04-16",
+    "whatHappenedNext": "A small fire in 2025 was paid in full because the values were right."
+  },
+  {
+    "id": "P19",
+    "insuredName": "Copperfield Lanes",
+    "operations": "Bowling alley",
+    "states": [
+      "WI"
+    ],
+    "totalValue": 4900000,
+    "oldestBuilding": 1982,
+    "claimsCount": 1,
+    "claimsTotal": 39000,
+    "issue": "Building value $61 per square foot",
+    "decision": "decline",
+    "reason": "The client would not raise the values, so a loss would be underpaid.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-05-07",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P20",
+    "insuredName": "Ellery Print House",
+    "operations": "Commercial printer",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 10700000,
+    "oldestBuilding": 2000,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Year built missing at first",
+    "decision": "quote",
+    "reason": "The broker confirmed the year and everything else was clean.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-05-22",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P21",
+    "insuredName": "Foxcombe Moving and Storage",
+    "operations": "Household storage",
+    "states": [
+      "IN"
+    ],
+    "totalValue": 7600000,
+    "oldestBuilding": 1996,
+    "claimsCount": 1,
+    "claimsTotal": 12000,
+    "issue": "Values did not match the total",
+    "decision": "quote",
+    "reason": "The broker sent a corrected schedule.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-06-11",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P22",
+    "insuredName": "Glenrock Forge",
+    "operations": "Steel forging",
+    "states": [
+      "PA"
+    ],
+    "totalValue": 13100000,
+    "oldestBuilding": 1938,
+    "claimsCount": 3,
+    "claimsTotal": 286000,
+    "issue": "Very old building with frequent claims",
+    "decision": "decline",
+    "reason": "Three fires in five years in a building with old wiring.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-06-27",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P23",
+    "insuredName": "Hollins Cycle Works",
+    "operations": "Bicycle assembly",
+    "states": [
+      "MI"
+    ],
+    "totalValue": 6200000,
+    "oldestBuilding": 1969,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Old building, new roof in 2003",
+    "decision": "quote",
+    "reason": "The roof was just past 20 years old and in good condition.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-07-15",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P24",
+    "insuredName": "Inglewood Uniforms",
+    "operations": "Industrial laundry",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 9100000,
+    "oldestBuilding": 1994,
+    "claimsCount": 3,
+    "claimsTotal": 174000,
+    "issue": "Three dryer fires",
+    "decision": "quote",
+    "conditions": "Lint cleaning log and new dryer vents",
+    "reason": "The causes were known and the fix was simple.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-08-06",
+    "whatHappenedNext": "No fires since the vents were replaced."
+  },
+  {
+    "id": "P25",
+    "insuredName": "Jessamine Linen Service",
+    "operations": "Industrial laundry",
+    "states": [
+      "KY"
+    ],
+    "totalValue": 7300000,
+    "oldestBuilding": 1988,
+    "claimsCount": 4,
+    "claimsTotal": 231000,
+    "issue": "Four fires in five years",
+    "decision": "decline",
+    "reason": "The client would not change its cleaning routine.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-08-21",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P26",
+    "insuredName": "Kirkbride Apartments",
+    "operations": "Student apartments",
+    "states": [
+      "IA",
+      "WI"
+    ],
+    "totalValue": 28200000,
+    "oldestBuilding": 2011,
+    "claimsCount": 2,
+    "claimsTotal": 83000,
+    "issue": "Total above underwriter authority",
+    "decision": "quote",
+    "reason": "Modern buildings with sprinklers, close to fire stations.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2024-09-10",
+    "whatHappenedNext": "One frozen pipe, $19,000."
+  },
+  {
+    "id": "P27",
+    "insuredName": "Lanyard Outdoor Stores",
+    "operations": "Sporting goods stores",
+    "states": [
+      "MN"
+    ],
+    "totalValue": 8800000,
+    "oldestBuilding": 2003,
+    "claimsCount": 1,
+    "claimsTotal": 27000,
+    "issue": "Broker not on our list",
+    "decision": "quote",
+    "reason": "The broker was checked and added to the list first.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-10-02",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P28",
+    "insuredName": "Merriden Glassworks",
+    "operations": "Glass blowing studio",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 3700000,
+    "oldestBuilding": 1976,
+    "claimsCount": 0,
+    "claimsTotal": 0,
+    "issue": "Broker not on our list",
+    "decision": "decline",
+    "reason": "The broker would not give its license details.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2024-10-23",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P29",
+    "insuredName": "Netherby Auto Glass",
+    "operations": "Windshield repair",
+    "states": [
+      "IN"
+    ],
+    "totalValue": 5500000,
+    "oldestBuilding": 1995,
+    "claimsCount": 1,
+    "claimsTotal": 165000,
+    "issue": "Open claim above $100,000",
+    "decision": "quote",
+    "reason": "The fire was in a rented unit that has since closed.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2024-11-13",
+    "whatHappenedNext": "The claim closed at $158,000. None since."
+  },
+  {
+    "id": "P30",
+    "insuredName": "Osprey Boat Storage",
+    "operations": "Indoor boat storage",
+    "states": [
+      "WI"
+    ],
+    "totalValue": 6900000,
+    "oldestBuilding": 1990,
+    "claimsCount": 1,
+    "claimsTotal": 240000,
+    "issue": "Open claim above $100,000",
+    "decision": "decline",
+    "reason": "The cause was still being investigated, and the same wiring runs through the building.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2024-12-04",
+    "whatHappenedNext": "The cause was found to be the wiring."
+  },
+  {
+    "id": "P31",
+    "insuredName": "Parkhurst Garden Centers",
+    "operations": "Two garden centers",
+    "states": [
+      "IL"
+    ],
+    "totalValue": 5800000,
+    "oldestBuilding": 1999,
+    "claimsCount": 1,
+    "claimsTotal": 44000,
+    "issue": "Claims history was out of date",
+    "decision": "quote",
+    "reason": "A new history showed nothing further.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-01-14",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P32",
+    "insuredName": "Quarrington Bakery",
+    "operations": "Wholesale bakery",
+    "states": [
+      "PA"
+    ],
+    "totalValue": 11600000,
+    "oldestBuilding": 1984,
+    "claimsCount": 2,
+    "claimsTotal": 126000,
+    "issue": "Two oven fires, building 41 years old",
+    "decision": "quote",
+    "conditions": "Oven servicing contract",
+    "reason": "New ovens were fitted after the second fire.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-02-11",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P33",
+    "insuredName": "Rosedale Theater Company",
+    "operations": "Theater",
+    "states": [
+      "KY"
+    ],
+    "totalValue": 4100000,
+    "oldestBuilding": 1926,
+    "claimsCount": 1,
+    "claimsTotal": 31000,
+    "issue": "Very old theater, rewired in 2012",
+    "decision": "quote",
+    "reason": "The major work was recent and well documented.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-03-06",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P34",
+    "insuredName": "Silverbrook Dairy",
+    "operations": "Cheese making",
+    "states": [
+      "WI"
+    ],
+    "totalValue": 12900000,
+    "oldestBuilding": 1987,
+    "claimsCount": 3,
+    "claimsTotal": 97000,
+    "issue": "Three small claims",
+    "decision": "quote",
+    "reason": "All three were small, with different causes, and total under $100,000.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-04-01",
+    "whatHappenedNext": "One small claim, $11,000."
+  },
+  {
+    "id": "P35",
+    "insuredName": "Trenholm Office Center",
+    "operations": "Four office buildings",
+    "states": [
+      "OH"
+    ],
+    "totalValue": 52300000,
+    "oldestBuilding": 2001,
+    "claimsCount": 1,
+    "claimsTotal": 38000,
+    "issue": "Total above underwriter authority",
+    "decision": "quote",
+    "reason": "A strong owner and good buildings.",
+    "decidedBy": "senior underwriter",
+    "decidedOn": "2025-05-13",
+    "whatHappenedNext": "No claims."
+  },
+  {
+    "id": "P36",
+    "insuredName": "Upwey Craft Brewery",
+    "operations": "Brewery and taproom",
+    "states": [
+      "MI"
+    ],
+    "totalValue": 5200000,
+    "oldestBuilding": 1967,
+    "claimsCount": 1,
+    "claimsTotal": 29000,
+    "issue": "Old building, no major update",
+    "decision": "refer",
+    "reason": "The underwriter wanted a second view on the boiler room.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-06-17",
+    "whatHappenedNext": "The senior underwriter quoted, subject to a boiler inspection."
+  },
+  {
+    "id": "P37",
+    "insuredName": "Vandermeer Seed Company",
+    "operations": "Seed cleaning and storage",
+    "states": [
+      "IA"
+    ],
+    "totalValue": 10300000,
+    "oldestBuilding": 1981,
+    "claimsCount": 2,
+    "claimsTotal": 188000,
+    "issue": "Dust fire and an old building",
+    "decision": "quote",
+    "conditions": "Dust collection upgrade within six months",
+    "reason": "The upgrade removes the main cause of loss.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-08-05",
+    "whatHappenedNext": "The upgrade was finished on time. No claims."
+  },
+  {
+    "id": "P38",
+    "insuredName": "Westering Plastics",
+    "operations": "Plastic molding",
+    "states": [
+      "TN"
+    ],
+    "totalValue": 14700000,
+    "oldestBuilding": 1992,
+    "claimsCount": 1,
+    "claimsTotal": 76000,
+    "issue": "No sprinklers in one $7.2m building",
+    "decision": "decline",
+    "reason": "High fire load, high value and no fire protection.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2025-10-08",
+    "whatHappenedNext": "Not known."
+  },
+  {
+    "id": "P39",
+    "insuredName": "Yardley Flooring",
+    "operations": "Flooring warehouse and showroom",
+    "states": [
+      "MO"
+    ],
+    "totalValue": 9000000,
+    "oldestBuilding": 2005,
+    "claimsCount": 2,
+    "claimsTotal": 49000,
+    "issue": "Building age differed between documents",
+    "decision": "quote",
+    "reason": "County records confirmed the later date.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2026-02-19",
+    "whatHappenedNext": "No claims so far."
+  },
+  {
+    "id": "P40",
+    "insuredName": "Zellwood Art Supplies",
+    "operations": "Art supplies distributor",
+    "states": [
+      "IL"
+    ],
+    "totalValue": 6400000,
+    "oldestBuilding": 1973,
+    "claimsCount": 3,
+    "claimsTotal": 143000,
+    "issue": "Old building and three water claims",
+    "decision": "quote",
+    "conditions": "New roof within 90 days",
+    "reason": "The roof was the cause of all three, and the client paid for a new one.",
+    "decidedBy": "underwriter",
+    "decidedOn": "2026-05-27",
+    "whatHappenedNext": "The roof was replaced. No claims so far."
+  }
+]

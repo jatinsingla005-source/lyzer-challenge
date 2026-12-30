@@ -1,0 +1,72 @@
+{
+  "id": "demo-01-lakefront",
+  "set": "demo",
+  "type": "clean",
+  "layout": "A",
+  "title": "Lakefront Self Storage",
+  "receivedAt": "2026-12-28T09:12:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Lakefront Self Storage LLC",
+    "owner": "Marian Tolbert",
+    "operations": "Self-storage units rented to households and small businesses",
+    "annualSales": 1900000
+  },
+  "coverStart": "2027-02-15",
+  "locations": [
+    {
+      "address": "410 Harbor Point Rd, Sandusky, OH 44870",
+      "state": "OH",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2008,
+      "floorArea": 42000,
+      "use": "Self-storage",
+      "sprinklers": "yes",
+      "buildingValue": 4620000,
+      "contentsValue": 380000
+    },
+    {
+      "address": "2275 Cable Line Rd, Huron, OH 44839",
+      "state": "OH",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2015,
+      "floorArea": 31000,
+      "use": "Self-storage",
+      "sprinklers": "yes",
+      "buildingValue": 3565000,
+      "contentsValue": 235000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-12-02",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2023-07-20",
+        "cause": "Wind damage to roof edge",
+        "claimant": "Marian Tolbert",
+        "amount": 14200,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Lakefront Self Storage - property quote",
+    "body": [
+      "Hi team,",
+      "Please find a new property submission for Lakefront Self Storage. The application, schedule of values and claims history are attached.",
+      "Both sites are fenced, gated and have cameras. The client wants to move because their current insurer is leaving the storage market."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "Everything needed is here, the documents agree, and every appetite and judgment rule passes."
+  }
+}

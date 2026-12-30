@@ -1,0 +1,63 @@
+{
+  "id": "demo-06-tolland",
+  "set": "demo",
+  "type": "outside_appetite",
+  "layout": "B",
+  "title": "Tolland Furniture",
+  "receivedAt": "2026-12-29T09:30:00-05:00",
+  "broker": {
+    "firm": "Pike and Lowe",
+    "contact": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "insured": {
+    "name": "Tolland Furniture Company",
+    "owner": "Everett Tolland",
+    "operations": "Makes foam cushions and upholstered seating for furniture stores",
+    "annualSales": 12700000
+  },
+  "coverStart": "2027-02-20",
+  "locations": [
+    {
+      "address": "1845 Bristol Park Dr, Elkhart, IN 46514",
+      "state": "IN",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1999,
+      "floorArea": 44000,
+      "use": "Factory",
+      "sprinklers": "yes",
+      "buildingValue": 4200000,
+      "contentsValue": 2400000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-11-20",
+    "from": "2021-11-15",
+    "claims": [
+      {
+        "date": "2024-08-29",
+        "cause": "Small fire in cutting room",
+        "claimant": "Everett Tolland",
+        "amount": 27900,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Tolland Furniture, Elkhart",
+    "body": [
+      "Hello again,",
+      "Here is a manufacturer in Elkhart. Tolland has been making seating for 30 years.",
+      "All the forms are attached."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A02"
+    ],
+    "missing": [],
+    "reason": "It makes foam upholstery, which Tarnfield doesn't cover."
+  }
+}

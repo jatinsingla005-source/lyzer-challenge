@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-08-ridgeway@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T11:52:00-05:00",
+  "subject": "Ridgeway Foods - property",
+  "text": "Hi,\n\nPlease find attached a submission for Ridgeway Foods, a dry foods wholesaler with two warehouses.\n\nThe insured is Ridgeway Foods LLC. Cover should start on March 15, 2027.\n\nWe have just been appointed by the client.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

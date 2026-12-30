@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-05-juniper@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-20T15:56:00-05:00",
+  "subject": "Juniper Street Theater",
+  "text": "Hello,\n\nEnclosed is a small theater in Covington with a loyal audience and careful owners.\n\nThe insured is Juniper Street Theater Inc. Cover should start on January 25, 2027.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

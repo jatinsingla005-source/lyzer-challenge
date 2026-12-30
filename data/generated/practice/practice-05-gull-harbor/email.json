@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-05-gull-harbor@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-22T16:20:00-04:00",
+  "subject": "Gull Harbor Marine Supply - quote please",
+  "text": "Hello,\n\nAttached is a marine supplies store on the Duluth waterfront.\n\nThe insured is Gull Harbor Marine Supply Inc. Cover should start on December 18, 2026.\n\nThe owner has run it since the building was new.\n\nRegards,\nColin Baird\nFairmount Commercial Brokers",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

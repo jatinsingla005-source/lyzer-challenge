@@ -1,0 +1,269 @@
+[
+ {
+  "hash": "3a8678893bb2240b1bf62d5ba01f706b960791f26fbea9c4277d21640cacd1f3",
+  "recordedAt": "2026-12-29T13:15:52.339Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01HrMWAGQU2vvvRVwJDnLrZV",
+     "name": "search_submission",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Find lines describing foam or upholstery work",
+      "words": "foam"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_019WRnj23L5NSUastrXLodXf",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read claim cause and any repairs",
+      "from": "D2-P1-L1",
+      "count": 30
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_015rNG2BanLmnHbMvZ45g8Td",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read the application details",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01VJnjYER9zEEruWMRsGSjgM",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read the broker's email",
+      "from": "E1-L1",
+      "count": 30
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01YFZZeBHMANRkrGsRjWXfnj",
+     "name": "find_similar_cases",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Compare with past decisions"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01HrMWAGQU2vvvRVwJDnLrZV",
+     "name": "search_submission",
+     "input": {
+      "why": "Find lines describing foam or upholstery work",
+      "words": "foam"
+     }
+    },
+    {
+     "id": "toolu_019WRnj23L5NSUastrXLodXf",
+     "name": "read_lines",
+     "input": {
+      "why": "Read claim cause and any repairs",
+      "from": "D2-P1-L1",
+      "count": 30
+     }
+    },
+    {
+     "id": "toolu_015rNG2BanLmnHbMvZ45g8Td",
+     "name": "read_lines",
+     "input": {
+      "why": "Read the application details",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01VJnjYER9zEEruWMRsGSjgM",
+     "name": "read_lines",
+     "input": {
+      "why": "Read the broker's email",
+      "from": "E1-L1",
+      "count": 30
+     }
+    },
+    {
+     "id": "toolu_01YFZZeBHMANRkrGsRjWXfnj",
+     "name": "find_similar_cases",
+     "input": {
+      "why": "Compare with past decisions"
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 5744,
+    "outputTokens": 437,
+    "cacheWriteTokens": 5740,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "c088121172e049cdad3c959869031af35285be26f8a1540d50ba900caa39b819",
+  "recordedAt": "2026-12-29T13:15:55.139Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSsQ4KEAgkGAI4AUIIdGhpbmtpbmcSDHB9/V7LP4ZMbbyRyRoMpfaw15i5it3OaIvMIjCpU+d7sEsknGeZfdX6ZSXQ4NxyixDLpQwCHplXVaMCO+M4AEN+u5oSoeCo6RCcJ+wqzg1BXXcjMe4B9b0kNlLJ4gNXOak0QMw2Fjk6y+H1jINqEMqf8seLVrvbEc+pl++hSt1YShOrNPdbRF5H42rHuBq9YAXJAkbTTA+IaUUd6/OkWZ4Vv1i9psB8Gc7QxBzwUj3oSfjErFwCfMjFmHArIW1Nf3epphqKcVlJdBHOLLmBbNz1pnkhTaigJCyJQrUc0YX3Mm9V2KDzTsJnq3wIwXE+I78YkM7tIlPudFwQrgInBV76H9AGfiZnXorMMCQIVs8dYAfiiSPlNuAIsLrW6dFF9nuDcL7GeBTYXen1L6MfVWDS1DG6ptRlvJ/liJWIaKJgRv+yzNf9Jr8erNV06Emv7yn8p0HEQPuJL8fTLMt8rxN9D3+gSW/Zf9+0AEHzNTVZ67bUE9TWNzEFVhl8rTBwsR87o4taXkDWXIF+P8pVkjvrIIGIQuhaBNymgDibv+JDyDaqo7lxWL/5FeU2QW2byXwcBkS3/6PnDwfsvrnPOdZ28XfwdMK/cG6kk4y+YlDi6OlWAm1XtJXD2qxWzxBg1D8ZGQWRls8TOPl4C/6YrlZ9SP0UlM8nxKY9x3no+tv1FdbRdEwEaXjGj9xBdrpP6hAc6QaBeP4JvZwHpgbEE+a3UZGjOv+ystP0DwxH5QSWIPqKuF1SjzareelvA6U41aDfRSoLi3oIo+Vv2s6gkdG1gu2yK1KRVKSU8eTweSpo6znfCCtY9cuhe3YVg6XcfBIvrOZnC598prvPtQ09f9u4+B6AmlgGqIatTLDPBa9RVi9WjUxqVPP2aIinWxm25TJz1FcqllI570igluRj3xKkczH7ariK/EfhyoO19dNJ32CxIckIgrHBPgyeYBPeyOvNd+rZO0AMmxOwGxJs8aPBB72PouTbD4wJYak4dUOX6qRBJ+fBu2kS2NdkQpnAxbdbGZtHTsYHARTlevDWeh0ujDLlrEZhyhxWOoilS+HsD646CB5yVGUE3QjCLEvWXTQx7A54ubsvHk4oOgSi2HmFKhKLmkVkRSpszGFXFsMsK7aUr8ZsGEM0kNeTfAfsfznvgyVi8wMLxMBwBQdK2e4Y6fReQJRGAFiX82+3oolGB+Qxfg5AWqnN9VNZ5lZVqdLCmTARY3JJNmqOtxjJqcP/DOUwtSzRGqhryG//pg+MMHQnMJrwgcmnq5JdSjtlrJpbAQ6cEbuHgvwAVvp2U0jxvNTnCZYcnUbeXDwJjAy1LiIBpZdMBaRyFfH3b9uCvFRx6IdgNdQjzGkWZI+Ejr9du2Eh2PMJdZ+qWElgA2s7dzS7gNlg9rBuGrU2vZBa4+GLXxzBntYHrz0o6ZHYv87lMOUc9QKfcs73IBElkxaOZBC52A9aE67fiEeDVPG/lzoJo50l4J4xfebb588dD0dg3aZTNGZp69dJHZDdKLNjoNEKCJ2PpvTd8vtw5Enh96MyL+9aKvaGf1wZovPzSCURNFwk8SVDFhW06kmvYoHmLnmJrqu/XlIFCzKoMa1yxqUkE5tvfuKcxx+xvULWt2CI2eLgR9jJXEyDQZpqY9WjT1n68x1Ng1ScPwJMNv9cSZWJ5Wkvt7qUp6SD45/ApS7NyC3OfY5KPLKrUiKd1oCazTnkRbjnVxAG18IKnWte3gMAaMnfo5DJciJ1lGhazV2RtBKQC0wp5TLF6SBWbHkYdAEYzdE1d+Jie232Prc7sDyJGH/mKHUKlM6gmLAo76KFC2a3DreoTr7ME12kJyqkeLI+v8AX/A40L5j3oG/ZzD0GWxEo3YXA0EbTLepVlQS3oZ85p9NrJkfJeBzlnr5wA01To4uE/zp2GVRhqof/lZAQW4pBGsCck0j/StqEj217lGpgT7ippBHACh5/oO+CBO2fXtZi4Mhv/fbxjhvhTunvhJxaz9deLreogyUD5tiTz4LxvgAoFs42ZyIeZiSTg4SaPOwcPN5g5eJbbE5u+fKKNiwrElp47RggFmBK7ON/qMuXK9+IFTgd4ecZYSZY8YVckrPr9gLxIeivYr46ll5uvIYTBrnOaf0yzQ9HzuUCURbH/X4/gaIymnu8fmb9Oe5HFn33eHCI1WUehD3651AIRvdq43FDDQ46Lf51JVsQhsvkQ5hl789ofQynRMnd/J3wXfFqYty1JcRSbbkfadR0jT144dwtM6Bu97099RXPQIAe8enisvDAn4daspsUF1+9Q7SnlqIBhCaR48lXhBXa1lNRXvkC7jkzWMfxvyJQb9z4Khc19wAoY7lokjrsw++PAVnEW4BB8zaHWMSMRWt3UhAqeBrqV64yDFZ372AskGs+oMTmjp5BXjfsdXXAh0X3KznKAZbcN5QOrxgB"
+    },
+    {
+     "type": "text",
+     "text": "{\"finding\":\"Tolland makes foam cushions and upholstered seating, a type of manufacturing Tarnfield does not cover.\",\"recommendation\":\"decline\",\"reasons\":[{\"text\":\"The application says the business makes foam cushions and upholstered seating, and both foam and upholstery manufacturing are excluded.\",\"sources\":[\"A02\",\"insured.operations\",\"D1-P1-L9\"]},{\"text\":\"Quillfeather Bedding, a foam mattress maker in Indiana, was declined because foam manufacturing is excluded whatever the claims record.\",\"sources\":[\"P15\",\"A02\",\"insured.operations\"]},{\"text\":\"The sprinklers, 1999 masonry non-combustible building and single $27,900 claim don't change the answer, because the exclusion is about what the business does.\",\"sources\":[\"A02\",\"locations.1.sprinklers\",\"locations.1.yearBuilt\",\"locations.1.construction\",\"history.claims.1.amount\"]}],\"concerns\":[{\"severity\":\"medium\",\"text\":\"The claims history reports a small cutting room fire on August 29, 2024, but doesn't say what started it or what was changed afterwards.\",\"sources\":[\"history.claims.1.cause\",\"history.claims.1.date\",\"D2-P1-L9\"]},{\"severity\":\"low\",\"text\":\"The application's entry for renewal of the roof, wiring or plumbing is blank, so we don't know whether any have been updated.\",\"sources\":[\"D1-P1-L19\",\"locations.1.yearBuilt\"]}]}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 7638,
+    "outputTokens": 896,
+    "cacheWriteTokens": 1896,
+    "cacheReadTokens": 5740
+   }
+  }
+ },
+ {
+  "hash": "b82718afa4948f7d26902b3acb8a7a79dd2711cf36d6ad8dbf24f5bb61fe34ba",
+  "recordedAt": "2026-12-29T13:16:01.741Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01QD6hceezPNv74Wbw9hmFm6",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the application's wording and blank entries",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01E6VUXBWj1wL9m3aynYNGPH",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check what the claims history says about the fire",
+      "from": "D2-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01GnF6oNagwcTpNhZETtScmn",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the broker's email for unmentioned risks",
+      "from": "E1-L1",
+      "count": 40
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01VHSpqH7nPApWtL5XE7uPo3",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the values sheet for notes",
+      "from": "D3-S1-B2",
+      "count": 40
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01QD6hceezPNv74Wbw9hmFm6",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the application's wording and blank entries",
+      "from": "D1-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01E6VUXBWj1wL9m3aynYNGPH",
+     "name": "read_lines",
+     "input": {
+      "why": "Check what the claims history says about the fire",
+      "from": "D2-P1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01GnF6oNagwcTpNhZETtScmn",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the broker's email for unmentioned risks",
+      "from": "E1-L1",
+      "count": 40
+     }
+    },
+    {
+     "id": "toolu_01VHSpqH7nPApWtL5XE7uPo3",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the values sheet for notes",
+      "from": "D3-S1-B2",
+      "count": 40
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 5628,
+    "outputTokens": 421,
+    "cacheWriteTokens": 5624,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "4ef458386f4eedbcacd99a414d290d100ec01686028aeae97ec3fc439ce24a36",
+  "recordedAt": "2026-12-29T13:16:05.286Z",
+  "turn": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"verdicts\":[{\"claim\":\"Reason 1\",\"supported\":true,\"why\":\"The application says the business makes foam cushions and upholstered seating, and the excluded businesses rule names both foam and upholstery manufacturing.\"},{\"claim\":\"Reason 2\",\"supported\":true,\"why\":\"The Quillfeather Bedding case shows an Indiana foam mattress maker declined because foam manufacturing is excluded, whatever the record.\"},{\"claim\":\"Reason 3\",\"supported\":true,\"why\":\"The building, sprinkler and claim details match the documents, and the exclusion depends only on what the business does.\"},{\"claim\":\"Concern 1\",\"supported\":true,\"why\":\"The claims history lists only a small, closed cutting room fire on August 29, 2024, with no cause or later changes given.\"},{\"claim\":\"Concern 2\",\"supported\":true,\"why\":\"The application's line for roof, wiring or plumbing renewal has nothing filled in, and no other document mentions updates.\"}],\"missed\":[],\"agrees\":true,\"why\":\"Foam and upholstery manufacturing is excluded, so the submission must be declined however good the building, sprinklers or claims record are.\"}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 7403,
+    "outputTokens": 379,
+    "cacheWriteTokens": 1777,
+    "cacheReadTokens": 5624
+   }
+  }
+ }
+]

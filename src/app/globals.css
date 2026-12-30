@@ -19,7 +19,7 @@
   --info-soft: #eaf1fa;
 }
 
-/* Tailwind's own palette, sizes, corners and shadows are removed, so only the plan's tokens exist. */
+/* Clearing the defaults means only the tokens in the build plan can be used. */
 @theme inline {
   --color-*: initial;
   --color-canvas: var(--canvas);
@@ -46,18 +46,19 @@
   --text-sm--line-height: 1.25rem;
   --text-base: 1rem;
   --text-base--line-height: 1.5rem;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl: 1.75rem;
-  --text-xl--line-height: 2.25rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
 
   --radius-*: initial;
-  --radius-control: 6px;
+  --radius: 6px;
+  --radius-full: 9999px;
+
+  --default-transition-duration: 120ms;
 
   --shadow-*: initial;
   --shadow-overlay: 0 8px 24px rgb(22 33 28 / 0.18);
-
-  --animate-*: initial;
 }
 
 @layer base {
@@ -67,21 +68,26 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+  /* Without this, a wide table widens the page instead of scrolling inside its own box. */
+  .grid > * {
+    min-width: 0;
   }
 
   button:not(:disabled) {
     cursor: pointer;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
-      transition: none !important;
       animation: none !important;
+      transition: none !important;
     }
   }
 }

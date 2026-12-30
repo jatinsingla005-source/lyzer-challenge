@@ -1,0 +1,268 @@
+{
+ "hash": "73035aa1f61def68e324b003c6648af199caa6ddd4682ad3047da855e61fe6a2",
+ "recordedAt": "2026-12-29T11:53:25.001Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-2",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Lucille Orrin",
+     "value": "Lucille Orrin",
+     "source": "D1-P1-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Refrigerated warehousing for dairy and frozen food producers",
+     "value": "Refrigerated warehousing for dairy and frozen food producers",
+     "source": "D1-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$11,200,000",
+     "value": "11200000",
+     "source": "D1-P1-L10",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "0",
+     "value": "0",
+     "source": "D1-P1-L12",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$0",
+     "value": "0",
+     "source": "D1-P1-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+     "value": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "WI",
+     "value": "WI",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Refrigerated warehouse",
+     "value": "Refrigerated warehouse",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2003",
+     "value": "2003",
+     "source": "D1-P1-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "02/10/2027",
+     "value": "2027-02-10",
+     "source": "D1-P1-L21",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$11,500,000",
+     "value": "11500000",
+     "source": "D1-P1-L22",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "D2-P1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "12/04/2026",
+     "value": "2026-12-04",
+     "source": "D2-P1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "$310,000",
+     "value": "310000",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "02/11/2024",
+     "value": "2024-02-11",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Ammonia leak from refrigeration plant",
+     "value": "Ammonia leak from refrigeration plant",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.claimant",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "D3-S1-B2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "February 10, 2027",
+     "value": "2027-02-10",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "state",
+       "at": "A"
+      },
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "buildingValue",
+       "at": "C"
+      },
+      {
+       "field": "contentsValue",
+       "at": "D"
+      },
+      {
+       "field": "floorArea",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "H"
+      },
+      {
+       "field": "sprinklers",
+       "at": "I"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "6"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 4448,
+  "outputTokens": 2276
+ }
+}

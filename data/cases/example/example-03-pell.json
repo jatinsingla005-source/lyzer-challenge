@@ -1,0 +1,70 @@
+{
+  "id": "example-03-pell",
+  "set": "example",
+  "type": "contradictory",
+  "layout": "A",
+  "title": "Pell River Millwork",
+  "receivedAt": "2026-11-12T14:33:00-05:00",
+  "broker": {
+    "firm": "Stillwater Risk Services",
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "insured": {
+    "name": "Pell River Millwork Inc",
+    "owner": "Agnes Pell",
+    "operations": "Makes wooden doors and window frames",
+    "annualSales": 8250000
+  },
+  "coverStart": "2027-01-15",
+  "locations": [
+    {
+      "address": "5150 Sawyer Bend, La Crosse, WI 54603",
+      "state": "WI",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1988,
+      "floorArea": 41000,
+      "use": "Woodworking shop",
+      "sprinklers": "yes",
+      "buildingValue": 3895000,
+      "contentsValue": 1600000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-10-31",
+    "from": "2021-10-31",
+    "claims": [
+      {
+        "date": "2023-02-22",
+        "cause": "Dust collector fire",
+        "claimant": "Agnes Pell",
+        "amount": 33100,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Pell River Millwork, La Crosse",
+    "body": [
+      "Dear team,",
+      "Please consider Pell River Millwork for property cover.",
+      "They have a sprinkler system throughout and a dust collection program."
+    ]
+  },
+  "changes": {
+    "values": {
+      "locations.1.yearBuilt": 1968
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X04"
+    ],
+    "missing": [
+      "J01"
+    ],
+    "reason": "The application says the building is from 1988, but the values schedule says 1968. One of those would fail the age rule."
+  }
+}

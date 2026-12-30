@@ -1,28 +1,34 @@
 import { defineConfig, devices } from "@playwright/test";
-import { testAppPort, testSettings } from "./tests/support/test-settings";
+import { testDatabaseUrl } from "./tests/support/database";
 
-// These run the built app, as Railway does, so `npm run build` comes first.
+const port = 3100;
+const baseURL = `http://localhost:${port}`;
+const shared = { DATABASE_URL: testDatabaseUrl(), APP_URL: baseURL };
+
 export default defineConfig({
   testDir: "tests/e2e",
   forbidOnly: Boolean(process.env.CI),
-  retries: 0,
-  reporter: [["list"]],
-  use: { baseURL: testSettings.APP_URL, trace: "retain-on-failure" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } }],
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  use: {
+    baseURL,
+    trace: "retain-on-failure",
+    // Railway adds this in front of the live site. Sign-in limits need it.
+    extraHTTPHeaders: { "x-real-ip": "127.0.0.1" },
+  },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
     {
       name: "web",
-      command: `node node_modules/next/dist/bin/next start --port ${testAppPort}`,
-      url: testSettings.APP_URL,
-      env: testSettings,
-      gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },
+      command: `node node_modules/next/dist/bin/next start -p ${port}`,
+      url: `${baseURL}/api/health`,
+      env: { ...shared, INCLUDE_GALLERY: "1", AUTH_SECRET: "browser-tests-only-not-a-real-secret", DEMO_MODE: "true" },
     },
     {
       name: "worker",
-      command: "node --import tsx src/worker/main.ts",
-      env: { DATABASE_URL: testSettings.DATABASE_URL, APP_URL: testSettings.APP_URL },
-      wait: { stdout: /The worker is running/ },
-      gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },
+      command: "node --import tsx tests/support/worker.ts",
+      wait: { stdout: /Worker started/ },
+      gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
+      env: shared,
     },
   ],
 });

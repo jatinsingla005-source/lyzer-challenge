@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-01-lakefront@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T09:12:00-05:00",
+  "subject": "Lakefront Self Storage - property quote",
+  "text": "Hi team,\n\nPlease find a new property submission for Lakefront Self Storage. The application, schedule of values and claims history are attached.\n\nThe insured is Lakefront Self Storage LLC. Cover should start on February 15, 2027.\n\nBoth sites are fenced, gated and have cameras. The client wants to move because their current insurer is leaving the storage market.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

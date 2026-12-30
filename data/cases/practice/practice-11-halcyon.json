@@ -1,0 +1,73 @@
+{
+  "id": "practice-11-halcyon",
+  "set": "practice",
+  "type": "above_authority",
+  "layout": "A",
+  "title": "Halcyon Senior Living",
+  "receivedAt": "2026-11-04T10:44:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Halcyon Senior Living Inc",
+    "owner": "Margaret Achebe",
+    "operations": "Owner of two assisted-living homes",
+    "annualSales": 22600000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "1 Halcyon Way, Dublin, OH 43017",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 2010,
+      "floorArea": 104000,
+      "use": "Assisted living",
+      "sprinklers": "yes",
+      "buildingValue": 12900000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "260 Willow Bank Dr, Carmel, IN 46032",
+      "state": "IN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2015,
+      "floorArea": 99000,
+      "use": "Assisted living",
+      "sprinklers": "yes",
+      "buildingValue": 12400000,
+      "contentsValue": 1800000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-10-26",
+    "from": "2021-10-26",
+    "claims": [
+      {
+        "date": "2024-01-16",
+        "cause": "Frozen pipe",
+        "claimant": "Margaret Achebe",
+        "amount": 72800,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Halcyon Senior Living, two homes",
+    "body": [
+      "Good morning,",
+      "Attached is a well-run operator of two modern assisted-living homes."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $29m is above the $25m an underwriter can approve."
+  }
+}

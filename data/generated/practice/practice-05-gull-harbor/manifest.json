@@ -1,0 +1,304 @@
+{
+  "id": "practice-05-gull-harbor",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "ee804a8d38c4fbf2f4fc81933e46e5c2d6247ad2c14a8c6c86e2312420057d61",
+      "size": 9659
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "b37701cc855d68f33a15590077c180d4089f538450c7a2497681c70df239e7f4",
+      "size": 7061
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "a0ffca0c0f908a59a6c9c03f18b8e355580ab6b577a0697f27b6162ca2116cc6",
+      "size": 5561
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Gull Harbor Marine Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "Legal name Gull Harbor Marine Supply Inc",
+        "printed": "Gull Harbor Marine Supply Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Retailer of boat parts, rope and safety gear",
+      "place": {
+        "page": 1,
+        "line": "What the business does Retailer of boat parts, rope and safety gear",
+        "printed": "Retailer of boat parts, rope and safety gear"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 4600000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $4,600,000",
+        "printed": "$4,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2026-12-18",
+      "place": {
+        "page": 1,
+        "line": "Cover start date December 18, 2026",
+        "printed": "December 18, 2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 3790000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $3,790,000",
+        "printed": "$3,790,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "19 Breakwater Ln, Duluth, MN 55802",
+      "place": {
+        "page": 1,
+        "line": "1 19 Breakwater Ln, Duluth, MN 55802 Joisted masonry 1989 - Store and stock room",
+        "printed": "19 Breakwater Ln, Duluth, MN 55802"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 1,
+        "line": "1 19 Breakwater Ln, Duluth, MN 55802 Joisted masonry 1989 - Store and stock room",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1989,
+      "place": {
+        "page": 1,
+        "line": "1 19 Breakwater Ln, Duluth, MN 55802 Joisted masonry 1989 - Store and stock room",
+        "printed": "1989"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Store and stock room",
+      "place": {
+        "page": 1,
+        "line": "1 19 Breakwater Ln, Duluth, MN 55802 Joisted masonry 1989 - Store and stock room",
+        "printed": "Store and stock room"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 8300,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $8,300",
+        "printed": "$8,300"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Gull Harbor Marine Supply Inc",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "19 Breakwater Ln, Duluth, MN 55802",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MN",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1989,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 21000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2310000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1480000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Gull Harbor Marine Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "Insured Gull Harbor Marine Supply Inc",
+        "printed": "Gull Harbor Marine Supply Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-06-30",
+      "place": {
+        "page": 1,
+        "line": "History starts June 30, 2021",
+        "printed": "June 30, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-06-30",
+      "place": {
+        "page": 1,
+        "line": "Correct as of June 30, 2026",
+        "printed": "June 30, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-02-15",
+      "place": {
+        "page": 1,
+        "line": "February 15, 2022 Ice damage to gutters Edith Vanterpool Closed $8,300",
+        "printed": "February 15, 2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "February 15, 2022 Ice damage to gutters Edith Vanterpool Closed $8,300",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 8300,
+      "place": {
+        "page": 1,
+        "line": "February 15, 2022 Ice damage to gutters Edith Vanterpool Closed $8,300",
+        "printed": "$8,300"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Gull Harbor Marine Supply Inc",
+      "place": {
+        "line": "The insured is Gull Harbor Marine Supply Inc. Cover should start on December 18, 2026.",
+        "printed": "Gull Harbor Marine Supply Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2026-12-18",
+      "place": {
+        "line": "The insured is Gull Harbor Marine Supply Inc. Cover should start on December 18, 2026.",
+        "printed": "December 18, 2026"
+      }
+    }
+  ]
+}

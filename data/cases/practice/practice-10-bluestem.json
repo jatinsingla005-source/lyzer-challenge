@@ -1,0 +1,85 @@
+{
+  "id": "practice-10-bluestem",
+  "set": "practice",
+  "type": "outside_appetite",
+  "layout": "B",
+  "title": "Bluestem Farm Stores",
+  "receivedAt": "2026-11-03T12:12:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Bluestem Farm Stores Inc",
+    "owner": "Loretta Haskell",
+    "operations": "Retailer of animal feed, fencing and work clothes",
+    "annualSales": 18200000
+  },
+  "coverStart": "2027-01-15",
+  "locations": [
+    {
+      "address": "3300 Prairie Run Rd, Springfield, MO 65802",
+      "state": "MO",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2009,
+      "floorArea": 34000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 3400000,
+      "contentsValue": 1700000
+    },
+    {
+      "address": "712 Ozark Gate Dr, Joplin, MO 64801",
+      "state": "MO",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2011,
+      "floorArea": 31000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 3100000,
+      "contentsValue": 1600000
+    },
+    {
+      "address": "5090 Red Cedar Hwy, Tulsa, OK 74107",
+      "state": "OK",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2016,
+      "floorArea": 32000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 3360000,
+      "contentsValue": 1650000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-10-22",
+    "from": "2021-10-22",
+    "claims": [
+      {
+        "date": "2025-05-20",
+        "cause": "Tornado damage to signs",
+        "claimant": "Loretta Haskell",
+        "amount": 45500,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Bluestem Farm Stores - three stores",
+    "body": [
+      "Hi team,",
+      "Attached is a growing farm supplies chain with three stores.",
+      "We would like to place all three together."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A01"
+    ],
+    "missing": [],
+    "reason": "One of the three stores is in Oklahoma, which is outside the states Tarnfield covers."
+  }
+}

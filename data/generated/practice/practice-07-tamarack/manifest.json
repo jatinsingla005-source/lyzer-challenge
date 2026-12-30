@@ -1,0 +1,334 @@
+{
+  "id": "practice-07-tamarack",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "b01916ce4768cb53fab3c68851e1f12dfc15c90ebc23d0aefcf03977cabda6ac",
+      "size": 9602
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "a0c6db2c5630e3b039688d73194c926a4fcdd4c19528879c4f35883ba77ebbe6",
+      "size": 7056
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "4726d0772b4f018014226f71e1ae1d588375294f03f7f28eaf0ae351d008c7c5",
+      "size": 6444
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Tamarack Printing Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Legal name Tamarack Printing Supply LLC",
+        "printed": "Tamarack Printing Supply LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Distributor of printing ink and paper",
+      "place": {
+        "page": 1,
+        "line": "What the business does Distributor of printing ink and paper",
+        "printed": "Distributor of printing ink and paper"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 8800000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $8,800,000",
+        "printed": "$8,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-05",
+      "place": {
+        "page": 1,
+        "line": "Cover start date January 5, 2027",
+        "printed": "January 5, 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 5000000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $5,000,000",
+        "printed": "$5,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1501 Superior Rail Rd, Green Bay, WI 54303",
+      "place": {
+        "page": 1,
+        "line": "1 1501 Superior Rail Rd, Green Bay, WI 54303 Masonry non-combustible 1998 - Warehouse",
+        "printed": "1501 Superior Rail Rd, Green Bay, WI 54303"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 1501 Superior Rail Rd, Green Bay, WI 54303 Masonry non-combustible 1998 - Warehouse",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1998,
+      "place": {
+        "page": 1,
+        "line": "1 1501 Superior Rail Rd, Green Bay, WI 54303 Masonry non-combustible 1998 - Warehouse",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 1,
+        "line": "1 1501 Superior Rail Rd, Green Bay, WI 54303 Masonry non-combustible 1998 - Warehouse",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 24700,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $24,700",
+        "printed": "$24,700"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Tamarack Printing Supply LLC",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1501 Superior Rail Rd, Green Bay, WI 54303",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "WI",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1998,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 30000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2850000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2150000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Tamarack Printing Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Insured Tamarack Printing Supply LLC",
+        "printed": "Tamarack Printing Supply LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-14",
+      "place": {
+        "page": 1,
+        "line": "History starts October 14, 2021",
+        "printed": "October 14, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-10-14",
+      "place": {
+        "page": 1,
+        "line": "Correct as of October 14, 2026",
+        "printed": "October 14, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-06-18",
+      "place": {
+        "page": 1,
+        "line": "June 18, 2023 Water damage from roof drain Irene Sundqvist Closed $24,700",
+        "printed": "June 18, 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "June 18, 2023 Water damage from roof drain Irene Sundqvist Closed $24,700",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 24700,
+      "place": {
+        "page": 1,
+        "line": "June 18, 2023 Water damage from roof drain Irene Sundqvist Closed $24,700",
+        "printed": "$24,700"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.date",
+      "value": "2024-12-09",
+      "place": {
+        "page": 1,
+        "line": "December 9, 2024 Forklift battery fire Irene Sundqvist Closed $37,600",
+        "printed": "December 9, 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "December 9, 2024 Forklift battery fire Irene Sundqvist Closed $37,600",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.amount",
+      "value": 37600,
+      "place": {
+        "page": 1,
+        "line": "December 9, 2024 Forklift battery fire Irene Sundqvist Closed $37,600",
+        "printed": "$37,600"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Tamarack Printing Supply LLC",
+      "place": {
+        "line": "The insured is Tamarack Printing Supply LLC. Cover should start on January 5, 2027.",
+        "printed": "Tamarack Printing Supply LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-05",
+      "place": {
+        "line": "The insured is Tamarack Printing Supply LLC. Cover should start on January 5, 2027.",
+        "printed": "January 5, 2027"
+      }
+    }
+  ]
+}

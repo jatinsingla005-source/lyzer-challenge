@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-07-eastgate@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-24T11:29:00-05:00",
+  "subject": "Eastgate Copy Center",
+  "text": "Hi,\n\nEnclosed is a small copy shop in Lansing, looking for a new insurer.\n\nThe insured is Eastgate Copy Center Inc. Cover should start on March 1, 2027.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

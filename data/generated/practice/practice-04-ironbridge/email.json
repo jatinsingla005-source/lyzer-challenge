@@ -1,0 +1,15 @@
+{
+  "messageId": "<practice-04-ironbridge@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-20T08:15:00-04:00",
+  "subject": "Ironbridge Bakery",
+  "text": "Hi team,\n\nIronbridge is a busy wholesale bakery in Pittsburgh. The application and values are attached.\n\nThe insured is Ironbridge Bakery LLC. Cover should start on December 20, 2026.\n\nWe have asked their insurer for the claims history and will send it on.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx"
+  ]
+}

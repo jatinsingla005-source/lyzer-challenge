@@ -1,36 +1,39 @@
-import { defineRailway, github, postgres, preserve, project, service } from "railway/iac";
-
-const source = github("jatinsingla005-source/lyzer-challenge", { branch: "main" });
+import { defineRailway, postgres, project, service } from "railway/iac";
 
 export default defineRailway(() => {
-  const db = postgres("Postgres");
+  const db = postgres("postgres");
+  // No GitHub source: `npm run deploy` uploads the code. See docs/decisions/0003-deploy-from-computer.md.
+  // Both services migrate before they start. A database lock makes them take turns.
+  const shared = { preDeploy: "npm run db:migrate" };
 
   const web = service("web", {
-    source,
+    ...shared,
     build: "npm run build",
-    preDeploy: "npm run db:migrate",
     start: "npm run start",
     healthcheck: "/api/health",
     healthcheckTimeout: 120,
     env: {
       DATABASE_URL: db.env.DATABASE_URL,
-      // Set by hand in Railway, so neither value is ever in this file.
-      AUTH_SECRET: preserve(),
-      APP_URL: preserve(),
+      APP_URL: "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+      AUTH_SECRET: { generator: "${{secret(44)}}", isSealed: true },
+      // Lets visitors continue as one of the invented people. It never opens a real account.
+      DEMO_MODE: "true",
     },
   });
 
   const worker = service("worker", {
-    source,
-    build: "npm run typecheck",
-    start: "npm run start:worker",
+    ...shared,
+    start: "npm run worker",
     env: {
       DATABASE_URL: db.env.DATABASE_URL,
-      APP_URL: preserve(),
-      // Longer than the worker's own 25-second limit for finishing or handing back a job.
-      RAILWAY_DEPLOYMENT_DRAINING_SECONDS: "30",
+      APP_URL: "https://${{web.RAILWAY_PUBLIC_DOMAIN}}",
     },
   });
 
-  return project("tarnfield-ledger", { resources: [db, web, worker] });
+  return project("tarnfield-ledger", {
+    resources: [db, web, worker],
+    // Typed into the Railway dashboard by hand, on the worker only. Without this
+    // line, applying the file would delete it.
+    variables: { ignore: ["worker/ANTHROPIC_API_KEY"] },
+  });
 });

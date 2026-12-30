@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-14-meadowlark@northgate.example.com>",
+  "from": {
+    "name": "Lena Whitcombe",
+    "email": "lena.whitcombe@northgate.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-07T11:40:00-05:00",
+  "subject": "Meadowlark Music - introduction and submission",
+  "text": "Hello,\n\nWe have not worked with Tarnfield before and would like to introduce ourselves.\n\nThe insured is Meadowlark Music Inc. Cover should start on February 15, 2027.\n\nEnclosed is a music store in Ames that we think you will like.\n\nRegards,\nLena Whitcombe\nNorthgate Placement Group",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

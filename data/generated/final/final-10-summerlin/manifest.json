@@ -1,0 +1,1088 @@
+{
+  "id": "final-10-summerlin",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "b31bd8d04ecfd354bc03dfff308f9325827ba894a337faeea55582cf3850d93c",
+      "size": 17457
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "17af7d3738725dd3d1025f187a2b90cbb81c854065168da141a32c70dda940af",
+      "size": 7764
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "00f16f24fc8e37480abc6f2ed1856e9746a247f88ea02387b72741428bab2881",
+      "size": 5493
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 1 Mar 2027",
+        "printed": "1 Mar 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 106640000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 106,640,000",
+        "printed": "USD 106,640,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 53400,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 53,400",
+        "printed": "USD 53,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "1 Offices 2003 - Fire resistive 100 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2003,
+      "place": {
+        "page": 1,
+        "line": "1 Offices 2003 - Fire resistive 100 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "2003"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "1 Offices 2003 - Fire resistive 100 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "100 Summerlin Pkwy, Columbus, OH 43240",
+      "place": {
+        "page": 1,
+        "line": "1 Offices 2003 - Fire resistive 100 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "100 Summerlin Pkwy, Columbus, OH 43240"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "2 Offices 2005 - Fire resistive 200 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2005,
+      "place": {
+        "page": 1,
+        "line": "2 Offices 2005 - Fire resistive 200 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "2 Offices 2005 - Fire resistive 200 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "200 Summerlin Pkwy, Columbus, OH 43240",
+      "place": {
+        "page": 1,
+        "line": "2 Offices 2005 - Fire resistive 200 Summerlin Pkwy, Columbus, OH 43240",
+        "printed": "200 Summerlin Pkwy, Columbus, OH 43240"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "3 Offices 1999 - Fire resistive 18 Beacon Hill Ct, Cleveland, OH 44131",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 1999,
+      "place": {
+        "page": 1,
+        "line": "3 Offices 1999 - Fire resistive 18 Beacon Hill Ct, Cleveland, OH 44131",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "3 Offices 1999 - Fire resistive 18 Beacon Hill Ct, Cleveland, OH 44131",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "18 Beacon Hill Ct, Cleveland, OH 44131",
+      "place": {
+        "page": 1,
+        "line": "3 Offices 1999 - Fire resistive 18 Beacon Hill Ct, Cleveland, OH 44131",
+        "printed": "18 Beacon Hill Ct, Cleveland, OH 44131"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "4 Offices 2007 - Fire resistive 2400 Lakeview Center, Milwaukee, WI 53226",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.yearBuilt",
+      "value": 2007,
+      "place": {
+        "page": 1,
+        "line": "4 Offices 2007 - Fire resistive 2400 Lakeview Center, Milwaukee, WI 53226",
+        "printed": "2007"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "4 Offices 2007 - Fire resistive 2400 Lakeview Center, Milwaukee, WI 53226",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.address",
+      "value": "2400 Lakeview Center, Milwaukee, WI 53226",
+      "place": {
+        "page": 1,
+        "line": "4 Offices 2007 - Fire resistive 2400 Lakeview Center, Milwaukee, WI 53226",
+        "printed": "2400 Lakeview Center, Milwaukee, WI 53226"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "5 Offices 2010 - Fire resistive 77 Prairie Glen Dr, Schaumburg, IL 60173",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.yearBuilt",
+      "value": 2010,
+      "place": {
+        "page": 1,
+        "line": "5 Offices 2010 - Fire resistive 77 Prairie Glen Dr, Schaumburg, IL 60173",
+        "printed": "2010"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "5 Offices 2010 - Fire resistive 77 Prairie Glen Dr, Schaumburg, IL 60173",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.address",
+      "value": "77 Prairie Glen Dr, Schaumburg, IL 60173",
+      "place": {
+        "page": 1,
+        "line": "5 Offices 2010 - Fire resistive 77 Prairie Glen Dr, Schaumburg, IL 60173",
+        "printed": "77 Prairie Glen Dr, Schaumburg, IL 60173"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.6.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "6 Offices 2008 - Fire resistive 3100 Fountain Sq, Chesterfield, MO 63017",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.6.yearBuilt",
+      "value": 2008,
+      "place": {
+        "page": 1,
+        "line": "6 Offices 2008 - Fire resistive 3100 Fountain Sq, Chesterfield, MO 63017",
+        "printed": "2008"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.6.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "6 Offices 2008 - Fire resistive 3100 Fountain Sq, Chesterfield, MO 63017",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.6.address",
+      "value": "3100 Fountain Sq, Chesterfield, MO 63017",
+      "place": {
+        "page": 1,
+        "line": "6 Offices 2008 - Fire resistive 3100 Fountain Sq, Chesterfield, MO 63017",
+        "printed": "3100 Fountain Sq, Chesterfield, MO 63017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.7.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "7 Offices 2013 - Fire resistive 5 Signal Tower Rd, Minnetonka, MN 55343",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.7.yearBuilt",
+      "value": 2013,
+      "place": {
+        "page": 1,
+        "line": "7 Offices 2013 - Fire resistive 5 Signal Tower Rd, Minnetonka, MN 55343",
+        "printed": "2013"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.7.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "7 Offices 2013 - Fire resistive 5 Signal Tower Rd, Minnetonka, MN 55343",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.7.address",
+      "value": "5 Signal Tower Rd, Minnetonka, MN 55343",
+      "place": {
+        "page": 1,
+        "line": "7 Offices 2013 - Fire resistive 5 Signal Tower Rd, Minnetonka, MN 55343",
+        "printed": "5 Signal Tower Rd, Minnetonka, MN 55343"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.8.use",
+      "value": "Offices",
+      "place": {
+        "page": 1,
+        "line": "8 Offices 2014 - Fire resistive 910 Music Valley Ct, Nashville, TN 37214",
+        "printed": "Offices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.8.yearBuilt",
+      "value": 2014,
+      "place": {
+        "page": 1,
+        "line": "8 Offices 2014 - Fire resistive 910 Music Valley Ct, Nashville, TN 37214",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.8.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "8 Offices 2014 - Fire resistive 910 Music Valley Ct, Nashville, TN 37214",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.8.address",
+      "value": "910 Music Valley Ct, Nashville, TN 37214",
+      "place": {
+        "page": 1,
+        "line": "8 Offices 2014 - Fire resistive 910 Music Valley Ct, Nashville, TN 37214",
+        "printed": "910 Music Valley Ct, Nashville, TN 37214"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Summerlin Office Parks Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Summerlin Office Parks Inc",
+        "printed": "Summerlin Office Parks Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Owner of eight suburban office buildings",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Owner of eight suburban office buildings",
+        "printed": "Owner of eight suburban office buildings"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 31600000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 31,600,000",
+        "printed": "USD 31,600,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Summerlin Office Parks Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "100 Summerlin Pkwy, Columbus, OH 43240",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "200 Summerlin Pkwy, Columbus, OH 43240",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "18 Beacon Hill Ct, Cleveland, OH 44131",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.address",
+      "value": "2400 Lakeview Center, Milwaukee, WI 53226",
+      "place": {
+        "sheet": "Site values",
+        "cell": "E5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.address",
+      "value": "77 Prairie Glen Dr, Schaumburg, IL 60173",
+      "place": {
+        "sheet": "Site values",
+        "cell": "F5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.address",
+      "value": "3100 Fountain Sq, Chesterfield, MO 63017",
+      "place": {
+        "sheet": "Site values",
+        "cell": "G5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.address",
+      "value": "5 Signal Tower Rd, Minnetonka, MN 55343",
+      "place": {
+        "sheet": "Site values",
+        "cell": "H5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.address",
+      "value": "910 Music Valley Ct, Nashville, TN 37214",
+      "place": {
+        "sheet": "Site values",
+        "cell": "I5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.state",
+      "value": "WI",
+      "place": {
+        "sheet": "Site values",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Site values",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.state",
+      "value": "MO",
+      "place": {
+        "sheet": "Site values",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.state",
+      "value": "MN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.state",
+      "value": "TN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "I6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 13440000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 13200000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 12600000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.buildingValue",
+      "value": 12360000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.buildingValue",
+      "value": 12960000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "F7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.buildingValue",
+      "value": 11880000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.buildingValue",
+      "value": 12120000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "H7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.buildingValue",
+      "value": 11640000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 900000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 850000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 800000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.contentsValue",
+      "value": 780000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.contentsValue",
+      "value": 820000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.contentsValue",
+      "value": 760000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.contentsValue",
+      "value": 790000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "H8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.contentsValue",
+      "value": 740000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2003,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2005,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 1999,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.yearBuilt",
+      "value": 2007,
+      "place": {
+        "sheet": "Site values",
+        "cell": "E10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.yearBuilt",
+      "value": 2010,
+      "place": {
+        "sheet": "Site values",
+        "cell": "F10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.yearBuilt",
+      "value": 2008,
+      "place": {
+        "sheet": "Site values",
+        "cell": "G10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.yearBuilt",
+      "value": 2013,
+      "place": {
+        "sheet": "Site values",
+        "cell": "H10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.yearBuilt",
+      "value": 2014,
+      "place": {
+        "sheet": "Site values",
+        "cell": "I10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 112000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 110000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 105000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.floorArea",
+      "value": 103000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "E11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.floorArea",
+      "value": 108000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "F11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.floorArea",
+      "value": 99000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "G11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.floorArea",
+      "value": 101000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "H11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.floorArea",
+      "value": 97000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "I11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "E12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "F12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "G12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "H12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "I12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "E13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "F13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.6.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "G13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.7.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "H13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.8.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "I13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Summerlin Office Parks Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Summerlin Office Parks Inc",
+        "printed": "Summerlin Office Parks Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-20",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 20 Nov 2021",
+        "printed": "20 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-20",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 20 Nov 2026",
+        "printed": "20 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-06-26",
+      "place": {
+        "page": 1,
+        "line": "When 26 Jun 2024",
+        "printed": "26 Jun 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 53400,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 53,400",
+        "printed": "USD 53,400"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Summerlin Office Parks Inc",
+      "place": {
+        "line": "The insured is Summerlin Office Parks Inc. Cover should start on March 1, 2027.",
+        "printed": "Summerlin Office Parks Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "line": "The insured is Summerlin Office Parks Inc. Cover should start on March 1, 2027.",
+        "printed": "March 1, 2027"
+      }
+    }
+  ]
+}

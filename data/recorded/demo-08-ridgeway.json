@@ -1,0 +1,320 @@
+{
+ "hash": "77bcde2f580744ed4a6faf34b36ef1c24267a282dbf0f2def6505311d226e870",
+ "recordedAt": "2026-12-29T11:54:30.697Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-2",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D1-P1-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Wholesaler of packaged dry foods",
+     "value": "Wholesaler of packaged dry foods",
+     "source": "D1-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$17,300,000",
+     "value": "17300000",
+     "source": "D1-P1-L10",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L12",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$9,750",
+     "value": "9750",
+     "source": "D1-P1-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+     "value": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "MO",
+     "value": "MO",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Food warehouse",
+     "value": "Food warehouse",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2005",
+     "value": "2005",
+     "source": "D1-P1-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "611 Distillery Row, Peoria, IL 61605",
+     "value": "611 Distillery Row, Peoria, IL 61605",
+     "source": "D1-P1-L20",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "IL",
+     "value": "IL",
+     "source": "D1-P1-L20",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Food warehouse",
+     "value": "Food warehouse",
+     "source": "D1-P1-L21",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P1-L22",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "1996",
+     "value": "1996",
+     "source": "D1-P1-L23",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "03/15/2027",
+     "value": "2027-03-15",
+     "source": "D1-P1-L26",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$13,315,000",
+     "value": "13315000",
+     "source": "D1-P1-L27",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D2-P1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "12/11/2026",
+     "value": "2026-12-11",
+     "source": "D2-P1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "$9,750",
+     "value": "9750",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "11/03/2023",
+     "value": "2023-11-03",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Forklift hit loading door",
+     "value": "Forklift hit loading door",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.claimant",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D3-S1-B2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "dry foods wholesaler",
+     "value": "dry foods wholesaler",
+     "source": "E1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "March 15, 2027",
+     "value": "2027-03-15",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "state",
+       "at": "A"
+      },
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "buildingValue",
+       "at": "C"
+      },
+      {
+       "field": "contentsValue",
+       "at": "D"
+      },
+      {
+       "field": "floorArea",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "H"
+      },
+      {
+       "field": "sprinklers",
+       "at": "I"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "6"
+      },
+      {
+       "number": 2,
+       "at": "7"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 4637,
+  "outputTokens": 2432
+ }
+}

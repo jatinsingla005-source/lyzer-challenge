@@ -1,0 +1,102 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { and, asc, eq, gte } from "drizzle-orm";
+import { requireVariable } from "@/config/environment";
+import { type Ask, claude, claudeTurns, costMicros, type TakeTurn, type Usage } from "@/agents/llm";
+import { hashOf } from "@/agents/reader";
+import { READER_PROMPT_VERSION } from "@/agents/reader/prompt";
+import { type RecordedTurn, turnHash } from "@/agents/recorded";
+import { connect } from "@/server/database/client";
+import { migrateDatabase } from "@/server/database/migrate";
+import { agentRuns, submissions, users } from "@/server/database/schema";
+import { materialOf } from "@/server/files/material";
+import { prepareFile } from "@/server/files/reading";
+import { REPLIES } from "@/server/files/sample-reply";
+import { webQueue } from "@/server/jobs/queues";
+import { createWorkspace } from "@/server/workspaces/create";
+import { type Sample, SAMPLES } from "@/server/workspaces/reference-data";
+import { analysisSettings, loadRecorded, loadRecordedTurns, readerSettings } from "@/worker/reader";
+import { askAndAnswer, asPerson } from "../tests/support/workspace";
+import { localDatabaseUrl } from "./local-database";
+
+/**
+ * Prepares the demo's own files with the real models, in the same way the worker does, and keeps the
+ * replies. A file whose sample broker answers is recorded again after the answer. Anything whose recording still matches exactly costs nothing.
+ */
+const url = localDatabaseUrl();
+await migrateDatabase(url);
+const db = connect(url, 2);
+const live = claude(requireVariable("ANTHROPIC_API_KEY"));
+const liveTurn = claudeTurns(requireVariable("ANTHROPIC_API_KEY"));
+const settings = readerSettings();
+const turnsFolder = path.join("data", "recorded", "agents");
+mkdirSync(turnsFolder, { recursive: true });
+const wanted = process.argv.slice(2) as Sample[];
+let spent = 0;
+
+/** One round of one file, recorded under its own name. */
+async function record(name: string, workspaceId: string, submissionId: string): Promise<void> {
+  const load = async () => {
+    const [file] = await db.select().from(submissions).where(and(eq(submissions.workspaceId, workspaceId), eq(submissions.id, submissionId)));
+    return file!;
+  };
+  const file = await load();
+  const outputs: unknown[] = [];
+  const usage: Usage = { inputTokens: 0, outputTokens: 0 };
+  const ask: Ask = async (request) => {
+    const answer = await live(request);
+    outputs.push(answer.output);
+    usage.inputTokens += answer.usage.inputTokens;
+    usage.outputTokens += answer.usage.outputTokens;
+    return answer;
+  };
+  const turns: RecordedTurn[] = [];
+  let newTurns = 0;
+  const turn: TakeTurn = async (request) => {
+    const taken = { hash: turnHash(request), recordedAt: new Date().toISOString(), turn: await liveTurn(request) };
+    turns.push(taken);
+    newTurns += 1;
+    return taken.turn;
+  };
+  // Keeps only the turns this file really used, so old ones don't pile up.
+  const recorded = new (class extends Map<string, RecordedTurn> {
+    override get(hash: string) {
+      const found = super.get(hash);
+      if (found) turns.push(found);
+      return found;
+    }
+  })(loadRecordedTurns());
+  const started = new Date();
+  const job = { workspaceId, submissionId, preparation: file.preparation };
+  await prepareFile(db, job, { ask, settings, enabled: true, dailyLimitUsd: 5, recorded: loadRecorded(), analysis: { turn, ...analysisSettings(), recorded } });
+  const after = await load();
+  console.log(`${name}: ${after.status}, ${after.group}, failed ${after.failedRules.join(" ") || "nothing"}${outputs.length ? "" : " (already read)"}`);
+  const runs = await db
+    .select()
+    .from(agentRuns)
+    .where(and(eq(agentRuns.submissionId, submissionId), gte(agentRuns.startedAt, started)))
+    .orderBy(asc(agentRuns.startedAt));
+  for (const { agent, status, problem, costMicros: cost } of runs) {
+    console.log(`  ${agent}: ${status}${problem ? ` (${problem})` : ""}, $${(cost / 1e6).toFixed(3)}`);
+    if (agent !== "reader") spent += cost;
+  }
+  if (newTurns) writeFileSync(path.join(turnsFolder, `${name}.json`), `${JSON.stringify(turns, null, 1)}\n`);
+  if (!outputs.length) return;
+  const hash = hashOf(await materialOf(db, after), settings);
+  const reading = { hash, recordedAt: new Date().toISOString(), ...settings, promptVersion: READER_PROMPT_VERSION, outputs, usage };
+  writeFileSync(path.join("data", "recorded", `${name}.json`), `${JSON.stringify(reading, null, 1)}\n`);
+  spent += costMicros(settings.model, usage);
+}
+
+for (const sample of wanted.length ? wanted : SAMPLES) {
+  const workspace = await createWorkspace(db, { samples: [sample] });
+  const [file] = await db.select().from(submissions).where(eq(submissions.workspaceId, workspace.id)).orderBy(asc(submissions.reference));
+  await record(sample, workspace.id, file!.id);
+  if (!REPLIES.includes(sample)) continue;
+  const [assistant] = await db.select().from(users).where(and(eq(users.workspaceId, workspace.id), eq(users.role, "assistant")));
+  await askAndAnswer(db, asPerson(assistant!), file!);
+  await record(`${sample}.reply`, workspace.id, file!.id);
+}
+console.log(`Spent $${(spent / 1e6).toFixed(3)}.`);
+await (await webQueue()).stop();
+await db.$client.end();

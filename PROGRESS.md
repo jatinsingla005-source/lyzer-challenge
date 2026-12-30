@@ -1,0 +1,223 @@
+# Progress
+
+Fast track. Updated Wednesday 30 December 2026.
+
+## Phase 0: Foundations
+
+**The gate has passed.** Live at <https://web-production-c86bc646.up.railway.app> since 29 December 2026. On the live site, `/api/health` shows the database and worker as `ok`, a test job made the round trip through the worker, and the component gallery isn't there.
+
+CI runs the checks on pull requests and on `main`. The same checks also run on a computer before each upload. See `docs/decisions/0003-deploy-from-computer.md`.
+
+| Test in the plan | Where |
+| --- | --- |
+| Refuses to start without a needed variable, and names it | `tests/e2e/foundations.spec.ts` (web), `tests/integration/system.test.ts` (worker) |
+| `env:check` never prints a value, and git ignores both files | `tests/integration/system.test.ts` |
+| `/api/health` reports the database and worker separately | Both files above |
+| A job added by the web app is completed by the worker | `tests/e2e/foundations.spec.ts` |
+| Every component passes axe | `tests/e2e/foundations.spec.ts` |
+
+### Decisions to check
+- A stopped worker shows on `/api/health` but doesn't fail it, so it can't make Railway roll back the web app.
+- `POST /api/system-check` was public in Phase 0. From Phase 2 it needs a role that may see results.
+- The component gallery exists only in the browser-test build, never in production.
+- TypeScript is 6.0 and ESLint 9, because the lint tools don't support newer versions yet.
+
+## Phase 1: Tarnfield's world
+
+**The tests pass.** One part of the gate is yours: open six files in `data/generated` and check they look like papers a broker would send. Good ones to open are Delmar, Orrin and Benning in `demo`, any two in `practice`, and one in `final`, which uses a layout the agents never see in training.
+
+There are 46 submissions, 40 past decisions, the appetite guide, and the broker and sanctions lists. Every expected answer was written by hand first, then compared with the rules.
+
+| Test in the plan | Where |
+| --- | --- |
+| Every rule passes, fails, handles missing data and is right exactly on its limit | `tests/unit/rules.test.ts` |
+| Demo cases give the expected result, and each case fails only its own rules | `tests/unit/cases.test.ts` |
+| Delmar's locations and total | `tests/unit/cases.test.ts` |
+| The number of each type in each set | `tests/unit/cases.test.ts` |
+| Generating twice gives the same files | `tests/unit/generated-files.test.ts` |
+| Every file opens with selectable text, and each fact is where the answer key says | `tests/unit/generated-files.test.ts` |
+| No final test case appears in the app, prompts, examples or practice files | `tests/unit/generated-files.test.ts` |
+
+### Decisions to check
+- **The mix for 16 files.** The plan gives a mix for 24. For 16 it is clean 2, missing 3, contradictory 3, outside appetite 2, above authority 2, judgment 2, duplicate 1, hostile 1.
+- **"Today" for the rules is the day the submission arrived**, so a file doesn't change group because time passed.
+- **A file outside appetite isn't held up by missing details.** It goes straight to Likely decline.
+- **Claims history older than 90 days counts as a question for the broker**, not only as a failed rule.
+- Broker addresses end in `example.com`, which can never be real.
+
+## Phase 2: Backend core
+
+**The gate has passed, and it is live** (version `e9462f7`). All tests pass. On the live site, each of the six roles was signed in and sees what it should, requests without a sign-in are refused, and a job made the round trip through the worker.
+
+| Area | Where |
+| --- | --- |
+| Statuses, working days, permissions and views | `tests/unit/{statuses,working-time,permissions}.test.ts` |
+| Every role against every action, in every API route, and workspaces kept apart | `tests/integration/permissions.test.ts` |
+| Emails, facts, decisions, two people at once, double clicks, compliance holds, policy system | `tests/integration/files.test.ts` |
+| Leavers, handovers, limits, and rule changes that need a second person | `tests/integration/people-and-rules.test.ts` |
+| A record that can't be edited, deleted or emptied | `tests/integration/records.test.ts` |
+| Sign-in, limits, expiry and starting again | `tests/integration/sign-in.test.ts` |
+| Each role's view, in a real browser | `tests/e2e/sign-in.spec.ts` |
+
+### Found by the browser tests
+In the built app, every API address without an ID in it (such as `/api/submissions`) returned an error, because Next.js passes such routes no `params`. The integration tests missed it: their helper always passed an object. The helper now does what the built app does, and 15 tests fail without the fix.
+
+### Decisions to check
+- **Who sends the decision email:** the person who decided, or whoever holds that step now. After a referral that is the senior, not the underwriter who referred it.
+- **During a compliance hold, everyone except the compliance lead sees only the status**, and no email can be sent.
+- **One person per role in the demo.** So reassigning a file, or making someone inactive, can only show an explained refusal there. The tests cover the real thing with more people.
+- New submissions stay "Received" until the Reader exists in Phase 3.
+
+## Phase 3: One submission, end to end
+
+**The gate has passed, and it is live** (version `1c7ad4e`, tagged `slice-1`). On the live site, with real model calls, Delmar went from the broker's email to a decision email, with every step in the record. A practice submission that Ledger had never seen went from an upload to a decision too. Before that, the real model read all eight demo files correctly on a computer.
+
+| Test in the plan | Where |
+| --- | --- |
+| A fact with the wrong line, no line or an invented value is rejected | `tests/unit/reader.test.ts`, `tests/integration/reading.test.ts` |
+| "$7,200,000", "7.2m" and "7,200,000.00" are the same amount, and "in thousands" gives the right total | `tests/unit/reader.test.ts` |
+| No claimant's name in any request to the model, for all 46 submissions | `tests/unit/reader.test.ts` |
+| Password-protected, damaged, scanned and disguised files, and the parser's separate process | `tests/unit/parser.test.ts`, `tests/integration/reading.test.ts` |
+| The broker confirms a total, and the file moves on | `tests/integration/reading.test.ts` |
+| With the agents off, a file goes from email to decision by hand | `tests/integration/reading.test.ts` |
+| Same email twice, replies by thread and by reference, general questions | `tests/integration/files.test.ts`, `tests/integration/reading.test.ts` |
+| New documents after sending clear the acknowledgements | `tests/integration/files.test.ts` |
+| "We have everything" isn't a first response | `tests/integration/people-and-rules.test.ts` |
+| The deployed site, with real agents (`npm run test:live`) | `tests/live/upload.spec.ts`, `tests/live/delmar.spec.ts` |
+| Delmar in a browser, from preparation to the decision email | `tests/e2e/delmar.spec.ts` |
+
+### Found by the tests
+- Closing the panel that shows a source crashed the page in newer versions of Chrome.
+- A fact the Reader corrected on its second try was still listed as left out.
+
+### Decisions to check
+- The browser tests use the model's recorded replies, and a stand-in for the broker's answer. They never spend money.
+- Claimants are recognised by their labels. If a broker sends no claims history, nothing says who a claimant is, so an owner who is also one keeps their name.
+- An upload needs at least one file and a sender address ending in `example.com`.
+
+## Phase 4: The agents
+
+**The tests pass.** All eight sample files reached the expected group with real model calls. Real calls for this phase cost about $2.40, under the $3 limit.
+
+| Test in the plan | Where |
+| --- | --- |
+| A tool that isn't the agent's is refused and logged, and no tool can decide or pass on a file | `tests/unit/agents.test.ts` |
+| The 13th tool call is stopped | `tests/unit/agents.test.ts` |
+| Unknown sources, and reasons resting only on a past case, are rejected | `tests/unit/agents.test.ts` |
+| Hidden instructions change nothing, and appear as a concern | `tests/unit/agents.test.ts` |
+| A rate limit is retried, an invalid request isn't | `tests/unit/agents.test.ts` |
+| Different owner names send the models exactly the same request | `tests/unit/agents.test.ts` |
+| An email waits for a person | `tests/integration/analysis.test.ts` |
+| A disagreement is saved and shown. Without the Checker, the file carries on and says so | `tests/integration/analysis.test.ts`, `tests/e2e/delmar.spec.ts` |
+| Five files, three runs each, same answer | `scripts/check-consistency.ts`, results in `docs/decisions/0004-a-second-agent.md` |
+| Serious concerns must be read before deciding | `tests/e2e/delmar.spec.ts` |
+
+### Found by the tests
+- A file prepared by hand that was already complete got stuck. It now carries on.
+- A claimant's name typed into a decision reason would have reached the agents later through past cases. Claimants' names are now hidden when the past case is saved.
+- On the live site, Delmar took minutes after the broker's reply. Only the first round of each sample had been recorded, and the reply's date would have stopped a recording from matching the next day. The three replies are now recorded too, and match on any day.
+- The record showed a decline as "Decided to quote". It now says "Declined it".
+
+### Decisions to check
+- **The fairness test compares requests, not answers.** Names are hidden before anything is sent, so the model can't tell the files apart.
+- **None of the real sample answers has a serious concern**, so the browser test uses a stand-in answer to check that one blocks the decision.
+- **The Checker's value isn't measured yet.** Phase 6 does that.
+
+### On the live site
+Delmar passed on version `bb3647e`, from the broker's email to a recorded decision. The upload check passed with Phase 5.
+
+## Phase 5: The screens
+
+**Every role has its own screens and menu.** Live email (5A) is one of the fast track's cuts.
+
+| Test in the plan | Where |
+| --- | --- |
+| Serious concerns first, a reason always, nothing preselected | `tests/e2e/delmar.spec.ts` |
+| A fact opens its document at the right line | `tests/e2e/delmar.spec.ts` |
+| Queue order: group, deadline, size | `tests/unit/screens.test.ts` |
+| The rule preview matches what publishing does, and a negative limit is refused | `tests/integration/people-and-rules.test.ts`, `tests/e2e/screens.spec.ts` |
+| Time to decide is for the team, never one person | `tests/integration/people-and-rules.test.ts` |
+| Each role's main work by keyboard alone | `tests/e2e/screens.spec.ts` |
+| axe, and no sideways scrolling at 1280px and 390px | `tests/e2e/screens.spec.ts` |
+| A 60-character name and $100,000,000 | `tests/e2e/screens.spec.ts` |
+
+### Interface checklist
+"Test" means an automated browser check. "Looked" means checked by eye in screenshots at 1280px.
+
+| Screen | axe | No sideways scroll | Keyboard | Words and layout |
+| --- | --- | --- | --- | --- |
+| Sign in | Test | Test | Test | Looked |
+| Submissions (assistant) | Test | Test | Test | Looked |
+| Upload | Test | Test | Not tested on its own | Looked |
+| Prepare file | Test | Not tested on its own | Test | Looked in Phase 4 |
+| Decisions | Test | Test | Test | Looked |
+| Decision file | Test | Not tested on its own | Test | Looked |
+| Holds, and a file on hold | Test | Empty list only | Not tested on its own | Looked |
+| Records, and one record | Test | List only | Test | Looked |
+| Rules, and changing one | Test | Test | Test | Looked |
+| People | Test | Test | Not tested on its own | Looked |
+| Results | Test | Test | Not tested on its own | Looked |
+
+### Found by the tests and by looking
+- A wide table made the whole page scroll sideways on a phone. Now only the table scrolls.
+- The compliance lead was asked to clear or confirm a sanctions match without being told which name matched. The page now shows both names.
+- "None" as a senior underwriter's authority limit read like zero. It now says "No limit", and roles that don't quote say "Can't quote".
+
+### On the live site
+Both checks passed on version `0f97a2e` on 29 December: Delmar in 23 seconds and a new upload in 60 seconds.
+
+### Still open
+- **Someone who hasn't seen Ledger should decide on Kessler while you stay silent.** That is this phase's gate, and only a person can do it.
+
+## Phase 6: Measuring the agents
+
+**The final test met every target on 30 December.** One thing is left, and only a person can do it: reviewing serious concerns.
+
+| Run | Facts | Groups | Cost at API prices |
+| --- | --- | --- | --- |
+| Practice round 1, through the Claude API | 13 of 16 submissions finished, nothing wrong in those | 13 of 13 | $1.20 |
+| Practice round 2, through GitHub Copilot | 385 of 385 | 16 of 16 | $1.31 |
+| Final test with the Checker, through GitHub Copilot | 463 of 463 | 16 of 16 | $1.63 |
+| Final test without the Checker, through GitHub Copilot | 463 of 463 | 16 of 16 | $0.76 |
+
+Round 1 was cut off when the computer went to sleep. Round 2 ran all 16 again from the start, so the two routes are never mixed in one score. The agents didn't change between any of these runs.
+
+### Decisions to check
+- **Tests go through GitHub Copilot**, as you asked, so the Claude credit is kept for the product. The Accuracy page says which route each run used. `src/evals/copilot.ts` compares every request with the product's own, and a run that differs isn't saved.
+- **No round was used to fix mistakes**, because practice didn't show any. So the six worked examples were never shown to the agents.
+- **The Checker stays on.** It changed one recommendation in 16, for about 5 cents a file. `docs/decisions/0004-a-second-agent.md` has the details.
+- **A run that was cut off can be finished once**, and only for submissions that got no answer. The Accuracy page says when that happened, and the cost of both attempts counts.
+- **Serious concerns missed can't be graded by code.** A person has to review them: `npm run eval -- review <run> --by "Name"`.
+
+## Phase 7: Hardening
+
+| Test in the plan | Where |
+| --- | --- |
+| Every Release 1 scenario has a test | `npm run scenarios`: 56 of 56. Three more moved to "Launch" with live email |
+| A restored backup opens, with its audit record intact. Damaged, altered or incomplete ones are refused | `tests/integration/backup.test.ts` |
+| Killing the worker restarts the job, with nothing sent or decided twice | `tests/integration/system.test.ts`, `tests/integration/people-and-rules.test.ts` |
+| Two visitors never see each other's changes | `tests/integration/permissions.test.ts`, `tests/integration/records.test.ts` |
+| With the model blocked, samples open and new runs explain themselves | `tests/integration/reading.test.ts`, `tests/integration/analysis.test.ts` |
+| A fresh clone runs from the README alone | Done by hand on 30 December: all eight samples were prepared |
+| Every page only runs its own scripts, and every answer has security headers | `tests/e2e/foundations.spec.ts` |
+
+### Found by the review
+- **Serious: a page had no limit on which scripts it could run.** Now only our own scripts run, even if text from a document tried to add one.
+- **Serious: a database error could put a broker's text in the logs.** Only the kind of error is logged now.
+- **Serious: a file could wait 15 minutes after a worker crash.** Now about two.
+- **`npm run dev` didn't start on a fresh clone.** The tests and the live site use a different command, so only following the README showed it.
+- The sign-in and spreadsheet libraries had known security problems. Both are updated.
+
+- After the update, the sign-in library logged a harmless error at every sign-out. That's fixed.
+- The Accuracy page showed four missed targets without saying they all came from the three submissions that got no answer. It now says so. The scoring hasn't changed.
+- After a first sign-in, the list stayed on an empty "Preparing" tab, so the product looked empty. It now moves to the files that need something, unless the visitor picked a tab.
+
+### On the live site
+Version `5dd2510` went live on 30 December, and Delmar passed in 21 seconds. Every page of every role opened with no errors, in Chrome and in Safari's engine, each in a clean window.
+
+### Decisions to check
+- **Nightly backups are built but switched off**, because they need a storage bucket on the Railway account. `/api/health` says `"none"` until then. The README has the steps.
+- **Two unused tables stay in the database** (`eval_runs`, `eval_results`). Dropping them would stop the previous release from being put back.
+- **Nothing is deleted automatically**, including demo workspaces.
+
+Dana's answers are not in yet, so the plan's written assumptions apply.

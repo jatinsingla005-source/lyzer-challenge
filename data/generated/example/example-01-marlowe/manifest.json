@@ -1,0 +1,304 @@
+{
+  "id": "example-01-marlowe",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "47230ee7ee56f7850c7a27239e5c402d840f50979cf97fb6351e73f2ac0f6af5",
+      "size": 9664
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "142e71bd33f112829b2fee78f5f26b092d9cb3cd76ab517e7f7642765dc20f98",
+      "size": 7060
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "6308673ac0331ae4aa9424861f0ca4e836aa2c75754a947d15a836dfd5186d77",
+      "size": 5557
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Marlowe Office Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "Legal name Marlowe Office Supply Inc",
+        "printed": "Marlowe Office Supply Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Wholesaler of paper, printers and desk supplies",
+      "place": {
+        "page": 1,
+        "line": "What the business does Wholesaler of paper, printers and desk supplies",
+        "printed": "Wholesaler of paper, printers and desk supplies"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 13600000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $13,600,000",
+        "printed": "$13,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-01",
+      "place": {
+        "page": 1,
+        "line": "Cover start date January 1, 2027",
+        "printed": "January 1, 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 5935000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $5,935,000",
+        "printed": "$5,935,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1420 Conestoga Dr, Lancaster, PA 17601",
+      "place": {
+        "page": 1,
+        "line": "1 1420 Conestoga Dr, Lancaster, PA 17601 Masonry non-combustible 2002 - Warehouse and office",
+        "printed": "1420 Conestoga Dr, Lancaster, PA 17601"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 1420 Conestoga Dr, Lancaster, PA 17601 Masonry non-combustible 2002 - Warehouse and office",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2002,
+      "place": {
+        "page": 1,
+        "line": "1 1420 Conestoga Dr, Lancaster, PA 17601 Masonry non-combustible 2002 - Warehouse and office",
+        "printed": "2002"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Warehouse and office",
+      "place": {
+        "page": 1,
+        "line": "1 1420 Conestoga Dr, Lancaster, PA 17601 Masonry non-combustible 2002 - Warehouse and office",
+        "printed": "Warehouse and office"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 7400,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $7,400",
+        "printed": "$7,400"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Marlowe Office Supply Inc",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1420 Conestoga Dr, Lancaster, PA 17601",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "PA",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2002,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 37000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3885000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2050000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Marlowe Office Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "Insured Marlowe Office Supply Inc",
+        "printed": "Marlowe Office Supply Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-15",
+      "place": {
+        "page": 1,
+        "line": "History starts October 15, 2021",
+        "printed": "October 15, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-10-20",
+      "place": {
+        "page": 1,
+        "line": "Correct as of October 20, 2026",
+        "printed": "October 20, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-05-13",
+      "place": {
+        "page": 1,
+        "line": "May 13, 2024 Theft of stock from van Judith Marlowe Closed $7,400",
+        "printed": "May 13, 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "May 13, 2024 Theft of stock from van Judith Marlowe Closed $7,400",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 7400,
+      "place": {
+        "page": 1,
+        "line": "May 13, 2024 Theft of stock from van Judith Marlowe Closed $7,400",
+        "printed": "$7,400"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Marlowe Office Supply Inc",
+      "place": {
+        "line": "The insured is Marlowe Office Supply Inc. Cover should start on January 1, 2027.",
+        "printed": "Marlowe Office Supply Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-01",
+      "place": {
+        "line": "The insured is Marlowe Office Supply Inc. Cover should start on January 1, 2027.",
+        "printed": "January 1, 2027"
+      }
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { prepareMaterial } from "@/agents/reader/material";
+import { openFacts } from "@/domain/facts";
+import { gapsIn } from "@/domain/gaps";
+import { explainRule } from "@/domain/guide";
+import type { Person } from "@/domain/people";
+import { can, visibilityOf } from "@/domain/permissions";
+import { shapeOf, similarCases } from "@/domain/similar-cases";
+import { claimantNames, type FileRecord, type FileSummary, type FileView, maskAll, queueFor, type Queue, type ReadingView, viewFor } from "@/domain/views";
+import { isUrgent, localDate, workingDaysUntil } from "@/domain/working-time";
+import { type AuditEvent, auditTrail, recordEvent } from "@/server/audit";
+import type { Database, Queryable } from "@/server/database/client";
+import {
+  acknowledgements,
+  agentRuns,
+  agentSteps,
+  auditEvents,
+  decisions,
+  documents,
+  emails,
+  fileOpenings,
+  guideVersions,
+  notes,
+  resolutions,
+  submissions,
+  users,
+  workspaces,
+} from "@/server/database/schema";
+import { Problem, refusalProblem } from "@/server/problems";
+import { accessTo, NO_FILE, recordRefusal, type Submission, toAccess } from "./change";
+import { materialOf, numberedDocuments } from "./material";
+import { concernsOf, currentFacts, currentResults, guideFor, matchesFor, pastCasesFor } from "./preparation";
+import { hasSampleReply } from "./sample-reply";
+import { mustConfirmSender } from "./sender";
+
+async function namesIn(db: Queryable, workspaceId: string): Promise<(id: string | null) => string | null> {
+  const people = await db.select({ id: users.id, name: users.name }).from(users).where(eq(users.workspaceId, workspaceId));
+  const names = new Map(people.map(({ id, name }) => [id, name]));
+  return (id) => (id && names.get(id)) || null;
+}
+
+async function timeZoneOf(db: Queryable, workspaceId: string): Promise<string> {
+  const [workspace] = await db.select({ timeZone: workspaces.timeZone }).from(workspaces).where(eq(workspaces.id, workspaceId));
+  return workspace!.timeZone;
+}
+
+const assignedNames = (file: Submission, nameOf: (id: string | null) => string | null) => ({
+  assistant: nameOf(file.assistantId),
+  underwriter: nameOf(file.underwriterId),
+  senior: nameOf(file.seniorId),
+});
+
+async function activityOf(db: Queryable, file: Submission): Promise<FileRecord["activity"]> {
+  const steps = await db
+    .select({
+      id: agentSteps.id,
+      agent: agentRuns.agent,
+      title: agentSteps.title,
+      at: agentSteps.createdAt,
+      tool: agentSteps.tool,
+      gate: agentSteps.gate,
+      details: agentSteps.details,
+      durationMs: agentSteps.durationMs,
+      preparation: agentRuns.preparation,
+    })
+    .from(agentSteps)
+    .innerJoin(agentRuns, and(eq(agentRuns.workspaceId, agentSteps.workspaceId), eq(agentRuns.id, agentSteps.runId)))
+    .where(and(eq(agentRuns.workspaceId, file.workspaceId), eq(agentRuns.submissionId, file.id)))
+    .orderBy(asc(agentRuns.startedAt), asc(agentSteps.position));
+  return steps.map(({ id, agent, title, at, ...details }) => ({ id, agent, title, at: at.toISOString(), details }));
+}
+
+async function recommendationOf(db: Queryable, person: Person, file: Submission): Promise<FileRecord["recommendation"]> {
+  const { latest } = await concernsOf(db, file);
+  if (!latest) return null;
+  const acknowledged = await db
+    .select({ concernId: acknowledgements.concernId })
+    .from(acknowledgements)
+    .where(
+      and(
+        eq(acknowledgements.workspaceId, file.workspaceId),
+        eq(acknowledgements.recommendationId, latest.id),
+        eq(acknowledgements.acknowledgedBy, person.id),
+      ),
+    );
+  const { id, finding, recommendation, reasons, concerns, checker } = latest;
+  return { id, finding, recommendation, reasons, concerns, checker, acknowledged: acknowledged.map(({ concernId }) => concernId) };
+}
+
+/** Why the latest preparation failed, in words written for the assistant. */
+async function problemOf(db: Queryable, file: Submission): Promise<string | null> {
+  if (file.status !== "failed") return null;
+  const [event] = await db
+    .select({ details: auditEvents.details })
+    .from(auditEvents)
+    .where(
+      and(
+        eq(auditEvents.workspaceId, file.workspaceId),
+        eq(auditEvents.submissionId, file.id),
+        eq(auditEvents.event, "file.preparation_failed"),
+      ),
+    )
+    .orderBy(desc(auditEvents.position))
+    .limit(1);
+  return (event?.details as { problem?: string } | undefined)?.problem ?? null;
+}
+
+async function readingOf(db: Queryable, file: Submission): Promise<ReadingView | null> {
+  const [run] = await db
+    .select({ result: agentRuns.result, recordedAt: agentRuns.recordedAt })
+    .from(agentRuns)
+    .where(
+      and(
+        eq(agentRuns.workspaceId, file.workspaceId),
+        eq(agentRuns.submissionId, file.id),
+        eq(agentRuns.agent, "reader"),
+        eq(agentRuns.status, "finished"),
+      ),
+    )
+    .orderBy(desc(agentRuns.startedAt))
+    .limit(1);
+  if (!run?.result) return null;
+  const { unclear, instructions, businesses } = run.result as Omit<ReadingView, "recordedAt">;
+  return { recordedAt: run.recordedAt?.toISOString() ?? null, unclear, instructions, businesses };
+}
+
+async function loadRecord(db: Queryable, person: Person, file: Submission): Promise<FileRecord> {
+  const { workspaceId } = file;
+  const nameOf = await namesIn(db, workspaceId);
+  const [guide] = file.guideVersionId
+    ? await db
+        .select({ version: guideVersions.version })
+        .from(guideVersions)
+        .where(and(eq(guideVersions.workspaceId, workspaceId), eq(guideVersions.id, file.guideVersionId)))
+    : [];
+  const documentRows = await numberedDocuments(db, file);
+  const emailRows = await db
+    .select()
+    .from(emails)
+    .where(and(eq(emails.workspaceId, workspaceId), eq(emails.submissionId, file.id)))
+    .orderBy(asc(emails.at));
+  const noteRows = await db.select().from(notes).where(and(eq(notes.workspaceId, workspaceId), eq(notes.submissionId, file.id))).orderBy(asc(notes.createdAt));
+  const settled = await db.select().from(resolutions).where(and(eq(resolutions.workspaceId, workspaceId), eq(resolutions.submissionId, file.id))).orderBy(asc(resolutions.createdAt));
+  const allFacts = await currentFacts(db, file);
+  const results = await currentResults(db, file);
+  const rulebook = results.length ? await guideFor(db, file) : undefined;
+  const timeZone = await timeZoneOf(db, workspaceId);
+  // Numbered the same way as when the Reader saw them, so a source always leads to the right message.
+  const inOrder = (rows: { id: string; createdAt: Date }[], letter: string) =>
+    new Map(
+      rows
+        .toSorted((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
+        .map(({ id }, index) => [id, `${letter}${index + 1}`]),
+    );
+  const emailSources = inOrder(emailRows.filter(({ status }) => status === "received"), "E");
+  const noteSources = inOrder(noteRows.filter(({ kind }) => kind === "phone"), "N");
+  const documentViews = documentRows.map(({ id, number, name, type, replaced, problem, notes: remarks }) => ({
+    id,
+    number,
+    name,
+    type,
+    replaced,
+    problem: problem?.text ?? null,
+    notes: remarks,
+  }));
+  const decided = await db.select().from(decisions).where(and(eq(decisions.workspaceId, workspaceId), eq(decisions.submissionId, file.id))).orderBy(asc(decisions.version));
+
+  return {
+    id: file.id,
+    version: file.version,
+    reference: file.reference,
+    access: await accessTo(db, file),
+    people: assignedNames(file, nameOf),
+    receivedAt: file.receivedAt.toISOString(),
+    deadline: file.deadline,
+    urgent: isUrgent(file, new Date(), timeZone),
+    insuredName: file.insuredName,
+    brokerFirm: file.brokerFirm,
+    brokerContact: file.brokerContact,
+    brokerEmail: file.brokerEmail,
+    confirmSender: await mustConfirmSender(db, file),
+    coverStart: file.coverStart,
+    group: file.group,
+    guideVersion: guide?.version ?? null,
+    byHand: file.byHand,
+    problem: await problemOf(db, file),
+    facts: allFacts,
+    gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf: localDate(file.receivedAt, timeZone) }),
+    rules: results.map((result) => ({
+      ...result,
+      title: rulebook!.rules[result.ruleId].title,
+      explanation: explainRule(rulebook!, result.ruleId),
+    })),
+    heldFor: file.status === "compliance_hold" ? matchesFor(file, allFacts) : [],
+    reading: await readingOf(db, file),
+    documents: documentViews,
+    emails: emailRows.map(({ id, kind, status, fromName, subject, text, at, decisionId }) => ({
+      id,
+      source: emailSources.get(id) ?? null,
+      kind,
+      status,
+      from: fromName,
+      subject,
+      text,
+      at: at.toISOString(),
+      decisionId,
+    })),
+    sampleReply: await hasSampleReply(db, file),
+    notes: noteRows.map(({ id, kind, text, writtenBy, createdAt }) => ({
+      id,
+      source: noteSources.get(id) ?? null,
+      kind,
+      text,
+      by: nameOf(writtenBy) ?? "",
+      at: createdAt.toISOString(),
+    })),
+    resolutions: settled.map(({ factKey, value, source, reason, settledBy, createdAt }) => ({
+      factKey,
+      value,
+      source,
+      reason,
+      by: nameOf(settledBy),
+      at: createdAt.toISOString(),
+    })),
+    decisions: decided.map(({ id, version, kind, reason, conditions, decidedBy, decidedAt, replacedAt, differsFromAgent }) => ({
+      id,
+      version,
+      kind,
+      reason,
+      conditions,
+      by: nameOf(decidedBy) ?? "",
+      at: decidedAt.toISOString(),
+      current: replacedAt === null,
+      differsFromAgent,
+    })),
+    recommendation: await recommendationOf(db, person, file),
+    // A file's own earlier decision isn't a past case for itself.
+    similarCases: similarCases(
+      shapeOf(openFacts(allFacts)),
+      (await pastCasesFor(db, workspaceId)).filter(({ label }) => !label.startsWith(`${file.reference}-`)),
+    ),
+    activity: await activityOf(db, file),
+    policy: file.policyState,
+    closedReason: file.closedReason,
+  };
+}
+
+async function findFile(db: Queryable, workspaceId: string, id: string): Promise<Submission> {
+  const [file] = await db
+    .select()
+    .from(submissions)
+    .where(and(eq(submissions.workspaceId, workspaceId), eq(submissions.id, id)));
+  if (!file) throw new Problem("hidden", NO_FILE, "hidden");
+  return file;
+}
+
+/** One file, shaped for the person asking. A file they can't see looks the same as one that doesn't exist. */
+export async function readFile(db: Database, person: Person, id: string): Promise<FileView> {
+  // One snapshot, so the parts of the page always belong to the same version of the file.
+  return db.transaction(
+    async (tx) => {
+      const view = viewFor(person, await loadRecord(tx, person, await findFile(tx, person.workspaceId, id)));
+      if (!view) throw new Problem("hidden", NO_FILE, "hidden");
+      return view;
+    },
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
+}
+
+/** Every file this person may see, most pressing first. */
+export async function listFiles(db: Database, person: Person): Promise<Queue> {
+  const { workspaceId } = person;
+  return db.transaction(
+    async (tx) => {
+      const files = await tx
+        .select()
+        .from(submissions)
+        .where(eq(submissions.workspaceId, workspaceId))
+        .orderBy(asc(submissions.deadline), asc(submissions.receivedAt), asc(submissions.reference));
+      const nameOf = await namesIn(tx, workspaceId);
+      const timeZone = await timeZoneOf(tx, workspaceId);
+      const decided = await tx
+        .select({ id: decisions.id, submissionId: decisions.submissionId, decidedBy: decisions.decidedBy })
+        .from(decisions)
+        .where(and(eq(decisions.workspaceId, workspaceId), isNull(decisions.replacedAt)));
+      const told = await tx
+        .select({ decisionId: emails.decisionId })
+        .from(emails)
+        .where(and(eq(emails.workspaceId, workspaceId), eq(emails.status, "sent"), isNotNull(emails.decisionId)));
+      const openings = await tx
+        .select({ submissionId: fileOpenings.submissionId, openedAt: fileOpenings.openedAt })
+        .from(fileOpenings)
+        .where(and(eq(fileOpenings.workspaceId, workspaceId), eq(fileOpenings.personId, person.id)));
+      const decisionOf = new Map(decided.map((decision) => [decision.submissionId, decision]));
+      const replied = new Set(told.map(({ decisionId }) => decisionId));
+      const openedAt = new Map(openings.map((opening) => [opening.submissionId, opening.openedAt]));
+      const now = new Date();
+      const today = localDate(now, timeZone);
+
+      const summaries = files.map((file): FileSummary => {
+        const decision = decisionOf.get(file.id);
+        const opened = openedAt.get(file.id);
+        return {
+          id: file.id,
+          reference: file.reference,
+          access: toAccess(file, decision?.decidedBy ?? null, replied.has(decision?.id ?? null) && decision !== undefined),
+          people: assignedNames(file, nameOf),
+          insuredName: file.insuredName,
+          brokerFirm: file.brokerFirm,
+          receivedAt: file.receivedAt.toISOString(),
+          deadline: file.deadline,
+          urgent: isUrgent(file, now, timeZone),
+          waitingDays: workingDaysUntil(localDate(file.statusSince, timeZone), today),
+          group: file.group,
+          isNew: !opened || opened < file.statusSince,
+          policy: file.policyState,
+          closedReason: file.closedReason,
+        };
+      });
+      return queueFor(person, summaries);
+    },
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
+}
+
+export interface SourceView {
+  title: string;
+  /** The document to download, for the people who may open originals. */
+  documentId: string | null;
+  /** Page or sheet names, with the lines in reading order. Cells of one spreadsheet row share a row. */
+  lines: { id: string; place: string | null; row: string; text: string }[];
+}
+
+/** The text behind a fact, with claimant names masked. `source` is "D2", "E1" or "N1". */
+export async function readSource(db: Database, person: Person, id: string, source: string): Promise<SourceView> {
+  const missing = () => new Problem("hidden", "This source doesn't exist, or you don't have access to it.", "hidden");
+  const file = await findFile(db, person.workspaceId, id);
+  const access = await accessTo(db, file);
+  if (visibilityOf(person, access) !== "full") throw missing();
+  const { lines } = prepareMaterial(await materialOf(db, file, { withReplaced: true }));
+  const found = [...lines].filter(([lineId]) => lineId.startsWith(`${source}-`));
+  if (!/^[DEN]\d+$/.test(source) || !found.length) throw missing();
+  const document = source.startsWith("D") ? (await numberedDocuments(db, file)).find(({ number }) => `D${number}` === source) : undefined;
+  const names = claimantNames(await currentFacts(db, file));
+  return maskAll(
+    {
+      title: document?.name ?? (source.startsWith("E") ? "Email from the broker" : "Phone note"),
+      documentId: document && can(person, "open_original", access).allowed === true ? document.id : null,
+      lines: found.map(([lineId, { line, text, page, sheet }]) => ({
+        id: lineId,
+        place: sheet ? `Sheet: ${sheet}` : page ? `Page ${page}` : null,
+        row: sheet ? line.replace(/-[A-Z]+(\d+)$/, "-$1") : line,
+        text,
+      })),
+    },
+    names,
+  );
+}
+
+/**
+ * The original file, as the broker sent it. It can hold claimant names that are masked elsewhere,
+ * so it follows the same rule as showing them: only the people assigned, and it's recorded.
+ */
+export async function readDocument(db: Database, person: Person, documentId: string) {
+  const [document] = await db
+    .select()
+    .from(documents)
+    .where(and(eq(documents.workspaceId, person.workspaceId), eq(documents.id, documentId), isNotNull(documents.submissionId)));
+  const missing = () => new Problem("hidden", "This document doesn't exist, or you don't have access to it.", "hidden");
+  if (!document) throw missing();
+  const submissionId = document.submissionId!;
+  const permission = can(person, "open_original", await accessTo(db, await findFile(db, person.workspaceId, submissionId)));
+  if (permission.allowed === false) {
+    await recordRefusal(db, person, "open_original", submissionId, permission.why);
+    throw permission.why === "hidden" ? missing() : refusalProblem(permission);
+  }
+  await db.transaction((tx) =>
+    recordEvent(tx, { actor: person, event: "document.opened", submissionId, details: { documentId, name: document.name } }),
+  );
+  return document;
+}
+
+export type AuditLine = Pick<AuditEvent, "position" | "event" | "actorKind" | "actorName" | "details" | "hash"> & { at: string };
+
+/** A file's audit record. Exporting it is a separate permission, and is itself recorded. */
+export async function readAudit(
+  db: Database,
+  person: Person,
+  id: string,
+  action: "read_audit" | "export_audit" = "read_audit",
+): Promise<AuditLine[]> {
+  const file = await findFile(db, person.workspaceId, id);
+  const permission = can(person, action, await accessTo(db, file));
+  if (permission.allowed === false) {
+    await recordRefusal(db, person, action, id, permission.why);
+    throw refusalProblem(permission);
+  }
+  if (action === "export_audit") {
+    await db.transaction((tx) => recordEvent(tx, { actor: person, event: "audit.exported", submissionId: id }));
+  }
+  const names = claimantNames(await currentFacts(db, file));
+  const events = await auditTrail(db, person.workspaceId, id);
+  return events.map(({ position, at, event, actorKind, actorName, details, hash }) => ({
+    position,
+    at: at.toISOString(),
+    event,
+    actorKind,
+    actorName,
+    details: maskAll(details, names),
+    hash,
+  }));
+}
+

@@ -5,8 +5,29 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1798492863956,
-      "tag": "0000_worker_heartbeats",
+      "when": 1798529148641,
+      "tag": "0000_foundations",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798535137261,
+      "tag": "0001_backend_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798535137758,
+      "tag": "0002_records_that_cannot_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798545049677,
+      "tag": "0003_reading",
       "breakpoints": true
     }
   ]

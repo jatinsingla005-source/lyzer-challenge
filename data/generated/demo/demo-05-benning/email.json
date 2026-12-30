@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-05-benning@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T08:47:00-05:00",
+  "subject": "Benning Hotels - five hotels, $62m",
+  "text": "Good morning,\n\nAttached is the Benning Hotels portfolio: five hotels in five states, all with full sprinklers.\n\nThe insured is Benning Hotels Inc. Cover should start on April 1, 2027.\n\nThe program renews in the spring and we would like Tarnfield to be one of the first to see it.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

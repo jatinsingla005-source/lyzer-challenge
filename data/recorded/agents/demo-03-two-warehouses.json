@@ -1,0 +1,54 @@
+[
+ {
+  "hash": "adf1bf776d65d7cc6cea88a7d935a023cfe5b31b9843fbc090172aee8a4986bf",
+  "recordedAt": "2026-12-29T13:15:18.054Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01Bin8ij7n9tSJgmouHHacBe",
+     "name": "request_send_email",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "To confirm the correct total value for Kestrel Lane.",
+      "subject": "Kestrel Lane Storage LLC: total value question",
+      "opening": "We're looking at Kestrel Lane Storage LLC and need your help with one item.",
+      "questions": [
+       {
+        "number": 1,
+        "text": "Application.pdf shows a total value of $10,250,000, but the values for each location add up to $9,650,000. Could you please confirm the correct total value?"
+       }
+      ],
+      "closing": "Thank you for your help."
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01Bin8ij7n9tSJgmouHHacBe",
+     "name": "request_send_email",
+     "input": {
+      "why": "To confirm the correct total value for Kestrel Lane.",
+      "subject": "Kestrel Lane Storage LLC: total value question",
+      "opening": "We're looking at Kestrel Lane Storage LLC and need your help with one item.",
+      "questions": [
+       {
+        "number": 1,
+        "text": "Application.pdf shows a total value of $10,250,000, but the values for each location add up to $9,650,000. Could you please confirm the correct total value?"
+       }
+      ],
+      "closing": "Thank you for your help."
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 967,
+    "outputTokens": 266,
+    "cacheWriteTokens": 963,
+    "cacheReadTokens": 0
+   }
+  }
+ }
+]

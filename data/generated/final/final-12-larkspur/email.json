@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-12-larkspur@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-03T10:47:00-05:00",
+  "subject": "Larkspur Student Housing",
+  "text": "Dear underwriters,\n\nEnclosed are three modern student apartment buildings, all close to campus.\n\nThe insured is Larkspur Student Housing LLC. Cover should start on March 1, 2027.\n\nRegards,\nHugh Marsden\nLinden Grove Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

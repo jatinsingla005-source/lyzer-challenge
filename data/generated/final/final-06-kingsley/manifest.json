@@ -1,0 +1,498 @@
+{
+  "id": "final-06-kingsley",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "5e343d1f1927ec31a35495708f410c4a82886d7f59b9e6cdcaf4e5542042b359",
+      "size": 12118
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "e8151e1f384f55afaf16f4a788933cdfaaa77dbe8cd076d80ca51387111431b6",
+      "size": 7357
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "5d9f4e108ac3d55421a71b6a8db0527a5d6ba7aa336a589a7489000424007680",
+      "size": 3919
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 1 Feb 2027",
+        "printed": "1 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 13250000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 13,250,000",
+        "printed": "USD 13,250,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 0",
+        "printed": "USD 0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Showroom and warehouse",
+      "place": {
+        "page": 1,
+        "line": "1 Showroom and warehouse 2001 - Masonry non-combustible 2020 Marble Yard Rd, Knoxville, TN 37921",
+        "printed": "Showroom and warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2001,
+      "place": {
+        "page": 1,
+        "line": "1 Showroom and warehouse 2001 - Masonry non-combustible 2020 Marble Yard Rd, Knoxville, TN 37921",
+        "printed": "2001"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Showroom and warehouse 2001 - Masonry non-combustible 2020 Marble Yard Rd, Knoxville, TN 37921",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "2020 Marble Yard Rd, Knoxville, TN 37921",
+      "place": {
+        "page": 1,
+        "line": "1 Showroom and warehouse 2001 - Masonry non-combustible 2020 Marble Yard Rd, Knoxville, TN 37921",
+        "printed": "2020 Marble Yard Rd, Knoxville, TN 37921"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2008 - Non-combustible steel 640 Quarry Gate, Chattanooga, TN 37407",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2008,
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2008 - Non-combustible steel 640 Quarry Gate, Chattanooga, TN 37407",
+        "printed": "2008"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2008 - Non-combustible steel 640 Quarry Gate, Chattanooga, TN 37407",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "640 Quarry Gate, Chattanooga, TN 37407",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2008 - Non-combustible steel 640 Quarry Gate, Chattanooga, TN 37407",
+        "printed": "640 Quarry Gate, Chattanooga, TN 37407"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 1,
+        "line": "3 Warehouse 2012 - Non-combustible steel 85 Slab Works Dr, Johnson City, TN 37604",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 2012,
+      "place": {
+        "page": 1,
+        "line": "3 Warehouse 2012 - Non-combustible steel 85 Slab Works Dr, Johnson City, TN 37604",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "3 Warehouse 2012 - Non-combustible steel 85 Slab Works Dr, Johnson City, TN 37604",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "85 Slab Works Dr, Johnson City, TN 37604",
+      "place": {
+        "page": 1,
+        "line": "3 Warehouse 2012 - Non-combustible steel 85 Slab Works Dr, Johnson City, TN 37604",
+        "printed": "85 Slab Works Dr, Johnson City, TN 37604"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Kingsley Tile and Stone LLC",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Kingsley Tile and Stone LLC",
+        "printed": "Kingsley Tile and Stone LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Imports and sells floor tile and countertops",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Imports and sells floor tile and countertops",
+        "printed": "Imports and sells floor tile and countertops"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 12100000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 12,100,000",
+        "printed": "USD 12,100,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Kingsley Tile and Stone LLC",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "2020 Marble Yard Rd, Knoxville, TN 37921",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "640 Quarry Gate, Chattanooga, TN 37407",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "85 Slab Works Dr, Johnson City, TN 37604",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "TN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "TN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "TN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3900000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 2565000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 1805000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2850000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1700000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 1150000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2001,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2008,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 2012,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 39000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 27000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 19000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Kingsley Tile and Stone LLC",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Kingsley Tile and Stone LLC",
+        "printed": "Kingsley Tile and Stone LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-13",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 13 Nov 2021",
+        "printed": "13 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-13",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 13 Nov 2026",
+        "printed": "13 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Kingsley Tile and Stone LLC",
+      "place": {
+        "line": "The insured is Kingsley Tile and Stone LLC. Cover should start on February 1, 2027.",
+        "printed": "Kingsley Tile and Stone LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "line": "The insured is Kingsley Tile and Stone LLC. Cover should start on February 1, 2027.",
+        "printed": "February 1, 2027"
+      }
+    }
+  ]
+}

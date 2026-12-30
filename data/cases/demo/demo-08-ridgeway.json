@@ -1,0 +1,84 @@
+{
+  "id": "demo-08-ridgeway",
+  "set": "demo",
+  "type": "duplicate",
+  "layout": "B",
+  "title": "Ridgeway Foods",
+  "receivedAt": "2026-12-29T11:52:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Ridgeway Foods LLC",
+    "owner": "Amelia Stroud",
+    "operations": "Wholesaler of packaged dry foods",
+    "annualSales": 17300000
+  },
+  "coverStart": "2027-03-15",
+  "locations": [
+    {
+      "address": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "state": "MO",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2005,
+      "floorArea": 52000,
+      "use": "Food warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 4940000,
+      "contentsValue": 3150000
+    },
+    {
+      "address": "611 Distillery Row, Peoria, IL 61605",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1996,
+      "floorArea": 35000,
+      "use": "Food warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 3325000,
+      "contentsValue": 1900000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-12-11",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2023-11-03",
+        "cause": "Forklift hit loading door",
+        "claimant": "Amelia Stroud",
+        "amount": 9750,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Ridgeway Foods - property",
+    "body": [
+      "Hi,",
+      "Please find attached a submission for Ridgeway Foods, a dry foods wholesaler with two warehouses.",
+      "We have just been appointed by the client."
+    ]
+  },
+  "earlier": {
+    "reference": "TCI-1019",
+    "insuredName": "Ridgeway Foods LLC",
+    "addresses": [
+      "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "611 Distillery Row, Peoria, IL 61605"
+    ],
+    "brokerFirm": "Orchard Risk",
+    "receivedOn": "2026-12-17"
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "K01"
+    ],
+    "missing": [],
+    "reason": "Orchard Risk sent the same business 12 days earlier. A person must decide which broker to deal with."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "practice-13-dunmore",
+  "set": "practice",
+  "type": "judgment",
+  "layout": "A",
+  "title": "Dunmore Textile Works",
+  "receivedAt": "2026-11-09T11:18:00-05:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Dunmore Textile Works Inc",
+    "owner": "Francis Dunmore",
+    "operations": "Weaves wool blankets and scarves",
+    "annualSales": 6300000
+  },
+  "coverStart": "2027-01-31",
+  "locations": [
+    {
+      "address": "14 Loom St, Allentown, PA 18102",
+      "state": "PA",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1948,
+      "lastUpdateYear": 1996,
+      "lastUpdateWork": "Rewired",
+      "floorArea": 43000,
+      "use": "Weaving mill",
+      "sprinklers": "yes",
+      "buildingValue": 4300000,
+      "contentsValue": 1950000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-10-31",
+    "from": "2021-10-31",
+    "claims": [
+      {
+        "date": "2024-07-02",
+        "cause": "Lightning strike",
+        "claimant": "Francis Dunmore",
+        "amount": 19900,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Dunmore Textile Works",
+    "body": [
+      "Hello,",
+      "Attached is a fourth-generation weaving mill in Allentown.",
+      "The building is a local landmark and has always been in the family."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J01"
+    ],
+    "missing": [],
+    "reason": "The building is from 1948 and was last updated in 1996, more than 20 years ago."
+  }
+}

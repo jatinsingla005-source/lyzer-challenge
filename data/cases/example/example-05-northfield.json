@@ -1,0 +1,84 @@
+{
+  "id": "example-05-northfield",
+  "set": "example",
+  "type": "above_authority",
+  "layout": "A",
+  "title": "Northfield Clinics",
+  "receivedAt": "2026-11-18T08:55:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Northfield Clinics Inc",
+    "owner": "Dr. Helen Osei",
+    "operations": "Owner of three outpatient medical buildings",
+    "annualSales": 44000000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "600 Marquette Park Dr, Minneapolis, MN 55403",
+      "state": "MN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2012,
+      "floorArea": 79000,
+      "use": "Medical offices",
+      "sprinklers": "yes",
+      "buildingValue": 10270000,
+      "contentsValue": 2500000
+    },
+    {
+      "address": "1215 Bluff View Rd, Rochester, MN 55902",
+      "state": "MN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2008,
+      "floorArea": 68000,
+      "use": "Medical offices",
+      "sprinklers": "yes",
+      "buildingValue": 8840000,
+      "contentsValue": 2110000
+    },
+    {
+      "address": "340 Regent Mill St, Madison, WI 53715",
+      "state": "WI",
+      "construction": "Fire resistive",
+      "yearBuilt": 2017,
+      "floorArea": 64000,
+      "use": "Medical offices",
+      "sprinklers": "yes",
+      "buildingValue": 8320000,
+      "contentsValue": 2160000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-11-06",
+    "from": "2021-11-01",
+    "claims": [
+      {
+        "date": "2025-01-27",
+        "cause": "Burst sprinkler pipe",
+        "claimant": "Dr. Helen Osei",
+        "amount": 58200,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Northfield Clinics - three medical buildings",
+    "body": [
+      "Good morning,",
+      "Attached is a high-quality portfolio of three modern medical buildings."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $34.2m is above the $25m an underwriter can approve. Nothing else is wrong."
+  }
+}

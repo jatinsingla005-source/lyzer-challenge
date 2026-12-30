@@ -1,0 +1,304 @@
+{
+  "id": "final-07-eastgate",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "47143fe46c555ad90c9c3abdf63d6f331c2328c851f53e80b21b68efa3376af5",
+      "size": 9838
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "0a7443d60c9aee205d266dc4842eff3b1581d1d3b4dff200bbd1ebd7d19ae6fa",
+      "size": 7124
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "483f162ab3916eb9d1b10c0f0cad72a79bda8fcdc56c353d4942ef6ba67910d7",
+      "size": 5443
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-15",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 15 Feb 2027",
+        "printed": "15 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 2040000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 2,040,000",
+        "printed": "USD 2,040,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 6200,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 6,200",
+        "printed": "USD 6,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Copy shop",
+      "place": {
+        "page": 1,
+        "line": "1 Copy shop 1990 - Masonry non-combustible 1700 Eastgate Mall Rd, Lansing, MI 48912",
+        "printed": "Copy shop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1990,
+      "place": {
+        "page": 1,
+        "line": "1 Copy shop 1990 - Masonry non-combustible 1700 Eastgate Mall Rd, Lansing, MI 48912",
+        "printed": "1990"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Copy shop 1990 - Masonry non-combustible 1700 Eastgate Mall Rd, Lansing, MI 48912",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1700 Eastgate Mall Rd, Lansing, MI 48912",
+      "place": {
+        "page": 1,
+        "line": "1 Copy shop 1990 - Masonry non-combustible 1700 Eastgate Mall Rd, Lansing, MI 48912",
+        "printed": "1700 Eastgate Mall Rd, Lansing, MI 48912"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Eastgate Copy Center Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Eastgate Copy Center Inc",
+        "printed": "Eastgate Copy Center Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Photocopying, posters and business cards",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Photocopying, posters and business cards",
+        "printed": "Photocopying, posters and business cards"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 2400000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 2,400,000",
+        "printed": "USD 2,400,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Eastgate Copy Center Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1700 Eastgate Mall Rd, Lansing, MI 48912",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MI",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 1260000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 780000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1990,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 12000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Eastgate Copy Center Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Eastgate Copy Center Inc",
+        "printed": "Eastgate Copy Center Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-16",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 16 Nov 2021",
+        "printed": "16 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-16",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 16 Nov 2026",
+        "printed": "16 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-10-21",
+      "place": {
+        "page": 1,
+        "line": "When 21 Oct 2022",
+        "printed": "21 Oct 2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 6200,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 6,200",
+        "printed": "USD 6,200"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Eastgate Copy Center Inc",
+      "place": {
+        "line": "The insured is Eastgate Copy Center Inc. Cover should start on March 1, 2027.",
+        "printed": "Eastgate Copy Center Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "line": "The insured is Eastgate Copy Center Inc. Cover should start on March 1, 2027.",
+        "printed": "March 1, 2027"
+      }
+    }
+  ]
+}

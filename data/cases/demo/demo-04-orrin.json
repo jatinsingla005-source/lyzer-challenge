@@ -1,0 +1,93 @@
+{
+  "id": "demo-04-orrin",
+  "set": "demo",
+  "type": "contradictory",
+  "layout": "B",
+  "title": "Orrin Cold Storage",
+  "receivedAt": "2026-12-28T15:03:00-05:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Orrin Cold Storage Inc",
+    "owner": "Lucille Orrin",
+    "operations": "Refrigerated warehousing for dairy and frozen food producers",
+    "annualSales": 11200000
+  },
+  "coverStart": "2027-02-10",
+  "locations": [
+    {
+      "address": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+      "state": "WI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2003,
+      "floorArea": 78000,
+      "use": "Refrigerated warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 8400000,
+      "contentsValue": 3100000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-12-04",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2024-02-11",
+        "cause": "Ammonia leak from refrigeration plant",
+        "claimant": "Midtown Dairy Cooperative",
+        "amount": 310000,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Orrin Cold Storage - new business",
+    "body": [
+      "Hi,",
+      "Please see the attached submission for Orrin Cold Storage in Milwaukee.",
+      "They serve dairy and frozen food customers and have a full-time refrigeration engineer on site."
+    ]
+  },
+  "changes": {
+    "application": {
+      "application.claims.count": 0,
+      "application.claims.total": 0
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X02",
+      "J02"
+    ],
+    "missing": [],
+    "reason": "The application says there were no claims, but the claims history shows a closed $310,000 ammonia leak. That claim is also over the claims limit."
+  },
+  "reply": {
+    "minutesLater": 210,
+    "body": [
+      "Thank you for checking.",
+      "The claims history is correct. The client forgot the ammonia leak when they filled in the application. There was one claim, for $310,000, and it is closed.",
+      "They have since replaced the valve set and added leak detection."
+    ],
+    "answers": {
+      "application.claims.count": 1,
+      "application.claims.total": 310000
+    },
+    "expected": {
+      "outcome": "needs_judgment",
+      "failed": [
+        "J02"
+      ],
+      "missing": [],
+      "settled": [
+        "X02"
+      ],
+      "reason": "The claims now match, but the $310,000 ammonia leak is over the $250,000 limit."
+    }
+  }
+}

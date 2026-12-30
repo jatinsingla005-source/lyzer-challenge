@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-03-two-warehouses@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T13:26:00-05:00",
+  "subject": "Two warehouses for quote",
+  "text": "Hello,\n\nI have two warehouses in Indiana for you to look at. The papers are attached.\n\nThe insured is Kestrel Lane Storage LLC. Cover should start on March 1, 2027.\n\nThe client has had no losses and runs a tidy operation.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

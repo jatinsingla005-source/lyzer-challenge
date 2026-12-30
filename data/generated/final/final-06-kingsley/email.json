@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-06-kingsley@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-23T09:44:00-05:00",
+  "subject": "Kingsley Tile and Stone - three Tennessee sites",
+  "text": "Dear underwriters,\n\nEnclosed is a tile importer with a showroom and two warehouses.\n\nThe insured is Kingsley Tile and Stone LLC. Cover should start on February 1, 2027.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

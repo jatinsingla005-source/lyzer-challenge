@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-02-wexcombe@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-17T14:19:00-05:00",
+  "subject": "Submission: Wexcombe Instruments",
+  "text": "Hello,\n\nWexcombe assembles precision instruments in a modern building near Ann Arbor. Papers enclosed.\n\nThe insured is Wexcombe Instruments LLC. Cover should start on January 20, 2027.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

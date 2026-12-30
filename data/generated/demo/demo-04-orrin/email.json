@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-04-orrin@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T15:03:00-05:00",
+  "subject": "Orrin Cold Storage - new business",
+  "text": "Hi,\n\nPlease see the attached submission for Orrin Cold Storage in Milwaukee.\n\nThe insured is Orrin Cold Storage Inc. Cover should start on February 10, 2027.\n\nThey serve dairy and frozen food customers and have a full-time refrigeration engineer on site.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

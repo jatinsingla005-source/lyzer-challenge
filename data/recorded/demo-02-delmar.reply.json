@@ -1,0 +1,380 @@
+{
+ "hash": "44361443403cd2558f81f96c6e02f2949c8268740f2445203f44f9b856ad99b3",
+ "recordedAt": "2026-12-29T13:41:43.302Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-2",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D1-P1-L8",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Commercial printing of catalogs, packaging and labels",
+     "value": "Commercial printing of catalogs, packaging and labels",
+     "source": "D1-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$21,500,000",
+     "value": "21500000",
+     "source": "D1-P1-L10",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L12",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$18,500",
+     "value": "18500",
+     "source": "D1-P1-L13",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "1180 Joyce Mill Ave, Columbus, OH 43219",
+     "value": "1180 Joyce Mill Ave, Columbus, OH 43219",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Printing plant",
+     "value": "Printing plant",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P1-L17",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2001",
+     "value": "2001",
+     "source": "D1-P1-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "655 Tireworks Blvd, Akron, OH 44311",
+     "value": "655 Tireworks Blvd, Akron, OH 44311",
+     "source": "D1-P1-L20",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P1-L20",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Printing plant and bindery",
+     "value": "Printing plant and bindery",
+     "source": "D1-P1-L21",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P1-L22",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.address",
+     "printed": "3020 Ironwood Dr, Toledo, OH 43612",
+     "value": "3020 Ironwood Dr, Toledo, OH 43612",
+     "source": "D1-P1-L25",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P1-L25",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.use",
+     "printed": "Paper store and dispatch",
+     "value": "Paper store and dispatch",
+     "source": "D1-P1-L26",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P1-L27",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.yearBuilt",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P1-L28",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "02/01/2027",
+     "value": "2027-02-01",
+     "source": "D1-P1-L31",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$18,400,000",
+     "value": "18400000",
+     "source": "D1-P1-L32",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D2-P1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "11/30/2021",
+     "value": "2021-11-30",
+     "source": "D2-P1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "11/30/2026",
+     "value": "2026-11-30",
+     "source": "D2-P1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "$18,500",
+     "value": "18500",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "09/14/2022",
+     "value": "2022-09-14",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Burst pipe in press room",
+     "value": "Burst pipe in press room",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.claimant",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D2-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D3-S1-B2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works",
+     "value": "Delmar Print Works",
+     "source": "E1-L1",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works",
+     "value": "Delmar Print Works",
+     "source": "E1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "February 1, 2027",
+     "value": "2027-02-01",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "broker.answerBy",
+     "printed": "January 5, 2027",
+     "value": "2027-01-05",
+     "source": "E1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "1994",
+     "value": "1994",
+     "source": "E2-L3",
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "state",
+       "at": "A"
+      },
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "buildingValue",
+       "at": "C"
+      },
+      {
+       "field": "contentsValue",
+       "at": "D"
+      },
+      {
+       "field": "floorArea",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "H"
+      },
+      {
+       "field": "sprinklers",
+       "at": "I"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "6"
+      },
+      {
+       "number": 2,
+       "at": "7"
+      },
+      {
+       "number": 3,
+       "at": "8"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 5182,
+  "outputTokens": 3035
+ }
+}

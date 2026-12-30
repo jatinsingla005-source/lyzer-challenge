@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-02-brandt@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-10T11:05:00-05:00",
+  "subject": "Brandt Auto Parts - please quote",
+  "text": "Hi there,\n\nAttached is a two-site parts distributor.\n\nThe insured is Brandt Auto Parts LLC. Cover should start on January 10, 2027.\n\nThe client is easy to reach if there are questions.\n\nRegards,\nColin Baird\nFairmount Commercial Brokers",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

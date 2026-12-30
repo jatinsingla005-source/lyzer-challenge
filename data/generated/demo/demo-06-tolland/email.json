@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-06-tolland@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T09:30:00-05:00",
+  "subject": "Tolland Furniture, Elkhart",
+  "text": "Hello again,\n\nHere is a manufacturer in Elkhart. Tolland has been making seating for 30 years.\n\nThe insured is Tolland Furniture Company. Cover should start on February 20, 2027.\n\nAll the forms are attached.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "example-04-corvane",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "4b2b9f4f4461dd2071f898febf9ef37689b44b565f1b56f954335c94a0f26b87",
+      "size": 9554
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "362dec2f5d674ca672ba1368a965ff6725afb0211f7576510a721a8f8dce1726",
+      "size": 7059
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "ed38337b04344638b312cfa74cd3b74157b005bcb9b43cb8f9397074d7603d9c",
+      "size": 3923
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Corvane Chemical Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Corvane Chemical Supply LLC",
+        "printed": "Corvane Chemical Supply LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Bulk storage and resale of industrial chemicals and solvents",
+      "place": {
+        "page": 1,
+        "line": "Nature of operations Bulk storage and resale of industrial chemicals and solvents",
+        "printed": "Bulk storage and resale of industrial chemicals and solvents"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 19800000,
+      "place": {
+        "page": 1,
+        "line": "Gross annual revenue $19,800,000",
+        "printed": "$19,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses reported 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Total paid and reserved $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1 Kanawha Terminal Rd, Charleston, WV 25303",
+      "place": {
+        "page": 1,
+        "line": "Premises 1 1 Kanawha Terminal Rd, Charleston, WV 25303",
+        "printed": "1 Kanawha Terminal Rd, Charleston, WV 25303"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Chemical warehouse and tank yard",
+      "place": {
+        "page": 1,
+        "line": "Occupied as Chemical warehouse and tank yard",
+        "printed": "Chemical warehouse and tank yard"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "Construction class Non-combustible steel",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2007,
+      "place": {
+        "page": 1,
+        "line": "Built in 2007",
+        "printed": "2007"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-20",
+      "place": {
+        "page": 1,
+        "line": "Proposed effective date 01/20/2027",
+        "printed": "01/20/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 8400000,
+      "place": {
+        "page": 1,
+        "line": "Total sum insured $8,400,000",
+        "printed": "$8,400,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Corvane Chemical Supply LLC",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "WV",
+      "place": {
+        "sheet": "SOV",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1 Kanawha Terminal Rd, Charleston, WV 25303",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4500000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3900000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 36000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2007,
+      "place": {
+        "sheet": "SOV",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Corvane Chemical Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Corvane Chemical Supply LLC",
+        "printed": "Corvane Chemical Supply LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-01",
+      "place": {
+        "page": 1,
+        "line": "Experience period from 11/01/2021",
+        "printed": "11/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-02",
+      "place": {
+        "page": 1,
+        "line": "Valuation date 11/02/2026",
+        "printed": "11/02/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses in period 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Corvane Chemical Supply LLC",
+      "place": {
+        "line": "The insured is Corvane Chemical Supply LLC. Cover should start on January 20, 2027.",
+        "printed": "Corvane Chemical Supply LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-20",
+      "place": {
+        "line": "The insured is Corvane Chemical Supply LLC. Cover should start on January 20, 2027.",
+        "printed": "January 20, 2027"
+      }
+    }
+  ]
+}

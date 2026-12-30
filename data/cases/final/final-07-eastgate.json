@@ -1,0 +1,67 @@
+{
+  "id": "final-07-eastgate",
+  "set": "final",
+  "type": "contradictory",
+  "layout": "C",
+  "title": "Eastgate Copy Center",
+  "receivedAt": "2026-11-24T11:29:00-05:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Eastgate Copy Center Inc",
+    "owner": "Malcolm Reeve",
+    "operations": "Photocopying, posters and business cards",
+    "annualSales": 2400000
+  },
+  "coverStart": "2027-02-15",
+  "locations": [
+    {
+      "address": "1700 Eastgate Mall Rd, Lansing, MI 48912",
+      "state": "MI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1990,
+      "floorArea": 12000,
+      "use": "Copy shop",
+      "sprinklers": "yes",
+      "buildingValue": 1260000,
+      "contentsValue": 780000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-11-16",
+    "from": "2021-11-16",
+    "claims": [
+      {
+        "date": "2022-10-21",
+        "cause": "Water leak from air conditioner",
+        "claimant": "Malcolm Reeve",
+        "amount": 6200,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Eastgate Copy Center",
+    "body": [
+      "Hi,",
+      "Enclosed is a small copy shop in Lansing, looking for a new insurer."
+    ]
+  },
+  "changes": {
+    "email": {
+      "cover.start": "2027-03-01"
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X04"
+    ],
+    "missing": [],
+    "reason": "The email and the application give different cover start dates, two weeks apart."
+  }
+}

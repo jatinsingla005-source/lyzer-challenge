@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-16-brackenridge@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-09T10:04:00-05:00",
+  "subject": "Brackenridge Cabinetry",
+  "text": "Hello,\n\nEnclosed is a cabinet maker in Jasper that supplies local builders.\n\nThe insured is Brackenridge Cabinetry Inc. Cover should start on February 20, 2027.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-04-corvane@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-16T10:10:00-05:00",
+  "subject": "Corvane Chemical Supply",
+  "text": "Hi,\n\nAttached is a chemical supplier in Charleston with a clean record.\n\nThe insured is Corvane Chemical Supply LLC. Cover should start on January 20, 2027.\n\nThey have strong safety procedures and would like terms before the holidays.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

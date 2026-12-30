@@ -1,0 +1,65 @@
+{
+  "id": "final-13-oxbow",
+  "set": "final",
+  "type": "judgment",
+  "layout": "C",
+  "title": "Oxbow Tool and Die",
+  "receivedAt": "2026-12-04T09:15:00-05:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Oxbow Tool and Die Inc",
+    "owner": "Harold Gentry",
+    "operations": "Makes metal stamping dies for appliance makers",
+    "annualSales": 13300000
+  },
+  "coverStart": "2027-02-25",
+  "locations": [
+    {
+      "address": "1250 Oxbow Foundry Rd, Rockford, IL 61109",
+      "state": "IL",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1957,
+      "lastUpdateYear": 1989,
+      "lastUpdateWork": "Roof replaced",
+      "floorArea": 58000,
+      "use": "Tool shop",
+      "sprinklers": "no",
+      "buildingValue": 5800000,
+      "contentsValue": 3600000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-11-27",
+    "from": "2021-11-27",
+    "claims": [
+      {
+        "date": "2024-11-21",
+        "cause": "Roof leak",
+        "claimant": "Harold Gentry",
+        "amount": 57500,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Oxbow Tool and Die",
+    "body": [
+      "Hello,",
+      "Enclosed is a long-established tool and die shop in Rockford with skilled staff."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J01",
+      "J03"
+    ],
+    "missing": [],
+    "reason": "The building is from 1957, its roof was last replaced in 1989, and it is worth $5.8m with no sprinklers."
+  }
+}

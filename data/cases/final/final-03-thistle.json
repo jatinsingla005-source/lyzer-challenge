@@ -1,0 +1,66 @@
+{
+  "id": "final-03-thistle",
+  "set": "final",
+  "type": "missing",
+  "layout": "C",
+  "title": "Thistle Lane Nurseries",
+  "receivedAt": "2026-11-18T08:38:00-05:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Thistle Lane Nurseries Inc",
+    "owner": "Rosalind Pike",
+    "operations": "Garden center selling plants, tools and patio furniture",
+    "annualSales": 6100000
+  },
+  "coverStart": "2027-02-15",
+  "locations": [
+    {
+      "address": "9900 Thistle Ln, Brookfield, WI 53045",
+      "state": "WI",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2006,
+      "floorArea": 28000,
+      "use": "Garden center",
+      "sprinklers": "yes",
+      "buildingValue": 2660000,
+      "contentsValue": 1250000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-11-04",
+    "from": "2021-11-04",
+    "claims": [
+      {
+        "date": "2023-07-28",
+        "cause": "Hail damage to greenhouse",
+        "claimant": "Rosalind Pike",
+        "amount": 40800,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Thistle Lane Nurseries",
+    "body": [
+      "Good morning,",
+      "Please review the enclosed papers for a family garden center in Brookfield.",
+      "They have not settled on dates yet."
+    ]
+  },
+  "leftOut": [
+    "cover.start"
+  ],
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [],
+    "missing": [
+      "C02"
+    ],
+    "reason": "No document gives a cover start date."
+  }
+}

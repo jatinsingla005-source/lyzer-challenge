@@ -1,0 +1,416 @@
+{
+  "id": "demo-01-lakefront",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "2f8c4a5dbddbfdf84f1bcdabc1096c14eef87d516bbf7a7a0dcc1a2d1c8d84f0",
+      "size": 10742
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "f54a99ede193789995547a7c319c69e9efd3a98c5d70c2c73a33dae828e5a127",
+      "size": 7146
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "8f0c675538e053b08d6055a5a7d376a3dc89bfa98f39a3c19f8ff8b4318df51b",
+      "size": 5543
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Lakefront Self Storage LLC",
+      "place": {
+        "page": 1,
+        "line": "Legal name Lakefront Self Storage LLC",
+        "printed": "Lakefront Self Storage LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Self-storage units rented to households and small businesses",
+      "place": {
+        "page": 1,
+        "line": "What the business does Self-storage units rented to households and small businesses",
+        "printed": "Self-storage units rented to households and small businesses"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 1900000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $1,900,000",
+        "printed": "$1,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-15",
+      "place": {
+        "page": 1,
+        "line": "Cover start date February 15, 2027",
+        "printed": "February 15, 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 8800000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $8,800,000",
+        "printed": "$8,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "410 Harbor Point Rd, Sandusky, OH 44870",
+      "place": {
+        "page": 1,
+        "line": "1 410 Harbor Point Rd, Sandusky, OH 44870 Masonry non-combustible 2008 - Self-storage",
+        "printed": "410 Harbor Point Rd, Sandusky, OH 44870"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 410 Harbor Point Rd, Sandusky, OH 44870 Masonry non-combustible 2008 - Self-storage",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2008,
+      "place": {
+        "page": 1,
+        "line": "1 410 Harbor Point Rd, Sandusky, OH 44870 Masonry non-combustible 2008 - Self-storage",
+        "printed": "2008"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Self-storage",
+      "place": {
+        "page": 1,
+        "line": "1 410 Harbor Point Rd, Sandusky, OH 44870 Masonry non-combustible 2008 - Self-storage",
+        "printed": "Self-storage"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "2275 Cable Line Rd, Huron, OH 44839",
+      "place": {
+        "page": 1,
+        "line": "2 2275 Cable Line Rd, Huron, OH 44839 Masonry non-combustible 2015 - Self-storage",
+        "printed": "2275 Cable Line Rd, Huron, OH 44839"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "2 2275 Cable Line Rd, Huron, OH 44839 Masonry non-combustible 2015 - Self-storage",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2015,
+      "place": {
+        "page": 1,
+        "line": "2 2275 Cable Line Rd, Huron, OH 44839 Masonry non-combustible 2015 - Self-storage",
+        "printed": "2015"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Self-storage",
+      "place": {
+        "page": 1,
+        "line": "2 2275 Cable Line Rd, Huron, OH 44839 Masonry non-combustible 2015 - Self-storage",
+        "printed": "Self-storage"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 14200,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $14,200",
+        "printed": "$14,200"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Lakefront Self Storage LLC",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "410 Harbor Point Rd, Sandusky, OH 44870",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "2275 Cable Line Rd, Huron, OH 44839",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2008,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2015,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 42000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 31000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4620000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 3565000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 380000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 235000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H7"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Lakefront Self Storage LLC",
+      "place": {
+        "page": 1,
+        "line": "Insured Lakefront Self Storage LLC",
+        "printed": "Lakefront Self Storage LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-01",
+      "place": {
+        "page": 1,
+        "line": "History starts December 1, 2021",
+        "printed": "December 1, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-02",
+      "place": {
+        "page": 1,
+        "line": "Correct as of December 2, 2026",
+        "printed": "December 2, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-07-20",
+      "place": {
+        "page": 1,
+        "line": "July 20, 2023 Wind damage to roof edge Marian Tolbert Closed $14,200",
+        "printed": "July 20, 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "July 20, 2023 Wind damage to roof edge Marian Tolbert Closed $14,200",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 14200,
+      "place": {
+        "page": 1,
+        "line": "July 20, 2023 Wind damage to roof edge Marian Tolbert Closed $14,200",
+        "printed": "$14,200"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Lakefront Self Storage LLC",
+      "place": {
+        "line": "The insured is Lakefront Self Storage LLC. Cover should start on February 15, 2027.",
+        "printed": "Lakefront Self Storage LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-15",
+      "place": {
+        "line": "The insured is Lakefront Self Storage LLC. Cover should start on February 15, 2027.",
+        "printed": "February 15, 2027"
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+ "hash": "ebf7d847984ba45593afdcbc6071c85b2229e8c11131ecd2aa74077c687791ef",
+ "recordedAt": "2026-12-29T13:42:29.396Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-2",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "D1-P1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Third-party warehousing of boxed household goods",
+     "value": "Third-party warehousing of boxed household goods",
+     "source": "D1-P1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Dominic Farrow",
+     "value": "Dominic Farrow",
+     "source": "D1-P1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$6,800,000",
+     "value": "6800000",
+     "source": "D1-P1-L7",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "March 1, 2027",
+     "value": "2027-03-01",
+     "source": "D1-P1-L9",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$10,250,000",
+     "value": "10250000",
+     "source": "D1-P1-L10",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+     "value": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2006",
+     "value": "2006",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Warehouse",
+     "value": "Warehouse",
+     "source": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "2904 Sagamore Way, Indianapolis, IN 46241",
+     "value": "2904 Sagamore Way, Indianapolis, IN 46241",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "2012",
+     "value": "2012",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Warehouse",
+     "value": "Warehouse",
+     "source": "D1-P1-L16",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "0",
+     "value": "0",
+     "source": "D1-P1-L18",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$0",
+     "value": "0",
+     "source": "D1-P1-L19",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "D2-P1-L3",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "December 1, 2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "December 10, 2026",
+     "value": "2026-12-10",
+     "source": "D2-P1-L5",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "0",
+     "value": "0",
+     "source": "D2-P1-L6",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "D3-S1-B2",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kestrel Lane Storage LLC",
+     "value": "Kestrel Lane Storage LLC",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "March 1, 2027",
+     "value": "2027-03-01",
+     "source": "E1-L4",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$9,650,000",
+     "value": "9650000",
+     "source": "E2-L3",
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "address",
+       "at": "A"
+      },
+      {
+       "field": "state",
+       "at": "B"
+      },
+      {
+       "field": "construction",
+       "at": "C"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "D"
+      },
+      {
+       "field": "floorArea",
+       "at": "E"
+      },
+      {
+       "field": "sprinklers",
+       "at": "F"
+      },
+      {
+       "field": "buildingValue",
+       "at": "G"
+      },
+      {
+       "field": "contentsValue",
+       "at": "H"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "6"
+      },
+      {
+       "number": 2,
+       "at": "7"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 4737,
+  "outputTokens": 2296
+ }
+}
