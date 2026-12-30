@@ -2,7 +2,7 @@
   "id": "demo-04-orrin",
   "set": "demo",
   "type": "contradictory",
-  "layout": "B",
+  "layout": "E",
   "title": "Orrin Cold Storage",
   "receivedAt": "2026-12-28T15:03:00-05:00",
   "broker": {
@@ -23,7 +23,8 @@
       "state": "WI",
       "construction": "Masonry non-combustible",
       "yearBuilt": 2003,
-      "floorArea": 78000,
+      "lastUpdateYear": 2018,
+      "floorArea": 34200,
       "use": "Refrigerated warehouse",
       "sprinklers": "yes",
       "buildingValue": 8400000,
@@ -38,18 +39,19 @@
       {
         "date": "2024-02-11",
         "cause": "Ammonia leak from refrigeration plant",
-        "claimant": "Midtown Dairy Cooperative",
         "amount": 310000,
-        "status": "closed"
+        "status": "closed",
+        "claimant": "Midtown Dairy Cooperative"
       }
     ]
   },
   "email": {
-    "subject": "Orrin Cold Storage - new business",
+    "subject": "Orrin Cold Storage Inc - Property - Eff 2/10/2027 - New business",
     "body": [
       "Hi,",
-      "Please see the attached submission for Orrin Cold Storage in Milwaukee.",
-      "They serve dairy and frozen food customers and have a full-time refrigeration engineer on site."
+      "Here is a refrigerated warehouse in Milwaukee for your review.",
+      "The owner wants an insurer that understands cold storage. They serve dairy and frozen food customers and have a full-time refrigeration engineer on site.",
+      "The application, schedule and loss run are attached."
     ]
   },
   "changes": {
@@ -57,6 +59,60 @@
       "application.claims.count": 0,
       "application.claims.total": 0
     }
+  },
+  "details": {
+    "phone": "(614) 555-0148",
+    "entity": "Corporation",
+    "started": 1996,
+    "employees": "58 full time",
+    "industry": "493120 Refrigerated warehousing",
+    "operations": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time.",
+    "yes": {
+      "safety": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature.",
+      "flammables": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation."
+    },
+    "policy": "CPP 0893",
+    "premiums": [
+      41200,
+      40100,
+      38800,
+      33900,
+      32700
+    ],
+    "deductible": 25000,
+    "windAndHail": "$25,000",
+    "email": [
+      "Location: 1 in Milwaukee, owner occupied, fully sprinklered",
+      "Current insurer: Prairie State Casualty, expiring premium $41,200",
+      "Target premium: at or below expiring",
+      "TIV: $11,500,000"
+    ],
+    "locations": [
+      {
+        "name": "Milwaukee cold store",
+        "county": "Milwaukee",
+        "stories": 1,
+        "roof": "EPDM membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2018",
+        "protectionClass": 2,
+        "hydrant": "150 ft",
+        "fireStation": "0.9 miles",
+        "alarms": "Central station",
+        "exposures": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+        "comment": "Insulated metal panels in all cold rooms"
+      }
+    ],
+    "claims": [
+      {
+        "number": "PSC-2402-00316",
+        "reported": "2024-02-11",
+        "location": 1,
+        "expense": 22400,
+        "description": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold. Closed 11/14/2024."
+      }
+    ]
   },
   "expected": {
     "outcome": "needs_information",

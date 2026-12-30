@@ -108,7 +108,7 @@ export async function runCase(db: Database, { truth, email, places }: EvalCase, 
     found,
     grade: grade(truth, found, places),
   };
-  return withoutClaimants(result, truth.history.claims.map(({ claimant }) => claimant));
+  return withoutClaimants(result, truth.history.claims.flatMap(({ claimant }) => claimant ?? []));
 }
 
 /** Saved runs are shown on a page, so they follow the same rule as every other page: no claimant's name. */

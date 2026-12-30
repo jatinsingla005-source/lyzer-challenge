@@ -2,8 +2,8 @@ import PDFDocument from "pdfkit";
 import type { Ledger, Place } from "./places";
 
 const MARGIN = 48;
-const PAGE = { width: 612, height: 792 };
-const WIDTH = PAGE.width - MARGIN * 2;
+const PORTRAIT = { width: 612, height: 792 };
+const LANDSCAPE = { width: 792, height: 612 };
 
 export interface Style {
   font: string;
@@ -11,6 +11,8 @@ export interface Style {
   accent: string;
   banner: "band" | "rule" | "plain";
   labelWidth: number;
+  /** The colour of a form's section bars. */
+  shade?: string;
 }
 /** A piece of text, and the fact it shows if it shows one. */
 export interface Cell {
@@ -29,14 +31,22 @@ export class Paper {
   private readonly chunks: Buffer[] = [];
   private y = MARGIN;
   private page = 1;
+  private readonly size: { width: number; height: number };
+  private readonly width: number;
+  private readonly footer: string | undefined;
 
   constructor(
     private readonly style: Style,
     private readonly ledger: Ledger,
     info: { title: string; author: string; made: Date },
+    { landscape = false, footer }: { landscape?: boolean; footer?: string } = {},
   ) {
+    this.size = landscape ? LANDSCAPE : PORTRAIT;
+    this.width = this.size.width - MARGIN * 2;
+    this.footer = footer;
     this.doc = new PDFDocument({
       size: "LETTER",
+      layout: landscape ? "landscape" : "portrait",
       margin: 0,
       // Uncompressed, so the same case gives the same bytes on every computer.
       compress: false,
@@ -45,9 +55,66 @@ export class Paper {
     this.doc.on("data", (chunk: Buffer) => this.chunks.push(chunk));
   }
 
+  /** The top of a form: its name, with a note at the right. */
+  form(text: string, right: string) {
+    const { bold, accent } = this.style;
+    this.write([{ text, x: MARGIN }], { font: bold, size: 14, colour: accent });
+    this.y += 4;
+    this.write([{ text: right, x: this.size.width - MARGIN - this.measure(right, this.style.font, 8) }], { font: this.style.font, size: 8, colour: "#1f2937" });
+    this.y += 18;
+  }
+
+  /** A shaded bar, as forms use between sections. */
+  bar(text: string, keep = 60) {
+    this.room(keep);
+    this.y += 4;
+    this.doc.rect(MARGIN, this.y, this.width, 14).fill(this.style.shade ?? "#e2e8f0");
+    this.y += 3.5;
+    this.write([{ text, x: MARGIN + 4 }], { font: this.style.bold, size: 8.5, colour: "#111827" });
+    this.y += 14.5;
+  }
+
+  /** Several labels and values side by side, in columns of equal width. */
+  row(fields: [label: string, value: Cell | undefined][], columns = fields.length, labelWidth = 92) {
+    this.room(14);
+    const place = this.write(
+      fields.flatMap(([label, value], index) => {
+        const x = MARGIN + (index * this.width) / columns;
+        return [{ text: label, x }, ...(value ? [{ text: value.text, x: x + labelWidth, bold: true }] : [])];
+      }),
+      { font: this.style.font, size: 8, colour: "#1f2937" },
+    );
+    for (const [, value] of fields) if (value) this.note(value, place);
+    this.y += 13;
+  }
+
+  /** Text that runs over several lines. No fact is graded here, because a fact needs one line. */
+  text(text: string) {
+    const size = 8;
+    let line = "";
+    const flush = () => {
+      this.room(12);
+      this.write([{ text: line, x: MARGIN }], { font: this.style.font, size, colour: "#1f2937" });
+      this.y += 11;
+    };
+    for (const word of text.split(" ")) {
+      const longer = line ? `${line} ${word}` : word;
+      if (this.measure(longer, this.style.font, size) <= this.width) line = longer;
+      else {
+        flush();
+        line = word;
+      }
+    }
+    flush();
+  }
+
+  space(height: number) {
+    this.y += height;
+  }
+
   title(text: string, under: string) {
     const { bold, font, accent, banner } = this.style;
-    if (banner === "band") this.doc.rect(0, 0, PAGE.width, 84).fill(accent);
+    if (banner === "band") this.doc.rect(0, 0, this.size.width, 84).fill(accent);
     this.y = banner === "band" ? 26 : MARGIN;
     this.write([{ text, x: MARGIN }], { font: bold, size: 18, colour: banner === "band" ? "#ffffff" : accent });
     this.y += 24;
@@ -83,7 +150,7 @@ export class Paper {
     const widths = columns.map(({ label }, index) =>
       Math.max(this.measure(label, this.style.bold, size), ...cells[index]!.map(({ text }) => this.measure(text, this.style.font, size))),
     );
-    const gap = (WIDTH - widths.reduce((sum, width) => sum + width, 0)) / Math.max(1, columns.length - 1);
+    const gap = (this.width - widths.reduce((sum, width) => sum + width, 0)) / Math.max(1, columns.length - 1);
     if (gap < 6) throw new Error(`The table "${columns.map(({ label }) => label)}" is too wide for the page.`);
     const starts = widths.map((_, index) => MARGIN + widths.slice(0, index).reduce((sum, width) => sum + width + gap, 0));
     const line = (texts: string[], font: string) =>
@@ -125,6 +192,7 @@ export class Paper {
 
   async finish(): Promise<Uint8Array> {
     const ended = new Promise<void>((resolve) => this.doc.on("end", () => resolve()));
+    this.foot();
     this.doc.end();
     await ended;
     return Buffer.concat(this.chunks);
@@ -136,14 +204,21 @@ export class Paper {
   }
 
   private room(needed: number) {
-    if (this.y + needed <= PAGE.height - MARGIN) return;
+    if (this.y + needed <= this.size.height - MARGIN) return;
+    this.foot();
     this.doc.addPage();
     this.page += 1;
     this.y = MARGIN;
   }
 
+  private foot() {
+    if (!this.footer) return;
+    const text = `${this.footer}  Page ${this.page}`;
+    this.doc.font(this.style.font).fontSize(7).fillColor("#64748b").text(text, MARGIN, this.size.height - 32, { lineBreak: false });
+  }
+
   private rule(colour: string, weight: number) {
-    this.doc.moveTo(MARGIN, this.y).lineTo(MARGIN + WIDTH, this.y).lineWidth(weight).stroke(colour);
+    this.doc.moveTo(MARGIN, this.y).lineTo(MARGIN + this.width, this.y).lineWidth(weight).stroke(colour);
   }
 
   private measure(text: string, font: string, size: number) {
@@ -153,7 +228,7 @@ export class Paper {
   private write(parts: { text: string; x: number; bold?: boolean }[], { font, size, colour }: { font: string; size: number; colour: string }) {
     for (const { text, x, bold } of parts) {
       const face = bold ? this.style.bold : font;
-      if (x + this.measure(text, face, size) > PAGE.width - MARGIN + 1) throw new Error(`"${text}" is too wide for the page.`);
+      if (x + this.measure(text, face, size) > this.size.width - MARGIN + 1) throw new Error(`"${text}" is too wide for the page.`);
       this.doc.font(face).fontSize(size).fillColor(colour).text(text, x, this.y, { lineBreak: false });
     }
     return { page: this.page, line: parts.map(({ text }) => text).join(" ") };

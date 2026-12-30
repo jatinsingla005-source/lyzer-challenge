@@ -4,20 +4,20 @@
     {
       "name": "application.pdf",
       "document": "application",
-      "sha256": "ecfc776d82fa40a7e68d1e0ab371f528aace918b922ff4a1dc0f5f7b881a9751",
-      "size": 13365
+      "sha256": "0415017e5c8e47f07b76f8c6a5e4d3a66e34b98c6f07cabe5e91a491a7cb482c",
+      "size": 49412
     },
     {
       "name": "values.xlsx",
       "document": "values",
-      "sha256": "fb6cf2ebe46e2d50d5cadca1290e9a39fcf7cf3ebaf2ae369edb055ebcfa0068",
-      "size": 7238
+      "sha256": "15734390014014f5ab9debd4508aaee5ab4785408c404907f368f9f9418cd4c9",
+      "size": 8770
     },
     {
       "name": "claims-history.pdf",
       "document": "claims",
-      "sha256": "4c021ff6bb885b257707da8d3933b72814b89198b889f9aa2d08907d705c89b1",
-      "size": 5549
+      "sha256": "84405fafca094aba9b63e2db52f95f3573f90a4cf71f4e83517cc6f7a912ddbf",
+      "size": 12452
     }
   ],
   "facts": [
@@ -33,152 +33,22 @@
     },
     {
       "document": "application",
-      "key": "insured.operations",
-      "value": "Commercial printing of catalogs, packaging and labels",
-      "place": {
-        "page": 1,
-        "line": "Nature of operations Commercial printing of catalogs, packaging and labels",
-        "printed": "Commercial printing of catalogs, packaging and labels"
-      }
-    },
-    {
-      "document": "application",
       "key": "insured.annualSales",
       "value": 21500000,
       "place": {
         "page": 1,
-        "line": "Gross annual revenue $21,500,000",
+        "line": "Annual sales $21,500,000 Industry code 323111 Commercial printing",
         "printed": "$21,500,000"
       }
     },
     {
       "document": "application",
-      "key": "application.claims.count",
-      "value": 1,
+      "key": "insured.operations",
+      "value": "Commercial printing of catalogs, packaging and labels",
       "place": {
         "page": 1,
-        "line": "Losses reported 1",
-        "printed": "1"
-      }
-    },
-    {
-      "document": "application",
-      "key": "application.claims.total",
-      "value": 18500,
-      "place": {
-        "page": 1,
-        "line": "Total paid and reserved $18,500",
-        "printed": "$18,500"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.address",
-      "value": "1180 Joyce Mill Ave, Columbus, OH 43219",
-      "place": {
-        "page": 1,
-        "line": "Premises 1 1180 Joyce Mill Ave, Columbus, OH 43219",
-        "printed": "1180 Joyce Mill Ave, Columbus, OH 43219"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.use",
-      "value": "Printing plant",
-      "place": {
-        "page": 1,
-        "line": "Occupied as Printing plant",
-        "printed": "Printing plant"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "page": 1,
-        "line": "Construction class Masonry non-combustible",
-        "printed": "Masonry non-combustible"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.yearBuilt",
-      "value": 2001,
-      "place": {
-        "page": 1,
-        "line": "Built in 2001",
-        "printed": "2001"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.address",
-      "value": "655 Tireworks Blvd, Akron, OH 44311",
-      "place": {
-        "page": 1,
-        "line": "Premises 2 655 Tireworks Blvd, Akron, OH 44311",
-        "printed": "655 Tireworks Blvd, Akron, OH 44311"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.use",
-      "value": "Printing plant and bindery",
-      "place": {
-        "page": 1,
-        "line": "Occupied as Printing plant and bindery",
-        "printed": "Printing plant and bindery"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "page": 1,
-        "line": "Construction class Masonry non-combustible",
-        "printed": "Masonry non-combustible"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.address",
-      "value": "3020 Ironwood Dr, Toledo, OH 43612",
-      "place": {
-        "page": 1,
-        "line": "Premises 3 3020 Ironwood Dr, Toledo, OH 43612",
-        "printed": "3020 Ironwood Dr, Toledo, OH 43612"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.use",
-      "value": "Paper store and dispatch",
-      "place": {
-        "page": 1,
-        "line": "Occupied as Paper store and dispatch",
-        "printed": "Paper store and dispatch"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.construction",
-      "value": "Non-combustible steel",
-      "place": {
-        "page": 1,
-        "line": "Construction class Non-combustible steel",
-        "printed": "Non-combustible steel"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.yearBuilt",
-      "value": 1998,
-      "place": {
-        "page": 1,
-        "line": "Built in 1998",
-        "printed": "1998"
+        "line": "Nature of business Commercial printing of catalogs, packaging and labels",
+        "printed": "Commercial printing of catalogs, packaging and labels"
       }
     },
     {
@@ -187,7 +57,7 @@
       "value": "2027-02-01",
       "place": {
         "page": 1,
-        "line": "Proposed effective date 02/01/2027",
+        "line": "Effective date 02/01/2027 Total insured value $18,400,000",
         "printed": "02/01/2027"
       }
     },
@@ -197,8 +67,288 @@
       "value": 18400000,
       "place": {
         "page": 1,
-        "line": "Total sum insured $18,400,000",
+        "line": "Effective date 02/01/2027 Total insured value $18,400,000",
         "printed": "$18,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $18,500",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 18500,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $18,500",
+        "printed": "$18,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1180 Joyce Mill Ave, Columbus, OH 43219",
+      "place": {
+        "page": 2,
+        "line": "Address 1180 Joyce Mill Ave, Columbus, OH 43219",
+        "printed": "1180 Joyce Mill Ave, Columbus, OH 43219"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Printing plant",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Printing plant Interest Owner, 100% occupied",
+        "printed": "Printing plant"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2001,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2001",
+        "printed": "2001"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 30700,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 30,700 Sprinklered Yes",
+        "printed": "30,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 30,700 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4600000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,600,000 Contents limit $2,600,000",
+        "printed": "$4,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2600000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,600,000 Contents limit $2,600,000",
+        "printed": "$2,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2019,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2019",
+        "printed": "2019"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "655 Tireworks Blvd, Akron, OH 44311",
+      "place": {
+        "page": 2,
+        "line": "Address 655 Tireworks Blvd, Akron, OH 44311",
+        "printed": "655 Tireworks Blvd, Akron, OH 44311"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Printing plant and bindery",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Printing plant and bindery Interest Owner, 100% occupied",
+        "printed": "Printing plant and bindery"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 26400,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 26,400 Sprinklered Yes",
+        "printed": "26,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 26,400 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 3900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,900,000 Contents limit $2,200,000",
+        "printed": "$3,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 2200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,900,000 Contents limit $2,200,000",
+        "printed": "$2,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2014,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2014",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "3020 Ironwood Dr, Toledo, OH 43612",
+      "place": {
+        "page": 2,
+        "line": "Address 3020 Ironwood Dr, Toledo, OH 43612",
+        "printed": "3020 Ironwood Dr, Toledo, OH 43612"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Paper store and dispatch",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Paper store and dispatch Interest Owner, 100% occupied",
+        "printed": "Paper store and dispatch"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 1998,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1998",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.floorArea",
+      "value": 25400,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 25,400 Sprinklered Yes",
+        "printed": "25,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 25,400 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.buildingValue",
+      "value": 3300000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,300,000 Contents limit $1,800,000",
+        "printed": "$3,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.contentsValue",
+      "value": 1800000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,300,000 Contents limit $1,800,000",
+        "printed": "$1,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2016,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2016",
+        "printed": "2016"
       }
     },
     {
@@ -206,35 +356,8 @@
       "key": "insured.name",
       "value": "Delmar Print Works Inc",
       "place": {
-        "sheet": "SOV",
-        "cell": "B2"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.1.state",
-      "value": "OH",
-      "place": {
-        "sheet": "SOV",
-        "cell": "A6"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.2.state",
-      "value": "OH",
-      "place": {
-        "sheet": "SOV",
-        "cell": "A7"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.3.state",
-      "value": "OH",
-      "place": {
-        "sheet": "SOV",
-        "cell": "A8"
+        "sheet": "Schedule",
+        "cell": "D2"
       }
     },
     {
@@ -242,8 +365,8 @@
       "key": "locations.1.address",
       "value": "1180 Joyce Mill Ave, Columbus, OH 43219",
       "place": {
-        "sheet": "SOV",
-        "cell": "B6"
+        "sheet": "Schedule",
+        "cell": "B8"
       }
     },
     {
@@ -251,8 +374,8 @@
       "key": "locations.2.address",
       "value": "655 Tireworks Blvd, Akron, OH 44311",
       "place": {
-        "sheet": "SOV",
-        "cell": "B7"
+        "sheet": "Schedule",
+        "cell": "B9"
       }
     },
     {
@@ -260,116 +383,62 @@
       "key": "locations.3.address",
       "value": "3020 Ironwood Dr, Toledo, OH 43612",
       "place": {
-        "sheet": "SOV",
-        "cell": "B8"
+        "sheet": "Schedule",
+        "cell": "B10"
       }
     },
     {
       "document": "values",
-      "key": "locations.1.buildingValue",
-      "value": 4600000,
+      "key": "locations.1.state",
+      "value": "OH",
       "place": {
-        "sheet": "SOV",
-        "cell": "C6"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.2.buildingValue",
-      "value": 3900000,
-      "place": {
-        "sheet": "SOV",
-        "cell": "C7"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.3.buildingValue",
-      "value": 3300000,
-      "place": {
-        "sheet": "SOV",
+        "sheet": "Schedule",
         "cell": "C8"
       }
     },
     {
       "document": "values",
-      "key": "locations.1.contentsValue",
-      "value": 2600000,
+      "key": "locations.2.state",
+      "value": "OH",
       "place": {
-        "sheet": "SOV",
-        "cell": "D6"
+        "sheet": "Schedule",
+        "cell": "C9"
       }
     },
     {
       "document": "values",
-      "key": "locations.2.contentsValue",
-      "value": 2200000,
+      "key": "locations.3.state",
+      "value": "OH",
       "place": {
-        "sheet": "SOV",
-        "cell": "D7"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.3.contentsValue",
-      "value": 1800000,
-      "place": {
-        "sheet": "SOV",
-        "cell": "D8"
+        "sheet": "Schedule",
+        "cell": "C10"
       }
     },
     {
       "document": "values",
       "key": "locations.1.floorArea",
-      "value": 46000,
+      "value": 30700,
       "place": {
-        "sheet": "SOV",
-        "cell": "F6"
+        "sheet": "Schedule",
+        "cell": "D8"
       }
     },
     {
       "document": "values",
       "key": "locations.2.floorArea",
-      "value": 39000,
+      "value": 26400,
       "place": {
-        "sheet": "SOV",
-        "cell": "F7"
+        "sheet": "Schedule",
+        "cell": "D9"
       }
     },
     {
       "document": "values",
       "key": "locations.3.floorArea",
-      "value": 33000,
+      "value": 25400,
       "place": {
-        "sheet": "SOV",
-        "cell": "F8"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.1.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "sheet": "SOV",
-        "cell": "G6"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.2.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "sheet": "SOV",
-        "cell": "G7"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.3.construction",
-      "value": "Non-combustible steel",
-      "place": {
-        "sheet": "SOV",
-        "cell": "G8"
+        "sheet": "Schedule",
+        "cell": "D10"
       }
     },
     {
@@ -377,8 +446,8 @@
       "key": "locations.1.yearBuilt",
       "value": 2001,
       "place": {
-        "sheet": "SOV",
-        "cell": "H6"
+        "sheet": "Schedule",
+        "cell": "E8"
       }
     },
     {
@@ -386,8 +455,89 @@
       "key": "locations.3.yearBuilt",
       "value": 1998,
       "place": {
-        "sheet": "SOV",
-        "cell": "H8"
+        "sheet": "Schedule",
+        "cell": "E10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Printing plant",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Printing plant and bindery",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.use",
+      "value": "Paper store and dispatch",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2019,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2014,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2016,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J10"
       }
     },
     {
@@ -395,8 +545,8 @@
       "key": "locations.1.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "SOV",
-        "cell": "I6"
+        "sheet": "Schedule",
+        "cell": "K8"
       }
     },
     {
@@ -404,8 +554,8 @@
       "key": "locations.2.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "SOV",
-        "cell": "I7"
+        "sheet": "Schedule",
+        "cell": "K9"
       }
     },
     {
@@ -413,8 +563,62 @@
       "key": "locations.3.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "SOV",
-        "cell": "I8"
+        "sheet": "Schedule",
+        "cell": "K10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4600000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 3900000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 3300000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2600000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 2200000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 1800000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N10"
       }
     },
     {
@@ -423,18 +627,8 @@
       "value": "Delmar Print Works Inc",
       "place": {
         "page": 1,
-        "line": "Named insured Delmar Print Works Inc",
+        "line": "Named insured Delmar Print Works Inc Losses valued as of 11/30/2026",
         "printed": "Delmar Print Works Inc"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.from",
-      "value": "2021-11-30",
-      "place": {
-        "page": 1,
-        "line": "Experience period from 11/30/2021",
-        "printed": "11/30/2021"
       }
     },
     {
@@ -443,28 +637,18 @@
       "value": "2026-11-30",
       "place": {
         "page": 1,
-        "line": "Valuation date 11/30/2026",
+        "line": "Named insured Delmar Print Works Inc Losses valued as of 11/30/2026",
         "printed": "11/30/2026"
       }
     },
     {
       "document": "claims",
-      "key": "history.claims.count",
-      "value": 1,
+      "key": "history.from",
+      "value": "2021-11-30",
       "place": {
         "page": 1,
-        "line": "Losses in period 1",
-        "printed": "1"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.claims.1.amount",
-      "value": 18500,
-      "place": {
-        "page": 1,
-        "line": "$18,500 09/14/2022 Closed Burst pipe in press room Victor Delmar",
-        "printed": "$18,500"
+        "line": "Producer Halden Brokerage Experience from 11/30/2021",
+        "printed": "11/30/2021"
       }
     },
     {
@@ -473,7 +657,7 @@
       "value": "2022-09-14",
       "place": {
         "page": 1,
-        "line": "$18,500 09/14/2022 Closed Burst pipe in press room Victor Delmar",
+        "line": "PSC-2209-00871 09/14/2022 09/15/2022 Closed 1 Burst pipe in press room 17,350 1,150 0 18,500",
         "printed": "09/14/2022"
       }
     },
@@ -483,8 +667,28 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "$18,500 09/14/2022 Closed Burst pipe in press room Victor Delmar",
+        "line": "PSC-2209-00871 09/14/2022 09/15/2022 Closed 1 Burst pipe in press room 17,350 1,150 0 18,500",
         "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 18500,
+      "place": {
+        "page": 1,
+        "line": "PSC-2209-00871 09/14/2022 09/15/2022 Closed 1 Burst pipe in press room 17,350 1,150 0 18,500",
+        "printed": "18,500"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
       }
     },
     {
@@ -492,7 +696,7 @@
       "key": "insured.name",
       "value": "Delmar Print Works Inc",
       "place": {
-        "line": "The insured is Delmar Print Works Inc. Cover should start on February 1, 2027.",
+        "line": "Insured: Delmar Print Works Inc",
         "printed": "Delmar Print Works Inc"
       }
     },
@@ -501,8 +705,8 @@
       "key": "cover.start",
       "value": "2027-02-01",
       "place": {
-        "line": "The insured is Delmar Print Works Inc. Cover should start on February 1, 2027.",
-        "printed": "February 1, 2027"
+        "line": "Effective: 2/1/2027",
+        "printed": "2/1/2027"
       }
     }
   ]

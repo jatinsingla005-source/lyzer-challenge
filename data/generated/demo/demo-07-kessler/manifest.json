@@ -4,20 +4,20 @@
     {
       "name": "application.pdf",
       "document": "application",
-      "sha256": "31754d2dc7bd039b86e8ee51e86484dc90fd6e697f7c5e774a2280f8d9831b81",
-      "size": 9589
+      "sha256": "b808065acf301278a1940c858edbe280e09da53942cd994165ac05ac42aca5d2",
+      "size": 35986
     },
     {
       "name": "values.xlsx",
       "document": "values",
-      "sha256": "748ad8ffa826af2bedce6358c28340935c242d03d4688730c56ea3d35417f7ce",
-      "size": 7044
+      "sha256": "c9856cf1a093e043132f9e13ed3c5d4b6a4bafce2dfeb167657b5ab4132074fe",
+      "size": 8399
     },
     {
       "name": "claims-history.pdf",
       "document": "claims",
-      "sha256": "ea5048c0dac7f2e168f6741de63749ae8b769ce5289d8998fe56ffbdebcc88e1",
-      "size": 7339
+      "sha256": "3f5ffc7195737d184ef08192266a767957b91f95409caf7407e63745cdc47cf7",
+      "size": 19783
     }
   ],
   "facts": [
@@ -27,18 +27,8 @@
       "value": "Kessler Machine Shop Inc",
       "place": {
         "page": 1,
-        "line": "Legal name Kessler Machine Shop Inc",
+        "line": "Named insured Kessler Machine Shop Inc",
         "printed": "Kessler Machine Shop Inc"
-      }
-    },
-    {
-      "document": "application",
-      "key": "insured.operations",
-      "value": "Precision machining of steel and aluminum parts",
-      "place": {
-        "page": 1,
-        "line": "What the business does Precision machining of steel and aluminum parts",
-        "printed": "Precision machining of steel and aluminum parts"
       }
     },
     {
@@ -47,8 +37,18 @@
       "value": 14000000,
       "place": {
         "page": 1,
-        "line": "Annual sales $14,000,000",
+        "line": "Annual sales $14,000,000 Industry code 332710 Machine shops",
         "printed": "$14,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Precision machining of steel and aluminum parts",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Precision machining of steel and aluminum parts",
+        "printed": "Precision machining of steel and aluminum parts"
       }
     },
     {
@@ -57,8 +57,8 @@
       "value": "2027-02-05",
       "place": {
         "page": 1,
-        "line": "Cover start date February 5, 2027",
-        "printed": "February 5, 2027"
+        "line": "Effective date 02/05/2027 Total insured value $9,800,000",
+        "printed": "02/05/2027"
       }
     },
     {
@@ -67,58 +67,8 @@
       "value": 9800000,
       "place": {
         "page": 1,
-        "line": "Total insured value $9,800,000",
+        "line": "Effective date 02/05/2027 Total insured value $9,800,000",
         "printed": "$9,800,000"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.address",
-      "value": "3390 Holland Works Rd, Saginaw, MI 48601",
-      "place": {
-        "page": 1,
-        "line": "1 3390 Holland Works Rd, Saginaw, MI 48601 Joisted masonry 1961 1998, roof replaced Machine shop",
-        "printed": "3390 Holland Works Rd, Saginaw, MI 48601"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.construction",
-      "value": "Joisted masonry",
-      "place": {
-        "page": 1,
-        "line": "1 3390 Holland Works Rd, Saginaw, MI 48601 Joisted masonry 1961 1998, roof replaced Machine shop",
-        "printed": "Joisted masonry"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.yearBuilt",
-      "value": 1961,
-      "place": {
-        "page": 1,
-        "line": "1 3390 Holland Works Rd, Saginaw, MI 48601 Joisted masonry 1961 1998, roof replaced Machine shop",
-        "printed": "1961"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.lastUpdateYear",
-      "value": 1998,
-      "place": {
-        "page": 1,
-        "line": "1 3390 Holland Works Rd, Saginaw, MI 48601 Joisted masonry 1961 1998, roof replaced Machine shop",
-        "printed": "1998, roof replaced"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.use",
-      "value": "Machine shop",
-      "place": {
-        "page": 1,
-        "line": "1 3390 Holland Works Rd, Saginaw, MI 48601 Joisted masonry 1961 1998, roof replaced Machine shop",
-        "printed": "Machine shop"
       }
     },
     {
@@ -127,7 +77,7 @@
       "value": 3,
       "place": {
         "page": 1,
-        "line": "Number of claims 3",
+        "line": "Number of claims 3 Total of claims $146,500",
         "printed": "3"
       }
     },
@@ -137,8 +87,98 @@
       "value": 146500,
       "place": {
         "page": 1,
-        "line": "Total cost of claims $146,500",
+        "line": "Number of claims 3 Total of claims $146,500",
         "printed": "$146,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "3390 Holland Works Rd, Saginaw, MI 48601",
+      "place": {
+        "page": 2,
+        "line": "Address 3390 Holland Works Rd, Saginaw, MI 48601",
+        "printed": "3390 Holland Works Rd, Saginaw, MI 48601"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Machine shop",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Machine shop Interest Owner, 100% occupied",
+        "printed": "Machine shop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 2,
+        "line": "Construction Joisted masonry Protection class 3",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1961,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1961",
+        "printed": "1961"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 52500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 52,500 Sprinklered Yes",
+        "printed": "52,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 52,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 6900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $6,900,000 Contents limit $2,900,000",
+        "printed": "$6,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $6,900,000 Contents limit $2,900,000",
+        "printed": "$2,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 1998,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up on wood deck Roof replaced 1998",
+        "printed": "1998"
       }
     },
     {
@@ -146,8 +186,8 @@
       "key": "insured.name",
       "value": "Kessler Machine Shop Inc",
       "place": {
-        "sheet": "Locations",
-        "cell": "B2"
+        "sheet": "SOV",
+        "cell": "D2"
       }
     },
     {
@@ -155,8 +195,8 @@
       "key": "locations.1.address",
       "value": "3390 Holland Works Rd, Saginaw, MI 48601",
       "place": {
-        "sheet": "Locations",
-        "cell": "A6"
+        "sheet": "SOV",
+        "cell": "D7"
       }
     },
     {
@@ -164,8 +204,17 @@
       "key": "locations.1.state",
       "value": "MI",
       "place": {
-        "sheet": "Locations",
-        "cell": "B6"
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Machine shop",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
       }
     },
     {
@@ -173,8 +222,8 @@
       "key": "locations.1.construction",
       "value": "Joisted masonry",
       "place": {
-        "sheet": "Locations",
-        "cell": "C6"
+        "sheet": "SOV",
+        "cell": "I7"
       }
     },
     {
@@ -182,17 +231,26 @@
       "key": "locations.1.yearBuilt",
       "value": 1961,
       "place": {
-        "sheet": "Locations",
-        "cell": "D6"
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 1998,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
       }
     },
     {
       "document": "values",
       "key": "locations.1.floorArea",
-      "value": 64000,
+      "value": 52500,
       "place": {
-        "sheet": "Locations",
-        "cell": "E6"
+        "sheet": "SOV",
+        "cell": "M7"
       }
     },
     {
@@ -200,8 +258,8 @@
       "key": "locations.1.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F6"
+        "sheet": "SOV",
+        "cell": "N7"
       }
     },
     {
@@ -209,8 +267,8 @@
       "key": "locations.1.buildingValue",
       "value": 6900000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G6"
+        "sheet": "SOV",
+        "cell": "P7"
       }
     },
     {
@@ -218,8 +276,8 @@
       "key": "locations.1.contentsValue",
       "value": 2900000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H6"
+        "sheet": "SOV",
+        "cell": "Q7"
       }
     },
     {
@@ -228,18 +286,8 @@
       "value": "Kessler Machine Shop Inc",
       "place": {
         "page": 1,
-        "line": "Insured Kessler Machine Shop Inc",
+        "line": "Named insured Kessler Machine Shop Inc Valuation date 12/08/2026",
         "printed": "Kessler Machine Shop Inc"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.from",
-      "value": "2021-12-01",
-      "place": {
-        "page": 1,
-        "line": "History starts December 1, 2021",
-        "printed": "December 1, 2021"
       }
     },
     {
@@ -248,18 +296,18 @@
       "value": "2026-12-08",
       "place": {
         "page": 1,
-        "line": "Correct as of December 8, 2026",
-        "printed": "December 8, 2026"
+        "line": "Named insured Kessler Machine Shop Inc Valuation date 12/08/2026",
+        "printed": "12/08/2026"
       }
     },
     {
       "document": "claims",
-      "key": "history.claims.count",
-      "value": 3,
+      "key": "history.from",
+      "value": "2021-12-01",
       "place": {
         "page": 1,
-        "line": "Number of claims 3",
-        "printed": "3"
+        "line": "Producer Orchard Risk Loss period from 12/01/2021",
+        "printed": "12/01/2021"
       }
     },
     {
@@ -268,8 +316,8 @@
       "value": "2022-07-19",
       "place": {
         "page": 1,
-        "line": "July 19, 2022 Roof leak over stock room Ronald Kessler Closed $46,300",
-        "printed": "July 19, 2022"
+        "line": "LK-22-007713 07/19/2022 07/20/2022 Closed 1 Roof leak over stock room 44,200 2,100 0 46,300",
+        "printed": "07/19/2022"
       }
     },
     {
@@ -278,7 +326,7 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "July 19, 2022 Roof leak over stock room Ronald Kessler Closed $46,300",
+        "line": "LK-22-007713 07/19/2022 07/20/2022 Closed 1 Roof leak over stock room 44,200 2,100 0 46,300",
         "printed": "Closed"
       }
     },
@@ -288,8 +336,8 @@
       "value": 46300,
       "place": {
         "page": 1,
-        "line": "July 19, 2022 Roof leak over stock room Ronald Kessler Closed $46,300",
-        "printed": "$46,300"
+        "line": "LK-22-007713 07/19/2022 07/20/2022 Closed 1 Roof leak over stock room 44,200 2,100 0 46,300",
+        "printed": "46,300"
       }
     },
     {
@@ -298,8 +346,8 @@
       "value": "2024-03-08",
       "place": {
         "page": 1,
-        "line": "March 8, 2024 Roof leak over machines Ronald Kessler Closed $61,800",
-        "printed": "March 8, 2024"
+        "line": "LK-24-002208 03/08/2024 03/08/2024 Closed 1 Roof leak over machines 58,200 3,600 0 61,800",
+        "printed": "03/08/2024"
       }
     },
     {
@@ -308,7 +356,7 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "March 8, 2024 Roof leak over machines Ronald Kessler Closed $61,800",
+        "line": "LK-24-002208 03/08/2024 03/08/2024 Closed 1 Roof leak over machines 58,200 3,600 0 61,800",
         "printed": "Closed"
       }
     },
@@ -318,8 +366,8 @@
       "value": 61800,
       "place": {
         "page": 1,
-        "line": "March 8, 2024 Roof leak over machines Ronald Kessler Closed $61,800",
-        "printed": "$61,800"
+        "line": "LK-24-002208 03/08/2024 03/08/2024 Closed 1 Roof leak over machines 58,200 3,600 0 61,800",
+        "printed": "61,800"
       }
     },
     {
@@ -328,8 +376,8 @@
       "value": "2025-10-02",
       "place": {
         "page": 1,
-        "line": "October 2, 2025 Electrical fire in control panel Ronald Kessler Closed $38,400",
-        "printed": "October 2, 2025"
+        "line": "LK-25-009340 10/02/2025 10/02/2025 Closed 1 Electrical fire in control panel 35,500 2,900 0 38,400",
+        "printed": "10/02/2025"
       }
     },
     {
@@ -338,7 +386,7 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "October 2, 2025 Electrical fire in control panel Ronald Kessler Closed $38,400",
+        "line": "LK-25-009340 10/02/2025 10/02/2025 Closed 1 Electrical fire in control panel 35,500 2,900 0 38,400",
         "printed": "Closed"
       }
     },
@@ -348,8 +396,18 @@
       "value": 38400,
       "place": {
         "page": 1,
-        "line": "October 2, 2025 Electrical fire in control panel Ronald Kessler Closed $38,400",
-        "printed": "$38,400"
+        "line": "LK-25-009340 10/02/2025 10/02/2025 Closed 1 Electrical fire in control panel 35,500 2,900 0 38,400",
+        "printed": "38,400"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 3,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 3 Open claims 0",
+        "printed": "3"
       }
     },
     {
@@ -357,7 +415,7 @@
       "key": "insured.name",
       "value": "Kessler Machine Shop Inc",
       "place": {
-        "line": "The insured is Kessler Machine Shop Inc. Cover should start on February 5, 2027.",
+        "line": "Insured: Kessler Machine Shop Inc",
         "printed": "Kessler Machine Shop Inc"
       }
     },
@@ -366,8 +424,8 @@
       "key": "cover.start",
       "value": "2027-02-05",
       "place": {
-        "line": "The insured is Kessler Machine Shop Inc. Cover should start on February 5, 2027.",
-        "printed": "February 5, 2027"
+        "line": "Effective: 2/5/2027",
+        "printed": "2/5/2027"
       }
     }
   ]

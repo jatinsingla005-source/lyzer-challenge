@@ -13,7 +13,12 @@ export interface Rendered {
   hidden?: Place;
 }
 
-const made = (truth: CaseTruth) => new Date(truth.receivedAt);
+export const made = (truth: CaseTruth) => new Date(truth.receivedAt);
+
+function layoutOf({ id, layout }: CaseTruth): Layout {
+  if (layout === "D" || layout === "E") throw new Error(`${id} uses full broker papers, not a simple layout.`);
+  return LAYOUTS[layout];
+}
 
 function printAs(layout: Layout, key: string, value: FactValue): string {
   if (/\.(annualSales|statedTotal|amount|total)$/.test(key)) return layout.money(Number(value));
@@ -28,7 +33,7 @@ const cells = (ledger: Ledger, layout: Layout) => (key: string): Cell | undefine
 };
 
 export async function renderApplication(truth: CaseTruth): Promise<Rendered> {
-  const layout = LAYOUTS[truth.layout];
+  const layout = layoutOf(truth);
   const { application } = layout;
   const ledger = new Ledger(truth, "application");
   const show = cells(ledger, layout);
@@ -83,7 +88,7 @@ function hide(paper: Paper, text: string): Place {
 }
 
 export async function renderClaims(truth: CaseTruth): Promise<Rendered> {
-  const layout = LAYOUTS[truth.layout];
+  const layout = layoutOf(truth);
   const wording = layout.claims;
   const ledger = new Ledger(truth, "claims");
   const show = cells(ledger, layout);
@@ -97,7 +102,7 @@ export async function renderClaims(truth: CaseTruth): Promise<Rendered> {
   paper.field(wording.count, show("history.claims.count"));
   paper.heading("Details");
   const claimCell = (field: string, index: number): Cell | undefined => {
-    if (field === "cause" || field === "claimant") return { text: claims[index]![field] };
+    if (field === "cause" || field === "claimant") return { text: claims[index]![field] ?? "Insured" };
     return show(`history.claims.${index + 1}.${field}`);
   };
   if (claims.length === 0) paper.paragraph(wording.none);
@@ -116,7 +121,7 @@ export async function renderClaims(truth: CaseTruth): Promise<Rendered> {
 }
 
 export async function renderValues(truth: CaseTruth): Promise<Rendered> {
-  const wording = LAYOUTS[truth.layout].values;
+  const wording = layoutOf(truth).values;
   const ledger = new Ledger(truth, "values");
   const book = new ExcelJS.Workbook();
   book.creator = truth.broker.firm;
@@ -194,7 +199,7 @@ export async function renderValues(truth: CaseTruth): Promise<Rendered> {
 }
 
 /** An XLSX is a ZIP, and ZIP entries carry the time. Fixing it keeps the bytes the same each run. */
-function steady(xlsx: Uint8Array): Uint8Array {
+export function steady(xlsx: Uint8Array): Uint8Array {
   const entries = Object.entries(unzipSync(xlsx)).sort(([a], [b]) => (a < b ? -1 : 1));
   return zipSync(Object.fromEntries(entries), { mtime: new Date(2026, 0, 1), level: 6 });
 }
@@ -211,11 +216,39 @@ export interface EmailFile {
 }
 export const INBOX = "submissions@tarnfield.example.com";
 
+const shortDate = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}/${iso.slice(0, 4)}`;
+
+/** The email that comes with full papers: a short list of what an underwriter asks first, then why the client is looking. */
+function fullEmail(truth: CaseTruth, { phone, email }: NonNullable<CaseTruth["details"]>, attachments: string[]) {
+  const ledger = new Ledger(truth, "email");
+  const fact = (label: string, key: string, print: (value: string) => string) => {
+    const value = ledger.value(key);
+    if (value === undefined) return [];
+    const line = `${label}: ${print(String(value))}`;
+    ledger.record(key, { line, printed: print(String(value)) });
+    return [line];
+  };
+  const { firm, contact, email: from } = truth.broker;
+  const [greeting, opening, ...rest] = truth.email.body;
+  const list = [
+    ...fact("Insured", "insured.name", (name) => name),
+    ...fact("Effective", "cover.start", shortDate),
+    ...(truth.answerBy ? [`Answer needed by: ${shortDate(truth.answerBy)}`] : []),
+    ...email,
+  ];
+  const text = [greeting, opening, list.join("\n"), ...rest, `Thanks,\n${contact}\n${firm}\n${phone}`].join("\n\n");
+  return {
+    email: { messageId: `<${truth.id}@${from.split("@")[1]}>`, from: { name: contact, email: from }, to: INBOX, date: truth.receivedAt, subject: truth.email.subject, text, attachments },
+    printed: ledger.finish(),
+  };
+}
+
 export function renderEmail(truth: CaseTruth, attachments: string[]): { email: EmailFile; printed: PrintedFact[]; hidden?: Place } {
   const ledger = new Ledger(truth, "email");
   const name = String(ledger.value("insured.name"));
   const start = ledger.value("cover.start");
   const startText = start === undefined ? undefined : formatDate(String(start));
+  if (truth.details) return fullEmail(truth, truth.details, attachments);
   const summary = `The insured is ${name}.${startText ? ` Cover should start on ${startText}.` : ""}`;
   ledger.record("insured.name", { line: summary, printed: name });
   if (startText) ledger.record("cover.start", { line: summary, printed: startText });

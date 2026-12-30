@@ -37,7 +37,9 @@ describe("a run", () => {
     expect(cases.map(({ found }) => found.outcome)).toEqual(demo.map(({ truth }) => truth.expected.outcome));
     const again = await run();
     expect(again.cases.map(({ grade }) => grade)).toEqual(cases.map(({ grade }) => grade));
-    for (const { truth } of demo) for (const { claimant } of truth.history.claims) expect(JSON.stringify(cases)).not.toContain(claimant);
+    const claimants = demo.flatMap(({ truth }) => truth.history.claims.flatMap(({ claimant }) => claimant ?? []));
+    expect(claimants.length).toBeGreaterThan(0);
+    for (const claimant of claimants) expect(JSON.stringify(cases)).not.toContain(claimant);
   });
 
   it("gives the same report once it has been saved", async () => {

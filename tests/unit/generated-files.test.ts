@@ -7,7 +7,7 @@ import { CASE_SETS, type CaseTruth, shownFacts } from "@/domain/case-truth";
 import type { FactValue } from "@/domain/facts";
 import { DATA, loadCases } from "../../scripts/data/load";
 import { type Manifest, renderCase } from "../../scripts/data/render";
-import { LAYOUTS } from "../../scripts/data/render/layouts";
+import { sprinklerWords } from "../../scripts/data/render/layouts";
 
 const cases = loadCases(...CASE_SETS);
 const folder = (truth: CaseTruth) => join(DATA, "generated", truth.set, truth.id);
@@ -54,7 +54,7 @@ describe.each(cases.map((truth) => [truth.id, truth] as const))("the files for %
     for (const { document, key, value, place } of places) {
       if ("cell" in place) {
         const seen = book.getWorksheet(place.sheet)!.getCell(place.cell).value as FactValue;
-        const meant = key.endsWith(".sprinklers") ? LAYOUTS[truth.layout].values.sprinklers[value as "yes"] : value;
+        const meant = key.endsWith(".sprinklers") ? sprinklerWords(truth.layout)[value as "yes"] : value;
         expect(seen, `${key} in ${place.cell}`).toBe(meant);
         continue;
       }

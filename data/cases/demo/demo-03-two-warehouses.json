@@ -2,7 +2,7 @@
   "id": "demo-03-two-warehouses",
   "set": "demo",
   "type": "contradictory",
-  "layout": "A",
+  "layout": "D",
   "title": "Two warehouses",
   "receivedAt": "2026-12-28T13:26:00-05:00",
   "broker": {
@@ -23,7 +23,8 @@
       "state": "IN",
       "construction": "Non-combustible steel",
       "yearBuilt": 2006,
-      "floorArea": 40000,
+      "lastUpdateYear": 2020,
+      "floorArea": 33600,
       "use": "Warehouse",
       "sprinklers": "yes",
       "buildingValue": 4100000,
@@ -34,7 +35,7 @@
       "state": "IN",
       "construction": "Non-combustible steel",
       "yearBuilt": 2012,
-      "floorArea": 30000,
+      "floorArea": 25900,
       "use": "Warehouse",
       "sprinklers": "yes",
       "buildingValue": 3000000,
@@ -48,17 +49,77 @@
     "claims": []
   },
   "email": {
-    "subject": "Two warehouses for quote",
+    "subject": "Kestrel Lane Storage LLC - 2 warehouses, Indiana - Property - Eff 3/1/2027",
     "body": [
       "Hello,",
-      "I have two warehouses in Indiana for you to look at. The papers are attached.",
-      "The client has had no losses and runs a tidy operation."
+      "I have two warehouses in Indiana for you to look at.",
+      "The client wants one insurer for both buildings and a longer relationship. Harborline has offered a renewal, but with a higher wind deductible.",
+      "The application, statement of values and loss run are attached. An inspection can be arranged with a day's notice."
     ]
   },
   "changes": {
     "application": {
       "values.statedTotal": 10250000
     }
+  },
+  "details": {
+    "phone": "(317) 555-0119",
+    "entity": "Limited liability company",
+    "started": 2005,
+    "employees": "41 full time, 10 seasonal",
+    "industry": "493110 General warehousing",
+    "operations": "Stores and ships boxed household goods for online retailers and two national brands. Goods arrive on pallets, are stored on racks up to 18 ft, and leave by truck. Forklifts are electric. No repacking of loose goods, no food, no lithium batteries in quantity and no tenants. Customers insure their own stock. Contents here means racking, forklifts, conveyors and packaging.",
+    "yes": {
+      "safety": "Forklift training and licences, weekly rack inspections, and a no smoking rule across both sites."
+    },
+    "policy": "HLP 77120",
+    "premiums": [
+      21400,
+      20300,
+      19600,
+      18500,
+      17900
+    ],
+    "deductible": 10000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Locations: 2 in Indiana (Fort Wayne, Indianapolis), owner occupied, all sprinklered",
+      "Current insurer: Harborline Insurance, expiring premium $21,400",
+      "Target premium: $20,000 to $21,000",
+      "Losses: none in five years"
+    ],
+    "locations": [
+      {
+        "name": "Fort Wayne",
+        "county": "Allen",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2020",
+        "protectionClass": 3,
+        "hydrant": "300 ft",
+        "fireStation": "2.1 miles",
+        "alarms": "Central station",
+        "exposures": "Left: truck yard, 120 ft. Right: warehouse, 90 ft. Front: road, 100 ft. Rear: field.",
+        "comment": "Racks up to 18 ft"
+      },
+      {
+        "name": "Indianapolis",
+        "county": "Marion",
+        "stories": 1,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "200 ft",
+        "fireStation": "1.7 miles",
+        "alarms": "Central station",
+        "exposures": "Left: warehouse, 75 ft. Right: parking, 60 ft. Front: road, 85 ft. Rear: rail line, 130 ft."
+      }
+    ],
+    "claims": []
   },
   "expected": {
     "outcome": "needs_information",

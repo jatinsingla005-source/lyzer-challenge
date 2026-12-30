@@ -4,20 +4,20 @@
     {
       "name": "application.pdf",
       "document": "application",
-      "sha256": "fe21cfb43be25dc2b182ccc01cbd7245f6e87d42aa993e271e6af9b5e1df428d",
-      "size": 9515
+      "sha256": "5067fe38460abca8179de701d9fa493a82f639fc6a8f29b5b31892cd40fac5bd",
+      "size": 34890
     },
     {
       "name": "values.xlsx",
       "document": "values",
-      "sha256": "0c6cb752774812bad086de2301f731efe2ee822332d583780d2b317943fcf145",
-      "size": 7057
+      "sha256": "141976f8961cae89d0812b5088faa33082968d24b4bd11c11240aa0509544aaa",
+      "size": 8419
     },
     {
       "name": "claims-history.pdf",
       "document": "claims",
-      "sha256": "1cb9befe2811071b0568088b9c11bb215deb640236a50a4447f565ad56fa8492",
-      "size": 5580
+      "sha256": "3f576e0606b274bc9309a019444de2ea2635a15af8e4afce41509226719bbbdc",
+      "size": 12222
     }
   ],
   "facts": [
@@ -33,82 +33,22 @@
     },
     {
       "document": "application",
-      "key": "insured.operations",
-      "value": "Makes foam cushions and upholstered seating for furniture stores",
-      "place": {
-        "page": 1,
-        "line": "Nature of operations Makes foam cushions and upholstered seating for furniture stores",
-        "printed": "Makes foam cushions and upholstered seating for furniture stores"
-      }
-    },
-    {
-      "document": "application",
       "key": "insured.annualSales",
       "value": 12700000,
       "place": {
         "page": 1,
-        "line": "Gross annual revenue $12,700,000",
+        "line": "Annual sales $12,700,000 Industry code 337121 Upholstered furniture",
         "printed": "$12,700,000"
       }
     },
     {
       "document": "application",
-      "key": "application.claims.count",
-      "value": 1,
+      "key": "insured.operations",
+      "value": "Makes foam cushions and upholstered seating for furniture stores",
       "place": {
         "page": 1,
-        "line": "Losses reported 1",
-        "printed": "1"
-      }
-    },
-    {
-      "document": "application",
-      "key": "application.claims.total",
-      "value": 27900,
-      "place": {
-        "page": 1,
-        "line": "Total paid and reserved $27,900",
-        "printed": "$27,900"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.address",
-      "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
-      "place": {
-        "page": 1,
-        "line": "Premises 1 1845 Bristol Park Dr, Elkhart, IN 46514",
-        "printed": "1845 Bristol Park Dr, Elkhart, IN 46514"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.use",
-      "value": "Factory",
-      "place": {
-        "page": 1,
-        "line": "Occupied as Factory",
-        "printed": "Factory"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "page": 1,
-        "line": "Construction class Masonry non-combustible",
-        "printed": "Masonry non-combustible"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.yearBuilt",
-      "value": 1999,
-      "place": {
-        "page": 1,
-        "line": "Built in 1999",
-        "printed": "1999"
+        "line": "Nature of business Makes foam cushions and upholstered seating for furniture stores",
+        "printed": "Makes foam cushions and upholstered seating for furniture stores"
       }
     },
     {
@@ -117,7 +57,7 @@
       "value": "2027-02-20",
       "place": {
         "page": 1,
-        "line": "Proposed effective date 02/20/2027",
+        "line": "Effective date 02/20/2027 Total insured value $6,600,000",
         "printed": "02/20/2027"
       }
     },
@@ -127,8 +67,118 @@
       "value": 6600000,
       "place": {
         "page": 1,
-        "line": "Total sum insured $6,600,000",
+        "line": "Effective date 02/20/2027 Total insured value $6,600,000",
         "printed": "$6,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $27,900",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 27900,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $27,900",
+        "printed": "$27,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
+      "place": {
+        "page": 2,
+        "line": "Address 1845 Bristol Park Dr, Elkhart, IN 46514",
+        "printed": "1845 Bristol Park Dr, Elkhart, IN 46514"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Factory",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Factory Interest Owner, 100% occupied",
+        "printed": "Factory"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1999,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1999",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 31800,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 31,800 Sprinklered Yes",
+        "printed": "31,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 31,800 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,200,000 Contents limit $2,400,000",
+        "printed": "$4,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2400000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,200,000 Contents limit $2,400,000",
+        "printed": "$2,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2015,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2015",
+        "printed": "2015"
       }
     },
     {
@@ -136,17 +186,8 @@
       "key": "insured.name",
       "value": "Tolland Furniture Company",
       "place": {
-        "sheet": "SOV",
-        "cell": "B2"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.1.state",
-      "value": "IN",
-      "place": {
-        "sheet": "SOV",
-        "cell": "A6"
+        "sheet": "Schedule",
+        "cell": "D2"
       }
     },
     {
@@ -154,44 +195,26 @@
       "key": "locations.1.address",
       "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
       "place": {
-        "sheet": "SOV",
-        "cell": "B6"
+        "sheet": "Schedule",
+        "cell": "B8"
       }
     },
     {
       "document": "values",
-      "key": "locations.1.buildingValue",
-      "value": 4200000,
+      "key": "locations.1.state",
+      "value": "IN",
       "place": {
-        "sheet": "SOV",
-        "cell": "C6"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.1.contentsValue",
-      "value": 2400000,
-      "place": {
-        "sheet": "SOV",
-        "cell": "D6"
+        "sheet": "Schedule",
+        "cell": "C8"
       }
     },
     {
       "document": "values",
       "key": "locations.1.floorArea",
-      "value": 44000,
+      "value": 31800,
       "place": {
-        "sheet": "SOV",
-        "cell": "F6"
-      }
-    },
-    {
-      "document": "values",
-      "key": "locations.1.construction",
-      "value": "Masonry non-combustible",
-      "place": {
-        "sheet": "SOV",
-        "cell": "G6"
+        "sheet": "Schedule",
+        "cell": "D8"
       }
     },
     {
@@ -199,8 +222,35 @@
       "key": "locations.1.yearBuilt",
       "value": 1999,
       "place": {
-        "sheet": "SOV",
-        "cell": "H6"
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Factory",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2015,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
       }
     },
     {
@@ -208,8 +258,26 @@
       "key": "locations.1.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "SOV",
-        "cell": "I6"
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4200000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2400000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
       }
     },
     {
@@ -218,18 +286,8 @@
       "value": "Tolland Furniture Company",
       "place": {
         "page": 1,
-        "line": "Named insured Tolland Furniture Company",
+        "line": "Named insured Tolland Furniture Company Losses valued as of 11/20/2026",
         "printed": "Tolland Furniture Company"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.from",
-      "value": "2021-11-15",
-      "place": {
-        "page": 1,
-        "line": "Experience period from 11/15/2021",
-        "printed": "11/15/2021"
       }
     },
     {
@@ -238,28 +296,18 @@
       "value": "2026-11-20",
       "place": {
         "page": 1,
-        "line": "Valuation date 11/20/2026",
+        "line": "Named insured Tolland Furniture Company Losses valued as of 11/20/2026",
         "printed": "11/20/2026"
       }
     },
     {
       "document": "claims",
-      "key": "history.claims.count",
-      "value": 1,
+      "key": "history.from",
+      "value": "2021-11-15",
       "place": {
         "page": 1,
-        "line": "Losses in period 1",
-        "printed": "1"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.claims.1.amount",
-      "value": 27900,
-      "place": {
-        "page": 1,
-        "line": "$27,900 08/29/2024 Closed Small fire in cutting room Everett Tolland",
-        "printed": "$27,900"
+        "line": "Producer Pike and Lowe Experience from 11/15/2021",
+        "printed": "11/15/2021"
       }
     },
     {
@@ -268,7 +316,7 @@
       "value": "2024-08-29",
       "place": {
         "page": 1,
-        "line": "$27,900 08/29/2024 Closed Small fire in cutting room Everett Tolland",
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
         "printed": "08/29/2024"
       }
     },
@@ -278,8 +326,28 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "$27,900 08/29/2024 Closed Small fire in cutting room Everett Tolland",
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
         "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 27900,
+      "place": {
+        "page": 1,
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
+        "printed": "27,900"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
       }
     },
     {
@@ -287,7 +355,7 @@
       "key": "insured.name",
       "value": "Tolland Furniture Company",
       "place": {
-        "line": "The insured is Tolland Furniture Company. Cover should start on February 20, 2027.",
+        "line": "Insured: Tolland Furniture Company",
         "printed": "Tolland Furniture Company"
       }
     },
@@ -296,8 +364,8 @@
       "key": "cover.start",
       "value": "2027-02-20",
       "place": {
-        "line": "The insured is Tolland Furniture Company. Cover should start on February 20, 2027.",
-        "printed": "February 20, 2027"
+        "line": "Effective: 2/20/2027",
+        "printed": "2/20/2027"
       }
     }
   ]

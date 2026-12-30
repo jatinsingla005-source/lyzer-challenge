@@ -43,10 +43,62 @@ const locationSchema = z.strictObject({
 const claimSchema = z.strictObject({
   date: isoDate,
   cause: text,
-  /** Invented. Masked before any text reaches a model. */
-  claimant: text,
+  /** Invented. Masked before any text reaches a model. Left out when the insured claimed for its own loss. */
+  claimant: text.optional(),
   amount: dollars,
   status: z.enum(CLAIM_STATUSES),
+});
+
+/** The risk questions an application asks. A "yes" always comes with an explanation. */
+export const QUESTIONS = {
+  subsidiary: "Is the applicant a subsidiary, or does it have subsidiaries?",
+  safety: "Is a written safety program in place?",
+  flammables: "Any flammable liquids, explosives or chemicals on site?",
+  catastrophe: "Any building in a flood zone or an earthquake zone?",
+  declined: "Any policy declined, cancelled or not renewed in the last 3 years?",
+  violations: "Any fire code violation not yet corrected?",
+  arson: "Any fraud or arson conviction in the last 10 years?",
+  bankruptcy: "Any bankruptcy, tax lien or judgment in the last 5 years?",
+  vacant: "Any building vacant, for sale or being rebuilt?",
+} as const;
+type Question = keyof typeof QUESTIONS;
+
+/** What real broker papers say beyond the facts the product reads. None of it is graded. */
+const detailsSchema = z.strictObject({
+  phone: text,
+  entity: text,
+  started: year,
+  employees: text,
+  industry: text,
+  operations: text,
+  yes: z.strictObject(
+    Object.fromEntries(Object.keys(QUESTIONS).map((key) => [key, text.optional()])) as Record<Question, z.ZodOptional<typeof text>>,
+  ),
+  policy: text,
+  /** Newest first, one for each policy term. */
+  premiums: z.array(dollars).length(5),
+  deductible: dollars,
+  windAndHail: text,
+  /** Lines under the insured and the start date in the email. */
+  email: z.array(text).min(1),
+  locations: z.array(
+    z.strictObject({
+      name: text,
+      county: text,
+      stories: z.int().positive(),
+      roof: text,
+      wiring: text,
+      plumbing: text,
+      heating: text,
+      protectionClass: z.int().min(1).max(10),
+      hydrant: text,
+      fireStation: text,
+      alarms: text,
+      exposures: text,
+      comment: text.optional(),
+    }),
+  ),
+  claims: z.array(z.strictObject({ number: text, reported: isoDate, location: z.int().positive(), expense: dollars, description: text })),
 });
 
 const expectedSchema = z.strictObject({
@@ -62,8 +114,8 @@ export const caseTruthSchema = z.strictObject({
   id: z.string().regex(/^(demo|example|practice|final)-\d{2}-[a-z0-9-]+$/),
   set: z.enum(CASE_SETS),
   type: z.enum(CASE_TYPES),
-  /** Layout C is kept for the final test, so those documents look unfamiliar. */
-  layout: z.enum(["A", "B", "C"]),
+  /** Layout C is kept for the final test, so those documents look unfamiliar. D and E are full broker papers, and need `details`. */
+  layout: z.enum(["A", "B", "C", "D", "E"]),
   title: text,
   receivedAt: z.iso.datetime({ offset: true }),
   answerBy: isoDate.optional(),
@@ -88,6 +140,7 @@ export const caseTruthSchema = z.strictObject({
   hidden: z.strictObject({ document: z.enum(["application", "values", "email"]), text }).optional(),
   /** The same business, already sent by another broker. */
   earlier: recentSubmissionSchema.optional(),
+  details: detailsSchema.optional(),
   expected: expectedSchema,
   /** A prepared broker reply, for the "Simulate broker reply" control. */
   reply: z
@@ -116,6 +169,10 @@ const VALUES_FIELDS = [
   "contentsValue",
 ] as const;
 
+/** Full papers describe every building in both the application and the schedule, as real ones do. */
+const isFull = ({ layout }: CaseTruth) => layout === "D" || layout === "E";
+const FULL_FIELDS = [...APPLICATION_FIELDS, "floorArea", "sprinklers", "buildingValue", "contentsValue"] as const;
+
 const locationFacts = (truth: CaseTruth, fields: readonly (keyof CaseLocation)[]) =>
   truth.locations.flatMap((location, index) =>
     fields.flatMap((field): [string, FactValue][] => {
@@ -138,9 +195,9 @@ function correctFacts(truth: CaseTruth): Record<CaseDocument, [string, FactValue
       ["values.statedTotal", sum(truth.locations.flatMap(({ buildingValue, contentsValue }) => [buildingValue, contentsValue]))],
       ["application.claims.count", claims.length],
       ["application.claims.total", sum(claims.map(({ amount }) => amount))],
-      ...locationFacts(truth, APPLICATION_FIELDS),
+      ...locationFacts(truth, isFull(truth) ? FULL_FIELDS : APPLICATION_FIELDS),
     ],
-    values: [name, ...locationFacts(truth, VALUES_FIELDS)],
+    values: [name, ...locationFacts(truth, isFull(truth) ? [...FULL_FIELDS, "state"] : VALUES_FIELDS)],
     claims: [
       name,
       ["history.valuedOn", valuedOn],

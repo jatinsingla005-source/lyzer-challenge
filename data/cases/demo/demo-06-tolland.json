@@ -2,7 +2,7 @@
   "id": "demo-06-tolland",
   "set": "demo",
   "type": "outside_appetite",
-  "layout": "B",
+  "layout": "E",
   "title": "Tolland Furniture",
   "receivedAt": "2026-12-29T09:30:00-05:00",
   "broker": {
@@ -23,7 +23,8 @@
       "state": "IN",
       "construction": "Masonry non-combustible",
       "yearBuilt": 1999,
-      "floorArea": 44000,
+      "lastUpdateYear": 2015,
+      "floorArea": 31800,
       "use": "Factory",
       "sprinklers": "yes",
       "buildingValue": 4200000,
@@ -38,18 +39,73 @@
       {
         "date": "2024-08-29",
         "cause": "Small fire in cutting room",
-        "claimant": "Everett Tolland",
         "amount": 27900,
         "status": "closed"
       }
     ]
   },
   "email": {
-    "subject": "Tolland Furniture, Elkhart",
+    "subject": "Tolland Furniture Company - Elkhart, IN - Property - Eff 2/20/2027",
     "body": [
       "Hello again,",
-      "Here is a manufacturer in Elkhart. Tolland has been making seating for 30 years.",
-      "All the forms are attached."
+      "Here is a furniture seating manufacturer in Elkhart. They've been making seating for 30 years.",
+      "Harborline has told us it will not renew after February. The client has a good record, and the owner is still there every day.",
+      "The application, schedule and loss run are attached."
+    ]
+  },
+  "details": {
+    "phone": "(317) 555-0119",
+    "entity": "Corporation",
+    "started": 1996,
+    "employees": "73 full time",
+    "industry": "337121 Upholstered furniture",
+    "operations": "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room with its own sprinklers. One shift, Monday to Friday.",
+    "yes": {
+      "safety": "Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site.",
+      "declined": "The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing.",
+      "flammables": "Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet."
+    },
+    "policy": "HLP 61055",
+    "premiums": [
+      29800,
+      28100,
+      24600,
+      23900,
+      22700
+    ],
+    "deductible": 10000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Location: 1 in Elkhart, owner occupied, fully sprinklered",
+      "Current insurer: Harborline Insurance, expiring premium $29,800",
+      "Target premium: up to $33,000",
+      "Losses: one small fire in 2024, closed"
+    ],
+    "locations": [
+      {
+        "name": "Elkhart factory",
+        "county": "Elkhart",
+        "stories": 1,
+        "roof": "Built-up with gravel",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2015",
+        "protectionClass": 3,
+        "hydrant": "250 ft",
+        "fireStation": "1.9 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field.",
+        "comment": "Foam kept in a separate room"
+      }
+    ],
+    "claims": [
+      {
+        "number": "HI-24-30951",
+        "reported": "2024-08-29",
+        "location": 1,
+        "expense": 2400,
+        "description": "A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025."
+      }
     ]
   },
   "expected": {

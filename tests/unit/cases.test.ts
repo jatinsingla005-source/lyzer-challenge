@@ -99,6 +99,14 @@ it("uses layout C for every final case and nowhere else", () => {
   for (const { set, layout } of cases) expect(layout === "C").toBe(set === "final");
 });
 
+it("uses full broker papers for every demo case and nowhere else", () => {
+  for (const { id, set, layout, details, locations, history } of cases) {
+    expect(["D", "E"].includes(layout), id).toBe(set === "demo");
+    expect(details !== undefined, id).toBe(set === "demo");
+    if (details) expect([details.locations.length, details.claims.length], id).toEqual([locations.length, history.claims.length]);
+  }
+});
+
 it("files each case under its own set, with nothing reused between cases", () => {
   for (const { id, set } of cases) expect(id.startsWith(`${set}-`)).toBe(true);
   const unique = (list: string[]) => expect(list.filter((each, index) => list.indexOf(each) !== index)).toEqual([]);

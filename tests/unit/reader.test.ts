@@ -57,7 +57,7 @@ describe("claimant names", () => {
     // An owner or a business that is also a claimant is masked wherever its full name appears.
     // Without the claims history, nothing says that anyone is a claimant.
     if (truth.notSent.includes("claims")) return;
-    for (const { claimant } of truth.history.claims) expect(words, claimant).not.toContain(claimant.toLowerCase());
+    for (const { claimant } of truth.history.claims) if (claimant) expect(words, claimant).not.toContain(claimant.toLowerCase());
   });
 
   it("are put back into the facts, and the same person always gets the same mask", async () => {

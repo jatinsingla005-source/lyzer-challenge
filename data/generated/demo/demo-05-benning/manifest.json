@@ -4,20 +4,20 @@
     {
       "name": "application.pdf",
       "document": "application",
-      "sha256": "2c863d4a7d6c69155f926a592d7431c20bac03a04965ff0b23a763e6ef739818",
-      "size": 13770
+      "sha256": "73d13a38802226ccbfe4b07f6ab8891e9fa61cc5652fc78380a76b2eb1092f5d",
+      "size": 64651
     },
     {
       "name": "values.xlsx",
       "document": "values",
-      "sha256": "a0aa9d9e992128fc6f98cdd405782d2b1edc5572d8c0fa668e8389d0ff7241ad",
-      "size": 7429
+      "sha256": "9c6e1c040db7a28372981435ba1b293b7da41cf5ede22035de8c5658cbb7fe27",
+      "size": 9055
     },
     {
       "name": "claims-history.pdf",
       "document": "claims",
-      "sha256": "6f295c59bc3717252d919504ed971c0d9abcc3d518f19e81bd012d95ad32984d",
-      "size": 6443
+      "sha256": "7fc231ac9394a0bb7f317f0e8c00b43f048ae9ef092acc7a469999ad02fe69db",
+      "size": 16157
     }
   ],
   "facts": [
@@ -27,8 +27,18 @@
       "value": "Benning Hotels Inc",
       "place": {
         "page": 1,
-        "line": "Legal name Benning Hotels Inc",
+        "line": "Named insured Benning Hotels Inc",
         "printed": "Benning Hotels Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 19800000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $19,800,000 Industry code 721110 Hotels",
+        "printed": "$19,800,000"
       }
     },
     {
@@ -37,18 +47,8 @@
       "value": "Owner and operator of five mid-priced hotels",
       "place": {
         "page": 1,
-        "line": "What the business does Owner and operator of five mid-priced hotels",
+        "line": "Nature of business Owner and operator of five mid-priced hotels",
         "printed": "Owner and operator of five mid-priced hotels"
-      }
-    },
-    {
-      "document": "application",
-      "key": "insured.annualSales",
-      "value": 38400000,
-      "place": {
-        "page": 1,
-        "line": "Annual sales $38,400,000",
-        "printed": "$38,400,000"
       }
     },
     {
@@ -57,8 +57,8 @@
       "value": "2027-04-01",
       "place": {
         "page": 1,
-        "line": "Cover start date April 1, 2027",
-        "printed": "April 1, 2027"
+        "line": "Effective date 04/01/2027 Total insured value $62,000,000",
+        "printed": "04/01/2027"
       }
     },
     {
@@ -67,208 +67,8 @@
       "value": 62000000,
       "place": {
         "page": 1,
-        "line": "Total insured value $62,000,000",
+        "line": "Effective date 04/01/2027 Total insured value $62,000,000",
         "printed": "$62,000,000"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.address",
-      "value": "200 Riverfront Pl, Cincinnati, OH 45202",
-      "place": {
-        "page": 1,
-        "line": "1 200 Riverfront Pl, Cincinnati, OH 45202 Fire resistive 2004 - Hotel",
-        "printed": "200 Riverfront Pl, Cincinnati, OH 45202"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.construction",
-      "value": "Fire resistive",
-      "place": {
-        "page": 1,
-        "line": "1 200 Riverfront Pl, Cincinnati, OH 45202 Fire resistive 2004 - Hotel",
-        "printed": "Fire resistive"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.yearBuilt",
-      "value": 2004,
-      "place": {
-        "page": 1,
-        "line": "1 200 Riverfront Pl, Cincinnati, OH 45202 Fire resistive 2004 - Hotel",
-        "printed": "2004"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.1.use",
-      "value": "Hotel",
-      "place": {
-        "page": 1,
-        "line": "1 200 Riverfront Pl, Cincinnati, OH 45202 Fire resistive 2004 - Hotel",
-        "printed": "Hotel"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.address",
-      "value": "915 Galt Terrace, Louisville, KY 40202",
-      "place": {
-        "page": 1,
-        "line": "2 915 Galt Terrace, Louisville, KY 40202 Fire resistive 2009 - Hotel",
-        "printed": "915 Galt Terrace, Louisville, KY 40202"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.construction",
-      "value": "Fire resistive",
-      "place": {
-        "page": 1,
-        "line": "2 915 Galt Terrace, Louisville, KY 40202 Fire resistive 2009 - Hotel",
-        "printed": "Fire resistive"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.yearBuilt",
-      "value": 2009,
-      "place": {
-        "page": 1,
-        "line": "2 915 Galt Terrace, Louisville, KY 40202 Fire resistive 2009 - Hotel",
-        "printed": "2009"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.2.use",
-      "value": "Hotel",
-      "place": {
-        "page": 1,
-        "line": "2 915 Galt Terrace, Louisville, KY 40202 Fire resistive 2009 - Hotel",
-        "printed": "Hotel"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.address",
-      "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
-      "place": {
-        "page": 1,
-        "line": "3 48 Foundry Crossing, Pittsburgh, PA 15222 Fire resistive 1997 - Hotel",
-        "printed": "48 Foundry Crossing, Pittsburgh, PA 15222"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.construction",
-      "value": "Fire resistive",
-      "place": {
-        "page": 1,
-        "line": "3 48 Foundry Crossing, Pittsburgh, PA 15222 Fire resistive 1997 - Hotel",
-        "printed": "Fire resistive"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.yearBuilt",
-      "value": 1997,
-      "place": {
-        "page": 1,
-        "line": "3 48 Foundry Crossing, Pittsburgh, PA 15222 Fire resistive 1997 - Hotel",
-        "printed": "1997"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.3.use",
-      "value": "Hotel",
-      "place": {
-        "page": 1,
-        "line": "3 48 Foundry Crossing, Pittsburgh, PA 15222 Fire resistive 1997 - Hotel",
-        "printed": "Hotel"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.4.address",
-      "value": "1330 Speedway Ct, Indianapolis, IN 46222",
-      "place": {
-        "page": 1,
-        "line": "4 1330 Speedway Ct, Indianapolis, IN 46222 Fire resistive 2011 - Hotel",
-        "printed": "1330 Speedway Ct, Indianapolis, IN 46222"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.4.construction",
-      "value": "Fire resistive",
-      "place": {
-        "page": 1,
-        "line": "4 1330 Speedway Ct, Indianapolis, IN 46222 Fire resistive 2011 - Hotel",
-        "printed": "Fire resistive"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.4.yearBuilt",
-      "value": 2011,
-      "place": {
-        "page": 1,
-        "line": "4 1330 Speedway Ct, Indianapolis, IN 46222 Fire resistive 2011 - Hotel",
-        "printed": "2011"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.4.use",
-      "value": "Hotel",
-      "place": {
-        "page": 1,
-        "line": "4 1330 Speedway Ct, Indianapolis, IN 46222 Fire resistive 2011 - Hotel",
-        "printed": "Hotel"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.5.address",
-      "value": "77 Lyric Ave, Nashville, TN 37203",
-      "place": {
-        "page": 1,
-        "line": "5 77 Lyric Ave, Nashville, TN 37203 Fire resistive 2016 - Hotel",
-        "printed": "77 Lyric Ave, Nashville, TN 37203"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.5.construction",
-      "value": "Fire resistive",
-      "place": {
-        "page": 1,
-        "line": "5 77 Lyric Ave, Nashville, TN 37203 Fire resistive 2016 - Hotel",
-        "printed": "Fire resistive"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.5.yearBuilt",
-      "value": 2016,
-      "place": {
-        "page": 1,
-        "line": "5 77 Lyric Ave, Nashville, TN 37203 Fire resistive 2016 - Hotel",
-        "printed": "2016"
-      }
-    },
-    {
-      "document": "application",
-      "key": "locations.5.use",
-      "value": "Hotel",
-      "place": {
-        "page": 1,
-        "line": "5 77 Lyric Ave, Nashville, TN 37203 Fire resistive 2016 - Hotel",
-        "printed": "Hotel"
       }
     },
     {
@@ -277,7 +77,7 @@
       "value": 2,
       "place": {
         "page": 1,
-        "line": "Number of claims 2",
+        "line": "Number of claims 2 Total of claims $133,900",
         "printed": "2"
       }
     },
@@ -287,8 +87,448 @@
       "value": 133900,
       "place": {
         "page": 1,
-        "line": "Total cost of claims $133,900",
+        "line": "Number of claims 2 Total of claims $133,900",
         "printed": "$133,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "200 Riverfront Pl, Cincinnati, OH 45202",
+      "place": {
+        "page": 2,
+        "line": "Address 200 Riverfront Pl, Cincinnati, OH 45202",
+        "printed": "200 Riverfront Pl, Cincinnati, OH 45202"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Hotel",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Hotel Interest Owner, 100% occupied",
+        "printed": "Hotel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2004,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 2004",
+        "printed": "2004"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 43700,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 43,700 Sprinklered Yes",
+        "printed": "43,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 43,700 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 11800000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $11,800,000 Contents limit $2,200,000",
+        "printed": "$11,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $11,800,000 Contents limit $2,200,000",
+        "printed": "$2,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2022,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2022",
+        "printed": "2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "915 Galt Terrace, Louisville, KY 40202",
+      "place": {
+        "page": 2,
+        "line": "Address 915 Galt Terrace, Louisville, KY 40202",
+        "printed": "915 Galt Terrace, Louisville, KY 40202"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Hotel",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Hotel Interest Owner, 100% occupied",
+        "printed": "Hotel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2009,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 2009",
+        "printed": "2009"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 43100,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 43,100 Sprinklered Yes",
+        "printed": "43,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 43,100 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 11300000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $11,300,000 Contents limit $2,200,000",
+        "printed": "$11,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 2200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $11,300,000 Contents limit $2,200,000",
+        "printed": "$2,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2023,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
+      "place": {
+        "page": 2,
+        "line": "Address 48 Foundry Crossing, Pittsburgh, PA 15222",
+        "printed": "48 Foundry Crossing, Pittsburgh, PA 15222"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Hotel",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Hotel Interest Owner, 100% occupied",
+        "printed": "Hotel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 3",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 1997,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 1997",
+        "printed": "1997"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.floorArea",
+      "value": 41600,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 41,600 Sprinklered Yes",
+        "printed": "41,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 41,600 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.buildingValue",
+      "value": 10400000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $10,400,000 Contents limit $2,100,000",
+        "printed": "$10,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.contentsValue",
+      "value": 2100000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $10,400,000 Contents limit $2,100,000",
+        "printed": "$2,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2017,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.address",
+      "value": "1330 Speedway Ct, Indianapolis, IN 46222",
+      "place": {
+        "page": 2,
+        "line": "Address 1330 Speedway Ct, Indianapolis, IN 46222",
+        "printed": "1330 Speedway Ct, Indianapolis, IN 46222"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.use",
+      "value": "Hotel",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Hotel Interest Owner, 100% occupied",
+        "printed": "Hotel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.yearBuilt",
+      "value": 2011,
+      "place": {
+        "page": 2,
+        "line": "Stories 4 Year built 2011",
+        "printed": "2011"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.floorArea",
+      "value": 38300,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 38,300 Sprinklered Yes",
+        "printed": "38,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 38,300 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.buildingValue",
+      "value": 9700000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $9,700,000 Contents limit $1,900,000",
+        "printed": "$9,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.contentsValue",
+      "value": 1900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $9,700,000 Contents limit $1,900,000",
+        "printed": "$1,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2024,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2024",
+        "printed": "2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.address",
+      "value": "77 Lyric Ave, Nashville, TN 37203",
+      "place": {
+        "page": 3,
+        "line": "Address 77 Lyric Ave, Nashville, TN 37203",
+        "printed": "77 Lyric Ave, Nashville, TN 37203"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.use",
+      "value": "Hotel",
+      "place": {
+        "page": 3,
+        "line": "Occupied as Hotel Interest Owner, 100% occupied",
+        "printed": "Hotel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 3,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.yearBuilt",
+      "value": 2016,
+      "place": {
+        "page": 3,
+        "line": "Stories 5 Year built 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.floorArea",
+      "value": 30200,
+      "place": {
+        "page": 3,
+        "line": "Area (sq ft) 30,200 Sprinklered Yes",
+        "printed": "30,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 3,
+        "line": "Area (sq ft) 30,200 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.buildingValue",
+      "value": 8700000,
+      "place": {
+        "page": 3,
+        "line": "Building limit $8,700,000 Contents limit $1,700,000",
+        "printed": "$8,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.contentsValue",
+      "value": 1700000,
+      "place": {
+        "page": 3,
+        "line": "Building limit $8,700,000 Contents limit $1,700,000",
+        "printed": "$1,700,000"
       }
     },
     {
@@ -296,8 +536,8 @@
       "key": "insured.name",
       "value": "Benning Hotels Inc",
       "place": {
-        "sheet": "Locations",
-        "cell": "B2"
+        "sheet": "SOV",
+        "cell": "D2"
       }
     },
     {
@@ -305,8 +545,8 @@
       "key": "locations.1.address",
       "value": "200 Riverfront Pl, Cincinnati, OH 45202",
       "place": {
-        "sheet": "Locations",
-        "cell": "A6"
+        "sheet": "SOV",
+        "cell": "D7"
       }
     },
     {
@@ -314,8 +554,8 @@
       "key": "locations.2.address",
       "value": "915 Galt Terrace, Louisville, KY 40202",
       "place": {
-        "sheet": "Locations",
-        "cell": "A7"
+        "sheet": "SOV",
+        "cell": "D8"
       }
     },
     {
@@ -323,8 +563,8 @@
       "key": "locations.3.address",
       "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
       "place": {
-        "sheet": "Locations",
-        "cell": "A8"
+        "sheet": "SOV",
+        "cell": "D9"
       }
     },
     {
@@ -332,8 +572,8 @@
       "key": "locations.4.address",
       "value": "1330 Speedway Ct, Indianapolis, IN 46222",
       "place": {
-        "sheet": "Locations",
-        "cell": "A9"
+        "sheet": "SOV",
+        "cell": "D10"
       }
     },
     {
@@ -341,8 +581,8 @@
       "key": "locations.5.address",
       "value": "77 Lyric Ave, Nashville, TN 37203",
       "place": {
-        "sheet": "Locations",
-        "cell": "A10"
+        "sheet": "SOV",
+        "cell": "D11"
       }
     },
     {
@@ -350,8 +590,8 @@
       "key": "locations.1.state",
       "value": "OH",
       "place": {
-        "sheet": "Locations",
-        "cell": "B6"
+        "sheet": "SOV",
+        "cell": "E7"
       }
     },
     {
@@ -359,8 +599,8 @@
       "key": "locations.2.state",
       "value": "KY",
       "place": {
-        "sheet": "Locations",
-        "cell": "B7"
+        "sheet": "SOV",
+        "cell": "E8"
       }
     },
     {
@@ -368,8 +608,8 @@
       "key": "locations.3.state",
       "value": "PA",
       "place": {
-        "sheet": "Locations",
-        "cell": "B8"
+        "sheet": "SOV",
+        "cell": "E9"
       }
     },
     {
@@ -377,8 +617,8 @@
       "key": "locations.4.state",
       "value": "IN",
       "place": {
-        "sheet": "Locations",
-        "cell": "B9"
+        "sheet": "SOV",
+        "cell": "E10"
       }
     },
     {
@@ -386,8 +626,53 @@
       "key": "locations.5.state",
       "value": "TN",
       "place": {
-        "sheet": "Locations",
-        "cell": "B10"
+        "sheet": "SOV",
+        "cell": "E11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Hotel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Hotel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.use",
+      "value": "Hotel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.use",
+      "value": "Hotel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.use",
+      "value": "Hotel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G11"
       }
     },
     {
@@ -395,8 +680,8 @@
       "key": "locations.1.construction",
       "value": "Fire resistive",
       "place": {
-        "sheet": "Locations",
-        "cell": "C6"
+        "sheet": "SOV",
+        "cell": "I7"
       }
     },
     {
@@ -404,8 +689,8 @@
       "key": "locations.2.construction",
       "value": "Fire resistive",
       "place": {
-        "sheet": "Locations",
-        "cell": "C7"
+        "sheet": "SOV",
+        "cell": "I8"
       }
     },
     {
@@ -413,8 +698,8 @@
       "key": "locations.3.construction",
       "value": "Fire resistive",
       "place": {
-        "sheet": "Locations",
-        "cell": "C8"
+        "sheet": "SOV",
+        "cell": "I9"
       }
     },
     {
@@ -422,8 +707,8 @@
       "key": "locations.4.construction",
       "value": "Fire resistive",
       "place": {
-        "sheet": "Locations",
-        "cell": "C9"
+        "sheet": "SOV",
+        "cell": "I10"
       }
     },
     {
@@ -431,8 +716,8 @@
       "key": "locations.5.construction",
       "value": "Fire resistive",
       "place": {
-        "sheet": "Locations",
-        "cell": "C10"
+        "sheet": "SOV",
+        "cell": "I11"
       }
     },
     {
@@ -440,8 +725,8 @@
       "key": "locations.1.yearBuilt",
       "value": 2004,
       "place": {
-        "sheet": "Locations",
-        "cell": "D6"
+        "sheet": "SOV",
+        "cell": "K7"
       }
     },
     {
@@ -449,8 +734,8 @@
       "key": "locations.2.yearBuilt",
       "value": 2009,
       "place": {
-        "sheet": "Locations",
-        "cell": "D7"
+        "sheet": "SOV",
+        "cell": "K8"
       }
     },
     {
@@ -458,8 +743,8 @@
       "key": "locations.3.yearBuilt",
       "value": 1997,
       "place": {
-        "sheet": "Locations",
-        "cell": "D8"
+        "sheet": "SOV",
+        "cell": "K9"
       }
     },
     {
@@ -467,8 +752,8 @@
       "key": "locations.4.yearBuilt",
       "value": 2011,
       "place": {
-        "sheet": "Locations",
-        "cell": "D9"
+        "sheet": "SOV",
+        "cell": "K10"
       }
     },
     {
@@ -476,53 +761,89 @@
       "key": "locations.5.yearBuilt",
       "value": 2016,
       "place": {
-        "sheet": "Locations",
-        "cell": "D10"
+        "sheet": "SOV",
+        "cell": "K11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2022,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2023,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2017,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2024,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L10"
       }
     },
     {
       "document": "values",
       "key": "locations.1.floorArea",
-      "value": 98000,
+      "value": 43700,
       "place": {
-        "sheet": "Locations",
-        "cell": "E6"
+        "sheet": "SOV",
+        "cell": "M7"
       }
     },
     {
       "document": "values",
       "key": "locations.2.floorArea",
-      "value": 94000,
+      "value": 43100,
       "place": {
-        "sheet": "Locations",
-        "cell": "E7"
+        "sheet": "SOV",
+        "cell": "M8"
       }
     },
     {
       "document": "values",
       "key": "locations.3.floorArea",
-      "value": 86000,
+      "value": 41600,
       "place": {
-        "sheet": "Locations",
-        "cell": "E8"
+        "sheet": "SOV",
+        "cell": "M9"
       }
     },
     {
       "document": "values",
       "key": "locations.4.floorArea",
-      "value": 80000,
+      "value": 38300,
       "place": {
-        "sheet": "Locations",
-        "cell": "E9"
+        "sheet": "SOV",
+        "cell": "M10"
       }
     },
     {
       "document": "values",
       "key": "locations.5.floorArea",
-      "value": 72000,
+      "value": 30200,
       "place": {
-        "sheet": "Locations",
-        "cell": "E10"
+        "sheet": "SOV",
+        "cell": "M11"
       }
     },
     {
@@ -530,8 +851,8 @@
       "key": "locations.1.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F6"
+        "sheet": "SOV",
+        "cell": "N7"
       }
     },
     {
@@ -539,8 +860,8 @@
       "key": "locations.2.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F7"
+        "sheet": "SOV",
+        "cell": "N8"
       }
     },
     {
@@ -548,8 +869,8 @@
       "key": "locations.3.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F8"
+        "sheet": "SOV",
+        "cell": "N9"
       }
     },
     {
@@ -557,8 +878,8 @@
       "key": "locations.4.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F9"
+        "sheet": "SOV",
+        "cell": "N10"
       }
     },
     {
@@ -566,8 +887,8 @@
       "key": "locations.5.sprinklers",
       "value": "yes",
       "place": {
-        "sheet": "Locations",
-        "cell": "F10"
+        "sheet": "SOV",
+        "cell": "N11"
       }
     },
     {
@@ -575,8 +896,8 @@
       "key": "locations.1.buildingValue",
       "value": 11800000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G6"
+        "sheet": "SOV",
+        "cell": "P7"
       }
     },
     {
@@ -584,8 +905,8 @@
       "key": "locations.2.buildingValue",
       "value": 11300000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G7"
+        "sheet": "SOV",
+        "cell": "P8"
       }
     },
     {
@@ -593,8 +914,8 @@
       "key": "locations.3.buildingValue",
       "value": 10400000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G8"
+        "sheet": "SOV",
+        "cell": "P9"
       }
     },
     {
@@ -602,8 +923,8 @@
       "key": "locations.4.buildingValue",
       "value": 9700000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G9"
+        "sheet": "SOV",
+        "cell": "P10"
       }
     },
     {
@@ -611,8 +932,8 @@
       "key": "locations.5.buildingValue",
       "value": 8700000,
       "place": {
-        "sheet": "Locations",
-        "cell": "G10"
+        "sheet": "SOV",
+        "cell": "P11"
       }
     },
     {
@@ -620,8 +941,8 @@
       "key": "locations.1.contentsValue",
       "value": 2200000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H6"
+        "sheet": "SOV",
+        "cell": "Q7"
       }
     },
     {
@@ -629,8 +950,8 @@
       "key": "locations.2.contentsValue",
       "value": 2200000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H7"
+        "sheet": "SOV",
+        "cell": "Q8"
       }
     },
     {
@@ -638,8 +959,8 @@
       "key": "locations.3.contentsValue",
       "value": 2100000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H8"
+        "sheet": "SOV",
+        "cell": "Q9"
       }
     },
     {
@@ -647,8 +968,8 @@
       "key": "locations.4.contentsValue",
       "value": 1900000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H9"
+        "sheet": "SOV",
+        "cell": "Q10"
       }
     },
     {
@@ -656,8 +977,8 @@
       "key": "locations.5.contentsValue",
       "value": 1700000,
       "place": {
-        "sheet": "Locations",
-        "cell": "H10"
+        "sheet": "SOV",
+        "cell": "Q11"
       }
     },
     {
@@ -666,18 +987,8 @@
       "value": "Benning Hotels Inc",
       "place": {
         "page": 1,
-        "line": "Insured Benning Hotels Inc",
+        "line": "Named insured Benning Hotels Inc Valuation date 12/15/2026",
         "printed": "Benning Hotels Inc"
-      }
-    },
-    {
-      "document": "claims",
-      "key": "history.from",
-      "value": "2021-12-15",
-      "place": {
-        "page": 1,
-        "line": "History starts December 15, 2021",
-        "printed": "December 15, 2021"
       }
     },
     {
@@ -686,18 +997,18 @@
       "value": "2026-12-15",
       "place": {
         "page": 1,
-        "line": "Correct as of December 15, 2026",
-        "printed": "December 15, 2026"
+        "line": "Named insured Benning Hotels Inc Valuation date 12/15/2026",
+        "printed": "12/15/2026"
       }
     },
     {
       "document": "claims",
-      "key": "history.claims.count",
-      "value": 2,
+      "key": "history.from",
+      "value": "2021-12-15",
       "place": {
         "page": 1,
-        "line": "Number of claims 2",
-        "printed": "2"
+        "line": "Producer Carrow Partners Loss period from 12/15/2021",
+        "printed": "12/15/2021"
       }
     },
     {
@@ -706,8 +1017,8 @@
       "value": "2023-01-06",
       "place": {
         "page": 1,
-        "line": "January 6, 2023 Frozen pipe, guest rooms flooded Cordelia Benning Closed $92,600",
-        "printed": "January 6, 2023"
+        "line": "CL-2023-11862 01/06/2023 01/06/2023 Closed 3 Frozen pipe, guest rooms flooded 85,700 6,900 0 92,600",
+        "printed": "01/06/2023"
       }
     },
     {
@@ -716,7 +1027,7 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "January 6, 2023 Frozen pipe, guest rooms flooded Cordelia Benning Closed $92,600",
+        "line": "CL-2023-11862 01/06/2023 01/06/2023 Closed 3 Frozen pipe, guest rooms flooded 85,700 6,900 0 92,600",
         "printed": "Closed"
       }
     },
@@ -726,8 +1037,8 @@
       "value": 92600,
       "place": {
         "page": 1,
-        "line": "January 6, 2023 Frozen pipe, guest rooms flooded Cordelia Benning Closed $92,600",
-        "printed": "$92,600"
+        "line": "CL-2023-11862 01/06/2023 01/06/2023 Closed 3 Frozen pipe, guest rooms flooded 85,700 6,900 0 92,600",
+        "printed": "92,600"
       }
     },
     {
@@ -736,8 +1047,8 @@
       "value": "2025-06-17",
       "place": {
         "page": 1,
-        "line": "June 17, 2025 Kitchen fire Cordelia Benning Closed $41,300",
-        "printed": "June 17, 2025"
+        "line": "CL-2025-20417 06/17/2025 06/17/2025 Closed 1 Kitchen fire 38,100 3,200 0 41,300",
+        "printed": "06/17/2025"
       }
     },
     {
@@ -746,7 +1057,7 @@
       "value": "closed",
       "place": {
         "page": 1,
-        "line": "June 17, 2025 Kitchen fire Cordelia Benning Closed $41,300",
+        "line": "CL-2025-20417 06/17/2025 06/17/2025 Closed 1 Kitchen fire 38,100 3,200 0 41,300",
         "printed": "Closed"
       }
     },
@@ -756,8 +1067,18 @@
       "value": 41300,
       "place": {
         "page": 1,
-        "line": "June 17, 2025 Kitchen fire Cordelia Benning Closed $41,300",
-        "printed": "$41,300"
+        "line": "CL-2025-20417 06/17/2025 06/17/2025 Closed 1 Kitchen fire 38,100 3,200 0 41,300",
+        "printed": "41,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 2 Open claims 0",
+        "printed": "2"
       }
     },
     {
@@ -765,7 +1086,7 @@
       "key": "insured.name",
       "value": "Benning Hotels Inc",
       "place": {
-        "line": "The insured is Benning Hotels Inc. Cover should start on April 1, 2027.",
+        "line": "Insured: Benning Hotels Inc",
         "printed": "Benning Hotels Inc"
       }
     },
@@ -774,8 +1095,8 @@
       "key": "cover.start",
       "value": "2027-04-01",
       "place": {
-        "line": "The insured is Benning Hotels Inc. Cover should start on April 1, 2027.",
-        "printed": "April 1, 2027"
+        "line": "Effective: 4/1/2027",
+        "printed": "4/1/2027"
       }
     }
   ]

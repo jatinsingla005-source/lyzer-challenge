@@ -1,8 +1,9 @@
 import { formatDate } from "../../../src/domain/dates";
 import type { CaseTruth } from "../../../src/domain/case-truth";
+import { type PackLayoutId, PACKS } from "./packs";
 import type { Style } from "./pdf";
 
-type LayoutId = CaseTruth["layout"];
+type LayoutId = Exclude<CaseTruth["layout"], PackLayoutId>;
 type ApplicationField = "name" | "operations" | "owner" | "sales" | "start" | "total" | "firm" | "contact" | "claimsCount" | "claimsTotal";
 type LocationField = "number" | "address" | "construction" | "yearBuilt" | "lastUpdateYear" | "use";
 type ValuesField = "state" | "address" | "construction" | "yearBuilt" | "floorArea" | "sprinklers" | "buildingValue" | "contentsValue" | "total";
@@ -301,3 +302,6 @@ export const LAYOUTS: Record<LayoutId, Layout> = {
     },
   },
 };
+
+/** How a layout writes yes, partial and no in the sprinklers column. */
+export const sprinklerWords = (layout: CaseTruth["layout"]) => (layout === "D" || layout === "E" ? PACKS[layout].values : LAYOUTS[layout].values).sprinklers;

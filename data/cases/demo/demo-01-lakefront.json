@@ -2,7 +2,7 @@
   "id": "demo-01-lakefront",
   "set": "demo",
   "type": "clean",
-  "layout": "A",
+  "layout": "D",
   "title": "Lakefront Self Storage",
   "receivedAt": "2026-12-28T09:12:00-05:00",
   "broker": {
@@ -23,7 +23,8 @@
       "state": "OH",
       "construction": "Masonry non-combustible",
       "yearBuilt": 2008,
-      "floorArea": 42000,
+      "lastUpdateYear": 2021,
+      "floorArea": 38500,
       "use": "Self-storage",
       "sprinklers": "yes",
       "buildingValue": 4620000,
@@ -34,7 +35,7 @@
       "state": "OH",
       "construction": "Masonry non-combustible",
       "yearBuilt": 2015,
-      "floorArea": 31000,
+      "floorArea": 27400,
       "use": "Self-storage",
       "sprinklers": "yes",
       "buildingValue": 3565000,
@@ -49,18 +50,85 @@
       {
         "date": "2023-07-20",
         "cause": "Wind damage to roof edge",
-        "claimant": "Marian Tolbert",
         "amount": 14200,
-        "status": "closed"
+        "status": "closed",
+        "claimant": "Denise Halloran"
       }
     ]
   },
   "email": {
-    "subject": "Lakefront Self Storage - property quote",
+    "subject": "Lakefront Self Storage LLC - Property - Eff 2/15/2027 - New business",
     "body": [
       "Hi team,",
-      "Please find a new property submission for Lakefront Self Storage. The application, schedule of values and claims history are attached.",
-      "Both sites are fenced, gated and have cameras. The client wants to move because their current insurer is leaving the storage market."
+      "New property submission for you: two self-storage sites in northern Ohio.",
+      "They need a new home because Great Basin is leaving the storage market. It isn't about their losses. Both sites are fenced and gated, with cameras and drive-by checks twice a day.",
+      "The application, schedule of values and loss run are attached. Photos of both sites are ready if you want them."
+    ]
+  },
+  "details": {
+    "phone": "(419) 555-0133",
+    "entity": "Limited liability company",
+    "started": 2007,
+    "employees": "6 full time, 3 part time",
+    "industry": "531130 Self-storage",
+    "operations": "Two self-storage sites with 612 units in total, rented by the month to households and small businesses. Single-story drive-up buildings, with one climate-controlled wing at Sandusky. Leases ban fuel, tires, food and anything that burns easily, and staff check units at move-in and move-out. No vehicle repair, no truck rental and nobody lives on site.",
+    "yes": {
+      "safety": "Written site manual, with monthly checks of doors, lights, extinguishers and cameras."
+    },
+    "policy": "GB 220618",
+    "premiums": [
+      17900,
+      17100,
+      16400,
+      15800,
+      15100
+    ],
+    "deductible": 5000,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Locations: 2 in Ohio, owner occupied, all sprinklered",
+      "Current insurer: Great Basin Mutual, expiring premium $17,900, $5,000 deductible",
+      "Target premium: about $18,500",
+      "Losses: one wind claim in 2023, closed"
+    ],
+    "locations": [
+      {
+        "name": "Harbor Point",
+        "county": "Erie",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 3,
+        "hydrant": "250 ft",
+        "fireStation": "1.2 miles",
+        "alarms": "Central station",
+        "exposures": "Left: vacant lot. Right: boat dealer, 90 ft. Front: road, 70 ft. Rear: field."
+      },
+      {
+        "name": "Cable Line",
+        "county": "Erie",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 4,
+        "hydrant": "400 ft",
+        "fireStation": "2.8 miles",
+        "alarms": "Central station",
+        "exposures": "Left: field. Right: farm supply store, 140 ft. Front: road, 80 ft. Rear: field."
+      }
+    ],
+    "claims": [
+      {
+        "number": "GBM-23-04417",
+        "reported": "2023-07-21",
+        "location": 1,
+        "expense": 1350,
+        "description": "Wind lifted the roof edge over building C. Rain reached two units. Flashing refixed on all buildings. Closed 10/03/2023."
+      }
     ]
   },
   "expected": {

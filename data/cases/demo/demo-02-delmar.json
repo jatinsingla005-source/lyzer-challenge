@@ -2,7 +2,7 @@
   "id": "demo-02-delmar",
   "set": "demo",
   "type": "missing",
-  "layout": "B",
+  "layout": "E",
   "title": "Delmar Print Works",
   "receivedAt": "2026-12-28T10:41:00-05:00",
   "answerBy": "2027-01-05",
@@ -24,7 +24,8 @@
       "state": "OH",
       "construction": "Masonry non-combustible",
       "yearBuilt": 2001,
-      "floorArea": 46000,
+      "lastUpdateYear": 2019,
+      "floorArea": 30700,
       "use": "Printing plant",
       "sprinklers": "yes",
       "buildingValue": 4600000,
@@ -35,7 +36,8 @@
       "state": "OH",
       "construction": "Masonry non-combustible",
       "yearBuilt": 1994,
-      "floorArea": 39000,
+      "lastUpdateYear": 2014,
+      "floorArea": 26400,
       "use": "Printing plant and bindery",
       "sprinklers": "yes",
       "buildingValue": 3900000,
@@ -46,7 +48,8 @@
       "state": "OH",
       "construction": "Non-combustible steel",
       "yearBuilt": 1998,
-      "floorArea": 33000,
+      "lastUpdateYear": 2016,
+      "floorArea": 25400,
       "use": "Paper store and dispatch",
       "sprinklers": "yes",
       "buildingValue": 3300000,
@@ -61,23 +64,106 @@
       {
         "date": "2022-09-14",
         "cause": "Burst pipe in press room",
-        "claimant": "Victor Delmar",
         "amount": 18500,
         "status": "closed"
       }
     ]
   },
   "email": {
-    "subject": "Delmar Print Works, three Ohio locations",
+    "subject": "Delmar Print Works Inc - Property - Eff 2/1/2027 - Need by 1/5",
     "body": [
-      "Good morning,",
-      "Attached is a new submission for Delmar Print Works. They print catalogs and packaging from three Ohio sites.",
-      "Let me know if you need anything else. Happy to chase the client."
+      "Hi team,",
+      "New property submission for a commercial printer with three buildings in Ohio.",
+      "They're looking because the premium has gone up 30% in four years, with one small loss. Prairie State has offered a renewal. The client's board meets the week of January 4, so the date matters.",
+      "The application, schedule and loss run are attached. If anything is missing, call me. It's faster than email."
     ]
   },
   "leftOut": [
     "locations.2.yearBuilt"
   ],
+  "details": {
+    "phone": "(614) 555-0148",
+    "entity": "S corporation",
+    "started": 1988,
+    "employees": "104 full time, 14 part time",
+    "industry": "323111 Commercial printing",
+    "operations": "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron. Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No newspaper or book printing, and no tenants at any location.",
+    "yes": {
+      "safety": "Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels.",
+      "flammables": "Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are emptied each shift."
+    },
+    "policy": "CPP 0417",
+    "premiums": [
+      38650,
+      36900,
+      35200,
+      33400,
+      29800
+    ],
+    "deductible": 10000,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Locations: 3 in Ohio (Columbus, Akron, Toledo), owner occupied, all sprinklered",
+      "Current insurer: Prairie State Casualty, expiring premium $38,650, $5,000 deductible",
+      "Target premium: about $36,000, and they'd take a $10,000 deductible to get there",
+      "Losses: one water claim in 2022, closed"
+    ],
+    "locations": [
+      {
+        "name": "Columbus plant",
+        "county": "Franklin",
+        "stories": 1,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2019",
+        "protectionClass": 2,
+        "hydrant": "300 ft",
+        "fireStation": "1.5 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft.",
+        "comment": "Head office and main press hall"
+      },
+      {
+        "name": "Akron plant",
+        "county": "Summit",
+        "stories": 1,
+        "roof": "EPDM membrane",
+        "wiring": "2014",
+        "plumbing": "Original",
+        "heating": "2014",
+        "protectionClass": 2,
+        "hydrant": "250 ft",
+        "fireStation": "1 mile",
+        "alarms": "Central station",
+        "exposures": "Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft."
+      },
+      {
+        "name": "Toledo paper store",
+        "county": "Lucas",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2016",
+        "protectionClass": 3,
+        "hydrant": "400 ft",
+        "fireStation": "2.5 miles",
+        "alarms": "Central station",
+        "exposures": "Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft.",
+        "comment": "Paper on racks up to 14 ft"
+      }
+    ],
+    "claims": [
+      {
+        "number": "PSC-2209-00871",
+        "reported": "2022-09-15",
+        "location": 1,
+        "expense": 1150,
+        "description": "A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023."
+      }
+    ]
+  },
   "expected": {
     "outcome": "needs_information",
     "failed": [],

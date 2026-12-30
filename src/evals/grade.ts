@@ -19,7 +19,7 @@ function optionalFacts(truth: CaseTruth): Map<string, FactValue> {
     ["history.claims.total", claims.reduce((total, { amount }) => total + amount, 0)],
     ...claims.flatMap(({ cause, claimant }, index) => [
       [`history.claims.${index + 1}.cause`, cause] as const,
-      [`history.claims.${index + 1}.claimant`, claimant] as const,
+      ...(claimant ? [[`history.claims.${index + 1}.claimant`, claimant] as const] : []),
     ]),
   ]);
 }
