@@ -147,9 +147,14 @@ New runs use Copilot credits, so each needs a limit. `scripts/eval.ts` explains 
 
 `data/cases` holds the truth for 46 invented submissions: 8 for the demo, 6 worked examples, 16 for practice and 16 for the final test. The documents in `data/generated` are drawn from it, so grading is exact.
 
+The eight demo submissions look like what brokers send: a full application, a schedule of values, a loss run for each policy term and a short email. [What brokers really send](docs/broker-submissions.md) has the research. The practice and final test papers are simpler.
+
 ```sh
 npm run data:generate   # only after changing data/cases
+npm run data:record     # then this, if a demo submission changed. It costs about $3 to $5 and stops at $6
 ```
+
+The demo replays real answers from the agents, saved in `data/recorded`. They only match the exact papers they were made from, so `npm run verify` fails until new ones are recorded.
 
 The final test is never used to improve anything, and a test checks that.
 
@@ -222,7 +227,7 @@ It refuses a damaged backup or a database that already has data. It checks every
 ## Known limits
 
 - **No sample shows a serious concern or an open disagreement between the agents.** The product handles both, and tests cover them with stand-in agents, but no real answer we saved has one.
-- **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours.
+- **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours. The scored papers are also simpler than the demo's.
 - **Nothing is deleted automatically.** Real use needs a rule for how long to keep records, which differs by state. Demo workspaces also stay until someone removes them.
 - **The demo has one person in each role.** So reassigning a file or making someone inactive can only show an explained refusal. The tests cover the real thing with more people.
 - **No alerts are sent.** Problems show on `/api/health` and in the Railway logs, so someone has to look.

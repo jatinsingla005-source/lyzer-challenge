@@ -38,7 +38,7 @@ const outcomeOf = ({ status, group }: Submission): Outcome => {
 };
 
 /** What the product shows after preparing the file, read back from the database. */
-async function readBack(db: Database, file: Submission): Promise<Found> {
+export async function readBack(db: Database, file: Submission): Promise<Found> {
   const [facts, results, runs, advice, decided, sent, material] = await Promise.all([
     currentFacts(db, file),
     currentResults(db, file),

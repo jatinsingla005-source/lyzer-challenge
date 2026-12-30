@@ -1,6 +1,6 @@
 # What brokers really send
 
-Research from 30 December 2026, done to make the sample submissions more realistic. No sample has changed yet.
+Research from 30 December 2026, done to make the sample submissions more realistic. The eight demo submissions now follow it.
 
 ## Where this comes from
 
@@ -42,7 +42,9 @@ This order is our reading of the sources, not a published standard.
 
 Our rules already cover 1 to 4 and 7, most of 5, and 6 with a low minimum.
 
-## Where our samples fall short
+## Where our samples fell short
+
+This describes the samples before the change. The practice, example and final test papers are still like this.
 
 | Ours | Real |
 | --- | --- |
@@ -54,9 +56,7 @@ Our rules already cover 1 to 4 and 7, most of 5, and 6 with a low minimum.
 | No storeys, roof year, protection class, risk questions, past insurers or premiums | All are normal |
 | Tidy spreadsheets with headings in the first row | Title rows above the headings, notes, blanks and "checking with client" |
 
-## Before changing the samples
+## What we didn't change
 
-- **The eight demo files** use saved AI answers. New papers need new answers, which is a paid run on a computer with the key.
-- **The practice and final test files** should stay as they are. The published scores describe those papers, so changing them would make the scores untrue.
-- **New facts in the product**, such as roof year or business income, would change the Reader's instructions and the rules. That means testing again.
-- **Hiding claimant names** still matters, because some claims do involve people. Keep at least one sample that shows it.
+- **The practice, example and final test papers.** The published scores describe them.
+- **The facts the product reads.** New ones, such as roof type or business income, would change the Reader's instructions and the rules, and need new test rounds.

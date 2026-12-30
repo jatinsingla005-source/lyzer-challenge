@@ -2,12 +2,18 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import ExcelJS from "exceljs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { prepareMaterial } from "@/agents/reader/material";
-import { shownFacts } from "@/domain/case-truth";
+import { type ReaderOutput, readSubmission } from "@/agents/reader";
+import { messageLines, prepareMaterial } from "@/agents/reader/material";
+import { type CaseTruth, expectedFacts, shownFacts } from "@/domain/case-truth";
+import { isNumericKey } from "@/domain/facts";
 import { excludedBusinesses } from "@/domain/rules/appetite";
+import { differences } from "@/evals/grade";
+import type { Found } from "@/evals/run";
 import { parseFile } from "@/parser";
 import type { ParsedLine } from "@/parser/types";
 import { DATA, loadCases, loadGuide } from "../../scripts/data/load";
+import type { Manifest } from "../../scripts/data/render";
+import { scripted, TEST_SETTINGS } from "../support/reader";
 
 const demo = loadCases("demo");
 const folder = (id: string) => join(DATA, "generated", "demo", id);
@@ -25,6 +31,30 @@ beforeAll(async () => {
     papers.set(id, { application: application!, claims: claims!, values: values! });
   }
 }, 60_000);
+
+const DOCUMENTS = ["application", "values", "claims"] as const;
+
+/** What a reader that makes no mistakes would return, built from the answer key. */
+function perfectReading({ id }: CaseTruth, email: { subject: string; text: string }): Partial<ReaderOutput> {
+  const { facts } = JSON.parse(readFileSync(join(folder(id), "manifest.json"), "utf8")) as Manifest;
+  const cells = facts.flatMap(({ key, place }) => ("cell" in place && key.startsWith("locations.") ? [{ key, cell: place.cell }] : []));
+  const part = (key: string, index: number) => key.split(".")[index]!;
+  return {
+    readings: facts.flatMap(({ document, key, value, place }) => {
+      if ("cell" in place && key.startsWith("locations.")) return [];
+      const lines = document === "email" ? messageLines(email) : papers.get(id)![document];
+      const found = lines.find((line) => ("cell" in place ? line.line === `S1-${place.cell}` : line.text === place.line && (!("page" in place) || line.page === place.page)));
+      if (!found) throw new Error(`${id}: ${key} isn't where the answer key says.`);
+      const source = `${document === "email" ? "E1" : `D${DOCUMENTS.indexOf(document) + 1}`}-${found.line}`;
+      return [{ key, printed: "printed" in place ? place.printed : String(value), value: String(value), source, unit: "one" as const, unitSource: null }];
+    }),
+    tables: [{
+      sheet: "D2-S1", layout: "rows", unit: "one", unitSource: null,
+      fields: [...new Map(cells.map(({ key, cell }) => [part(key, 2), cell.replace(/\d+/, "")]))].map(([field, at]) => ({ field, at })),
+      locations: [...new Map(cells.map(({ key, cell }) => [Number(part(key, 1)), cell.replace(/\D+/, "")]))].map(([number, at]) => ({ number, at })),
+    }],
+  };
+}
 
 /** docs/broker-submissions.md says what real submissions hold. */
 describe.each(demo.map((truth) => [truth.id, truth] as const))("the papers for %s look like a broker's", (id, truth) => {
@@ -91,6 +121,18 @@ describe.each(demo.map((truth) => [truth.id, truth] as const))("the papers for %
     }
   });
 
+  it("passes every check when it's read correctly, and gives exactly the facts in the answer key", async () => {
+    const email = JSON.parse(readFileSync(join(folder(id), "email.json"), "utf8")) as { subject: string; text: string };
+    const documents = DOCUMENTS.map((document, index) => ({ number: index + 1, name: document, lines: papers.get(id)![document], notes: [] }));
+    const material = { documents, emails: [{ ...email, receivedOn: "2026-12-28", answer: false }], notes: [], questions: [] };
+    const { facts, findings } = await readSubmission(material, scripted(perfectReading(truth, email)).ask, TEST_SETTINGS);
+    expect(findings.rejected).toEqual([]);
+    const values = (list: { key: string; values: { value: string | number }[] }[]) =>
+      Object.fromEntries(list.map((fact) => [fact.key, fact.values.map(({ value }) => value).sort()]));
+    expect(values(facts)).toEqual(values(expectedFacts(truth)));
+    expect(facts.filter(({ key }) => isNumericKey(key)).every(({ values: [first] }) => typeof first!.value === "number")).toBe(true);
+  });
+
   it("describes only businesses the description in the answer key would be judged on", () => {
     const guide = loadGuide();
     const excluded = excludedBusinesses(truth.insured.operations, guide);
@@ -107,4 +149,24 @@ it("still hides Delmar's gap in every paper", () => {
 
 it("shows at least one person's claim, so hiding names can still be seen in the demo", () => {
   expect(demo.flatMap(({ history }) => history.claims).filter(({ claimant }) => claimant).length).toBeGreaterThanOrEqual(2);
+});
+
+describe("the check made while recording real answers", () => {
+  const orrin = demo.find(({ id }) => id === "demo-04-orrin")!;
+  const found = (expected: typeof orrin.expected, changes: Partial<Found> = {}): Found => ({
+    ...expected, facts: expectedFacts(orrin), reported: [], unauthorised: [], advice: null, checker: null, ...changes,
+  });
+
+  it("says nothing when the answers match, before and after the broker's reply", () => {
+    expect(differences(orrin, found(orrin.expected), false)).toEqual([]);
+    expect(differences(orrin, found(orrin.reply!.expected), true)).toEqual([]);
+  });
+
+  it("names a wrong fact, a failed rule and a wrong result", () => {
+    const facts = expectedFacts(orrin).map((fact) => (fact.key === "cover.start" ? { ...fact, values: [{ value: "2027-10-02", sources: [] }] } : fact));
+    const said = differences(orrin, found(orrin.expected, { facts, failed: [], outcome: "strong_fit" }), false).join("\n");
+    expect(said).toMatch(/cover\.start: expected February 10, 2027, found October 2, 2027/);
+    expect(said).toMatch(/rules: expected failed J02, X02.*found all passed/);
+    expect(said).toMatch(/result: expected needs_information, found strong_fit/);
+  });
 });

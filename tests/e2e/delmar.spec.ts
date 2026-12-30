@@ -14,7 +14,7 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   await button(page, "Simulate broker reply").click();
   await expect(button(page, "Send to underwriter")).toBeVisible(PATIENTLY);
 
-  await expect(page.getByText("Hidden, because the owner is also claimant 1")).toBeVisible();
+  await expect(page.getByText("Victor Delmar", { exact: true })).toBeVisible();
   await more(page, "Location 2, Akron").click();
   const built = page.locator("dl > div").filter({ hasText: "1994" });
   await built.getByRole("button", { name: /email/i }).click();

@@ -241,3 +241,24 @@ Not on the live site yet. It needs `npm run deploy`.
 - **Delmar and Kessler keep their January 2027 dates**, because the broker's email states them and every fact shown has to match its source.
 - **Files prepared before this change** don't have the AI's recommendation in their record.
 - **The demo stays at eight samples**, as the plan says. So no sample shows a serious concern or an open disagreement between the agents. The README lists this as a known limit.
+
+## Demo submissions rebuilt as full broker papers
+
+**Not finished.** The new papers are ready, but the agents' saved answers still describe the old ones. Until `npm run data:record` has been run with a key, 13 tests that check the saved answers fail, along with others that start from them. `npm run deploy` refuses to upload while they do.
+
+| Change | Test |
+| --- | --- |
+| Applications describe the work, answer risk questions, list five years of premiums and describe each building | `tests/unit/broker-papers.test.ts` |
+| Loss runs show every policy term, and what was paid, spent and reserved on each claim | `tests/unit/broker-papers.test.ts` |
+| Schedules have notes above the headings, construction codes, roof years and totals | `tests/unit/broker-papers.test.ts` |
+| A claimant is named only when somebody outside the business claimed | `tests/unit/broker-papers.test.ts` |
+| Read correctly, the papers pass every check and give exactly the facts in the answer key | `tests/unit/broker-papers.test.ts` |
+| Recording compares each real answer with the answer key and stops at $6 | `tests/unit/broker-papers.test.ts` covers the comparison |
+
+### Decisions to check
+- **The practice, example and final test papers haven't changed**, byte for byte. The published scores describe them.
+- **No new facts or rules.** Roof type, protection class, alarms and premiums are printed, but the product doesn't read them yet. That would change the agents' instructions, so it would need new test rounds.
+- **Delmar's owner is no longer hidden.** The name was only hidden because the old papers called the owner a claimant. Lakefront and Orrin now show hidden claimants.
+- **Floor areas are smaller**, so building values are believable for 2026. Totals are the same, except Benning's annual sales, which were too high for 448 rooms.
+- **Each building shows one renovation year.** Real papers may give several, and the agents haven't been tested on that.
+- **Addresses are in one column.** Real schedules often split the street, city and ZIP, which the product can't join yet.

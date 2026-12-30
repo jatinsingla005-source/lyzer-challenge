@@ -2,6 +2,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { and, asc, eq, gte } from "drizzle-orm";
 import { requireVariable } from "@/config/environment";
+import { differences } from "@/evals/grade";
+import { readBack } from "@/evals/runner";
 import { type Ask, claude, claudeTurns, costMicros, type TakeTurn, type Usage } from "@/agents/llm";
 import { hashOf } from "@/agents/reader";
 import { READER_PROMPT_VERSION } from "@/agents/reader/prompt";
@@ -17,12 +19,16 @@ import { createWorkspace } from "@/server/workspaces/create";
 import { type Sample, SAMPLES } from "@/server/workspaces/reference-data";
 import { analysisSettings, loadRecorded, loadRecordedTurns, readerSettings } from "@/worker/reader";
 import { askAndAnswer, asPerson } from "../tests/support/workspace";
+import { loadCases } from "./data/load";
 import { localDatabaseUrl } from "./local-database";
 
 /**
  * Prepares the demo's own files with the real models, in the same way the worker does, and keeps the
  * replies. A file whose sample broker answers is recorded again after the answer. Anything whose recording still matches exactly costs nothing.
+ * Each result is compared with the answer key. It never starts another sample past the limit.
  */
+const LIMIT_USD = 6;
+const truths = new Map(loadCases("demo").map((truth) => [truth.id, truth]));
 const url = localDatabaseUrl();
 await migrateDatabase(url);
 const db = connect(url, 2);
@@ -33,6 +39,7 @@ const turnsFolder = path.join("data", "recorded", "agents");
 mkdirSync(turnsFolder, { recursive: true });
 const wanted = process.argv.slice(2) as Sample[];
 let spent = 0;
+let mistakes = 0;
 
 /** One round of one file, recorded under its own name. */
 async function record(name: string, workspaceId: string, submissionId: string): Promise<void> {
@@ -70,7 +77,11 @@ async function record(name: string, workspaceId: string, submissionId: string): 
   const job = { workspaceId, submissionId, preparation: file.preparation };
   await prepareFile(db, job, { ask, settings, enabled: true, dailyLimitUsd: 5, recorded: loadRecorded(), analysis: { turn, ...analysisSettings(), recorded } });
   const after = await load();
-  console.log(`${name}: ${after.status}, ${after.group}, failed ${after.failedRules.join(" ") || "nothing"}${outputs.length ? "" : " (already read)"}`);
+  const found = await readBack(db, after);
+  const wrong = differences(truths.get(name.replace(/\.reply$/, ""))!, found, name.endsWith(".reply"));
+  mistakes += wrong.length;
+  console.log(`${name}: ${wrong.length ? "DIFFERENT from the answer key" : "matches the answer key"}, recommends ${found.advice?.recommendation ?? "nothing yet"}${outputs.length ? "" : " (already read)"}`);
+  for (const each of wrong) console.log(`  ${each}`);
   const runs = await db
     .select()
     .from(agentRuns)
@@ -89,6 +100,11 @@ async function record(name: string, workspaceId: string, submissionId: string): 
 }
 
 for (const sample of wanted.length ? wanted : SAMPLES) {
+  if (spent / 1e6 >= LIMIT_USD) {
+    console.log(`Stopped before ${sample}, because $${LIMIT_USD} has been spent. Run it again to carry on.`);
+    mistakes += 1;
+    break;
+  }
   const workspace = await createWorkspace(db, { samples: [sample] });
   const [file] = await db.select().from(submissions).where(eq(submissions.workspaceId, workspace.id)).orderBy(asc(submissions.reference));
   await record(sample, workspace.id, file!.id);
@@ -97,6 +113,7 @@ for (const sample of wanted.length ? wanted : SAMPLES) {
   await askAndAnswer(db, asPerson(assistant!), file!);
   await record(`${sample}.reply`, workspace.id, file!.id);
 }
-console.log(`Spent $${(spent / 1e6).toFixed(3)}.`);
+console.log(`Spent $${(spent / 1e6).toFixed(3)}. ${mistakes ? "Something needs a look before you deploy." : "Everything matches."}`);
+if (mistakes) process.exitCode = 1;
 await (await webQueue()).stop();
 await db.$client.end();

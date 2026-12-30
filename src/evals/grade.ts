@@ -84,6 +84,17 @@ export function grade(truth: CaseTruth, found: Found, places: Places): Grade {
   };
 }
 
+/** What differs from the answer key, in words. After a reply, only the result can be compared. */
+export function differences(truth: CaseTruth, found: Found, answered: boolean): string[] {
+  const { facts, unsupported, rules, group } = grade(answered ? { ...truth, expected: truth.reply!.expected } : truth, found, new Map());
+  const wrong = answered ? [] : [...facts.wrong, ...unsupported].map(({ key, expected, actual }) => `${key}: expected ${expected}, found ${actual}`);
+  return [
+    ...wrong,
+    ...(rules.right ? [] : [`rules: expected ${rules.expected}, found ${rules.actual}`]),
+    ...(group.right ? [] : [`result: expected ${group.expected}, found ${group.actual}`]),
+  ];
+}
+
 const EXAMPLE_FACTS = ["insured.name", "insured.operations", "insured.annualSales", "cover.start", "locations.1.yearBuilt", "locations.1.construction", "locations.1.sprinklers", "locations.1.buildingValue"];
 
 /** One submission as it's labelled: the right facts, where each is printed, and the right result. */
