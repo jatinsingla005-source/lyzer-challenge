@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { Check, Circle, CircleDot } from "lucide-react";
-import { ROLE_NAMES } from "@/domain/people";
+import { AGENT_NAMES, ROLE_NAMES } from "@/domain/people";
 import { formatDate } from "@/domain/dates";
 import type { SimilarCase } from "@/domain/similar-cases";
 import type { Status } from "@/domain/statuses";
@@ -63,6 +63,9 @@ export function Advice({ file }: { file: FullView }) {
   return (
     <Section title="Agent recommends" id="advice">
       <p className="text-2xl font-semibold">{RECOMMENDED[recommendation.recommendation]}</p>
+      {recommendation.recommendation === "refer" && file.status === "with_senior" && (
+        <p>This has been done, so {file.people.senior} decides now. The agent doesn&apos;t say whether to quote or decline.</p>
+      )}
       <h3 className="font-medium">Why</h3>
       <ul className="grid list-disc gap-3 pl-5">
         {recommendation.reasons.map(({ text, sources }) => (
@@ -207,8 +210,6 @@ export function Progress({ file }: { file: FullView }) {
     </ol>
   );
 }
-
-const AGENT_NAMES: Record<string, string> = { reader: "Reader", analyst: "Analyst", checker: "Checker", drafter: "Drafter" };
 
 /** What the agents did, in order. Only the compliance lead also gets what each tool was given and gave back. */
 export function AgentActivity({ file }: { file: FullView }) {

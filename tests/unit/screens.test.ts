@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { dollarsFrom } from "@/domain/amounts";
-import { peopleNeeded } from "@/domain/capacity";
+import { capacityRows, peopleNeeded } from "@/domain/capacity";
+import { differsFromAdvice } from "@/domain/advice";
 import { decisionQueue } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
 import { linksFor } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
 import { currentTexts, readRuleForm } from "@/domain/rule-form";
+import { factSections } from "@/domain/fact-list";
+import { describeEvent } from "@/domain/record";
 import { searchFiles } from "@/domain/search";
 import type { FileRow } from "@/domain/views";
 
@@ -134,3 +137,53 @@ it.each([
   ["1e6", null],
   ["99999999999999999999", null],
 ])("reads %s as %s dollars", (text, dollars) => expect(dollarsFrom(text)).toBe(dollars));
+
+describe("the people needed", () => {
+  const measured = (minutes: number | null) => capacityRows(minutes).filter((row) => row.measured);
+
+  it("uses the measured time once it's long enough to be real work", () => {
+    expect(measured(12.4)).toEqual([{ minutes: 12, people: 3, measured: true }]);
+    expect(capacityRows(12.4).map(({ minutes }) => minutes)).toEqual([10, 12, 20, 30, 45]);
+    expect(measured(20)).toEqual([{ minutes: 20, people: 4, measured: true }]);
+  });
+
+  it.each([null, 0.2, 4.9])("leaves out a measured time of %s minutes", (minutes) => {
+    expect(capacityRows(minutes)).toEqual([10, 20, 30, 45].map((each) => ({ minutes: each, people: peopleNeeded(each), measured: false })));
+  });
+});
+
+describe("whether a decision differs from the AI's advice", () => {
+  it.each([
+    ["the same", "quote", "quote", "underwriter", false],
+    ["the opposite", "quote", "decline", "underwriter", true],
+    ["declined instead of referred", "refer", "decline", "underwriter", true],
+    ["referred as advised, then decided by the senior underwriter", "refer", "quote", "senior_underwriter", null],
+    ["the senior underwriter against the advice", "quote", "decline", "senior_underwriter", true],
+    ["no advice", undefined, "quote", "underwriter", null],
+  ] as const)("%s", (_what, advised, decided, role, expected) => expect(differsFromAdvice(advised, decided, role)).toBe(expected));
+});
+
+describe("the owner's name", () => {
+  const ownerLine = (value: string) => factSections([{ key: "insured.owner", values: [{ value, sources: ["D1-P1-L4"] }] }])[0]!.lines[0]!.value;
+
+  it("says why it's hidden when the owner is also a claimant", () => expect(ownerLine("Claimant 1")).toBe("Hidden, because the owner is also claimant 1"));
+  it("is shown otherwise", () => expect(ownerLine("Ana Diaz")).toBe("Ana Diaz"));
+});
+
+describe("the record in words", () => {
+  it("shows a decision's conditions, and when it differs from the AI", () => {
+    const note = (details: object) => describeEvent("decision.recorded", { decision: "quote", reason: "A sound risk.", ...details }).note;
+    expect(note({ conditions: "A roof inspection.", differsFromAgent: true })).toBe("A sound risk.\nConditions: A roof inspection.\nThis differs from what the AI recommended.");
+    expect(note({ conditions: null, differsFromAgent: false })).toBe("A sound risk.");
+  });
+
+  it("shows what the AI recommended, why, and what the second agent made of it", () => {
+    const details = { recommendation: "refer", finding: "Five large hotels.", reasons: [{ text: "The total is above the limit.", sources: ["R01"] }, { text: "The hotels are modern.", sources: ["D1-P1-L4"] }], concerns: [] };
+    expect(describeEvent("recommendation.written", { ...details, checker: { status: "agreed", points: [] } })).toEqual({
+      title: "Recommended referring it to a senior underwriter",
+      note: "Five large hotels.\nWhy:\n- The total is above the limit.\n- The hotels are modern.\nA second AI agent checked this and agreed.",
+    });
+    expect(describeEvent("recommendation.written", { ...details, checker: { status: "disagreed", points: [{ text: "It's older.", agrees: false }] } }).note).toContain("A second AI agent disagreed: It's older.");
+    expect(describeEvent("recommendation.written", { ...details, checker: { status: "not_checked", points: [] } }).note).toContain("This wasn't double-checked.");
+  });
+});

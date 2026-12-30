@@ -1,4 +1,5 @@
 import { and, eq, inArray, isNull, max } from "drizzle-orm";
+import { differsFromAdvice } from "@/domain/advice";
 import { openFacts } from "@/domain/facts";
 import type { Person } from "@/domain/people";
 import { claimantNames, maskAll } from "@/domain/views";
@@ -87,7 +88,7 @@ export async function decide(
       conditions,
       decidedBy: person.id,
       decidedAt: new Date(),
-      differsFromAgent: advice ? advice.recommendation !== kind : null,
+      differsFromAgent: differsFromAdvice(advice?.recommendation, kind, person.role),
     })
     .returning();
   await keepAsPastCase(tx, person, file, decision!);

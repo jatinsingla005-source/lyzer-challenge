@@ -19,6 +19,7 @@ export const ROLE_NAMES: Record<Role, string> = {
 
 export const AGENTS = ["reader", "analyst", "checker", "drafter"] as const;
 export type AgentName = (typeof AGENTS)[number];
+export const AGENT_NAMES: Record<string, string> = { reader: "Reader", analyst: "Analyst", checker: "Checker", drafter: "Drafter" } satisfies Record<AgentName, string>;
 
 export interface Person {
   kind: "person";

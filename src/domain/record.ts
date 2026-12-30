@@ -10,6 +10,12 @@ const KINDS: Record<string, string> = {
   decision: "the decision",
 };
 
+const ADVISED: Record<string, string> = {
+  quote: "Recommended quoting",
+  decline: "Recommended declining",
+  refer: "Recommended referring it to a senior underwriter",
+};
+
 const TITLES: Record<string, string | ((details: Details) => string)> = {
   "submission.received": "The submission arrived",
   "file.preparing": "Preparation started",
@@ -33,6 +39,7 @@ const TITLES: Record<string, string | ((details: Details) => string)> = {
   "email.message_received": "The broker wrote again",
   "email.uploaded": "Uploaded the email",
   "sender.confirmed": "Confirmed who the sender is",
+  "recommendation.written": ({ recommendation }) => ADVISED[text(recommendation)] ?? "Wrote a recommendation",
   "decision.recorded": ({ decision }) => (decision === "decline" ? "Declined it" : "Decided to quote"),
   "decision.reopened": "Reopened the decision",
   "concern.acknowledged": "Acknowledged a concern",
@@ -46,9 +53,38 @@ const TITLES: Record<string, string | ((details: Details) => string)> = {
   "policy.on_hold": "The policy system put the decision on hold",
 };
 
+const textsOf = (value: unknown) => (Array.isArray(value) ? value.map((each) => text((each as Details | null)?.text)).filter(Boolean) : []);
+
+function secondCheck(value: unknown): string {
+  const { status, points } = (value ?? {}) as Details;
+  if (status === "agreed") return "A second AI agent checked this and agreed.";
+  if (status !== "disagreed") return "This wasn't double-checked.";
+  const open = Array.isArray(points) ? points.filter((point) => (point as Details | null)?.agrees === false) : [];
+  return `A second AI agent disagreed: ${textsOf(open).join(" ")}`;
+}
+
+/** What someone reading the record needs besides the title. */
+function linesFor(event: string, details: Details): string[] {
+  if (event === "recommendation.written") {
+    const listed = (heading: string, points: string[]) => (points.length ? [heading, ...points.map((point) => `- ${point}`)] : []);
+    return [
+      text(details.finding),
+      ...listed("Why:", textsOf(details.reasons)),
+      ...listed("To look at:", textsOf(details.concerns)),
+      secondCheck(details.checker),
+    ];
+  }
+  const conditions = text(details.conditions);
+  return [
+    text(details.reason) || text(details.questions) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
+    conditions && `Conditions: ${conditions}`,
+    details.differsFromAgent === true ? "This differs from what the AI recommended." : "",
+  ];
+}
+
 /** One event in plain words. A new kind of event still shows up, under its own name. */
 export function describeEvent(event: string, details: Details): { title: string; note?: string } {
   const title = TITLES[event];
-  const note = text(details.reason) || text(details.questions) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", ");
+  const note = linesFor(event, details).filter(Boolean).join("\n");
   return { title: typeof title === "function" ? title(details) : (title ?? event), ...(note ? { note } : {}) };
 }

@@ -20,18 +20,22 @@ export interface FactSection {
 
 const enteredByUs = (sources: readonly string[]) => sources.some((source) => source.startsWith("person:"));
 
+/** Claimants' names are masked everywhere, and the owner is sometimes one of them. */
+const shownValue = (key: string, value: FactValue) =>
+  key === "insured.owner" && /^Claimant \d+$/.test(String(value)) ? `Hidden, because the owner is also ${String(value).toLowerCase()}` : showValue(key, value);
+
 function lineFor(fact: Fact): FactLine {
   const { key, values, accepted } = fact;
   const disputed = openFacts([fact]).disputed(key);
   const used = accepted ?? values[0]!;
   const others = (disputed ? values : values.filter(({ value }) => !sameValue(value, used.value))).map(({ value, sources }) => ({
-    value: showValue(key, value),
+    value: shownValue(key, value),
     sources,
   }));
   return {
     key,
     label: placeOf(key).label,
-    value: disputed ? "The documents disagree" : showValue(key, used.value),
+    value: disputed ? "The documents disagree" : shownValue(key, used.value),
     raw: disputed ? null : used.value,
     sources: disputed ? [] : used.sources,
     state: disputed ? "disputed" : enteredByUs(used.sources) ? "entered" : accepted ? "settled" : "found",

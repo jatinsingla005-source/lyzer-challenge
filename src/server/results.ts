@@ -24,7 +24,7 @@ export async function teamResults(db: Database, person: Person) {
     .from(decisionTimings)
     .where(and(eq(decisionTimings.workspaceId, workspaceId), isNotNull(decisionTimings.decisionId)));
   const [decided] = await db
-    .select({ total: count(), differed: count(sql`case when ${decisions.differsFromAgent} then 1 end`) })
+    .select({ total: count(), compared: count(decisions.differsFromAgent), differed: count(sql`case when ${decisions.differsFromAgent} then 1 end`) })
     .from(decisions)
     .where(eq(decisions.workspaceId, workspaceId));
   // The first answer that helps the broker is a question or a decision. "We have everything" isn't one.
@@ -39,6 +39,8 @@ export async function teamResults(db: Database, person: Person) {
   return {
     files: Object.fromEntries(STATUSES.map((status) => [status, statuses.find((each) => each.status === status)?.files ?? 0])),
     decisions: decided!.total,
+    /** Decisions that can be compared with what the AI recommended. */
+    comparedWithAgent: decided!.compared,
     differedFromAgent: decided!.differed,
     decisionMinutes: timing?.activeMs ? Number(timing.activeMs) / 60_000 : null,
     firstResponseMinutes: average(

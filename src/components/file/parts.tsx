@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { formatDate } from "@/domain/dates";
 import { factSections } from "@/domain/fact-list";
 import { showValue } from "@/domain/labels";
+import { AGENT_NAMES } from "@/domain/people";
 import { describeEvent } from "@/domain/record";
 import { type FileView, type FullView, isClaimantKey } from "@/domain/views";
 import { formatMoment } from "@/domain/working-time";
@@ -190,6 +191,9 @@ export function Noticed({ file }: { file: FullView }) {
 const changed = (details: AuditLine["details"]) =>
   (Array.isArray((details as { facts?: unknown }).facts) ? (details as { facts: { key: string }[] }).facts : []).filter(({ key }) => key);
 
+/** The record keeps "agent:analyst". */
+const agentName = (actor: string) => `${AGENT_NAMES[actor.replace("agent:", "")] ?? actor} (AI agent)`;
+
 export function Timeline({ lines }: { lines: readonly AuditLine[] }) {
   return (
     <ol className="grid gap-3">
@@ -200,8 +204,7 @@ export function Timeline({ lines }: { lines: readonly AuditLine[] }) {
           <li key={position} className="grid gap-0.5 border-l-2 border-line pl-4 text-sm">
             <p className="font-medium">{title}</p>
             <p className="text-ink-muted">
-              {formatMoment(at)} · {actorName}
-              {actorKind === "agent" && " (AI agent)"}
+              {formatMoment(at)} · {actorKind === "agent" ? agentName(actorName) : actorName}
             </p>
             {note && <p className="max-w-prose whitespace-pre-line wrap-anywhere">{note}</p>}
             {facts.map((fact) => {

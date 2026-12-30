@@ -8,6 +8,7 @@ import type { AgentSettings, RunLog } from "@/agents/loop";
 import { type RecordedTurn, withRecorded } from "@/agents/recorded";
 import type { Group } from "@/domain/grouping";
 import type { Recommendation } from "@/domain/views";
+import { recordEvent } from "@/server/audit";
 import type { Database } from "@/server/database/client";
 import { agentRuns, guidanceVersions, recommendations, submissions } from "@/server/database/schema";
 import type { PreparationJob } from "@/server/jobs/preparation";
@@ -203,6 +204,13 @@ export async function conclude(
           revision: index + 1,
         })),
       );
+      // The record has to show what the person was told, even if the file is prepared again later.
+      await recordEvent(tx, {
+        actor: { kind: "agent", name: "analyst", workspaceId: latest.workspaceId },
+        event: "recommendation.written",
+        submissionId: latest.id,
+        details: { preparation: latest.preparation, ...saved.at(-1) },
+      });
     }
     const highConcern = saved.at(-1)?.concerns.some(({ severity }) => severity === "high") ?? false;
     await finishPreparation(tx, latest, { highConcern, ...(letter ? { letter } : {}) });

@@ -1,4 +1,4 @@
-import { CAPACITY, peopleNeeded } from "@/domain/capacity";
+import { CAPACITY, capacityRows } from "@/domain/capacity";
 import { STATUS_NAMES, STATUSES } from "@/domain/statuses";
 import type { SavedRun } from "@/evals/run";
 import type { teamResults } from "@/server/results";
@@ -29,9 +29,8 @@ function Figure({ label, value, note }: { label: string; value: string; note: st
 }
 
 function Performance({ results }: { results: Results }) {
-  const { firstResponseMinutes, decisionMinutes, decisions, differedFromAgent, agentCostDollars, files } = results;
-  const minutes = [...new Set([...(decisionMinutes === null ? [] : [Math.max(1, Math.round(decisionMinutes))]), 10, 20, 30, 45])].sort((a, b) => a - b);
-  const measured = decisionMinutes === null ? null : Math.max(1, Math.round(decisionMinutes));
+  const { firstResponseMinutes, decisionMinutes, comparedWithAgent, differedFromAgent, agentCostDollars, files } = results;
+  const rows = capacityRows(decisionMinutes);
   return (
     <div className="grid gap-10">
       <p className="max-w-prose">
@@ -50,8 +49,8 @@ function Performance({ results }: { results: Results }) {
         />
         <Figure
           label="Decided differently from the AI"
-          value={decisions === 0 ? NOT_YET : `${differedFromAgent} of ${decisions}`}
-          note="People are free to disagree. This shows they do"
+          value={comparedWithAgent === 0 ? NOT_YET : `${differedFromAgent} of ${comparedWithAgent}`}
+          note="People are free to disagree. Decisions the AI passed to a senior underwriter aren't counted"
         />
         <Figure
           label="Cost of the AI agents"
@@ -72,17 +71,20 @@ function Performance({ results }: { results: Results }) {
             </tr>
           </thead>
           <tbody>
-            {minutes.map((each) => (
-              <TableRow key={each}>
+            {rows.map(({ minutes, people, measured }) => (
+              <TableRow key={minutes}>
                 <TableCell>
-                  {each === 1 ? "1 minute" : `${each} minutes`}
-                  {each === measured && <span className="text-ink-muted"> (measured in this demo, rounded)</span>}
+                  {minutes} minutes
+                  {measured && <span className="text-ink-muted"> (measured in this demo, rounded)</span>}
                 </TableCell>
-                <TableCell className="text-right">{peopleNeeded(each)}</TableCell>
+                <TableCell className="text-right">{people}</TableCell>
               </TableRow>
             ))}
           </tbody>
         </Table>
+        {decisionMinutes !== null && !rows.some(({ measured }) => measured) && (
+          <p className="max-w-prose text-sm">The time measured in this demo isn&apos;t used here. A few quick clicks say nothing about real files.</p>
+        )}
         <p className="max-w-prose text-sm text-ink-muted">
           Assumes {CAPACITY.hoursAMonth} working hours a month, with {CAPACITY.shareOnNewSubmissions * 100}% spent on new submissions. It leaves out pricing and the full quote,
           which happen outside this product, and cover for holidays and sickness.

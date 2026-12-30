@@ -10,8 +10,9 @@ import type { Submission } from "@/server/files/change";
 import { receiveEmail } from "@/server/files/inbox";
 import { LIVE_RUNS_A_DAY } from "@/server/files/limits";
 import { failPreparation } from "@/server/files/preparation";
-import { readFile } from "@/server/files/read";
+import { readAudit, readFile } from "@/server/files/read";
 import { prepareFile, type ReaderService } from "@/server/files/reading";
+import { teamResults } from "@/server/results";
 import { type Sample, sampleEmail } from "@/server/workspaces/reference-data";
 import { adviceFor, analysisWith, briefOf, scriptedAgents, standInAgents } from "../support/agents";
 import { noReader, standInReader } from "../support/reader";
@@ -203,6 +204,27 @@ it("S32 records when a person decides differently from the agent", async () => {
   await act(db, people.underwriter, "decline", file, { reason: "We have enough storage in this town." });
   const view = (await readFile(db, people.compliance_lead, file.id)) as { decisions: unknown[] };
   expect(view.decisions).toMatchObject([{ kind: "decline", differsFromAgent: true, reason: "We have enough storage in this town." }]);
+});
+
+it("S54 keeps what the AI recommended and why in the exported record", async () => {
+  const { file, people } = await newWorkspace(db, ["demo-07-kessler"]);
+  await run(file, standInAgents());
+  const saved = (await adviceOn(file)).at(-1)!;
+  const record = await readAudit(db, people.compliance_lead, file.id, "export_audit");
+  const { finding, recommendation, checker } = saved;
+  expect(record.filter(({ event }) => event === "recommendation.written")).toMatchObject([
+    { actorKind: "agent", actorName: "agent:analyst", details: { finding, recommendation, checker, reasons: saved.reasons, concerns: saved.concerns } },
+  ]);
+});
+
+it("doesn't count a senior underwriter's decision on a referred file as disagreeing with the AI", async () => {
+  const { file, people } = await newWorkspace(db, ["demo-05-benning"]);
+  await run(file, standInAgents());
+  await act(db, people.assistant, "send_to_underwriter", file, {});
+  await act(db, people.underwriter, "refer", file, { reason: "Above my limit." });
+  await act(db, people.senior_underwriter, "quote", file, { reason: "Modern hotels with sprinklers." });
+  expect(await db.select().from(decisions).where(eq(decisions.submissionId, file.id))).toMatchObject([{ differsFromAgent: null }]);
+  expect(await teamResults(db, people.operations_head)).toMatchObject({ decisions: 1, comparedWithAgent: 0, differedFromAgent: 0 });
 });
 
 it("S27 stops the agents when something newer arrives, and keeps none of their work", async () => {

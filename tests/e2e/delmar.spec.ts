@@ -14,6 +14,7 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   await button(page, "Simulate broker reply").click();
   await expect(button(page, "Send to underwriter")).toBeVisible(PATIENTLY);
 
+  await expect(page.getByText("Hidden, because the owner is also claimant 1")).toBeVisible();
   await more(page, "Location 2, Akron").click();
   const built = page.locator("dl > div").filter({ hasText: "1994" });
   await built.getByRole("button", { name: /email/i }).click();
@@ -61,6 +62,8 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   let at = 0;
   for (const step of steps) if (inOrder[at]?.test(step)) at += 1;
   expect(at, steps.join(" / ")).toBe(inOrder.length);
+  await expect(record.filter({ hasText: "Decided to quote" })).toContainText("Conditions: A roof inspection at Akron within 60 days.");
+  await expect(record.filter({ hasText: "Recommended quoting" })).toContainText("Analyst (AI agent)");
   await expectAccessible(page);
 
   await become(page, "operations_head");
