@@ -4,13 +4,12 @@ import { type Fact, openFacts } from "@/domain/facts";
 import type { Assessment } from "@/domain/grouping";
 import { type Draft, draftQuery, questionsFor } from "@/domain/query";
 import type { RuleResult } from "@/domain/rules";
-import { localDate } from "@/domain/working-time";
 import type { Queryable, Transaction } from "@/server/database/client";
-import { approvals, type EmailKind, emails, users, workspaces } from "@/server/database/schema";
+import { approvals, type EmailKind, emails, users } from "@/server/database/schema";
 import type { Mailer } from "@/server/mail";
 import { Problem } from "@/server/problems";
 import type { ActionContext, Submission } from "./change";
-import { numberedDocuments } from "./material";
+import { numberedDocuments, writtenOn } from "./material";
 
 export type SentKind = Extract<EmailKind, "query" | "reminder" | "complete" | "referred" | "decision">;
 
@@ -61,7 +60,6 @@ export async function queryItems(
   historyYears: number,
 ): Promise<QueryTask> {
   const { workspaceId } = file;
-  const [workspace] = await db.select({ timeZone: workspaces.timeZone }).from(workspaces).where(eq(workspaces.id, workspaceId));
   const [assistant] = file.assistantId
     ? await db.select({ name: users.name }).from(users).where(and(eq(users.workspaceId, workspaceId), eq(users.id, file.assistantId)))
     : [];
@@ -76,7 +74,7 @@ export async function queryItems(
               .filter(({ replaced }) => !replaced)
               .map(({ number, name, problem }) => ({ number, name, ...(problem ? { problem: problem.text } : {}) })),
             historyYears,
-            asOf: localDate(file.receivedAt, workspace!.timeZone),
+            asOf: (await writtenOn(db, workspaceId))(file),
           })
         : [],
     contact: file.brokerContact,

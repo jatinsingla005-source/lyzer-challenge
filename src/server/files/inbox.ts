@@ -179,8 +179,9 @@ export async function createSubmission(
       brokerFirm: await brokerFor(tx, workspaceId, saved.fromEmail),
       brokerContact: saved.fromName,
       brokerEmail: saved.fromEmail,
-      receivedAt: saved.at,
-      deadline: deadlineFor(saved.at, null, workspace!.timeZone),
+      // When it reached us, not the date on the email, which can be days older.
+      receivedAt: saved.createdAt,
+      deadline: deadlineFor(saved.createdAt, null, workspace!.timeZone),
       assistantId,
     })
     .returning();

@@ -10,11 +10,12 @@ import { defaultServices, performAction } from "@/server/files/actions";
 import { type Submission } from "@/server/files/change";
 import { receiveEmail } from "@/server/files/inbox";
 import { retryPolicy } from "@/server/files/policy";
-import { applyRules, failPreparation } from "@/server/files/preparation";
+import { applyRules, contextFor, failPreparation, guideFor } from "@/server/files/preparation";
 import { listFiles, readAudit, readFile } from "@/server/files/read";
 import { listOtherEmails, sortEmail } from "@/server/files/sorting";
 import { recordViewing } from "@/server/files/viewing";
-import type { IncomingEmail } from "@/server/workspaces/reference-data";
+import { deadlineFor } from "@/domain/working-time";
+import { type IncomingEmail, sampleEmail } from "@/server/workspaces/reference-data";
 import { factsWith } from "../support/facts";
 import { act, newWorkspace, openTestDatabase, prepare, readyFile, reload, sentFile } from "../support/workspace";
 
@@ -69,6 +70,21 @@ describe("preparation", () => {
     const query = (await emailsOf(file)).find(({ kind }) => kind === "query")!;
     expect(query.text).toContain("A new start date for cover. The one we have, January 1, 2026, had already passed");
     expect(query.text).toContain("An up-to-date claims history");
+  });
+
+  it("counts the deadline from the day an email reached us, and runs the rules as of the day it was written", async () => {
+    const { workspace } = await newWorkspace(db, []);
+    const received = await receive({ workspaceId: workspace.id }, { ...sampleEmail("demo-01-lakefront"), at: new Date("2026-06-01T15:00:00Z") });
+    if (received.result !== "new_submission") throw new Error("The sample didn't arrive.");
+    const file = await readyFile(db, await reload(db, { workspaceId: workspace.id, id: received.submissionId }));
+    expect(Date.now() - file.receivedAt.getTime()).toBeLessThan(60_000);
+    expect(file.deadline).toBe(deadlineFor(file.receivedAt, null, workspace.timeZone));
+    expect((await contextFor(db, file, await guideFor(db, file))).asOf).toBe("2026-06-01");
+  });
+
+  it("keeps the date the broker asked for, whenever the email reached us", async () => {
+    const { file } = await newWorkspace(db);
+    expect(await readyFile(db, file, factsWith({ "broker.answerBy": "2027-01-05" }))).toMatchObject({ deadline: "2027-01-05" });
   });
 
   it("S41 keeps the same business from two brokers as two files, and flags the second for a person", async () => {

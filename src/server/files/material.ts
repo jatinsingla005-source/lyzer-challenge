@@ -1,5 +1,6 @@
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import type { Material, SourceMessage } from "@/agents/reader/material";
+import type { IsoDate } from "@/domain/dates";
 import { localDate } from "@/domain/working-time";
 import type { ParsedLine } from "@/parser/types";
 import type { Queryable } from "@/server/database/client";
@@ -25,6 +26,20 @@ export async function numberedDocuments(db: Queryable, { workspaceId, id }: Pick
     .where(and(eq(documents.workspaceId, workspaceId), eq(documents.submissionId, id)))
     .orderBy(asc(documents.createdAt), asc(documents.name), asc(documents.id));
   return rows.map((row, index) => ({ ...row, number: index + 1 }));
+}
+
+/**
+ * "Today" for a file's rules: the day its broker wrote the email. It never moves, so a file doesn't
+ * change group because time passed, or because the email reached us late.
+ */
+export async function writtenOn(db: Queryable, workspaceId: string): Promise<(file: Pick<Submission, "id" | "receivedAt">) => IsoDate> {
+  const [workspace] = await db.select({ timeZone: workspaces.timeZone }).from(workspaces).where(eq(workspaces.id, workspaceId));
+  const first = await db
+    .select({ submissionId: emails.submissionId, at: emails.at })
+    .from(emails)
+    .where(and(eq(emails.workspaceId, workspaceId), eq(emails.kind, "submission")));
+  const dates = new Map(first.map(({ submissionId, at }) => [submissionId, at]));
+  return ({ id, receivedAt }) => localDate(dates.get(id) ?? receivedAt, workspace!.timeZone);
 }
 
 /**

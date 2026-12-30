@@ -28,7 +28,7 @@ import {
 } from "@/server/database/schema";
 import { Problem, refusalProblem } from "@/server/problems";
 import { accessTo, NO_FILE, recordRefusal, type Submission, toAccess } from "./change";
-import { materialOf, numberedDocuments } from "./material";
+import { materialOf, numberedDocuments, writtenOn } from "./material";
 import { concernsOf, currentFacts, currentResults, guideFor, matchesFor, pastCasesFor } from "./preparation";
 import { hasSampleReply } from "./sample-reply";
 import { mustConfirmSender } from "./sender";
@@ -185,7 +185,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     byHand: file.byHand,
     problem: await problemOf(db, file),
     facts: allFacts,
-    gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf: localDate(file.receivedAt, timeZone) }),
+    gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf: (await writtenOn(db, workspaceId))(file) }),
     rules: results.map((result) => ({
       ...result,
       title: rulebook!.rules[result.ruleId].title,

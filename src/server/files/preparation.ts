@@ -5,7 +5,7 @@ import type { Guide, RuleId } from "@/domain/guide";
 import { type RuleContext, type RuleResult, runRules } from "@/domain/rules";
 import { matchedNames } from "@/domain/rules/clearance";
 import { sumOf, valueKeys } from "@/domain/rules/shared";
-import { deadlineFor, localDate } from "@/domain/working-time";
+import { deadlineFor } from "@/domain/working-time";
 import type { Database, Queryable, Transaction } from "@/server/database/client";
 import {
   brokers,
@@ -22,6 +22,7 @@ import type { PreparationJob } from "@/server/jobs/preparation";
 import { referenceData } from "@/server/workspaces/reference-data";
 import { applyChange, lockFile, type Submission } from "./change";
 import { type SavedLetter, saveQueryDraft } from "./correspondence";
+import { writtenOn } from "./material";
 
 const toFact = ({ key, values, accepted }: Pick<typeof facts.$inferSelect, "key" | "values" | "accepted">): Fact =>
   accepted ? { key, values, accepted } : { key, values };
@@ -57,8 +58,7 @@ export async function currentResults(db: Queryable, file: Submission): Promise<R
 
 /** Everything the rules compare a file with. The same business counts whether it came before or through the product. */
 export async function contextFor(db: Queryable, file: Submission, guide: Guide): Promise<RuleContext> {
-  const [workspace] = await db.select().from(workspaces).where(eq(workspaces.id, file.workspaceId));
-  const timeZone = workspace!.timeZone;
+  const dateOf = await writtenOn(db, file.workspaceId);
   const earlier = await db.select().from(earlierSubmissions).where(eq(earlierSubmissions.workspaceId, file.workspaceId));
   const known = await db.select().from(brokers).where(eq(brokers.workspaceId, file.workspaceId));
   const others = await db
@@ -75,12 +75,12 @@ export async function contextFor(db: Queryable, file: Submission, guide: Guide):
       insuredName: book.text("insured.name") ?? other.insuredName,
       addresses: book.locations.flatMap((location) => book.text(`locations.${location}.address`) ?? []),
       brokerFirm: other.brokerFirm,
-      receivedOn: localDate(other.receivedAt, timeZone),
+      receivedOn: dateOf(other),
     };
   });
   return {
     guide,
-    asOf: localDate(file.receivedAt, timeZone),
+    asOf: dateOf(file),
     brokerFirm: file.brokerFirm,
     registers: { brokers: known, sanctions: referenceData().sanctions, recentSubmissions: [...earlier, ...recent] },
   };
