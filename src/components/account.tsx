@@ -20,7 +20,7 @@ export function DemoSignIn({ people }: { people: Record<Role, { name: string; do
               <p className="text-sm text-ink-muted">{people[role].does}</p>
             </div>
             <Button
-              variant="secondary"
+              variant={role === "assistant" ? "primary" : "secondary"}
               aria-label={running === role ? undefined : `Continue as ${ROLE_NAMES[role]}`}
               pendingLabel={running === role ? "Signing in" : undefined}
               onClick={() => void send(role, "auth/sign-in/demo", { role })}

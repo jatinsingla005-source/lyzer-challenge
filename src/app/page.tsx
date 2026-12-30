@@ -25,6 +25,15 @@ const PEOPLE = Object.fromEntries(ROLES.map((role) => [role, { name: DEMO_PEOPLE
   { name: string; does: string }
 >;
 
+const HINTS: Partial<Record<Role, string>> = {
+  underwriter: "In this demo, that's Maya. Choose Switch role, continue as the assistant, and send a file on.",
+  senior_underwriter: "In this demo, that's Daniel. Send Benning Hotels to him as Maya, then refer it as Daniel, because it's above his limit.",
+  compliance_lead:
+    "To see one in this demo, switch to Maya, open Lakefront Self Storage LLC, and change its business name to Tavrin Industrial. That's an invented name on the list.",
+};
+/** How a visitor can fill an empty list. */
+const demoHint = (role: Role) => (process.env.DEMO_MODE === "true" ? HINTS[role] : undefined);
+
 /** The work that waits for this role. */
 async function Home({ person }: { person: Person }) {
   const db = database();
@@ -34,9 +43,9 @@ async function Home({ person }: { person: Person }) {
       return <AssistantQueue queue={queue} emails={await listOtherEmails(db, person)} />;
     case "underwriter":
     case "senior_underwriter":
-      return <DecisionQueue role={person.role} queue={queue} />;
+      return <DecisionQueue role={person.role} queue={queue} hint={demoHint(person.role)} />;
     case "compliance_lead":
-      return <HoldsQueue queue={queue} />;
+      return <HoldsQueue queue={queue} hint={demoHint(person.role)} />;
     case "operations_head":
       return <StatusQueue queue={queue} />;
     case "chief_underwriting_officer":
@@ -65,8 +74,10 @@ export default async function HomePage() {
         {process.env.DEMO_MODE === "true" ? (
           <>
             <p>
-              Choose who to be. You get your own copy of eight sample submissions, and you can switch role at any time. Every business,
-              person and broker in it is invented.
+              Start as Maya Brooks, the assistant. An underwriter only gets a file once she sends it. You can switch role at any time.
+            </p>
+            <p className="text-ink-muted">
+              You get your own copy of eight sample submissions. Every business, person and broker in it is invented.
             </p>
             <DemoSignIn people={PEOPLE} />
           </>

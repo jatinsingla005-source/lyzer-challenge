@@ -64,6 +64,7 @@ test("each role's main work can be done with the keyboard alone", async ({ page 
 
   await switchTo(page, "senior_underwriter");
   await press(page, page.getByRole("link", { name: LARGE }));
+  await expect(page.getByText("This has been done, so Ellen Park decides now.")).toBeVisible();
   await expect(heading(page)).toHaveText(LARGE);
   await press(page, page.getByRole("radio", { name: "Quote", exact: true }), "Space");
   await type(page, page.getByRole("textbox", { name: /^Reason/ }), "Modern building with sprinklers.");
@@ -151,6 +152,7 @@ test("S54 the compliance lead exports the full record of a decision, and the exp
   await button(page, "Export this record").click();
   const saved = JSON.parse(readFileSync(await (await download).path(), "utf8")) as Record<string, unknown>;
   expect(JSON.stringify(saved)).toContain("submission.received");
+  expect(JSON.stringify(saved)).toContain("recommendation.written");
   await page.reload();
   await expect(page.locator("#record, section").filter({ hasText: /export/i }).first()).toBeVisible();
 });
@@ -198,6 +200,24 @@ test("S40 compliance sees which name matched, and clears it", async ({ page }) =
   await dialog.getByRole("textbox").fill("A different company in another state.");
   await button(page, "Clear the match").last().click();
   await expect(hold).toHaveCount(0);
+});
+
+test("the Holds page says how to see one in the demo, and following it works", async ({ page }) => {
+  await become(page, "compliance_lead");
+  await expect(page.getByText(/open Lakefront Self Storage LLC, and change its business name to Tavrin Industrial/)).toBeVisible();
+  await become(page, "assistant");
+  await openFile(page, "Lakefront Self Storage LLC", "Ready to send");
+  await page.getByRole("button", { name: "Change business name, the business" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox", { name: "Business name" }).fill("Tavrin Industrial");
+  await dialog.getByRole("textbox", { name: "How do you know?" }).fill("Trying a possible match.");
+  await button(page, "Save").click();
+  await expect(dialog).toBeHidden();
+  await become(page, "compliance_lead");
+  await expect(async () => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Tavrin Industrial" })).toBeVisible({ timeout: 1_000 });
+  }).toPass(PATIENTLY);
 });
 
 test("every screen is accessible and never scrolls sideways, on a laptop and on a phone", async ({ page }) => {

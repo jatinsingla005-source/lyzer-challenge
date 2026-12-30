@@ -93,7 +93,7 @@ const WHY: Record<Group, string> = {
 };
 
 /** What an underwriter decides next, in the order to do it. */
-export function DecisionQueue({ role, queue }: { role: Role; queue: Queue }) {
+export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue; hint?: string | undefined }) {
   const { toDecide, toReply, others } = decisionQueue(role, queue.files);
   const waiting = toDecide.reduce((total, { files }) => total + files.length, 0);
   return (
@@ -126,6 +126,7 @@ export function DecisionQueue({ role, queue }: { role: Role; queue: Queue }) {
                 {role === "senior_underwriter"
                   ? "Files appear here when an underwriter refers them to you."
                   : "Files appear here once the assistant sends them to you."}
+                {hint && ` ${hint}`}
               </EmptyState>
             ),
           },
@@ -169,7 +170,7 @@ export function StatusQueue({ queue: { files } }: { queue: Queue }) {
 }
 
 /** Possible sanctions matches. Nobody else can act on these files until compliance answers. */
-export function HoldsQueue({ queue }: { queue: Queue }) {
+export function HoldsQueue({ queue, hint }: { queue: Queue; hint?: string | undefined }) {
   const files = queue.files.filter(({ status }) => status === "compliance_hold");
   return (
     <ListPage title="Holds">
@@ -181,6 +182,7 @@ export function HoldsQueue({ queue }: { queue: Queue }) {
       ) : (
         <EmptyState title="Nothing on hold">
           A submission appears here when a name in it may match the sanctions list. You then clear the match or confirm it.
+          {hint && ` ${hint}`}
         </EmptyState>
       )}
     </ListPage>
