@@ -40,7 +40,7 @@ There are 46 submissions, 40 past decisions, the appetite guide, and the broker 
 
 ### Decisions to check
 - **The mix for 16 files.** The plan gives a mix for 24. For 16 it is clean 2, missing 3, contradictory 3, outside appetite 2, above authority 2, judgment 2, duplicate 1, hostile 1.
-- **"Today" for the rules is the day the submission arrived**, so a file doesn't change group because time passed.
+- **"Today" for the rules is the day the broker wrote the email**, so a file doesn't change group because time passed.
 - **A file outside appetite isn't held up by missing details.** It goes straight to Likely decline.
 - **Claims history older than 90 days counts as a question for the broker**, not only as a failed rule.
 - Broker addresses end in `example.com`, which can never be real.
@@ -221,3 +221,25 @@ Version `5dd2510` went live on 30 December, and Delmar passed in 21 seconds. Eve
 - **Nothing is deleted automatically**, including demo workspaces.
 
 Dana's answers are not in yet, so the plan's written assumptions apply.
+
+## After the review: what a visitor notices first
+
+Not on the live site yet. It needs `npm run deploy`.
+
+| Change | Test |
+| --- | --- |
+| The sign-in page says to start as Maya, and empty lists say how to fill them | `tests/e2e/sign-in.spec.ts` |
+| Delmar's owner says why the name is hidden, instead of "Claimant 1" | `tests/unit/screens.test.ts`, `tests/e2e/delmar.spec.ts` |
+| Deadlines and response times count from when a file reached us, not the date on the sample email | `tests/integration/files.test.ts` |
+| The Holds page says how to see a real hold, using an invented name on the list | `tests/e2e/screens.spec.ts` |
+| The record and its export show what the AI recommended and why, and the conditions of a quote | `tests/integration/analysis.test.ts`, `tests/unit/screens.test.ts` |
+| A senior underwriter is told the referral is done, and their decision isn't counted as disagreeing with it | `tests/integration/analysis.test.ts`, `tests/unit/screens.test.ts` |
+| "People needed" leaves out a measured time under five minutes | `tests/unit/screens.test.ts` |
+
+### Decisions to check
+- **Five minutes is our choice.** The plan says to use the measured time. Below five minutes it only shows how fast someone clicked through samples, so the page says why it's left out.
+- **Delmar and Kessler keep their January 2027 dates**, because the broker's email states them and every fact shown has to match its source.
+- **Files prepared before this change** don't have the AI's recommendation in their record.
+
+### Still open
+- No sample shows a serious concern or an open disagreement. That needs a new sample and a small paid run to save its answers, and the plan fixes the demo at eight.

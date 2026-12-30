@@ -17,7 +17,7 @@ Start as Maya, because a file only reaches Daniel once she sends it.
 | Maya Brooks, Assistant | Open **Delmar Print Works**. Send the drafted questions, choose "Simulate broker reply", then send the file to an underwriter. Send **Kessler** and **Benning** too |
 | Daniel Reyes, Underwriter | Open **Kessler** under Decisions. Read the concerns, click a fact to see where it's printed, and decide |
 | Ellen Park, Senior underwriter | Decide a file Daniel referred to her, such as **Benning**, which is above his authority |
-| Thomas Reed, Compliance lead | Open Records and export the full history of any file |
+| Thomas Reed, Compliance lead | Open Records and export the full history of any file. No sample is on hold, so the Holds page says how to make one |
 | Dana Whitfield, Head of Underwriting Operations | Draft a rule change and see which files it would affect. Read how the agents scored under Results, then Accuracy |
 | Victoria Lane, Chief Underwriting Officer | Approve the rule change Dana drafted. Nobody can approve their own |
 
@@ -215,11 +215,13 @@ It refuses a damaged backup or a database that already has data. It checks every
 - Email, the policy system, the broker register and the sanctions list are stand-ins. No email leaves the product.
 - Underwriters may decline any file, but may quote only within their authority and when no appetite rule fails.
 - A possible sanctions match goes to the compliance lead.
+- A file is due on the date its broker asked for, or else three working days after it reached us. The samples reach you when you sign in, so most are never late. Delmar and Kessler name a date in January 2027, and we show it as written.
 - Reminders are drafted for a person to send. Nothing is sent automatically.
 - The capacity range is a calculation, not a forecast. Time saved is an estimate, and hasn't been measured with real users.
 
 ## Known limits
 
+- **No sample shows a serious concern or an open disagreement between the agents.** The product handles both, and tests cover them with stand-in agents, but no real answer we saved has one.
 - **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours.
 - **Nothing is deleted automatically.** Real use needs a rule for how long to keep records, which differs by state. Demo workspaces also stay until someone removes them.
 - **The demo has one person in each role.** So reassigning a file or making someone inactive can only show an explained refusal. The tests cover the real thing with more people.
