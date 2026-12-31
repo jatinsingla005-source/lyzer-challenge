@@ -238,7 +238,8 @@ It refuses a damaged backup or a database that already has data. It checks every
 - Email, the policy system, the broker register and the sanctions list are stand-ins. No email leaves the product.
 - Underwriters may decline any file, but may quote only within their authority and when no appetite rule fails.
 - A possible sanctions match goes to the compliance lead.
-- A file is due on the date its broker asked for, or else three working days after it reached us. The samples reach you when you sign in, so most are never late. Delmar and Kessler name a date in January 2027, and we show it as written.
+- A file is due on the date its broker asked for, or else three working days after it reached us. That date is kept in the data. The screens show when each submission reached us instead, and how long the reply took.
+- The samples reach you when you sign in, so they count as received today, although the emails themselves carry older dates.
 - Reminders are drafted for a person to send. Nothing is sent automatically.
 - The capacity range is a calculation, not a forecast. Time saved is an estimate, and hasn't been measured with real users.
 

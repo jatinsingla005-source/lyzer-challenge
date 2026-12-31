@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { ListPage } from "@/components/queue";
 import { Rules } from "@/components/rules";
 import { ListLoading } from "@/components/ui/states";
@@ -35,13 +35,13 @@ export default async function RulesPage() {
   const person = await viewer();
   if (!person) redirect("/");
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <ListPage title="Rules">
         <p className="max-w-prose">The rules are plain code, not AI. They give the same answer every time, and no agent can change them.</p>
         <Suspense fallback={<ListLoading />}>
           <Current person={person} />
         </Suspense>
       </ListPage>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

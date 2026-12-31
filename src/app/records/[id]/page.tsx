@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { ExportRecord } from "@/components/export-record";
 import { FileHeader, Section, Timeline } from "@/components/file/parts";
 import { can } from "@/domain/permissions";
@@ -28,7 +28,7 @@ export default async function RecordPage({ params }: { params: Promise<{ id: str
   });
   const { intact, events } = await checkChain(db, person.workspaceId);
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <div className="grid gap-8">
         <FileHeader
           file={file}
@@ -54,6 +54,6 @@ export default async function RecordPage({ params }: { params: Promise<{ id: str
           <Timeline lines={lines} />
         </Section>
       </div>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

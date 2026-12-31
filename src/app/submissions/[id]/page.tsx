@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { HandOn } from "@/components/demo";
 import { FileHeader } from "@/components/file/parts";
 import { AssistantPanel } from "@/components/report/assistant-panel";
-import { DecisionPanel } from "@/components/report/decision-panel";
+import { DecisionBar, DecisionPanel, isDeciding } from "@/components/report/decision-panel";
 import { ReportPage } from "@/components/report/page";
 import { holderOf } from "@/domain/handover";
 import { HOME } from "@/domain/navigation";
@@ -32,7 +32,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   const next = inDemo() && holder !== person.role && ["assistant", "underwriter", "senior_underwriter"].includes(person.role) ? holder : null;
   const handOn = next && <HandOn role={next} name={DEMO_CAST[next].name} />;
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       {file.level === "status" ? (
         <div className="grid gap-6">
           <FileHeader file={file} back={HOME[person.role]} />
@@ -46,8 +46,13 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
           panel={<AssistantPanel file={file} record={record} signedBy={person.name} next={handOn} />}
         />
       ) : (
-        <ReportPage file={file} record={record} panel={<DecisionPanel file={file} record={record} signedBy={person.name} next={handOn} />} />
+        <ReportPage
+          file={file}
+          record={record}
+          panel={<DecisionPanel file={file} record={record} signedBy={person.name} next={handOn} />}
+          bar={isDeciding(file) && <DecisionBar file={file} signedBy={person.name} />}
+        />
       )}
-    </AppShell>
+    </WorkspaceShell>
   );
 }

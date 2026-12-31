@@ -1,6 +1,7 @@
 import { formatDate } from "@/domain/dates";
 import { ChevronRight } from "lucide-react";
 import type { Report } from "@/domain/report";
+import { ago, timeTaken } from "@/domain/pace";
 import type { CheckedPoint, FullView } from "@/domain/views";
 import { Badge } from "../ui/badge";
 import { SidePanel } from "../ui/dialog";
@@ -60,6 +61,8 @@ function SecondCheck({ file }: { file: FullView }) {
 export function ReportHeader({ file, report, working }: { file: FullView; report: Report; working: boolean }) {
   const change = file.changes.findLast(({ status }) => status === "done");
   const onHold = file.gaps.length > 0 && (file.status === "needs_information" || file.status === "waiting_for_broker");
+  const decision = file.decisions.findLast(({ current }) => current);
+  const told = decision && file.emails.findLast(({ decisionId, status }) => decisionId === decision.id && status === "sent");
   const incomplete = file.gaps.length + file.missing.length > 0;
   // While something essential is missing, "Every check passed" would mislead.
   const headline = file.recommendation?.finding ?? (file.group && !onHold ? HEADLINES[file.group] : null);
@@ -70,15 +73,13 @@ export function ReportHeader({ file, report, working }: { file: FullView; report
           <h1 className="text-2xl font-semibold wrap-anywhere">{file.insuredName}</h1>
           <p className="text-sm text-ink-muted">{[report.place, file.brokerFirm, file.reference].filter(Boolean).join(" · ")}</p>
         </div>
-        {file.status !== "decided" && file.status !== "closed" && (
-          <dl className="text-sm">
-            <dt className="text-ink-muted">Reply due</dt>
-            <dd className="font-medium">
-              {formatDate(file.deadline)}
-              {file.urgent && <span className="text-warn"> · Urgent</span>}
-            </dd>
-          </dl>
-        )}
+        <dl className="text-sm">
+          <dt className="text-ink-muted">Received</dt>
+          <dd className="font-medium">
+            {formatDate(file.receivedOn)}
+            <span className="block font-normal text-ink-muted">{told ? `Replied in ${timeTaken(file.receivedAt, told.at).toLowerCase()}` : file.status !== "closed" && ago(file.daysOpen)}</span>
+          </dd>
+        </dl>
       </div>
       {!working && (
         <>

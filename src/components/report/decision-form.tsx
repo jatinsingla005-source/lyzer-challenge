@@ -1,7 +1,7 @@
 "use client";
 
-import clsx from "clsx";
-import { useRef, useState } from "react";
+import { ArrowUpRight, Check, X } from "lucide-react";
+import { type ReactNode, useRef, useState } from "react";
 import type { Action } from "@/domain/permissions";
 import type { Draft } from "@/domain/query";
 import { type FileRef, Problem, useFileAction } from "../request";
@@ -10,26 +10,20 @@ import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 
 const CHOICES = [
-  { value: "quote", label: "Quote", done: "Record decision" },
-  { value: "refer", label: "Refer", done: "Record referral" },
-  { value: "decline", label: "Decline", done: "Record decision" },
+  { value: "quote", label: "Quote", done: "Record decision", variant: "good", icon: Check },
+  { value: "refer", label: "Refer", done: "Record referral", variant: "warn", icon: ArrowUpRight },
+  { value: "decline", label: "Decline", done: "Record decision", variant: "bad", icon: X },
 ] as const;
 type Choice = (typeof CHOICES)[number]["value"];
 
-/** A concern can be on a tab that isn't open. Focusing a tab opens it. */
-function showConcern(id: string) {
-  const focus = () => document.getElementById(`concern-${id}`)?.focus();
-  document.querySelector<HTMLElement>("[data-tab=report]")?.focus();
-  requestAnimationFrame(focus);
-}
-
-/** The three buttons look the same and none is chosen at the start, so the page doesn't nudge anyone. */
+/** The three buttons are equally strong and none is chosen at the start, so the page doesn't nudge anyone. */
 export function DecisionForm({
   file,
   actions,
   whyNoQuote,
   unread,
   referral,
+  children,
 }: {
   file: FileRef;
   actions: readonly Action[];
@@ -38,6 +32,8 @@ export function DecisionForm({
   /** Serious concerns that still have to be acknowledged. The first one gets the focus. */
   unread: readonly string[];
   referral: Draft;
+  /** What else they can do, until they choose one of the three. */
+  children?: ReactNode;
 }) {
   const { run, running, problem, setProblem } = useFileAction(file);
   const [choice, setChoice] = useState<Choice | null>(null);
@@ -51,7 +47,7 @@ export function DecisionForm({
   function record(chosen: Choice) {
     if (chosen !== "refer" && unread.length) {
       setProblem("Acknowledge each serious concern first.");
-      return showConcern(unread[0]!);
+      return document.getElementById(`concern-${unread[0]!}`)?.focus();
     }
     if (!reason.trim()) {
       setNoReason(true);
@@ -66,34 +62,20 @@ export function DecisionForm({
     });
   }
 
+  function cancel() {
+    setChoice(null);
+    setNoReason(false);
+    setProblem(null);
+  }
+
   return (
     <div ref={form} className="grid gap-4">
-      <div role="group" aria-label="Your decision" className="flex gap-2">
-        {CHOICES.filter(({ value }) => value === "quote" || actions.includes(value)).map(({ value, label }) => (
-          <Button
-            key={value}
-            variant="secondary"
-            aria-pressed={choice === value}
-            aria-describedby={value === "quote" && whyNoQuote ? "why-no-quote" : undefined}
-            disabled={!actions.includes(value)}
-            onClick={() => setChoice(choice === value ? null : value)}
-            className={clsx("flex-1 px-2!", choice === value && "border-brand! bg-brand-soft! text-brand!")}
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
-      {whyNoQuote && (
-        <p id="why-no-quote" className="text-sm text-ink-muted">
-          {whyNoQuote}
-        </p>
-      )}
       {choice && (
-        <>
+        <div className="grid items-start gap-4 md:grid-cols-2">
           <Textarea
             label="Reason"
             name="reason"
-            rows={3}
+            rows={2}
             hint="For our record. The broker doesn't see it."
             error={noReason ? "Write your reason first." : undefined}
             value={reason}
@@ -117,17 +99,52 @@ export function DecisionForm({
               {tell && (
                 <>
                   <Input label="Subject" value={letter.subject} onChange={(event) => setLetter({ ...letter, subject: event.target.value })} />
-                  <Textarea label="Message" rows={8} value={letter.text} onChange={(event) => setLetter({ ...letter, text: event.target.value })} />
+                  <Textarea label="Message" rows={6} value={letter.text} onChange={(event) => setLetter({ ...letter, text: event.target.value })} />
                 </>
               )}
             </div>
           )}
-          <Button pendingLabel={running ? "Saving" : undefined} onClick={() => record(choice)}>
-            {CHOICES.find(({ value }) => value === choice)!.done}
-          </Button>
-        </>
+        </div>
       )}
       <Problem>{problem}</Problem>
+      {whyNoQuote && (
+        <p id="why-no-quote" className="text-sm text-ink-muted">
+          {whyNoQuote}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-2 max-sm:*:px-2">
+          {choice ? (
+            <>
+              <Button pendingLabel={running ? "Saving" : undefined} onClick={() => record(choice)}>
+                {CHOICES.find(({ value }) => value === choice)!.done}
+              </Button>
+              <Button variant="quiet" onClick={cancel}>
+                Cancel
+              </Button>
+            </>
+          ) : (
+            children
+          )}
+        </div>
+        <div role="group" aria-label="Your decision" className="flex grow gap-2 sm:grow-0">
+          {CHOICES.filter(({ value }) => value === "quote" || actions.includes(value)).map(({ value, label, variant, icon: Icon }) => (
+            <Button
+              key={value}
+              // Once one is chosen, the other two step back.
+              variant={choice === null || choice === value ? variant : "secondary"}
+              aria-pressed={choice === value}
+              aria-describedby={value === "quote" && whyNoQuote ? "why-no-quote" : undefined}
+              disabled={!actions.includes(value)}
+              onClick={() => setChoice(value)}
+              className="grow sm:min-w-32"
+            >
+              <Icon aria-hidden className="size-4" />
+              {label}
+            </Button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { People } from "@/components/people";
 import { ListPage } from "@/components/queue";
 import { ListLoading } from "@/components/ui/states";
@@ -27,13 +27,13 @@ export default async function PeoplePage() {
   if (!person) redirect("/");
   if (can(person, "see_people").allowed !== true) redirect("/");
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <ListPage title="People">
         <p className="max-w-prose">Who can sign in, what they can do, and how much work they have. You can&apos;t invite new people in this version.</p>
         <Suspense fallback={<ListLoading />}>
           <Everyone person={person} />
         </Suspense>
       </ListPage>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

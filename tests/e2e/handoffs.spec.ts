@@ -1,8 +1,8 @@
 import type { Page } from "@playwright/test";
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, tab, test, yourPart } from "../support/browser";
+import { become, button, expect, expectAccessible, mainMenu, more, openFile, PATIENTLY, signedInAs, tab, test, yourPart } from "../support/browser";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
-const waiting = (page: Page, name: string) => page.getByRole("region", { name: "Recommended" }).getByRole("listitem").filter({ hasText: name });
+const waiting = (page: Page, name: string) => page.getByRole("region", { name: "Start here" }).getByRole("listitem").filter({ hasText: name });
 
 test("someone who starts as the underwriter gets a full desk, and can decide from it", async ({ page }) => {
   test.setTimeout(120_000);
@@ -15,8 +15,14 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await expect(waiting(page, "Kessler Machine Shop")).toBeVisible({ timeout: 60_000 });
   await signedInAs(page, "underwriter");
   await expect(waiting(page, "Kessler Machine Shop")).toContainText("New");
-  await expect(page.getByRole("region", { name: "Recommended" }).getByRole("heading", { level: 3 })).toHaveText([/^Quote/, /^Refer/, /^Decline/]);
   await expect(page.getByRole("listitem").filter({ hasText: "To decide" })).toContainText("5");
+  await expect(page.getByRole("listitem").filter({ hasText: "Usual time to reply" })).toContainText("No replies yet");
+  await expectAccessible(page);
+
+  // The menu counts the same five, and leads to them by what the agent recommends.
+  await mainMenu(page).getByRole("link", { name: "Approvals 5 waiting" }).click();
+  await expect(heading(page)).toHaveText("Approvals");
+  await expect(page.getByRole("region", { name: "Reports to decide" }).getByRole("heading", { level: 3 })).toHaveText([/^Quote/, /^Refer/, /^Decline/]);
   await expectAccessible(page);
 
   await page.getByRole("link", { name: "Kessler Machine Shop" }).click();

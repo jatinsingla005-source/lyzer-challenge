@@ -9,7 +9,7 @@ import { ProfileMenu } from "./profile-menu";
 import { Search } from "./search";
 
 /** `person` is left out on pages anyone can see, which have no menu. */
-export function AppShell({ children, person }: { children: ReactNode; person?: Person }) {
+export function AppShell({ children, person, waiting }: { children: ReactNode; person?: Person; waiting?: ReactNode }) {
   return (
     <>
       <a
@@ -29,7 +29,7 @@ export function AppShell({ children, person }: { children: ReactNode; person?: P
         </Link>
         {person && (
           <>
-            <Navigation links={linksFor(person)} />
+            <Navigation links={linksFor(person)} waiting={waiting} />
             <div className="ml-auto min-w-0 lg:mt-auto lg:ml-0">
               <ProfileMenu person={{ name: person.name, role: person.role }} />
             </div>

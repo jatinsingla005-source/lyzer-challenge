@@ -1,6 +1,7 @@
 import type { Report } from "@/domain/report";
 import type { Concern, FullView } from "@/domain/views";
 import { AcknowledgeConcern } from "../file/forms";
+import { Section } from "../file/parts";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 import { Said } from "./rows";
@@ -41,11 +42,12 @@ export function Strengths({ file, strengths }: { file: FullView; strengths: Repo
   );
 }
 
+export const hasConcerns = ({ checks, concerns }: Report) => checks.length + concerns.length > 0;
+
 /** Our own rules come first, because they decide what may happen next. */
-export function Concerns({ file, report: { checks, concerns, moreConcerns } }: { file: FullView; report: Report }) {
-  if (!checks.length && !concerns.length) return null;
+function ConcernList({ file, report: { checks, concerns, moreConcerns } }: { file: FullView; report: Report }) {
   return (
-    <Card title="Concerns" id="concerns">
+    <>
       <ul className="divide-y divide-line">
         {checks.map(({ id, title, text, sources }) => (
           <li key={id} className="grid gap-2 py-3">
@@ -68,6 +70,21 @@ export function Concerns({ file, report: { checks, concerns, moreConcerns } }: {
           </ul>
         </details>
       )}
-    </Card>
+    </>
   );
 }
+
+export const Concerns = ({ file, report }: { file: FullView; report: Report }) =>
+  hasConcerns(report) ? (
+    <Card title="Concerns" id="concerns">
+      <ConcernList file={file} report={report} />
+    </Card>
+  ) : null;
+
+/** The same concerns beside the report, for the person who has to weigh them. */
+export const CheckFirst = ({ file, report }: { file: FullView; report: Report }) =>
+  hasConcerns(report) ? (
+    <Section title="Check before you decide" id="check">
+      <ConcernList file={file} report={report} />
+    </Section>
+  ) : null;

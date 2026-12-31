@@ -119,7 +119,7 @@ test("a first visit fills up by itself, and a filter the visitor picked stays pi
   await choose(page, "Reset demo");
   await page.getByRole("dialog").getByRole("button", { name: "Reset demo" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
-  await page.goto("/reports");
+  await page.goto("/cases");
   await expect(filter(/^Needs information/)).toBeVisible(PATIENTLY);
   await filter(/^Needs information/).click();
   await expect(filter(/^Needs information/)).toHaveAttribute("aria-current", "true");
@@ -146,8 +146,8 @@ test("each role sees only what it may see, in the same workspace", async ({ page
     if (role !== "compliance_lead") await expect(heading(page)).toHaveText(HOME[role]);
     // Compliance starts with what is on hold. Everything else is under Records.
     if (role === "compliance_lead") await page.goto("/records");
-    // The assistant and the underwriter have an overview first, and every report under Reports.
-    if (WORKS_IN_REPORTS.includes(role)) await page.goto("/reports");
+    // The assistant and the underwriter have an overview first, and every open case under Cases.
+    if (WORKS_IN_REPORTS.includes(role)) await page.goto("/cases");
     await expect(async () => {
       await page.reload();
       await listLoaded(page);

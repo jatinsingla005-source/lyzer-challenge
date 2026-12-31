@@ -2,7 +2,8 @@ import clsx from "clsx";
 import type { ComponentProps, MouseEvent } from "react";
 
 type ButtonProps = ComponentProps<"button"> & {
-  variant?: "primary" | "secondary" | "quiet";
+  /** The last three are only for a decision: quote, refer and decline. */
+  variant?: "primary" | "secondary" | "quiet" | "good" | "warn" | "bad";
   /** Shown in place of the label while the action runs. Clicks are ignored. */
   pendingLabel?: string | undefined;
 };
@@ -10,6 +11,9 @@ type ButtonProps = ComponentProps<"button"> & {
 const variants = {
   primary: "bg-brand text-surface hover:bg-brand/90",
   secondary: "border border-control-line bg-surface text-ink hover:bg-canvas",
+  good: "bg-good text-surface hover:bg-good/90",
+  warn: "bg-warn text-surface hover:bg-warn/90",
+  bad: "bg-bad text-surface hover:bg-bad/90",
   quiet: "text-brand underline-offset-4 hover:underline",
 };
 

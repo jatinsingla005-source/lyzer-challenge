@@ -94,6 +94,9 @@ export interface FileRecord {
   asOf: IsoDate;
   deadline: IsoDate;
   urgent: boolean;
+  /** The day it reached us, where the team works. */
+  receivedOn: IsoDate;
+  daysOpen: number;
   insuredName: string;
   brokerFirm: string;
   brokerContact: string;
@@ -158,6 +161,9 @@ export interface StatusView {
   receivedAt: string;
   deadline: IsoDate;
   urgent: boolean;
+  /** The day it reached us, where the team works. */
+  receivedOn: IsoDate;
+  daysOpen: number;
   /** Left out for roles that can't see business details. */
   insuredName?: string;
   actions: Action[];
@@ -231,6 +237,8 @@ export function viewFor(person: Person, record: FileRecord): FileView | null {
     receivedAt: record.receivedAt,
     deadline: record.deadline,
     urgent: record.urgent,
+    receivedOn: record.receivedOn,
+    daysOpen: record.daysOpen,
     actions: actionsFor(person, access),
   };
   if (visibility === "status") {
@@ -268,8 +276,9 @@ export interface FileSummary {
   insuredName: string;
   brokerFirm: string;
   receivedAt: string;
-  deadline: IsoDate;
-  urgent: boolean;
+  /** The day it reached us, where the team works. */
+  receivedOn: IsoDate;
+  daysOpen: number;
   /** Working days the file has been in its current status. */
   waitingDays: number;
   group: Group | null;
@@ -282,6 +291,10 @@ export interface FileSummary {
   recommends: Recommendation["recommendation"] | null;
   /** The current decision. */
   decision: "quote" | "decline" | null;
+  decidedBy: string | null;
+  decidedAt: string | null;
+  /** When the broker was told the current decision. */
+  repliedAt: string | null;
   /** The broker has written since the decision, and the viewer hasn't opened the file since then. */
   newMessage: boolean;
   /** Who the assistant should answer first: the broker has replied, or the underwriter has asked. */
@@ -290,13 +303,13 @@ export interface FileSummary {
   firstGap: string | null;
 }
 
-export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receivedAt" | "deadline" | "urgent" | "waitingDays" | "isNew"> & {
+export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receivedAt" | "receivedOn" | "daysOpen" | "waitingDays" | "isNew"> & {
   status: Status;
   statusName: string;
   mine: boolean;
   insuredName?: string;
   /** Only for people who can see the whole file. */
-  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason" | "standsOut" | "recommends" | "decision" | "newMessage" | "news" | "firstGap"> & {
+  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason" | "standsOut" | "recommends" | "decision" | "decidedBy" | "decidedAt" | "repliedAt" | "newMessage" | "news" | "firstGap"> & {
     totalValue: number | null;
     replyNotSent: boolean;
   };
@@ -321,8 +334,8 @@ export function queueFor(person: Person, files: readonly FileSummary[]): Queue {
       reference: file.reference,
       people: file.people,
       receivedAt: file.receivedAt,
-      deadline: file.deadline,
-      urgent: file.urgent,
+      receivedOn: file.receivedOn,
+      daysOpen: file.daysOpen,
       waitingDays: file.waitingDays,
       isNew: file.isNew,
       status,
@@ -339,6 +352,9 @@ export function queueFor(person: Person, files: readonly FileSummary[]): Queue {
               standsOut: file.standsOut,
               recommends: file.recommends,
               decision: file.decision,
+              decidedBy: file.decidedBy,
+              decidedAt: file.decidedAt,
+              repliedAt: file.repliedAt,
               newMessage: file.newMessage,
               news: file.news,
               firstGap: file.firstGap,

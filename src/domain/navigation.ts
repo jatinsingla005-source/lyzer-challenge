@@ -22,14 +22,21 @@ export interface NavigationLink {
   label: string;
 }
 
-/** These two work in reports all day, so their menu holds nothing else. The rules are under their name. */
+/** These two work on cases all day, so their menu follows a case through. The rules are under their name. */
 export const WORKS_IN_REPORTS: readonly Role[] = ["assistant", "underwriter"];
+
+const CASE_WORK: readonly NavigationLink[] = [
+  { href: "/cases", label: "Cases" },
+  { href: "/approvals", label: "Approvals" },
+  { href: "/reports", label: "Reports" },
+  { href: "/settings", label: "Settings" },
+];
 
 /** Only screens the person can use. The server checks again when one is opened. */
 export function linksFor(person: Person): NavigationLink[] {
   return [
     { href: "/", label: HOME[person.role] },
-    ...(WORKS_IN_REPORTS.includes(person.role) ? [{ href: "/reports", label: "Reports" }] : []),
+    ...(WORKS_IN_REPORTS.includes(person.role) ? CASE_WORK : []),
     ...(person.role === "compliance_lead" ? [{ href: "/records", label: "Records" }] : []),
     ...(can(person, "see_people").allowed === true ? [{ href: "/people", label: "People" }] : []),
     ...(can(person, "see_results").allowed === true ? [{ href: "/results", label: "Results" }] : []),

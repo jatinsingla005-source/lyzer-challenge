@@ -4,7 +4,7 @@ import { actionsFor } from "@/domain/action-list";
 import { dollarsFrom } from "@/domain/amounts";
 import { capacityRows, peopleNeeded } from "@/domain/capacity";
 import { differsFromAdvice } from "@/domain/advice";
-import { byRecommendation, decisionQueue, summaryOf } from "@/domain/decision-queue";
+import { byRecommendation, decisionQueue, isFinished, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
 import { linksFor, WORKS_IN_REPORTS } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
@@ -20,34 +20,34 @@ const row = (reference: string, changes: Partial<Omit<FileRow, "details">> = {},
   reference,
   people: { assistant: "Maya", underwriter: "Daniel", senior: null },
   receivedAt: "2026-12-28T10:00:00Z",
-  deadline: "2026-12-30",
-  urgent: false,
+  receivedOn: "2026-12-28",
+  daysOpen: 1,
   waitingDays: 0,
   isNew: false,
   status: "with_underwriter",
   statusName: "With underwriter",
   mine: true,
   insuredName: "Café Noir Bakery",
-  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, standsOut: [], recommends: null, decision: null, newMessage: false, news: null, firstGap: null, ...details },
+  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, standsOut: [], recommends: null, decision: null, newMessage: false, news: null, firstGap: null, decidedBy: null, decidedAt: null, repliedAt: null, ...details },
   ...changes,
 });
 
 describe("the order of the decision queue", () => {
-  it("goes by group, then the soonest deadline, then the largest value, with an unknown value first", () => {
+  it("goes by group, then the longest open, then the largest value, with an unknown value first", () => {
     const { toDecide } = decisionQueue("underwriter", [
       row("fit-small"),
       row("fit-large", {}, { totalValue: 9_000_000 }),
       row("fit-unknown", {}, { totalValue: null }),
-      row("fit-soon", { deadline: "2026-12-29" }),
+      row("fit-old", { daysOpen: 2 }),
       row("judgment", {}, { group: "needs_judgment" }),
-      row("decline", { deadline: "2027-01-05" }, { group: "likely_decline" }),
+      row("decline", { daysOpen: 0 }, { group: "likely_decline" }),
       row("referral", {}, { group: "needs_referral" }),
     ]);
     expect(toDecide.map(({ group, files }) => [group, ...files.map(({ reference }) => reference)])).toEqual([
       ["likely_decline", "decline"],
       ["needs_referral", "referral"],
       ["needs_judgment", "judgment"],
-      ["strong_fit", "fit-soon", "fit-unknown", "fit-large", "fit-small"],
+      ["strong_fit", "fit-old", "fit-unknown", "fit-large", "fit-small"],
     ]);
   });
 
@@ -83,14 +83,19 @@ describe("the order of the decision queue", () => {
 
   it("adds up what is waiting, and says when a value isn't known", () => {
     const queue = decisionQueue("underwriter", [
-      row("one", { deadline: "2027-01-05" }, { totalValue: 6_600_000 }),
-      row("two", { deadline: "2027-01-04", urgent: true }, { totalValue: 9_800_000 }),
+      row("one", { daysOpen: 0 }, { totalValue: 6_600_000 }),
+      row("two", { daysOpen: 4 }, { totalValue: 9_800_000 }),
       row("three", {}, { totalValue: null }),
-      row("elsewhere", { status: "with_senior", deadline: "2026-12-01" }, { totalValue: 1 }),
+      row("elsewhere", { status: "with_senior", daysOpen: 30 }, { totalValue: 1 }),
     ]);
-    expect(summaryOf(queue)).toEqual({ waiting: 3, urgent: 1, value: 16_400_000, unknownValues: 1, nextDue: "2026-12-30" });
-    expect(summaryOf(decisionQueue("underwriter", []))).toEqual({ waiting: 0, urgent: 0, value: 0, unknownValues: 0, nextDue: null });
+    expect(summaryOf(queue)).toEqual({ waiting: 3, value: 16_400_000, unknownValues: 1, longest: 4 });
+    expect(summaryOf(decisionQueue("underwriter", []))).toEqual({ waiting: 0, value: 0, unknownValues: 0, longest: null });
   });
+});
+
+it("keeps what's still open apart from what's finished, and a decision nobody told the broker about is open", () => {
+  const files = [row("open"), row("not-told", { status: "decided" }, { replyNotSent: true }), row("told", { status: "decided" }), row("closed", { status: "closed" })];
+  expect(files.filter(isFinished).map(({ reference }) => reference)).toEqual(["told", "closed"]);
 });
 
 describe("the underwriter's columns", () => {
@@ -103,11 +108,11 @@ describe("the underwriter's columns", () => {
       columns([
         row("small", {}, { recommends: "quote" }),
         row("large", {}, { recommends: "quote", totalValue: 9_000_000 }),
-        row("soon", { deadline: "2026-12-29" }, { recommends: "quote" }),
+        row("old", { daysOpen: 2 }, { recommends: "quote" }),
         row("judgment", {}, { recommends: "quote", group: "needs_judgment" }),
         row("no", {}, { recommends: "decline" }),
       ]),
-    ).toEqual([["quote", "judgment", "soon", "large", "small"], ["refer"], ["decline", "no"]]);
+    ).toEqual([["quote", "judgment", "old", "large", "small"], ["refer"], ["decline", "no"]]);
   });
 
   it("gain a fourth only for reports without a recommendation, so none goes missing", () => {
@@ -120,24 +125,24 @@ describe("the underwriter's columns", () => {
 });
 
 describe("the assistant's list of things to do", () => {
-  const missing = (reference: string, deadline = "2026-12-30", details: Partial<Details> = {}) =>
-    row(reference, { status: "needs_information", deadline }, { firstGap: "Year built is missing for Akron.", ...details });
+  const missing = (reference: string, daysOpen = 1, details: Partial<Details> = {}) =>
+    row(reference, { status: "needs_information", daysOpen }, { firstGap: "Year built is missing for Akron.", ...details });
   const listed = (files: FileRow[], emails = 0) => actionsFor(files, emails).map(({ kind, file }) => (file ? `${kind} ${file.reference}` : kind));
 
   it("puts people's answers and questions first, then failures, missing details, finished reports and other emails", () => {
     const files = [
-      row("ready", { status: "ready_to_send", deadline: "2026-12-01" }),
-      missing("later", "2027-01-08"),
-      missing("sooner", "2027-01-04"),
-      row("failed", { status: "failed", deadline: "2027-01-09" }),
+      row("ready", { status: "ready_to_send", daysOpen: 9 }),
+      missing("newer", 1),
+      missing("older", 3),
+      row("failed", { status: "failed", daysOpen: 0 }),
     ];
-    expect(listed(files, 2)).toEqual(["failed failed", "missing sooner", "missing later", "ready ready", "emails"]);
-    expect(listed([...files, missing("asked", "2027-02-01", { news: "asked" }), row("replied", { status: "ready_to_send", deadline: "2027-01-02" }, { news: "replied" })])).toEqual([
+    expect(listed(files, 2)).toEqual(["failed failed", "missing older", "missing newer", "ready ready", "emails"]);
+    expect(listed([...files, missing("asked", 0, { news: "asked" }), row("replied", { status: "ready_to_send", daysOpen: 3 }, { news: "replied" })])).toEqual([
       "replied replied",
       "asked asked",
       "failed failed",
-      "missing sooner",
-      "missing later",
+      "missing older",
+      "missing newer",
     ]);
   });
 
@@ -198,8 +203,8 @@ it.each([
 ])("%i minutes a file needs %i people", (minutes, people) => expect(peopleNeeded(minutes)).toBe(people));
 
 it.each<[Role, string[]]>([
-  ["assistant", ["Home", "Reports"]],
-  ["underwriter", ["Home", "Reports"]],
+  ["assistant", ["Home", "Cases", "Approvals", "Reports", "Settings"]],
+  ["underwriter", ["Home", "Cases", "Approvals", "Reports", "Settings"]],
   ["senior_underwriter", ["Decisions", "Rules"]],
   ["compliance_lead", ["Holds", "Records", "Results", "Rules"]],
   ["operations_head", ["Submissions", "People", "Results", "Rules"]],

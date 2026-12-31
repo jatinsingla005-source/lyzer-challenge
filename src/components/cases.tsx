@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import Link from "next/link";
+import { isFinished } from "@/domain/decision-queue";
 import { isNewsForAssistant } from "@/domain/handover";
 import type { Role } from "@/domain/people";
 import { type Status, STATUS_NAMES, STATUSES } from "@/domain/statuses";
@@ -22,7 +23,7 @@ export const NewSubmission = () => (
 function Filter({ show, label, count, current }: { show?: string; label: string; count: number; current: boolean }) {
   return (
     <Link
-      href={show ? `/reports?show=${show}` : "/reports"}
+      href={show ? `/cases?show=${show}` : "/cases"}
       aria-current={current ? "true" : undefined}
       className={clsx(
         "inline-flex min-h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium",
@@ -34,15 +35,16 @@ function Filter({ show, label, count, current }: { show?: string; label: string;
   );
 }
 
-/** Every report this person may open. A filter appears only for a status that has some, or that they're looking at. */
-export function Reports({ role, queue: { files }, emails, show }: { role: Role; queue: Queue; emails: Awaited<ReturnType<typeof listOtherEmails>>; show: string | undefined }) {
+/** Every case that still needs something. A filter appears only for a status that has some, or that they're looking at. */
+export function Cases({ role, queue, emails, show }: { role: Role; queue: Queue; emails: Awaited<ReturnType<typeof listOtherEmails>>; show: string | undefined }) {
+  const files = queue.files.filter((file) => !isFinished(file));
   const status = STATUSES.find((each) => each === show);
   const sorting = role === "assistant" && show === OTHER_EMAILS;
   const having = (each: Status) => files.filter((file) => file.status === each);
   const shown = status ? having(status) : files;
   const active = files.filter((file) => file.status !== "closed" && file.status !== "decided").map(({ id, reference, insuredName }) => ({ id, name: `${insuredName} (${reference})` }));
   return (
-    <ListPage title="Reports" action={role === "assistant" && <NewSubmission />}>
+    <ListPage title="Cases" action={role === "assistant" && <NewSubmission />}>
       {files.some((file) => file.status === "received" || file.status === "preparing") && <RefreshWhilePreparing />}
       {files.length + emails.length > 0 && (
         <nav aria-label="Filter by status" className="flex flex-wrap gap-2">
@@ -62,13 +64,13 @@ export function Reports({ role, queue: { files }, emails, show }: { role: Role; 
       ) : shown.length ? (
         <FileTable
           files={shown}
-          caption={countOf(shown.length, "report")}
+          caption={countOf(shown.length, "open case")}
           waiting={status === "waiting_for_broker"}
           hide={["assigned"]}
           markNew={(file) => role !== "assistant" || isNewsForAssistant(file.status)}
         />
       ) : (
-        <EmptyState title="Nothing here">{role === "assistant" ? "Reports appear here as submissions arrive." : "Reports appear here once the assistant sends them to you."}</EmptyState>
+        <EmptyState title="Nothing here">{role === "assistant" ? "Cases appear here as submissions arrive." : "Cases appear here once the assistant sends them to you."}</EmptyState>
       )}
     </ListPage>
   );

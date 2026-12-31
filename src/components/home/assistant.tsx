@@ -1,42 +1,19 @@
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { type ActionItem, actionsFor } from "@/domain/action-list";
-import { formatDate } from "@/domain/dates";
+import { actionsFor } from "@/domain/action-list";
 import { HOME } from "@/domain/navigation";
 import type { Status } from "@/domain/statuses";
 import type { Queue } from "@/domain/views";
+import { CaseRow, ListRow, ListSection, Rows } from "../case-list";
+import { NewSubmission, OTHER_EMAILS } from "../cases";
 import { RefreshWhilePreparing } from "../file/live";
 import { ListPage } from "../queue";
-import { NewSubmission, OTHER_EMAILS } from "../reports";
 import { EmptyState } from "../ui/states";
-import { Figures } from "./figures";
+import { Figures, replySpeed } from "./figures";
 
 const FIGURES: { label: string; status: Status }[] = [
   { label: "Missing details", status: "needs_information" },
   { label: "Waiting for brokers", status: "waiting_for_broker" },
   { label: "Ready to send", status: "ready_to_send" },
 ];
-
-function Item({ item: { file, text } }: { item: ActionItem }) {
-  return (
-    <li className="relative flex items-center gap-4 px-5 py-4 hover:bg-canvas">
-      <span className="grid min-w-0 flex-1 gap-1">
-        {/* The link covers the whole row, so there is one large thing to click. */}
-        <Link href={file ? `/submissions/${file.id}` : `/reports?show=${OTHER_EMAILS}`} className="font-medium text-brand wrap-anywhere after:absolute after:inset-0">
-          {file ? (file.insuredName ?? file.reference) : text}
-        </Link>
-        {file && <span className="text-sm">{text}</span>}
-      </span>
-      {file && (
-        <span className="text-right text-sm text-ink-muted">
-          Due {formatDate(file.deadline)}
-          {file.urgent && <span className="block font-medium text-warn">Urgent</span>}
-        </span>
-      )}
-      <ChevronRight aria-hidden className="size-4 shrink-0 text-control-line" />
-    </li>
-  );
-}
 
 /** The assistant's day: what's open, and what to do next. */
 export function AssistantHome({ queue: { files }, otherEmails }: { queue: Queue; otherEmails: number }) {
@@ -46,10 +23,13 @@ export function AssistantHome({ queue: { files }, otherEmails }: { queue: Queue;
   return (
     <ListPage title={HOME.assistant} action={<NewSubmission />}>
       <Figures
-        figures={FIGURES.map(({ label, status }) => {
-          const number = count(status);
-          return { label, value: String(number), ...(number ? { href: `/reports?show=${status}` } : {}) };
-        })}
+        figures={[
+          ...FIGURES.map(({ label, status }) => {
+            const number = count(status);
+            return { label, value: String(number), ...(number ? { href: `/cases?show=${status}` } : {}) };
+          }),
+          replySpeed(files),
+        ]}
       />
       {preparing > 0 && (
         <>
@@ -59,22 +39,19 @@ export function AssistantHome({ queue: { files }, otherEmails }: { queue: Queue;
           </p>
         </>
       )}
-      <section aria-labelledby="to-do" className="grid gap-3">
-        <h2 id="to-do" className="text-xl font-semibold">
-          To do
-        </h2>
+      <ListSection title="To do" id="to-do">
         {actions.length ? (
-          <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
-            {actions.map((item) => (
-              <Item key={item.file?.id ?? item.kind} item={item} />
-            ))}
-          </ul>
+          <Rows>
+            {actions.map(({ kind, file, text }) =>
+              file ? <CaseRow key={file.id} file={file} text={text} /> : <ListRow key={kind} href={`/cases?show=${OTHER_EMAILS}`} title={text} />,
+            )}
+          </Rows>
         ) : (
           <EmptyState title="Nothing to do" heading="h3">
             Reports appear here when they need you.
           </EmptyState>
         )}
-      </section>
+      </ListSection>
     </ListPage>
   );
 }

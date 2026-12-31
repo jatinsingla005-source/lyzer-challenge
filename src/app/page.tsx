@@ -1,6 +1,7 @@
 import { DemoSignIn } from "@/components/account";
 import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { FillDesk, SeeReports } from "@/components/demo";
 import { Decisions } from "@/components/home/decisions";
 import { AssistantHome } from "@/components/home/assistant";
@@ -54,11 +55,11 @@ export default async function HomePage() {
   const person = await viewer();
   if (person) {
     return (
-      <AppShell person={person}>
+      <WorkspaceShell person={person}>
         <Suspense fallback={<ListLoading />}>
           <Home person={person} />
         </Suspense>
-      </AppShell>
+      </WorkspaceShell>
     );
   }
   return (

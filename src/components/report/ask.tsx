@@ -5,6 +5,8 @@ import { ReasonAction } from "../file/forms";
 import { LetterForm } from "../file/letter";
 import { RefreshWhilePreparing } from "../file/live";
 import { More, Section } from "../file/parts";
+import { Button } from "../ui/button";
+import { SidePanel } from "../ui/dialog";
 import { AskBox } from "./ask-box";
 import { Said } from "./rows";
 
@@ -58,16 +60,14 @@ function Answer({ file, asked: { text, status, problem, answer }, signedBy }: { 
   );
 }
 
-/** Questions about this report, answered only from its own papers. */
-export function AskAboutReport({ file, signedBy }: { file: FullView; signedBy: string }) {
+function Questions({ file, signedBy }: { file: FullView; signedBy: string }) {
   const { questions, whyNoAsk } = file;
-  if (!file.actions.includes("ask")) return null;
   const last = questions.at(-1);
   const earlier = questions.slice(0, -1).reverse();
   const waiting = last?.status === "waiting";
   const answered = new Set(questions.filter(({ status }) => status !== "failed").map(({ text }) => text));
   return (
-    <Section title="Ask about this report" id="ask">
+    <>
       {waiting && <RefreshWhilePreparing />}
       {whyNoAsk ? (
         <p className="text-sm">{whyNoAsk}</p>
@@ -82,6 +82,26 @@ export function AskAboutReport({ file, signedBy }: { file: FullView; signedBy: s
           ))}
         </More>
       )}
-    </Section>
+    </>
   );
 }
+
+const TITLE = "Ask about this report";
+
+/** Questions about this report, answered only from its own papers. */
+export const AskAboutReport = ({ file, signedBy }: { file: FullView; signedBy: string }) =>
+  file.actions.includes("ask") ? (
+    <Section title={TITLE} id="ask">
+      <Questions file={file} signedBy={signedBy} />
+    </Section>
+  ) : null;
+
+/** The same questions behind one button, for someone whose main job on this page is another. */
+export const AskButton = ({ file, signedBy }: { file: FullView; signedBy: string }) =>
+  file.actions.includes("ask") ? (
+    <SidePanel title={TITLE} description="Answers come only from this case's papers." trigger={<Button variant="secondary">Ask a question</Button>}>
+      <div className="grid gap-3">
+        <Questions file={file} signedBy={signedBy} />
+      </div>
+    </SidePanel>
+  ) : null;

@@ -1,4 +1,7 @@
+import clsx from "clsx";
 import Link from "next/link";
+import { usualReply } from "@/domain/pace";
+import type { FileRow } from "@/domain/views";
 
 export interface HomeFigure {
   label: string;
@@ -8,9 +11,19 @@ export interface HomeFigure {
   href?: string;
 }
 
-/** The three numbers a day starts with. */
+/** How fast we answer brokers. The aim is a day. */
+export function replySpeed(files: readonly FileRow[]): HomeFigure {
+  const usual = usualReply(files.map(({ receivedAt, details }) => ({ receivedAt, repliedAt: details?.repliedAt ?? null })));
+  return {
+    label: "Usual time to reply",
+    value: usual?.text ?? "No replies yet",
+    note: usual ? `${usual.withinADay} of ${usual.replies} within a day` : "We aim for a day",
+  };
+}
+
+/** The few numbers a day starts with. */
 export const Figures = ({ figures }: { figures: readonly HomeFigure[] }) => (
-  <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+  <ul className={clsx("grid gap-px overflow-hidden rounded-card border border-line bg-line", figures.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3")}>
     {figures.map(({ label, value, note, href }) => {
       const content = (
         <>

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, tab, test, yourPart } from "../support/browser";
+import { become, button, expect, expectAccessible, mainMenu, more, openFile, PATIENTLY, tab, test, yourPart } from "../support/browser";
 import { savedAnswers } from "../support/reader";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -14,12 +14,22 @@ test("the assistant's Home counts what's open and lists what to do, and each lea
   await expectAccessible(page);
 
   await page.getByRole("link", { name: /^Ready to send/ }).click();
-  await expect(heading(page)).toHaveText("Reports");
+  await expect(heading(page)).toHaveText("Cases");
   await expect(page.getByRole("row").filter({ hasText: "TCI-" })).toHaveCount(5);
   await expect(page.getByRole("row").filter({ hasText: "Delmar" })).toHaveCount(0);
   await page.getByRole("link", { name: "Home", exact: true }).click();
   await page.getByRole("link", { name: "Delmar Print Works Inc" }).click();
   await expect(heading(page)).toHaveText("Delmar Print Works Inc");
+
+  // Approvals holds only what waits for the assistant's own yes: emails that are written, and reports that are finished.
+  await mainMenu(page).getByRole("link", { name: "Approvals 8 waiting" }).click();
+  await expect(page.getByRole("region", { name: "Emails to brokers" }).getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByRole("region", { name: "Reports for the underwriter" }).getByRole("listitem")).toHaveCount(5);
+  await expectAccessible(page);
+  await mainMenu(page).getByRole("link", { name: "Reports" }).click();
+  await expect(page.getByRole("heading", { name: "No finished reports yet" })).toBeVisible();
+  await mainMenu(page).getByRole("link", { name: "Settings" }).click();
+  await expect(page.getByRole("heading", { name: "Nothing to set yet" })).toBeVisible();
 });
 
 test("the assistant asks for a change, reads what the agent did, and sends the new version on", async ({ page }) => {

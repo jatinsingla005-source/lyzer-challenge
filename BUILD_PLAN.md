@@ -598,6 +598,8 @@ When a broker confirms that a document was wrong, the document still says the wr
 ### Deadlines and working time
 - **Deadline:** the date the broker asks for. If there is none, three working days after the email arrived.
 - **Urgent:** the deadline is within one working day, or cover starts within five working days.
+- **What people see is the received date and how long ago that was**, not the deadline. The aim is to reply within a day, so the screens show how fast we are. The longest open comes first. Deadline and urgency stay in the data.
+- **Received** is when the email reached us, not the date written on it.
 - Times are stored in UTC and shown in Tarnfield's time zone, set per workspace (US Eastern by default).
 - Working days skip weekends and US federal holidays. Response times count working hours only.
 
@@ -818,7 +820,7 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 
 - **Background:** one soft gradient behind the page, `#CFE5FB` through `#F6F8FB` to `#FBEFE6`. Never inside a card.
 - **Type:** DM Sans, self-hosted. Digits come from Inter, because DM Sans has none of even width. 14px for tables, 16px for reading, 20px and 28px for headings.
-- **Spacing:** multiples of 4px. **Corners:** 12px on cards, 8px on controls. **Shadows:** only on menus and dialogs.
+- **Spacing:** multiples of 4px. **Corners:** 12px on cards, 8px on controls. **Shadows:** only on menus, dialogs and the decision bar.
 - **Icons:** one set (Lucide), always with a label unless the meaning is universal.
 - **Motion:** 150ms or less, and none when the user prefers reduced motion.
 - **Avoid:** any other gradient, decorative illustrations, cards inside cards, more than one accent colour, sparkle icons to signal AI.
@@ -827,10 +829,13 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 | Screen | Who | Purpose |
 | --- | --- | --- |
 | Sign in | All | Continue as Maya to prepare reports or as Daniel to decide them. The other four roles are folded away |
-| Home | Assistant | Missing details, waiting for brokers and ready to send, then up to five things to do |
-| Home | Underwriter | To decide, insured value and the next reply due, then the reports under Quote, Refer and Decline as the agent recommends |
-| Decisions | Senior | Files grouped by next step, ordered by deadline and then by size |
-| Reports | Assistant, Underwriter | Every report they may open. Filters show only statuses that have some. Other emails are a filter for the assistant |
+| Home | Assistant | Missing details, waiting for brokers, ready to send and the usual time to reply, then up to five things to do |
+| Home | Underwriter | To decide, the oldest received and the usual time to reply, then the five reports that have waited longest |
+| Decisions | Senior | Files grouped by next step, ordered by longest open and then by size |
+| Cases | Assistant, Underwriter | Every open case. Filters show only statuses that have some. Other emails are a filter for the assistant |
+| Approvals | Assistant, Underwriter | Only what waits for this person's yes, with the count in the menu. The assistant: emails to send and reports to send on. The underwriter: reports under Quote, Refer and Decline as the agent recommends, and replies not sent |
+| Reports | Assistant, Underwriter | Finished cases: what the agent recommended, what was decided, by whom, and how long the broker waited |
+| Settings | Assistant, Underwriter | A placeholder that says there is nothing to set yet |
 | The report | Assistant, Underwriter, Senior | Described below. The same page for all three. Only the panel on the right differs |
 | Search | All | At the top of every page. Finds any file the person may see, by business, broker or reference, including finished ones. Needed when a broker phones |
 | Holds | Compliance lead | Possible sanctions matches to clear or confirm |
@@ -843,29 +848,28 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 
 ### The report
 ```text
-Kessler Machine Shop Inc                                          Reply due
-Saginaw, MI · Orchard Risk · TCI-1048                       January 6, 2027
-Two roof leaks in four years, each only patched. The roof dates from 1998.
+Kessler Machine Shop Inc                                          Received
+Saginaw, MI · Orchard Risk · TCI-1048                    December 31, 2026
+Replacing the aging roof is the key to writing this.                 Today
 ( The second check disagreed on 1 point )
 
 Report   Papers   Past cases (3)   History      ┌──────────────────────────┐
 ┌─────────┬─────────┬──────────┬──────────┐     │ Recommendation           │
 │ Insured │ Target  │ Claims,  │ Claims to│     │ Quote                    │
-│ value   │ premium │ 5 years  │ premium  │     │ If the roof is inspected │
-└─────────┴─────────┴──────────┴──────────┘     │ first …                  │
-┌ Business ─────────┐ ┌ Building ─────────┐     │ Two short reasons        │
-└───────────────────┘ └───────────────────┘     │ [Quote][Refer][Decline]  │
-┌ Terms wanted ─────┐                           │ Ask for more information │
-└───────────────────┘                           │                          │
-┌ Claims against premium (chart) ─────────┐     │ Ask about this report    │
-└─────────────────────────────────────────┘     │ [ Your question ] [Ask]  │
-┌ Strengths ────────┐ ┌ Concerns ─────────┐     │ Three suggestions        │
-└───────────────────┘ └───────────────────┘     └──────────────────────────┘
-┌ Disaster risk ────┐ ┌ Worst-case loss ──┐
-└───────────────────┘ └───────────────────┘
+│ value   │ premium │ 5 years  │ premium  │     │ Condition: one           │
+└─────────┴─────────┴──────────┴──────────┘     │ Why: two short reasons   │
+┌ Strengths ────────┐ ┌ Worst-case loss ──┐     │                          │
+└───────────────────┘ └───────────────────┘     │ Check before you decide  │
+┌ Claims against premium (chart) ─────────┐     │ Failed rules             │
+└─────────────────────────────────────────┘     │ Concerns                 │
+┌ Business ─────────┐ ┌ Building ─────────┐     └──────────────────────────┘
+┌ Terms wanted ─────┐ ┌ Disaster risk ────┐
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [Ask a question] [Ask for more information]     [Quote] [Refer] [Decline]│
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **The decision stays in view** beside the report. Below 1024px it moves above the sections. At 1280 × 800 the recommendation and all three buttons show without scrolling, and the page has fewer than 300 words.
+- **The decision stays in view** in a bar at the bottom, in solid green, amber and red of equal weight. It opens upwards for the reason, and the report stays readable behind it. The advice and what to check first are on the right. Below 1024px they move above the sections. At 1280 × 800 the recommendation and all three buttons show without scrolling, and the page has fewer than 300 words.
 - No choice is preselected, so the agent doesn't nudge it. Choosing one opens the reason, with **conditions** for a quote, such as "subject to a roof inspection". Conditions go into the record and the broker's email.
 - "Record decision" stays clickable. If a serious concern isn't acknowledged or the reason is empty, say what is missing and move focus there. Every serious concern always shows.
 - **Each row is one button.** It opens the document at the highlighted line, or what a calculation was made from.
@@ -873,6 +877,7 @@ Report   Papers   Past cases (3)   History      ┌─────────�
 - **Papers** holds every fact with its source, and the documents. **History** holds emails, notes, changes, questions, activity and the record.
 - "Prepared by hand", "Not double-checked", "Incomplete report", "On hold", "Updated after Maya's feedback" and a warning about hidden instructions show beside the headline when they apply.
 - Disaster risk always says "Not checked against a flood map". A missing figure says "Not in the papers".
+- Someone who isn't deciding sees the concerns beside the strengths, and the worst-case loss lower down.
 - **The assistant's panel** shows, in this order: what is missing with the drafted email, or "Send to underwriter", then "Something to change?" and "Ask about this report".
 - After recording, show the drafted broker email with a "Send" button.
 - When there are no similar cases, say so. Never pad the list with weak matches. Similar cases always show **how they differ** from this one.
@@ -1233,7 +1238,7 @@ strict product designer. Remove anything that doesn't help the user decide or ac
 - [ ] A decision can't be recorded until every serious concern is acknowledged and a reason is given. The API enforces this too
 - [ ] No decision option is preselected
 - [ ] Every visible fact opens the right document at the right line
-- [ ] The queue order is correct: group, then deadline, then size
+- [ ] The queue order is correct: group, then longest open, then size
 - [ ] The rule preview matches what happens after the rule is published
 - [ ] Invalid rule values, such as a negative limit, are refused with a clear message
 - [ ] Minutes per decision are shown for the team, never for a named person

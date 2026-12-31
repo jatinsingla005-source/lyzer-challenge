@@ -4,6 +4,7 @@ import { openFacts } from "@/domain/facts";
 import { gapsIn } from "@/domain/gaps";
 import { missingDetails } from "@/domain/missing-details";
 import { explainRule, type Guide } from "@/domain/guide";
+import { daysBetween } from "@/domain/pace";
 import type { Person } from "@/domain/people";
 import { can, visibilityOf } from "@/domain/permissions";
 import { shapeOf, similarCases } from "@/domain/similar-cases";
@@ -47,6 +48,12 @@ async function namesIn(db: Queryable, workspaceId: string): Promise<(id: string 
 async function timeZoneOf(db: Queryable, workspaceId: string): Promise<string> {
   const [workspace] = await db.select({ timeZone: workspaces.timeZone }).from(workspaces).where(eq(workspaces.id, workspaceId));
   return workspace!.timeZone;
+}
+
+/** When a case reached us, and how long ago that is. */
+function ageOf({ receivedAt }: Pick<Submission, "receivedAt">, timeZone: string, now = new Date()) {
+  const receivedOn = localDate(receivedAt, timeZone);
+  return { receivedOn, daysOpen: daysBetween(receivedOn, localDate(now, timeZone)) };
 }
 
 const assignedNames = (file: Submission, nameOf: (id: string | null) => string | null) => ({
@@ -181,6 +188,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     asOf,
     deadline: file.deadline,
     urgent: isUrgent(file, new Date(), timeZone),
+    ...ageOf(file, timeZone),
     insuredName: file.insuredName,
     brokerFirm: file.brokerFirm,
     brokerContact: file.brokerContact,
@@ -344,7 +352,7 @@ async function newsIn(db: Queryable, workspaceId: string, heard: Awaited<ReturnT
 /** The list only shows this many, and each takes a few queries. */
 const GAPS_IN_LIST = 5;
 
-/** The first missing detail of the most pressing files, for the person who chases them. */
+/** The first missing detail of the files that have been open longest, for the person who chases them. */
 async function firstGaps(db: Queryable, person: Person, files: readonly Submission[]) {
   const found = new Map<string, string>();
   if (person.role !== "assistant") return found;
@@ -368,7 +376,7 @@ async function guidesFor(db: Queryable, workspaceId: string, files: readonly Sub
   return new Map(rows.map(({ id, content }) => [id, content]));
 }
 
-/** Every file this person may see, most pressing first. */
+/** Every file this person may see, the longest open first. */
 export async function listFiles(db: Database, person: Person): Promise<Queue> {
   const { workspaceId } = person;
   return db.transaction(
@@ -377,7 +385,7 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
         .select()
         .from(submissions)
         .where(eq(submissions.workspaceId, workspaceId))
-        .orderBy(asc(submissions.deadline), asc(submissions.receivedAt), asc(submissions.reference));
+        .orderBy(asc(submissions.receivedAt), asc(submissions.reference));
       const nameOf = await namesIn(tx, workspaceId);
       const timeZone = await timeZoneOf(tx, workspaceId);
       const decided = await tx
@@ -391,7 +399,7 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
         .from(decisions)
         .where(and(eq(decisions.workspaceId, workspaceId), isNull(decisions.replacedAt)));
       const told = await tx
-        .select({ decisionId: emails.decisionId })
+        .select({ decisionId: emails.decisionId, at: emails.at })
         .from(emails)
         .where(and(eq(emails.workspaceId, workspaceId), eq(emails.status, "sent"), isNotNull(emails.decisionId)));
       const openings = await tx
@@ -399,7 +407,7 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
         .from(fileOpenings)
         .where(and(eq(fileOpenings.workspaceId, workspaceId), eq(fileOpenings.personId, person.id)));
       const decisionOf = new Map(decided.map((decision) => [decision.submissionId, decision]));
-      const replied = new Set(told.map(({ decisionId }) => decisionId));
+      const replied = new Map(told.map(({ decisionId, at }) => [decisionId, at]));
       const openedAt = new Map(openings.map((opening) => [opening.submissionId, opening.openedAt]));
       const recommended = await recommendedFor(tx, workspaceId);
       const heard = await lastHeard(tx, workspaceId);
@@ -422,8 +430,7 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
           insuredName: file.insuredName,
           brokerFirm: file.brokerFirm,
           receivedAt: file.receivedAt.toISOString(),
-          deadline: file.deadline,
-          urgent: isUrgent(file, now, timeZone),
+          ...ageOf(file, timeZone, now),
           waitingDays: workingDaysUntil(localDate(file.statusSince, timeZone), today),
           group: file.group,
           isNew: !opened || opened < file.statusSince,
@@ -432,6 +439,9 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
           standsOut: rulebook ? file.failedRules.map((ruleId) => rulebook.rules[ruleId].title) : [],
           recommends: recommended.get(file.id) ?? null,
           decision: decision?.kind ?? null,
+          decidedBy: nameOf(decision?.decidedBy ?? null),
+          decidedAt: decision?.decidedAt.toISOString() ?? null,
+          repliedAt: (decision && replied.get(decision.id)?.toISOString()) ?? null,
           newMessage: Boolean(decision && wrote && wrote > decision.decidedAt && (!opened || opened < wrote)),
           news: newsOf(file),
           firstGap: gaps.get(file.id) ?? null,

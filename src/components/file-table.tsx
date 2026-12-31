@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDate } from "@/domain/dates";
 import { fullDollars } from "@/domain/labels";
+import { ago } from "@/domain/pace";
 import type { FileRow } from "@/domain/views";
 import { StatusBadge } from "./status-badge";
 import { Badge } from "./ui/badge";
@@ -62,7 +63,7 @@ export function FileTable({
           {advice && <TableHeader>Agent recommends</TableHeader>}
           {detailed && <TableHeader className="text-right">Total insured value</TableHeader>}
           {showStatus && <TableHeader>Status</TableHeader>}
-          <TableHeader>Reply due</TableHeader>
+          <TableHeader>Received</TableHeader>
           {waiting && <TableHeader>Waiting</TableHeader>}
           {showAssigned && <TableHeader>Assigned to</TableHeader>}
         </tr>
@@ -82,8 +83,8 @@ export function FileTable({
                 <TableCell className="min-w-44 font-medium wrap-anywhere">
                   <span className="flex flex-wrap items-center gap-x-3">
                     {link(file, file.insuredName ?? file.reference)}
-                    {file.isNew && markNew?.(file) && !file.details?.newMessage && <Badge tone="info">New</Badge>}
-                    {file.details?.newMessage && <Badge tone="info">New message</Badge>}
+                    {file.isNew && markNew?.(file) && !file.details?.newMessage && <Badge tone="new">New</Badge>}
+                    {file.details?.newMessage && <Badge tone="new">New message</Badge>}
                   </span>
                   {advice && <span className="block font-normal text-ink-muted">{file.reference}</span>}
                 </TableCell>
@@ -105,8 +106,8 @@ export function FileTable({
                 </TableCell>
               )}
               <TableCell className="whitespace-nowrap">
-                {formatDate(file.deadline)}
-                {file.urgent && <span className="block font-medium text-warn">Urgent</span>}
+                {formatDate(file.receivedOn)}
+                <span className="block text-ink-muted">{ago(file.daysOpen)}</span>
               </TableCell>
               {waiting && <TableCell className="whitespace-nowrap">{days(file.waitingDays)}</TableCell>}
               {showAssigned && <TableCell>{assignedTo(file)}</TableCell>}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { HOME } from "@/domain/navigation";
 import { formatDate } from "@/domain/dates";
+import { ago } from "@/domain/pace";
 import { factSections } from "@/domain/fact-list";
 import { showValue } from "@/domain/labels";
 import { AGENT_NAMES } from "@/domain/people";
@@ -49,8 +50,7 @@ export function FileHeader({ file, back = HOME.assistant, backTo = "/", line, ba
       </div>
       {line && <p>{line}</p>}
       <p className="text-sm text-ink-muted">
-        {file.insuredName && `${file.reference} · `}Reply due {formatDate(file.deadline)}
-        {file.urgent && <strong className="font-medium text-warn"> · Urgent</strong>} · Assigned to {people || "nobody yet"}
+        {file.insuredName && `${file.reference} · `}Received {formatDate(file.receivedOn)}, {ago(file.daysOpen).toLowerCase()} · Assigned to {people || "nobody yet"}
       </p>
     </header>
   );

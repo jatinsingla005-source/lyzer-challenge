@@ -326,3 +326,19 @@ Version `84ca197` went live on 31 December 2026. Every check passed first: 1,351
 - **Each person sees their own questions on the report.** Everyone's are in History.
 - **The other four roles keep their pages** and get only the new menu and colors.
 - The design lets the owner grade five reports to compare with the model grader. That comparison isn't built.
+
+## Clearer screens for the assistant and the underwriter
+
+| Change | Test |
+| --- | --- |
+| The received date and how long ago it was, in place of the reply due date. The longest open comes first | `tests/unit/{pace,screens}.test.ts`, `tests/e2e/report.spec.ts` |
+| The usual time to reply on Home, and the time each finished case took | `tests/unit/pace.test.ts`, `tests/e2e/report.spec.ts` |
+| Home, Cases, Approvals, Reports and Settings in the menu, with a count beside Approvals | `tests/unit/{approvals,screens}.test.ts`, `tests/e2e/{assistant,handoffs}.spec.ts` |
+| Quote, Refer and Decline in color, in a bar that stays in view | `tests/e2e/report.spec.ts` |
+| The underwriter's panel shows the advice and what to check before deciding. Questions open from the bar | `tests/e2e/report.spec.ts` |
+
+### Decisions to check
+- **Settings is a placeholder**, as asked. The page says so.
+- **A case moves from Cases to Reports once the broker knows the decision**, or once it's closed.
+- **The received date is when the email reached us.** The sample emails were written earlier, so History shows older dates on them.
+- Deadline and urgency are still worked out and stored. No screen shows them now.

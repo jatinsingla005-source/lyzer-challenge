@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import { type Report, reportOf } from "@/domain/report";
 import type { FullView } from "@/domain/views";
@@ -19,21 +20,37 @@ import { Rows } from "./rows";
 import { Disaster, Missing, Noticed, Terms, WorstCase } from "./terms";
 
 /** Two columns when there's room. One that has nothing to show gives its place to the other. */
-const Pair = ({ children }: { children: ReactNode }) => <div className="grid gap-4 xl:grid-cols-2 xl:*:only:col-span-2">{children}</div>;
+const Pair = ({ children }: { children: ReactNode }) => (
+  <div className="grid gap-4 empty:hidden xl:grid-cols-2 xl:*:only:col-span-2 xl:has-[>:empty]:*:col-span-2">{children}</div>
+);
 const Stack = ({ children }: { children: ReactNode }) => <div className="grid content-start gap-4 empty:hidden">{children}</div>;
 
-function Sections({ file, report, listMissing }: { file: FullView; report: Report; listMissing: boolean }) {
+/** What decides the case comes first: the figures, what speaks for and against it, and its claims. The details follow. */
+function Sections({ file, report, listMissing, deciding }: { file: FullView; report: Report; listMissing: boolean; deciding: boolean }) {
   const business = (
     <Card title="Business" id="business">
       <Rows file={file} rows={report.business} extra={["Staff", "Annual sales", "Hazards on site", "Safety program"]} />
     </Card>
   );
   const building = <Building file={file} buildings={report.buildings} />;
+  const worstCase = <WorstCase file={file} worstCase={report.worstCase} />;
   const terms = <Terms file={file} terms={report.terms} />;
+  const disaster = <Disaster file={file} report={report} />;
+  const rest = (
+    <>
+      {!deciding && worstCase}
+      <Noticed file={file} />
+    </>
+  );
   return (
     <div className="grid gap-4">
       <KeyFigures file={file} figures={report.figures} />
       {listMissing && <Missing file={file} />}
+      <Pair>
+        <Strengths file={file} strengths={report.strengths} />
+        {deciding ? worstCase : <Concerns file={file} report={report} />}
+      </Pair>
+      <Claims file={file} claims={report.claims} />
       {report.buildings.length > 1 ? (
         <>
           <Pair>
@@ -41,28 +58,24 @@ function Sections({ file, report, listMissing }: { file: FullView; report: Repor
             {terms}
           </Pair>
           {building}
+          <Pair>
+            {disaster}
+            <Stack>{rest}</Stack>
+          </Pair>
         </>
       ) : (
         <Pair>
           <Stack>
             {business}
             {terms}
+            {rest}
           </Stack>
-          {building}
+          <Stack>
+            {building}
+            {disaster}
+          </Stack>
         </Pair>
       )}
-      <Claims file={file} claims={report.claims} />
-      <Pair>
-        <Strengths file={file} strengths={report.strengths} />
-        <Concerns file={file} report={report} />
-      </Pair>
-      <Pair>
-        <Disaster file={file} report={report} />
-        <Stack>
-          <WorstCase file={file} worstCase={report.worstCase} />
-          <Noticed file={file} />
-        </Stack>
-      </Pair>
     </div>
   );
 }
@@ -130,11 +143,14 @@ export function ReportPage({
   file,
   record,
   panel,
+  bar,
   listMissing = true,
 }: {
   file: FullView;
   record: readonly AuditLine[] | null;
   panel: ReactNode;
+  /** For the person deciding: their buttons, in view all the way down. Their panel then lists the concerns. */
+  bar?: ReactNode;
   /** Off when the panel already lists what's missing. */
   listMissing?: boolean;
 }) {
@@ -152,7 +168,10 @@ export function ReportPage({
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <aside
             aria-label="Your part"
-            className="grid gap-6 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+            className={clsx(
+              "grid gap-6 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:overflow-y-auto",
+              bar ? "lg:max-h-[calc(100dvh-8.5rem)]" : "lg:max-h-[calc(100dvh-3rem)]",
+            )}
           >
             {panel}
           </aside>
@@ -161,7 +180,7 @@ export function ReportPage({
               label="Parts of the report"
               defaultValue={unread ? "papers" : "report"}
               tabs={[
-                ...(unread ? [] : [{ value: "report", label: "Report", content: <Sections file={file} report={report} listMissing={listMissing} /> }]),
+                ...(unread ? [] : [{ value: "report", label: "Report", content: <Sections file={file} report={report} listMissing={listMissing} deciding={Boolean(bar)} /> }]),
                 {
                   value: "papers",
                   label: "Papers",
@@ -192,6 +211,7 @@ export function ReportPage({
           </div>
         </div>
       )}
+      {!working && bar}
     </div>
   );
 }

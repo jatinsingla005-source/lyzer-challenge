@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HOME } from "@/domain/navigation";
-import { formatDate } from "@/domain/dates";
+import { ago } from "@/domain/pace";
 import { decisionQueue, type DecisionQueue as Waiting, summaryOf } from "@/domain/decision-queue";
 import type { Group } from "@/domain/grouping";
 import { fullDollars } from "@/domain/labels";
@@ -13,7 +13,7 @@ import { GroupBadge } from "./status-badge";
 import { EmptyState } from "./ui/states";
 import { Tabs } from "./ui/tabs";
 
-const soonest = (count: number) => (count === 1 ? countOf(count) : `${countOf(count)}, soonest deadline first`);
+const oldestFirst = (count: number) => (count === 1 ? countOf(count) : `${countOf(count)}, longest open first`);
 
 export const ListPage = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => (
   <div className="grid gap-4">
@@ -33,17 +33,17 @@ const WHY: Record<Group, string> = {
 };
 
 function Overview({ queue }: { queue: Waiting }) {
-  const { waiting, urgent, value, unknownValues, nextDue } = summaryOf(queue);
+  const { waiting, value, unknownValues, longest } = summaryOf(queue);
   const replies = queue.toReply.length;
   return (
     <dl className="grid gap-x-8 gap-y-6 pb-2 sm:grid-cols-2 lg:grid-cols-4">
-      <Figure label="Waiting for your decision" value={String(waiting)} note={urgent ? `${urgent} urgent` : "None urgent"} />
+      <Figure label="Waiting for your decision" value={String(waiting)} note="Referred to you by an underwriter" />
       <Figure
         label="Total insured value"
         value={fullDollars(value)}
         note={unknownValues ? `Without ${unknownValues} whose value isn't known yet` : "Of the files waiting for you"}
       />
-      <Figure label="Next reply due" value={nextDue ? formatDate(nextDue) : "None"} note="The soonest date a broker expects an answer" />
+      <Figure label="Oldest received" value={longest === null ? "None" : ago(longest)} note="We aim to reply within a day" />
       <Figure label="Brokers still to tell" value={String(replies)} note={replies ? "You've decided, but the email hasn't gone" : "Every decision has been sent"} />
     </dl>
   );
@@ -78,7 +78,7 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
             count: waiting,
             content: waiting ? (
               <FileTable
-                caption={waiting === 1 ? countOf(1) : `${countOf(waiting)}. In each group, the soonest deadline is first, then the largest value.`}
+                caption={waiting === 1 ? countOf(1) : `${countOf(waiting)}. In each group, the longest open is first, then the largest value.`}
                 hide={["status", "assigned"]}
                 advice
                 markNew={() => true}
@@ -105,7 +105,7 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
             label: "Reply not sent",
             count: toReply.length,
             content: toReply.length ? (
-              <FileTable files={toReply} caption={soonest(toReply.length)} hide={["status", "assigned"]} />
+              <FileTable files={toReply} caption={oldestFirst(toReply.length)} hide={["status", "assigned"]} />
             ) : (
               <EmptyState title="Every broker has been told">Files you&apos;ve decided stay here until the email to the broker is sent.</EmptyState>
             ),
@@ -115,7 +115,7 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
             label: "With others",
             count: elsewhere.length,
             content: elsewhere.length ? (
-              <FileTable files={elsewhere} caption={soonest(elsewhere.length)} />
+              <FileTable files={elsewhere} caption={oldestFirst(elsewhere.length)} />
             ) : (
               <EmptyState title="Nothing here">Files you&apos;ve referred, or sent back with a question, appear here.</EmptyState>
             ),
@@ -125,7 +125,7 @@ export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue;
             label: "Finished",
             count: finished.length,
             content: finished.length ? (
-              <FileTable files={finished} caption={soonest(finished.length)} />
+              <FileTable files={finished} caption={oldestFirst(finished.length)} />
             ) : (
               <EmptyState title="Nothing here yet">Files appear here once the broker has been told, or the file is closed.</EmptyState>
             ),
@@ -141,7 +141,7 @@ export function StatusQueue({ queue: { files } }: { queue: Queue }) {
   return (
     <ListPage title="Submissions">
       {files.length ? (
-        <FileTable files={files} caption={soonest(files.length)} />
+        <FileTable files={files} caption={oldestFirst(files.length)} />
       ) : (
         <EmptyState title="Nothing here yet">The status of each submission appears here as it arrives.</EmptyState>
       )}
@@ -157,7 +157,7 @@ export function HoldsQueue({ queue, hint }: { queue: Queue; hint?: string | unde
       {files.length ? (
         <>
           <p className="max-w-prose">These may match a name on the sanctions list. Open each one to clear the match or confirm it. Nobody can decide or email about them until then.</p>
-          <FileTable files={files} caption={soonest(files.length)} waiting hide={["status", "assigned"]} />
+          <FileTable files={files} caption={oldestFirst(files.length)} waiting hide={["status", "assigned"]} />
         </>
       ) : (
         <EmptyState title="Nothing on hold">

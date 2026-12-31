@@ -25,6 +25,8 @@ export const test = base.extend<{ consoleErrors: string[] }>({
 });
 
 export async function expectAccessible(page: Page, within = "html") {
+  // A button that's changing colour is read halfway between the two.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter(({ effect }) => effect?.getComputedTiming().iterations !== Infinity).map(({ finished }) => finished)));
   const { violations } = await new AxeBuilder({ page }).include(within).analyze();
   expect(violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((node) => node.html) }))).toEqual([]);
 }
@@ -61,11 +63,11 @@ export async function become(page: Page, role: Role) {
 /** A list shows grey bars until the server has sent it. */
 export const listLoaded = (page: Page) => expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
 
-/** Opens a report from the list, once it has got as far as this status. */
+/** Opens a case from the list, once it has got as far as this status. */
 export async function openFile(page: Page, name: string, status: string) {
   const row = page.getByRole("row").filter({ hasText: name }).filter({ hasText: status });
   await expect(async () => {
-    await page.goto("/reports");
+    await page.goto("/cases");
     await listLoaded(page);
     await expect(row).toBeVisible({ timeout: 500 });
   }).toPass(PATIENTLY);
@@ -75,6 +77,10 @@ export async function openFile(page: Page, name: string, status: string) {
 
 /** The reader's own part of a report, on the right. */
 export const yourPart = (page: Page) => page.getByRole("complementary", { name: "Your part" });
+
+/** What the person deciding can do, always in view at the bottom of the report. */
+export const decisionBar = (page: Page) => page.getByRole("region", { name: "Your decision" });
+export const mainMenu = (page: Page) => page.getByRole("navigation", { name: "Main" });
 
 export const tab = (page: Page, name: string) => page.getByRole("tab", { name: new RegExp(`^${name}`) });
 

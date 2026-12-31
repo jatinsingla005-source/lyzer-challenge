@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { ListPage } from "@/components/queue";
 import { ResultsView } from "@/components/results";
 import { ListLoading } from "@/components/ui/states";
@@ -21,12 +21,12 @@ export default async function ResultsPage() {
   if (!person) redirect("/");
   if (can(person, "see_results").allowed !== true) redirect("/");
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <ListPage title="Results">
         <Suspense fallback={<ListLoading />}>
           <Measured person={person} />
         </Suspense>
       </ListPage>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { ListPage } from "@/components/queue";
 import { ChangeRules } from "@/components/rule-actions";
 import { can } from "@/domain/permissions";
@@ -17,7 +17,7 @@ export default async function ChangeRulesPage() {
   if (can(person, "draft_rules").allowed !== true) redirect("/rules");
   const { guides } = await listRules(database(), person);
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <Link href="/rules" className="mb-2 inline-flex min-h-6 items-center text-sm text-brand underline underline-offset-4">
         Back to rules
       </Link>
@@ -27,6 +27,6 @@ export default async function ChangeRulesPage() {
         </p>
         <ChangeRules guide={guides.find(({ status }) => status === "published")!.content} />
       </ListPage>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

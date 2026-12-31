@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppShell } from "@/components/app-shell";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { RecordsList } from "@/components/queue";
 import { ListLoading } from "@/components/ui/states";
 import type { Person } from "@/domain/people";
@@ -18,10 +18,10 @@ export default async function RecordsPage() {
   // Everyone else reads a file's record on the file itself.
   if (person?.role !== "compliance_lead") redirect("/");
   return (
-    <AppShell person={person}>
+    <WorkspaceShell person={person}>
       <Suspense fallback={<ListLoading />}>
         <Files person={person} />
       </Suspense>
-    </AppShell>
+    </WorkspaceShell>
   );
 }

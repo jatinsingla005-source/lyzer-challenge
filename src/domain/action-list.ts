@@ -1,3 +1,4 @@
+import { byLongestOpen } from "./approvals";
 import type { FileRow } from "./views";
 
 export interface ActionItem {
@@ -29,9 +30,9 @@ function textFor(kind: ActionItem["kind"], { status, details, people }: FileRow)
   return kind === "failed" ? "Couldn't be prepared" : needs;
 }
 
-/** What the assistant should do next, in order. Within each kind, the soonest reply date comes first. */
+/** What the assistant should do next, in order. Within each kind, the one that has been open longest comes first. */
 export function actionsFor(files: readonly FileRow[], otherEmails: number): ActionItem[] {
-  const open = files.toSorted((a, b) => a.deadline.localeCompare(b.deadline) || a.reference.localeCompare(b.reference));
+  const open = files.toSorted(byLongestOpen);
   const listed = ORDER.flatMap((kinds) =>
     open.flatMap((file): ActionItem[] => {
       const kind = kindOf(file);

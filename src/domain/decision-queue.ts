@@ -1,10 +1,9 @@
-import type { IsoDate } from "./dates";
 import { type Group, GROUPS } from "./grouping";
 import type { Role } from "./people";
 import type { FileRow } from "./views";
 
 export interface DecisionQueue {
-  /** In the order to work through them: group, then deadline, then the largest value. */
+  /** In the order to work through them: group, then the longest open, then the largest value. */
   toDecide: { group: Group | null; files: FileRow[] }[];
   /** Decided, but the broker hasn't been told. */
   toReply: FileRow[];
@@ -17,10 +16,11 @@ export interface DecisionQueue {
 
 /** A value nobody knows yet goes first, because it could be large. */
 const size = ({ details }: FileRow) => details?.totalValue ?? Infinity;
-const byDeadlineThenSize = (a: FileRow, b: FileRow) =>
-  a.deadline.localeCompare(b.deadline) || (size(a) === size(b) ? a.reference.localeCompare(b.reference) : size(b) - size(a));
+const byAgeThenSize = (a: FileRow, b: FileRow) =>
+  b.daysOpen - a.daysOpen || (size(a) === size(b) ? a.reference.localeCompare(b.reference) : size(b) - size(a));
 
-const isFinished = ({ status, details }: FileRow) => status === "closed" || (status === "decided" && !details?.replyNotSent);
+/** The broker knows the decision, or the case was closed. Nothing is left to do. */
+export const isFinished = ({ status, details }: FileRow) => status === "closed" || (status === "decided" && !details?.replyNotSent);
 
 export function decisionQueue(role: Role, files: readonly FileRow[]): DecisionQueue {
   const waitsFor = role === "senior_underwriter" ? "with_senior" : "with_underwriter";
@@ -29,7 +29,7 @@ export function decisionQueue(role: Role, files: readonly FileRow[]): DecisionQu
   const others = files.filter((file) => !deciding.includes(file) && !toReply.includes(file));
   return {
     toDecide: [...GROUPS, null]
-      .map((group) => ({ group, files: deciding.filter(({ details }) => (details?.group ?? null) === group).sort(byDeadlineThenSize) }))
+      .map((group) => ({ group, files: deciding.filter(({ details }) => (details?.group ?? null) === group).sort(byAgeThenSize) }))
       .filter((each) => each.files.length > 0),
     toReply,
     elsewhere: others.filter((file) => !isFinished(file)),
@@ -40,11 +40,11 @@ export function decisionQueue(role: Role, files: readonly FileRow[]): DecisionQu
 
 export interface QueueSummary {
   waiting: number;
-  urgent: number;
   /** The total insured value of the files to decide, without the ones nobody knows yet. */
   value: number;
   unknownValues: number;
-  nextDue: IsoDate | null;
+  /** Days since the oldest one was received. Null when nothing waits. */
+  longest: number | null;
 }
 
 /** What is waiting for this person's decision, in figures. */
@@ -53,10 +53,9 @@ export function summaryOf({ toDecide }: Pick<DecisionQueue, "toDecide">): QueueS
   const values = files.map(({ details }) => details?.totalValue ?? null);
   return {
     waiting: files.length,
-    urgent: files.filter(({ urgent }) => urgent).length,
     value: values.reduce<number>((total, value) => total + (value ?? 0), 0),
     unknownValues: values.filter((value) => value === null).length,
-    nextDue: files.map(({ deadline }) => deadline).sort()[0] ?? null,
+    longest: files.length ? Math.max(...files.map(({ daysOpen }) => daysOpen)) : null,
   };
 }
 

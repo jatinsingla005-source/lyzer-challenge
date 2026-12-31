@@ -173,7 +173,7 @@ test("S44 shows how long a quiet broker has been waiting, with a reminder alread
   await tab(page, "History").click();
   await more(page, "The record").click();
   await expect(page.getByText(/reminder/i).first()).toBeVisible();
-  await page.goto("/reports");
+  await page.goto("/cases");
   await page.getByRole("link", { name: /^Waiting for broker/ }).click();
   await expect(page.getByRole("columnheader", { name: "Waiting" })).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: "Delmar" })).toContainText(/Since today|working day/);
@@ -271,7 +271,7 @@ test("a very long name and a very large value don't break the layout", async ({ 
   });
   await become(page, "assistant");
   await openFile(page, LARGE, "Ready to send");
-  await page.goto("/reports");
+  await page.goto("/cases");
   await listLoaded(page);
   // The page is drawn on the server, so the long text is put into the row that's already there. React has to have taken the row over first, or it reports text it didn't expect.
   await page.waitForFunction((name) => {
