@@ -2,6 +2,7 @@ import type { IsoDate } from "./dates";
 import type { Fact } from "./facts";
 import type { ReportChange } from "./feedback";
 import type { Gap } from "./gaps";
+import type { MissingDetail } from "./missing-details";
 import type { Group } from "./grouping";
 import type { Person } from "./people";
 import { type Action, can, FILE_ACTIONS, type FileAccess, visibilityOf } from "./permissions";
@@ -104,6 +105,8 @@ export interface FileRecord {
   problem: string | null;
   facts: Fact[];
   gaps: Gap[];
+  /** Smaller details the report is made without. With any of these, it's an incomplete report. */
+  missing: MissingDetail[];
   rules: RuleView[];
   /** The names on the sanctions list that a file on hold may match. */
   heldFor: string[];

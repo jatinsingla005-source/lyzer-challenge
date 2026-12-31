@@ -170,8 +170,8 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 **Files:** modify `src/server/files/correspondence.ts`, `src/server/files/read.ts`, `src/domain/views.ts` (`missing: MissingDetail[]`); test `tests/integration/files.test.ts`.
 
 - A held report's email asks for essential and smaller details together. A ready report with smaller details missing offers "Ask the broker", with the draft written by code.
-- [ ] Tests: both emails, the list reaches Maya and Daniel, a decline isn't chased, roles without full access get no list.
-- [ ] Implement, commit.
+- [x] Tests: both emails, the list reaches Maya and Daniel, a decline isn't chased, roles without full access get no list.
+- [x] Implement, commit.
 
 ### Task 11: Evals
 

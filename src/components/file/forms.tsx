@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import type { FactValue } from "@/domain/facts";
+import { type FactValue, isDateKey, isYesNoKey } from "@/domain/facts";
 import { factLabel, showValue } from "@/domain/labels";
 import { type FileRef, Problem, useFileAction } from "../request";
 import { Button } from "../ui/button";
@@ -166,16 +166,19 @@ const CHOICES: Record<string, { value: string; label: string }[]> = {
     { value: "closed", label: "Closed" },
   ],
 };
-const isDate = (key: string) => /(cover\.start|answerBy|valuedOn|history\.from|\.date)$/.test(key);
+const YES_NO = [
+  { value: "yes", label: "Yes" },
+  { value: "no", label: "No" },
+];
 
 function FactInput({ factKey, value, onChange }: { factKey: string; value: string; onChange: (value: string) => void }) {
   const label = factLabel(factKey);
-  const choices = CHOICES[factKey.split(".").at(-1)!];
+  const choices = isYesNoKey(factKey) ? YES_NO : CHOICES[factKey.split(".").at(-1)!];
   if (choices) return <Select label={label} placeholder="Choose one" options={choices} value={value} onValueChange={onChange} />;
   return (
     <Input
       label={label}
-      type={isDate(factKey) ? "date" : "text"}
+      type={isDateKey(factKey) ? "date" : "text"}
       hint={factKey.endsWith(".state") ? "Two letters, such as OH" : undefined}
       value={value}
       onChange={(event) => onChange(event.target.value)}

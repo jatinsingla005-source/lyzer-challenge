@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { handoverOf } from "@/domain/handover";
 import { draftQuestion } from "@/domain/letters";
 import type { Status } from "@/domain/statuses";
+import type { FullView } from "@/domain/views";
 import { type PolicySystem, standInPolicySystem } from "@/policy-system";
 import { auditTrail } from "@/server/audit";
 import type { Database } from "@/server/database/client";
@@ -32,6 +33,14 @@ afterAll(() => test.close());
 const letter = { subject: "Your submission", text: "Hello" };
 const missingYear = factsWith({ "locations.2.yearBuilt": null });
 const above = factsWith({ "locations.1.buildingValue": 14_000_000, "locations.2.buildingValue": 14_000_000, "values.statedTotal": 30_000_000 });
+
+const complete = factsWith({
+  "premium.target": 50_000,
+  "terms.deductible": 10_000,
+  "risk.catastrophe": "no",
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((year) => [`policies.${year}.premium`, 40_000])),
+  ...Object.fromEntries([1, 2].flatMap((n) => [[`locations.${n}.roofYear`, 2015], [`locations.${n}.wiring`, "2010"], [`locations.${n}.alarms`, "Central station fire alarm"]])),
+});
 
 const emailsOf = ({ id }: Submission) => db.select().from(emails).where(eq(emails.submissionId, id)).orderBy(emails.at);
 
@@ -72,6 +81,58 @@ describe("preparation", () => {
     const query = (await emailsOf(file)).find(({ kind }) => kind === "query")!;
     expect(query.text).toContain("A new start date for cover. The one we have, January 1, 2026, had already passed");
     expect(query.text).toContain("An up-to-date claims history");
+  });
+
+  describe("smaller details", () => {
+    const TARGET = "The premium the client hopes to pay.";
+    const queryOf = async (file: Submission) => (await emailsOf(file)).find(({ kind }) => kind === "query");
+
+    it("are asked for in the same email as the essential ones when the report is on hold", async () => {
+      const { file, people } = await newWorkspace(db);
+      await readyFile(db, file, missingYear);
+      const { text } = (await queryOf(file))!;
+      expect(text).toContain("1. For 18 Alder Way, Dayton: the year built.");
+      expect(text).toContain(TARGET);
+      expect(text.indexOf(TARGET)).toBeGreaterThan(text.indexOf("the year built"));
+      expect(await readFile(db, people.assistant, file.id)).toMatchObject({ missing: expect.arrayContaining([expect.objectContaining({ key: "premium.target" })]) });
+    });
+
+    it("don't hold a report. Maya and Daniel see what's missing, and she has an email ready", async () => {
+      const { file, people } = await newWorkspace(db);
+      expect((await readyFile(db, file)).status).toBe("ready_to_send");
+      const draft = (await queryOf(file))!;
+      expect(draft).toMatchObject({ status: "draft" });
+      expect(draft.text).toContain(TARGET);
+      expect(draft.text).not.toContain("year built");
+      await act(db, people.assistant, "send_to_underwriter", file, {});
+      for (const person of [people.assistant, people.underwriter]) {
+        const { missing } = (await readFile(db, person, file.id)) as FullView;
+        expect(missing.map(({ text }) => text)).toEqual(expect.arrayContaining(["Target premium", "Deductible", "Premiums for the last 5 years"]));
+      }
+      expect(await readFile(db, people.operations_head, file.id)).not.toHaveProperty("missing");
+    });
+
+    it("can be asked for without holding the report", async () => {
+      const { file, people } = await newWorkspace(db);
+      await readyFile(db, file);
+      const { id, subject, text } = (await queryOf(file))!;
+      expect(await act(db, people.assistant, "send_email", file, { kind: "query", emailId: id, subject, text })).toMatchObject({ status: "ready_to_send" });
+      expect(await queryOf(file)).toMatchObject({ status: "sent" });
+    });
+
+    it("aren't chased when the file is likely to be declined", async () => {
+      const { file, people } = await newWorkspace(db);
+      expect(await readyFile(db, file, factsWith({ "insured.operations": "Fireworks manufacturing" }))).toMatchObject({ group: "likely_decline" });
+      expect(await queryOf(file)).toBeUndefined();
+      expect(((await readFile(db, people.assistant, file.id)) as FullView).missing).toEqual(expect.arrayContaining([expect.objectContaining({ key: "premium.target" })]));
+    });
+
+    it("aren't asked for when nothing is missing", async () => {
+      const { file, people } = await newWorkspace(db);
+      await readyFile(db, file, complete);
+      expect(await queryOf(file)).toBeUndefined();
+      expect(await readFile(db, people.assistant, file.id)).toMatchObject({ missing: [] });
+    });
   });
 
   it("counts the deadline from the day an email reached us, and runs the rules as of the day it was written", async () => {

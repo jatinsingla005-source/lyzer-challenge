@@ -312,6 +312,16 @@ describe("a letter to a broker", () => {
     if (problem) expect(found.join("\n")).toMatch(problem);
     else expect(found).toEqual([]);
   });
+
+  it("can use a word we'd usually stop when that question is about it, and nowhere else", () => {
+    const asks = missingDetails(factsWith(), loadReportDetails()).map(({ ask }) => ask);
+    const about = asks.findIndex((ask) => ask.includes("premium"));
+    const questions = asks.map((text, index) => ({ number: index + 1, text }));
+    expect(letterProblems({ ...letter, questions }, asks)).toEqual([]);
+    expect(letterProblems({ ...letter, questions, closing: "Your premium will be low." }, asks)).toEqual(['Don\'t write "premium": "Your premium will be low."']);
+    const promising = questions.map((each, index) => (index === about ? { ...each, text: `${each.text} We'll offer a good premium.` } : each));
+    expect(letterProblems({ ...letter, questions: promising }, asks).join("\n")).toMatch(/Don't write "We'll offer"/);
+  });
 });
 
 it.each([

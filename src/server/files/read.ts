@@ -2,6 +2,7 @@ import { and, asc, desc, eq, inArray, isNotNull, isNull, max } from "drizzle-orm
 import { prepareMaterial } from "@/agents/reader/material";
 import { openFacts } from "@/domain/facts";
 import { gapsIn } from "@/domain/gaps";
+import { missingDetails } from "@/domain/missing-details";
 import { explainRule, type Guide } from "@/domain/guide";
 import type { Person } from "@/domain/people";
 import { can, visibilityOf } from "@/domain/permissions";
@@ -28,6 +29,7 @@ import {
   workspaces,
 } from "@/server/database/schema";
 import { Problem, refusalProblem } from "@/server/problems";
+import { referenceData } from "@/server/workspaces/reference-data";
 import { accessTo, NO_FILE, recordRefusal, type Submission, toAccess } from "./change";
 import { changesTo } from "./feedback";
 import { materialOf, numberedDocuments, writtenOn } from "./material";
@@ -187,6 +189,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     byHand: file.byHand,
     problem: await problemOf(db, file),
     facts: allFacts,
+    missing: missingDetails(allFacts, referenceData().reportDetails),
     gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf: (await writtenOn(db, workspaceId))(file) }),
     rules: results.map((result) => ({
       ...result,

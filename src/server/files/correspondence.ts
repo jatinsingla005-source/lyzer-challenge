@@ -2,12 +2,14 @@ import { randomUUID } from "node:crypto";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { type Fact, openFacts } from "@/domain/facts";
 import type { Assessment } from "@/domain/grouping";
+import { missingDetails } from "@/domain/missing-details";
 import { type Draft, draftQuery, questionsFor } from "@/domain/query";
 import type { RuleResult } from "@/domain/rules";
 import type { Queryable, Transaction } from "@/server/database/client";
 import { approvals, type EmailKind, emails, users } from "@/server/database/schema";
 import type { Mailer } from "@/server/mail";
 import { Problem } from "@/server/problems";
+import { referenceData } from "@/server/workspaces/reference-data";
 import type { ActionContext, Submission } from "./change";
 import { numberedDocuments, writtenOn } from "./material";
 
@@ -50,13 +52,16 @@ export interface QueryTask {
   signedBy: string;
 }
 
-/** What's still missing from the broker, in words. The rules choose the list, and no agent can change it. */
+/**
+ * What's still missing from the broker, in words. The rules and the list of report details choose it,
+ * and no agent can change it. Smaller details go in the same email, but they never hold a file.
+ */
 export async function queryItems(
   db: Queryable,
   file: Submission,
   facts: readonly Fact[],
   results: readonly RuleResult[],
-  { next, questions }: Assessment,
+  { group, next, questions }: Assessment,
   historyYears: number,
 ): Promise<QueryTask> {
   const { workspaceId } = file;
@@ -64,19 +69,23 @@ export async function queryItems(
     ? await db.select({ name: users.name }).from(users).where(and(eq(users.workspaceId, workspaceId), eq(users.id, file.assistantId)))
     : [];
   const documents = await numberedDocuments(db, file);
+  const essential =
+    next === "ask_broker"
+      ? questionsFor({
+          facts,
+          questions: [...new Set([...questions, ...results.filter(({ outcome }) => outcome === "missing")])],
+          documents: documents
+            .filter(({ replaced }) => !replaced)
+            .map(({ number, name, problem }) => ({ number, name, ...(problem ? { problem: problem.text } : {}) })),
+          historyYears,
+          asOf: (await writtenOn(db, workspaceId))(file),
+        })
+      : [];
+  // Nobody chases a broker about a file that's likely to be declined.
+  const worthAsking = next !== "compliance_hold" && group !== "likely_decline";
+  const smaller = worthAsking ? missingDetails(facts, referenceData().reportDetails).map(({ ask }) => ask) : [];
   return {
-    items:
-      next === "ask_broker"
-        ? questionsFor({
-            facts,
-            questions: [...new Set([...questions, ...results.filter(({ outcome }) => outcome === "missing")])],
-            documents: documents
-              .filter(({ replaced }) => !replaced)
-              .map(({ number, name, problem }) => ({ number, name, ...(problem ? { problem: problem.text } : {}) })),
-            historyYears,
-            asOf: (await writtenOn(db, workspaceId))(file),
-          })
-        : [],
+    items: [...essential, ...smaller],
     contact: file.brokerContact,
     insured: String(openFacts(facts).observed("insured.name")[0] ?? "your submission"),
     signedBy: assistant?.name ?? "The submissions team",
