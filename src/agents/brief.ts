@@ -1,5 +1,7 @@
 import { type Fact, openFacts } from "@/domain/facts";
 import { showValue } from "@/domain/labels";
+import type { MissingDetail } from "@/domain/missing-details";
+import { claimsToPremium, policyYears, roofAge, valuePerSquareFoot, worstCaseLoss } from "@/domain/report-figures";
 import type { RuleContext, RuleResult } from "@/domain/rules";
 import { historyClaims, locationKey, sumOf, valueKeys } from "@/domain/rules/shared";
 import type { PastCase } from "@/domain/similar-cases";
@@ -21,6 +23,8 @@ export interface CaseFile {
   /** Tarnfield's written guidance for the agents, in the version this file started with. */
   guidance: string;
   pastCases: readonly PastCase[];
+  /** Smaller details the report lists as missing. */
+  missing: readonly MissingDetail[];
 }
 
 export interface Brief {
@@ -68,19 +72,32 @@ function figures({ facts, rules }: Pick<CaseFile, "facts" | "rules">): string[] 
   const locations = book.locations.map((location) => {
     const number = (field: string) => book.number(locationKey(location, field));
     const value = sumOf(book, valueKeys(location)).exact;
-    const [building, area, built, updated] = [number("buildingValue"), number("floorArea"), number("yearBuilt"), number("lastUpdateYear")];
+    const [built, updated] = [number("yearBuilt"), number("lastUpdateYear")];
+    const [perFoot, roof] = [valuePerSquareFoot(book, location), roofAge(book, location, rules.asOf)];
     const parts = [
       ...(value === undefined ? [] : [`total value ${dollars(value)}`]),
-      ...(building && area ? [`building value ${dollars(building / area)} per square foot`] : []),
+      ...(perFoot ? [`building value ${dollars(perFoot.value)} per square foot`] : []),
       ...(built ? [`${year - built} years old`] : []),
       ...(updated ? [`last updated ${year - updated} years ago`] : []),
+      ...(roof ? [`roof ${roof.value} years old`] : []),
     ];
     return `Location ${location}: ${parts.join(", ") || "nothing to work out"}`;
   });
+  const worst = worstCaseLoss(book);
+  const ratio = claimsToPremium(book, rules.asOf);
   return [
     `Received on: ${rules.asOf}`,
     ...(total === undefined ? [] : [`Total value across all locations: ${dollars(total)}`]),
+    ...(worst ? [`Largest location, if it were a total loss: ${dollars(worst.value)} (building and contents, without business income)`] : []),
     ...locations,
+    ...policyYears(book, rules.asOf).map(({ start, premium, claims: claimed, running }) =>
+      [
+        `Policy year starting ${start}: ${premium === null ? "premium not given" : `premium ${dollars(premium)}`}`,
+        ...(claimed === null ? [] : [`claims ${dollars(claimed)}`]),
+        ...(running ? ["still running"] : []),
+      ].join(", "),
+    ),
+    ...(ratio ? [`Claims to premium, over the listed policies: ${ratio.value}%`] : []),
     ...(claims?.length && claims.every(({ amount }) => amount !== undefined)
       ? [`Claims in the history: ${claims.length}, totaling ${dollars(claims.reduce((sum, { amount }) => sum + amount!, 0))}`]
       : []),
@@ -91,7 +108,7 @@ const section = (name: string, rows: string[]) => (rows.length ? [`<${name}>`, .
 
 export function writeBrief(file: CaseFile): Brief {
   const hide = hidePeople(file);
-  const { material, facts, results, rules, unclear, instructions, guidance, pastCases } = file;
+  const { material, facts, results, rules, unclear, instructions, guidance, pastCases, missing } = file;
   const { lines, masked } = prepareMaterial(material);
   const reported = instructions.map(({ source }) => source).join(", ");
   const text = [
@@ -104,6 +121,7 @@ export function writeBrief(file: CaseFile): Brief {
     ...section("facts", facts.filter(({ key }) => !isOwner(key) && !isClaimantKey(key)).map(describeFact)),
     ...section("figures", figures(file)),
     ...section("rule_results", results.map((result) => describeRule(rules.guide, result))),
+    ...section("already_listed_as_missing", missing.map(({ text: detail }) => detail)),
     ...section("not_clear", unclear.map(({ source, text: note }) => `${source}: ${note}`)),
     ...section(
       "already_reported",

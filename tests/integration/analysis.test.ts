@@ -2,7 +2,9 @@ import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AgentProblem, type TakeTurn } from "@/agents/llm";
 import type { Group } from "@/domain/grouping";
+import { describeEvent } from "@/domain/record";
 import type { Status } from "@/domain/statuses";
+import type { FullView } from "@/domain/views";
 import type { Database } from "@/server/database/client";
 import { agentRuns, agentSteps, approvals, decisions, emails, guidanceVersions, recommendations } from "@/server/database/schema";
 import type { AnalysisService } from "@/server/files/analysis";
@@ -14,7 +16,7 @@ import { readAudit, readFile } from "@/server/files/read";
 import { prepareFile, type ReaderService } from "@/server/files/reading";
 import { teamResults } from "@/server/results";
 import { type Sample, sampleEmail } from "@/server/workspaces/reference-data";
-import { adviceFor, analysisWith, briefOf, scriptedAgents, standInAgents } from "../support/agents";
+import { adviceFor, analysisWith, briefOf, scriptedAgents, STATEMENT, standInAgents } from "../support/agents";
 import { noReader, standInReader } from "../support/reader";
 import { act, askAndAnswer, newWorkspace, openTestDatabase, reload } from "../support/workspace";
 
@@ -112,12 +114,9 @@ describe("Tarnfield's written guidance", () => {
 });
 
 describe("the Checker", () => {
-  const disagrees = {
-    verdicts: [
-      { claim: "Reason 1", supported: false, why: "The source says something else." },
-      { claim: "Concern 1", supported: true, why: "The source shows it." },
-    ],
-  };
+  const disagrees = (request: Parameters<TakeTurn>[0]) => ({
+    verdicts: [...briefOf(request).matchAll(STATEMENT)].map(([, claim]) => ({ claim: claim!, supported: claim !== "Reason 1", why: "The source says something else." })),
+  });
 
   it("S24 gets one answer, and a disagreement stays on the file", async () => {
     const { file, people } = await newWorkspace(db);
@@ -204,6 +203,25 @@ it("S32 records when a person decides differently from the agent", async () => {
   await act(db, people.underwriter, "decline", file, { reason: "We have enough storage in this town." });
   const view = (await readFile(db, people.compliance_lead, file.id)) as { decisions: unknown[] };
   expect(view.decisions).toMatchObject([{ kind: "decline", differsFromAgent: true, reason: "We have enough storage in this town." }]);
+});
+
+it("saves every part of a report, and still opens one made before those parts existed", async () => {
+  const { file, people } = await newWorkspace(db, ["demo-07-kessler"]);
+  const part = (text: string, source: string) => ({ text, sources: [source] });
+  const condition = part("Replace the roof before cover starts.", "J01");
+  const strengths = [part("Has sprinklers in the whole building.", "locations.1.sprinklers")];
+  await run(file, withTurns(scriptedAgents({ analyst: [(request) => ({ ...adviceFor(briefOf(request)), condition, strengths })] }).turn));
+  const open = async () => (await readFile(db, people.assistant, file.id)) as FullView;
+  expect((await open()).recommendation).toMatchObject({ condition, strengths, claimsPattern: { sources: ["history.claims.1.amount"] }, disaster: null });
+  const [event] = (await readAudit(db, people.compliance_lead, file.id, "export_audit")).filter((each) => each.event === "recommendation.written");
+  const note = describeEvent(event!.event, event!.details as never).note!;
+  expect(note).toContain("Condition: Replace the roof before cover starts.");
+  expect(note).toContain("Strengths:\n- Has sprinklers in the whole building.");
+  expect(note).toContain("- Claims history: Ask when the claims history was last updated.");
+
+  const old = [{ id: "C1", severity: "low" as const, text: "An older concern.", sources: ["J01"] }];
+  await db.update(recommendations).set({ condition: null, strengths: null, claimsPattern: null, disaster: null, concerns: old }).where(eq(recommendations.submissionId, file.id));
+  expect((await open()).recommendation).toMatchObject({ condition: null, strengths: null, claimsPattern: null, disaster: null, concerns: old });
 });
 
 it("S54 keeps what the AI recommended and why in the exported record", async () => {

@@ -18,18 +18,28 @@ const agentOf = ({ tools, system }: TurnRequest): Agent =>
 /** Everything the agent was told first. */
 export const briefOf = ({ messages }: TurnRequest) => String(messages[0]!.content);
 
+/** The name of each statement in a draft the Checker is given. */
+export const STATEMENT = /^((?:Reason|Strength|Concern) \d+|Condition|Claims sentence|Disaster sentence): /gm;
+
 export function adviceFor(brief: string): Advice {
   const recommendation = /^A\d+ FAILED/m.test(brief) ? "decline" : /^R\d+ FAILED/m.test(brief) ? "refer" : "quote";
   return {
     finding: "A plain summary of this business.",
     recommendation,
-    reasons: [{ text: "This is what the business does.", sources: ["insured.operations"] }],
-    concerns: [{ severity: "low", text: "Ask when the claims history was last updated.", sources: ["history.valuedOn"] }],
+    condition: null,
+    reasons: [
+      { text: "This is what the business does.", sources: ["insured.operations"] },
+      { text: "This is when cover would begin.", sources: ["cover.start"] },
+    ],
+    strengths: [],
+    concerns: [{ severity: "low", title: "Claims history", text: "Ask when the claims history was last updated.", sources: ["history.valuedOn"] }],
+    claimsPattern: /^history\.claims\.1\.amount:/m.test(brief) ? { text: "This is what has gone wrong before.", sources: ["history.claims.1.amount"] } : null,
+    disaster: /^risk\.catastrophe:/m.test(brief) ? { text: "This is what the application says about floods.", sources: ["risk.catastrophe"] } : null,
   };
 }
 
 const agreeing = (request: TurnRequest): Check => ({
-  verdicts: [...briefOf(request).matchAll(/^((?:Reason|Concern) \d+): /gm)].map(([, claim]) => ({ claim: claim!, supported: true, why: "The source shows it." })),
+  verdicts: [...briefOf(request).matchAll(STATEMENT)].map(([, claim]) => ({ claim: claim!, supported: true, why: "The source shows it." })),
   missed: [],
   agrees: true,
   why: "It follows from the facts.",

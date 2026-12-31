@@ -84,8 +84,8 @@ async function recommendationOf(db: Queryable, person: Person, file: Submission)
         eq(acknowledgements.acknowledgedBy, person.id),
       ),
     );
-  const { id, finding, recommendation, reasons, concerns, checker } = latest;
-  return { id, finding, recommendation, reasons, concerns, checker, acknowledged: acknowledged.map(({ concernId }) => concernId) };
+  const { id, finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster, checker } = latest;
+  return { id, finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster, checker, acknowledged: acknowledged.map(({ concernId }) => concernId) };
 }
 
 /** Why the latest preparation failed, in words written for the assistant. */

@@ -53,7 +53,11 @@ const TITLES: Record<string, string | ((details: Details) => string)> = {
   "policy.on_hold": "The policy system put the decision on hold",
 };
 
-const textsOf = (value: unknown) => (Array.isArray(value) ? value.map((each) => text((each as Details | null)?.text)).filter(Boolean) : []);
+const statement = (value: unknown) => {
+  const { title, text: sentence } = (value ?? {}) as Details;
+  return [text(title), text(sentence)].filter(Boolean).join(": ");
+};
+const textsOf = (value: unknown) => (Array.isArray(value) ? value.map(statement).filter(Boolean) : []);
 
 function secondCheck(value: unknown): string {
   const { status, points } = (value ?? {}) as Details;
@@ -70,7 +74,11 @@ function linesFor(event: string, details: Details): string[] {
     return [
       text(details.finding),
       ...listed("Why:", textsOf(details.reasons)),
+      ...[statement(details.condition)].filter(Boolean).map((condition) => `Condition: ${condition}`),
+      ...listed("Strengths:", textsOf(details.strengths)),
       ...listed("To look at:", textsOf(details.concerns)),
+      statement(details.claimsPattern),
+      statement(details.disaster),
       secondCheck(details.checker),
     ];
   }

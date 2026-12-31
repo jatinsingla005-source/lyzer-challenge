@@ -40,13 +40,14 @@ const SEVERITY: Record<Concern["severity"], { label: string; tone: Tone }> = {
   low: { label: "Minor", tone: "neutral" },
 };
 
-export function ConcernItem({ file, concern: { id, severity, text, sources } }: { file: FullView; concern: Concern }) {
+export function ConcernItem({ file, concern: { id, severity, title, text, sources } }: { file: FullView; concern: Concern }) {
   const { label, tone } = SEVERITY[severity];
   const { recommendation } = file;
   const acknowledged = recommendation!.acknowledged.includes(id);
   return (
     <li className="grid gap-1 py-3">
       <Badge tone={tone}>{label}</Badge>
+      {title && <span className="font-medium wrap-anywhere">{title}</span>}
       <span className="wrap-anywhere">{text}</span>
       <Cited file={file} sources={sources} />
       {acknowledged && <Badge tone="good">You acknowledged this</Badge>}

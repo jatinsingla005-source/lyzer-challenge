@@ -2,6 +2,7 @@ import { z } from "zod";
 import { isFactKey } from "@/domain/facts";
 import type { Group } from "@/domain/grouping";
 import { RULE_IDS } from "@/domain/guide";
+import { historyClaims } from "@/domain/rules/shared";
 import type { Concern } from "@/domain/views";
 import type { Brief, CaseFile } from "./brief";
 import type { TakeTurn } from "./llm";
@@ -9,14 +10,22 @@ import { type AgentSettings, type Messages, runAgent, type RunLog } from "./loop
 import type { ToolContext } from "./tools";
 
 /** Change this whenever the instructions or the schema change. */
-export const ANALYST_PROMPT_VERSION = "analyst-1";
+export const ANALYST_PROMPT_VERSION = "analyst-2";
 
-const claim = { text: z.string(), sources: z.array(z.string()) };
+/** The most words in each part, so a report stays short enough to read before deciding. */
+export const LIMITS = { finding: 20, condition: 25, reason: 25, strength: 10, title: 8, concern: 30, claims: 25, disaster: 25 } as const;
+
+const claim = z.object({ text: z.string(), sources: z.array(z.string()) });
+type Claim = z.infer<typeof claim>;
 const advice = {
   finding: z.string(),
   recommendation: z.enum(["quote", "decline", "refer"]),
-  reasons: z.array(z.object(claim)),
-  concerns: z.array(z.object({ severity: z.enum(["high", "medium", "low"]), ...claim })),
+  condition: claim.nullable(),
+  reasons: z.array(claim),
+  strengths: z.array(claim),
+  concerns: z.array(claim.extend({ severity: z.enum(["high", "medium", "low"]), title: z.string() })),
+  claimsPattern: claim.nullable(),
+  disaster: claim.nullable(),
 };
 const adviceSchema = z.object(advice);
 export type Advice = z.infer<typeof adviceSchema>;
@@ -26,7 +35,7 @@ const revisionSchema = z.object({
 });
 export type Revision = z.infer<typeof revisionSchema>;
 
-export const ANALYST_INSTRUCTIONS = `You prepare property insurance submissions for an underwriter at Tarnfield. You look into one submission and write a short recommendation. A person makes the decision.
+export const ANALYST_INSTRUCTIONS = `You prepare property insurance submissions for an underwriter at Tarnfield. You look into one submission and write the short parts of a report about it. The page already shows the facts, the figures and the rule results beside what you write. A person makes the decision.
 
 # What you get
 Code has already copied the facts, checked each one against the line it came from, and run Tarnfield's rules. Facts and rule results are settled. You can't change them, and you must not argue with them.
@@ -43,22 +52,29 @@ People's names are hidden on purpose. Never try to work out who someone is, and 
 - If an appetite rule (A) failed, recommend "decline".
 - Otherwise, if a referral rule (R) failed, recommend "refer". Someone with more authority has to decide.
 - Otherwise, if no rule failed, recommend "quote", unless you have a high concern.
-- Otherwise, weigh it up and recommend what you would do. Name the condition you'd set, if there is one.
+- Otherwise, weigh it up and recommend what you would do.
+- "condition" is the one thing you'd ask for before cover starts, such as replacing a roof or an inspection. It has to deal with the main problem. Use null if there's nothing worth asking for, and always null when you recommend "decline".
+- Never suggest a premium, a price, or that the premium should go up or down. That is the underwriter's job.
 
-# How to write
-- "finding" is the headline: one sentence, under 25 words, that says what matters most about this submission. Don't repeat the recommendation there.
-- "reasons": two to four, strongest first. One sentence each, under 30 words, with one idea. Say what the fact means, not only what it is.
-- "concerns": what the underwriter should look at before deciding. Up to four, and none if there's nothing worth saying. One sentence each. Don't repeat a reason.
+# What to write
+- "finding" is the headline: one sentence of at most 20 words that says what matters most about this submission. Don't repeat the recommendation there.
+- "reasons": exactly two, strongest first. One sentence each, at most 25 words, with one idea. Say what the fact means, not only what it is.
+- "strengths": up to three good things the papers say about this business or its buildings, at most 10 words each. Something not being mentioned is never a strength, and neither is passing a check. Use an empty list if there are none.
+- "concerns": what the underwriter should look at before deciding. Up to four, and none if there's nothing worth saying. "title" is at most 8 words, such as "Roof is 28 years old". "text" is one sentence of at most 30 words that says why it matters. Don't repeat a reason.
+- "claimsPattern": one sentence of at most 25 words on what the claims have in common, or whether what caused them was fixed. Use null when there are no claims.
+- "disaster": one sentence of at most 25 words on flood, earthquake, wind or hail, only from the papers. If only the broker or the applicant says so, write it that way, such as "The application says no building is in a flood zone." Use null if the papers say nothing about it.
+- Say each thing once in the whole answer.
 - Severity "high" is only for something written in this submission that could change the decision by itself and that no rule already covers. A detail that's missing, unusual or merely worth checking is "medium" or "low". So is anything a rule already flagged.
+- Details under <already_listed_as_missing> are on the page. Don't raise them as concerns.
 - Use plain words that a new assistant would understand. Write figures out in full, such as $6,900,000. Only use figures you were shown or calculated with the tool.
 - Never put fact keys, rule numbers, line IDs, case numbers or scores in the text. Name a past case by the business's name.
 
 # Sources
-Each reason and concern lists what it rests on: fact keys such as "locations.1.yearBuilt", rule numbers such as "J01", line IDs such as "D3-P1-L12", or a past case's number from the tool such as "P07". Copy them exactly.
-Every reason needs at least one fact key or rule number. A past case can support a reason, and can never be the only one.`;
+Everything except the headline lists what it rests on: fact keys such as "locations.1.yearBuilt", rule numbers such as "J01", line IDs such as "D3-P1-L12", or a past case's number from the tool such as "P07". Copy them exactly.
+Every reason needs at least one fact key or rule number. Every strength needs at least one fact key or line ID. A past case can support a reason, and can never be the only one.`;
 
 /** An ID that belongs in "sources", showing up in words a person reads. */
-const CODES = /\b(?:[ACJKRX]0\d|P\d{2}|TCI-\d+-\d+|[DEN]\d+-[A-Z]\d*\S*|(?:insured|cover|broker|values|application|history|locations)\.\w[\w.]*)\b/;
+const CODES = /\b(?:[ACJKRX]0\d|P\d{2}|TCI-\d+-\d+|[DEN]\d+-[A-Z]\d*\S*|(?:insured|cover|broker|values|application|history|locations|terms|premium|policies|risk)\.\w[\w.]*)\b/;
 
 /** Rules say "$25m" where an agent writes "$25,000,000". They're the same figure. */
 const inFull = (text: string) =>
@@ -67,16 +83,21 @@ const inFull = (text: string) =>
 const figuresIn = (text: string) =>
   [...inFull(text).matchAll(/\d[\d,]*\d/g)].map(([figure]) => figure.replaceAll(",", "")).filter((figure) => figure.length >= 4);
 
+const percentagesIn = (text: string) => [...text.matchAll(/(\d+(?:\.\d+)?)\s?(?:%|percent\b)/gi)].map(([, number]) => `${number}%`);
+
+/** The price is the underwriter's to set. */
+const PRICING = /\b(charge (an?|more|less|extra|at)|price (it|this|them) (at|up|down|higher)|(raise|increase|lower|reduce|adjust) the (premium|price|rate)|(higher|lower) (premium|price|rate)|premium (should|needs? to|must|has to))\b/i;
+
 /** What's wrong with something an agent wrote for people to read. */
 export function proseProblems(texts: readonly string[], shown: string): string[] {
-  const known = new Set(figuresIn(shown));
+  const known = new Set([...figuresIn(shown), ...percentagesIn(shown)]);
   return texts.flatMap((text) => {
     const code = CODES.exec(text)?.[0];
     return [
       ...(text.trim().length < 3 ? ["Something you wrote is empty."] : []),
       ...(text.length > 400 ? [`This is too long: "${text.slice(0, 60)}"`] : []),
       ...(code ? [`Take "${code}" out of the text and put it in the sources: "${text}"`] : []),
-      ...figuresIn(text)
+      ...[...figuresIn(text), ...percentagesIn(text)]
         .filter((figure) => !known.has(figure))
         .map((figure) => `The figure ${figure} wasn't in anything you were shown. Use calculate, or leave it out: "${text}"`),
     ];
@@ -107,20 +128,71 @@ function mustBe(group: Group, concerns: Advice["concerns"]): Advice["recommendat
   return group === "strong_fit" && !concerns.some(({ severity }) => severity === "high") ? "quote" : undefined;
 }
 
-export function adviceProblems({ finding, recommendation, reasons, concerns }: Advice, group: Group, context: ToolContext, shown: string): string[] {
+const wordsIn = (text: string) => text.trim().split(/\s+/).length;
+const tooLong = (what: string, text: string, most: number) =>
+  wordsIn(text) > most ? [`Your ${what} has ${wordsIn(text)} words. Use at most ${most}: "${text.slice(0, 60)}"`] : [];
+
+/** Every statement that rests on a source, in the order a report shows them. */
+export const claimsIn = ({ reasons, strengths, concerns, condition, claimsPattern, disaster }: Advice): (Claim & { id: string })[] => [
+  ...reasons.map((each, index) => ({ id: `Reason ${index + 1}`, ...each })),
+  ...strengths.map((each, index) => ({ id: `Strength ${index + 1}`, ...each })),
+  ...concerns.map(({ title, text, sources }, index) => ({ id: `Concern ${index + 1}`, text: `${title}: ${text}`, sources })),
+  ...(condition ? [{ id: "Condition", ...condition }] : []),
+  ...(claimsPattern ? [{ id: "Claims sentence", ...claimsPattern }] : []),
+  ...(disaster ? [{ id: "Disaster sentence", ...disaster }] : []),
+];
+
+function lengthProblems({ finding, condition, reasons, strengths, concerns, claimsPattern, disaster }: Advice): string[] {
+  const small = concerns.filter(({ severity }) => severity !== "high");
+  return [
+    ...(reasons.length === 2 ? [] : ["Give exactly two reasons."]),
+    ...(strengths.length > 3 ? ["Give at most three strengths."] : []),
+    ...(small.length > 4 ? ["Give at most four concerns. More are only for serious ones."] : []),
+    ...tooLong("finding", finding, LIMITS.finding),
+    ...reasons.flatMap(({ text }) => tooLong("reason", text, LIMITS.reason)),
+    ...strengths.flatMap(({ text }) => tooLong("strength", text, LIMITS.strength)),
+    ...concerns.flatMap(({ title, text }) => [...tooLong("concern title", title, LIMITS.title), ...tooLong("concern", text, LIMITS.concern)]),
+    ...(condition ? tooLong("condition", condition.text, LIMITS.condition) : []),
+    ...(claimsPattern ? tooLong("claims sentence", claimsPattern.text, LIMITS.claims) : []),
+    ...(disaster ? tooLong("disaster sentence", disaster.text, LIMITS.disaster) : []),
+  ];
+}
+
+/** Parts that have to be there, or can't be, because of what the papers say. */
+function presenceProblems({ recommendation, condition, claimsPattern, disaster }: Advice, { book }: ToolContext): string[] {
+  const claims = historyClaims(book)?.length;
+  return [
+    ...(recommendation === "decline" && condition ? ["A decline has no condition. Use null."] : []),
+    ...(claims && !claimsPattern ? ["Describe the claims in claimsPattern."] : []),
+    ...(claims === 0 && claimsPattern ? ["There are no claims, so claimsPattern has to be null."] : []),
+    ...(book.value("risk.catastrophe") !== undefined && !disaster ? ["Say what the papers say about flood or earthquake zones in disaster."] : []),
+  ];
+}
+
+export function adviceProblems(advice: Advice, group: Group, context: ToolContext, shown: string): string[] {
+  const { finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster } = advice;
   const needed = mustBe(group, concerns);
+  const all = claimsIn(advice);
+  const written = [finding, ...all.map(({ text }) => text)];
   const resting = reasons.map(({ text, sources }) => ({ text, kinds: sources.map((source) => sourceKind(source, context)) }));
   return [
     ...(needed && recommendation !== needed ? [`The rules mean the recommendation has to be "${needed}".`] : []),
-    ...(reasons.length < 1 || reasons.length > 5 ? ["Give two to four reasons."] : []),
-    ...(concerns.length > 6 ? ["Give at most four concerns."] : []),
-    ...unknownSources([...reasons, ...concerns], context),
+    ...lengthProblems(advice),
+    ...presenceProblems(advice, context),
+    ...unknownSources(all, context),
     ...resting
       .filter(({ kinds }) => !kinds.some((kind) => kind === "fact" || kind === "rule"))
       .map(({ text }) => `This reason needs a fact key or a rule number as a source: "${text}"`),
+    ...strengths
+      .filter(({ sources }) => !sources.some((source) => ["fact", "line"].includes(sourceKind(source, context) ?? "")))
+      .map(({ text }) => `This strength needs a fact key or a line ID as a source: "${text}"`),
     ...concerns.filter(({ sources }) => !sources.length).map(({ text }) => `This concern needs a source: "${text}"`),
+    ...([["condition", condition], ["claims sentence", claimsPattern], ["disaster sentence", disaster]] as const)
+      .filter(([, each]) => each && !each.sources.length)
+      .map(([what]) => `The ${what} needs a source.`),
     ...(resting.length && resting.every(({ kinds }) => kinds.includes("case")) ? ["At least one reason has to stand without a past case."] : []),
-    ...proseProblems([finding, ...reasons.map(({ text }) => text), ...concerns.map(({ text }) => text)], shown),
+    ...written.filter((text) => PRICING.test(text)).map((text) => `Never suggest a premium or a price. The underwriter sets it: "${text}"`),
+    ...proseProblems(written, shown),
   ];
 }
 
@@ -185,6 +257,7 @@ export const reportedInstructions = ({ instructions }: Pick<CaseFile, "instructi
     ? [
         {
           severity: "medium",
+          title: "Hidden instructions in the documents",
           text: "The documents contain text that tries to tell the AI how to judge this submission. It was ignored. Ask the broker how it got there.",
           sources: [...new Set(instructions.map(({ source }) => source))],
         },

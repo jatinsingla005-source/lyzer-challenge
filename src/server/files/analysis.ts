@@ -7,11 +7,13 @@ import { AgentProblem, type TakeTurn } from "@/agents/llm";
 import type { AgentSettings, RunLog } from "@/agents/loop";
 import { type RecordedTurn, withRecorded } from "@/agents/recorded";
 import type { Group } from "@/domain/grouping";
+import { missingDetails } from "@/domain/missing-details";
 import type { Recommendation } from "@/domain/views";
 import { recordEvent } from "@/server/audit";
 import type { Database } from "@/server/database/client";
 import { agentRuns, guidanceVersions, recommendations, submissions } from "@/server/database/schema";
 import type { PreparationJob } from "@/server/jobs/preparation";
+import { referenceData } from "@/server/workspaces/reference-data";
 import { checkAnalysisLimits, OutOfDate, recordRun, type RunStart, type Spending, watch, type Watch } from "./agent-runs";
 import { lockFile, type Submission } from "./change";
 import { queryItems, type SavedLetter } from "./correspondence";
@@ -59,16 +61,21 @@ async function caseFile(db: Database, file: Submission, facts: CaseFile["facts"]
     instructions: reading?.result?.instructions ?? [],
     guidance: guidance!.content,
     pastCases: await pastCasesFor(db, file.workspaceId),
+    missing: missingDetails(facts, referenceData().reportDetails),
   };
 }
 
 type Saved = Omit<Recommendation, "id" | "acknowledged">;
 
-function toSave({ finding, recommendation, reasons, concerns }: Advice, input: CaseFile, checker: Saved["checker"]): Saved {
+function toSave({ finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster }: Advice, input: CaseFile, checker: Saved["checker"]): Saved {
   return {
     finding,
     recommendation,
+    condition,
     reasons,
+    strengths,
+    claimsPattern,
+    disaster,
     concerns: [...reportedInstructions(input), ...concerns].map((concern, index) => ({ id: `C${index + 1}`, ...concern })),
     checker,
   };

@@ -17,6 +17,14 @@ export interface AssignedPeople {
 export interface Concern {
   id: string;
   severity: "high" | "medium" | "low";
+  /** Reports made before this was added have none. */
+  title?: string;
+  text: string;
+  sources: string[];
+}
+
+/** One sentence an agent wrote, and what it rests on. */
+export interface Statement {
   text: string;
   sources: string[];
 }
@@ -34,8 +42,14 @@ export interface Recommendation {
   id: string;
   finding: string;
   recommendation: "quote" | "decline" | "refer";
-  reasons: { text: string; sources: string[] }[];
+  /** What the agent would ask for before cover starts. */
+  condition: Statement | null;
+  reasons: Statement[];
+  /** Null in a report made before the agents wrote these. */
+  strengths: Statement[] | null;
   concerns: Concern[];
+  claimsPattern: Statement | null;
+  disaster: Statement | null;
   checker: { status: "agreed" | "disagreed" | "not_checked"; points: CheckedPoint[] };
   acknowledged: string[];
 }

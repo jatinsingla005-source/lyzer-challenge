@@ -540,6 +540,11 @@ export const recommendations = pgTable(
     reasons: jsonb("reasons").$type<Recommendation["reasons"]>().notNull(),
     concerns: jsonb("concerns").$type<Recommendation["concerns"]>().notNull(),
     checker: jsonb("checker").$type<Recommendation["checker"]>().notNull(),
+    // Reports made before these were added leave them empty.
+    condition: jsonb("condition").$type<Recommendation["condition"]>(),
+    strengths: jsonb("strengths").$type<Recommendation["strengths"]>(),
+    claimsPattern: jsonb("claims_pattern").$type<Recommendation["claimsPattern"]>(),
+    disaster: jsonb("disaster").$type<Recommendation["disaster"]>(),
     createdAt: createdAt(),
   },
   (table) => [

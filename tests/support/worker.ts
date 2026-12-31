@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireVariable } from "@/config/environment";
 import { PREPARE_FILE, webQueue } from "@/server/jobs/queues";
 import { startWorker } from "@/worker/run";
-import { adviceFor, briefOf, scriptedAgents, standInAgents } from "./agents";
+import { adviceFor, briefOf, scriptedAgents, STATEMENT, standInAgents } from "./agents";
 
 /** The real worker for the browser tests, with recorded replies in place of the models. */
 // Other tests leave files waiting, and they would be prepared first.
@@ -16,13 +16,13 @@ const agents = scriptedAgents({
     (request) => {
       const advice = adviceFor(briefOf(request));
       if (!briefOf(request).includes("Delmar")) return advice;
-      const concern = { severity: "high" as const, text: "The roof at Akron has never been inspected.", sources: ["locations.2.yearBuilt"] };
+      const concern = { severity: "high" as const, title: "Roof never inspected", text: "The roof at Akron has never been inspected.", sources: ["locations.2.yearBuilt"] };
       return { ...advice, concerns: [concern, ...advice.concerns] };
     },
   ],
   checker: [
     (request) => {
-      const claims = [...briefOf(request).matchAll(/^((?:Reason|Concern) \d+): /gm)].map(([, claim]) => claim!);
+      const claims = [...briefOf(request).matchAll(STATEMENT)].map(([, claim]) => claim!);
       return { verdicts: claims.map((claim) => ({ claim, supported: claim !== "Reason 1", why: "The application says more than this." })) };
     },
   ],

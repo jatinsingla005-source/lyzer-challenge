@@ -147,8 +147,8 @@ interface Advice {
 
 - New nullable columns on `recommendations`: `condition`, `strengths`, `claims_pattern`, `disaster`, `feedback`. A concern saved before this has no title, and its text is shown alone.
 - The brief gains the calculated figures from Task 4 and the missing details from Task 5.
-- [ ] Tests: each word limit, a strength with no source, a condition on a decline, a pattern when there are no claims, an old recommendation still opens.
-- [ ] Implement, commit.
+- [x] Tests: each word limit, a strength with no source, a condition on a decline, a pattern when there are no claims, an old recommendation still opens.
+- [x] Implement, commit.
 
 ### Task 9: Feedback
 
