@@ -71,7 +71,7 @@ Today it isn't. The agents save about half of what a real report covers, and the
 | Business | What it does, since when, staff, sales, hazards on site | **New facts** |
 | Building | Construction, use, protection, neighbors | About half are **new facts** |
 | Claims | Premium and claims for each year, and the pattern behind them | **New facts**, code, Analyst |
-| Strengths and concerns | Up to three and up to four | **Strengths are new** |
+| Strengths and concerns | Up to three of each | **Strengths are new** |
 | Terms wanted | Start date, deductible, wind and hail, business income | **New facts** |
 | Disaster risk | Flood or earthquake zone, wind and hail deductible, past weather claims | **New facts**, Analyst |
 | Worst-case loss | The full value of the largest single location | Code |
@@ -154,7 +154,7 @@ Choosing a button opens the reason box below it, with conditions for a quote or 
 | Recommendation, and a condition if there is one | 25 words for the condition |
 | Reasons | Two, 25 words each |
 | Strengths | Up to three, 10 words each |
-| Concerns | Up to four, a short title and one sentence. More only if serious |
+| Concerns | Up to three, a short title and one sentence. More only if serious |
 | Claims pattern | One sentence, or none if there are no claims |
 | Disaster risk | One sentence, from the papers only. The page adds "Not checked against a flood map" |
 

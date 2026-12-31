@@ -120,7 +120,7 @@ describe("a recommendation", () => {
     ["counts a passed check as a strength", { ...good, strengths: [reason("Passes every check.", "A01")] }, /strength needs a fact key or a line ID/i],
     ["has four strengths", { ...good, strengths: Array.from({ length: 4 }, () => reason("Has sprinklers.", "locations.1.sprinklers")) }, /at most three strengths/],
     ["has a long concern title", { ...good, concerns: [{ severity: "low", title: words(9), ...reason("It is old.", "A01") }] }, /title.*9 words.*8/],
-    ["has five small concerns", { ...good, concerns: Array.from({ length: 5 }, () => ({ severity: "low" as const, title: "Old roof", ...reason("It is old.", "A01") })) }, /at most four concerns/],
+    ["has four small concerns", { ...good, concerns: Array.from({ length: 4 }, () => ({ severity: "low" as const, title: "Old roof", ...reason("It is old.", "A01") })) }, /at most three concerns/],
     ["says nothing about the claims", { ...good, claimsPattern: null }, /Describe the claims/],
     ["describes the claims without a source", { ...good, claimsPattern: reason("One small claim.") }, /claims sentence needs a source/i],
     ["uses a percentage nobody showed it", withReasons(reason("Claims were 43% of premium.", "A01")), /43%/],
@@ -134,9 +134,9 @@ describe("a recommendation", () => {
     expect(adviceProblems(advice, group, brief.context, brief.text)).toEqual([]);
   });
 
-  it("may raise more than four concerns when one is serious", () => {
+  it("may raise more than three concerns when one is serious", () => {
     const concern = { title: "Old roof", ...reason("It is old.", "A01") };
-    const concerns: Advice["concerns"] = [{ severity: "high", ...concern }, ...Array.from({ length: 4 }, () => ({ severity: "low" as const, ...concern }))];
+    const concerns: Advice["concerns"] = [{ severity: "high", ...concern }, ...Array.from({ length: 3 }, () => ({ severity: "low" as const, ...concern }))];
     expect(adviceProblems({ ...good, concerns }, group, brief.context, brief.text)).toEqual([]);
   });
 

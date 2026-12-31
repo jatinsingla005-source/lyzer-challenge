@@ -10,7 +10,7 @@ import { type AgentSettings, type Messages, runAgent, type RunLog } from "./loop
 import type { ToolContext } from "./tools";
 
 /** Change this whenever the instructions or the schema change. */
-export const ANALYST_PROMPT_VERSION = "analyst-2";
+export const ANALYST_PROMPT_VERSION = "analyst-3";
 
 /** The most words in each part, so a report stays short enough to read before deciding. */
 export const LIMITS = { finding: 20, condition: 25, reason: 25, strength: 10, title: 8, concern: 30, claims: 25, disaster: 25 } as const;
@@ -59,14 +59,14 @@ People's names are hidden on purpose. Never try to work out who someone is, and 
 # What to write
 - "finding" is the headline: one sentence of at most 20 words that says what matters most about this submission. Don't repeat the recommendation there.
 - "reasons": exactly two, strongest first. One sentence each, at most 25 words, with one idea. Say what the fact means, not only what it is.
-- "strengths": up to three good things the papers say about this business or its buildings, at most 10 words each. Something not being mentioned is never a strength, and neither is passing a check. Use an empty list if there are none.
-- "concerns": what the underwriter should look at before deciding. Up to four, and none if there's nothing worth saying. "title" is at most 8 words, such as "Roof is 28 years old". "text" is one sentence of at most 30 words that says why it matters. Don't repeat a reason.
-- "claimsPattern": one sentence of at most 25 words on what the claims have in common, or whether what caused them was fixed. Use null when there are no claims.
+- "strengths": up to three good things the papers say about this business or its buildings, at most 10 words each. Something not being mentioned is never a strength, and neither is passing a check, the size of the business, or anything a reason already says. Use an empty list if there are none.
+- "concerns": what the underwriter should look at before deciding. Up to three, most important first, and none if there's nothing worth saying. "title" is at most 8 words, such as "Roof is 28 years old". "text" is one sentence of at most 30 words that says why it matters. Don't repeat a reason.
+- "claimsPattern": one sentence of at most 25 words on what the claims have in common, or whether what caused them was fixed. Pick whichever the headline, reasons and concerns haven't said. Use null when there are no claims.
 - "disaster": one sentence of at most 25 words on flood, earthquake, wind or hail, only from the papers. If only the broker or the applicant says so, write it that way, such as "The application says no building is in a flood zone." Use null if the papers say nothing about it.
-- Say each thing once in the whole answer.
+- Say each thing once in the whole answer. Before you finish, read it through, and where two parts make the same point, change one to say something new or leave it out.
 - Severity "high" is only for something written in this submission that could change the decision by itself and that no rule already covers. A detail that's missing, unusual or merely worth checking is "medium" or "low". So is anything a rule already flagged.
 - Details under <already_listed_as_missing> are on the page. Don't raise them as concerns.
-- Use plain words that a new assistant would understand. Write figures out in full, such as $6,900,000. Only use figures you were shown or calculated with the tool.
+- Use plain words that a new assistant would understand. Say "claims history", never "loss run". When you name a past case, say in a few words what happened there. Write figures out in full, such as $6,900,000. Only use figures you were shown or calculated with the tool.
 - Never put fact keys, rule numbers, line IDs, case numbers or scores in the text. Name a past case by the business's name.
 
 # Sources
@@ -153,7 +153,7 @@ function lengthProblems({ finding, condition, reasons, strengths, concerns, clai
   return [
     ...(reasons.length === 2 ? [] : ["Give exactly two reasons."]),
     ...(strengths.length > 3 ? ["Give at most three strengths."] : []),
-    ...(small.length > 4 ? ["Give at most four concerns. More are only for serious ones."] : []),
+    ...(small.length > 3 ? ["Give at most three concerns. More are only for serious ones."] : []),
     ...tooLong("finding", finding, LIMITS.finding),
     ...reasons.flatMap(({ text }) => tooLong("reason", text, LIMITS.reason)),
     ...strengths.flatMap(({ text }) => tooLong("strength", text, LIMITS.strength)),
