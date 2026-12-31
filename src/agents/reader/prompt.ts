@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Change this whenever the instructions or the schema change. */
-export const READER_PROMPT_VERSION = "reader-4";
+export const READER_PROMPT_VERSION = "reader-5";
 
 const unit = z.enum(["one", "thousand", "million"]);
 export const readerSchema = z.object({
@@ -52,7 +52,7 @@ policies.N.start, .end, .insurer, .premium (the application's list of past polic
 values.statedTotal (the total insured value stated on the application, not one on a spreadsheet)
 application.claims.count, application.claims.total (what the application says about past claims)
 history.valuedOn (the date the claims history is correct as of), history.from (the date it starts), history.claims.count, history.claims.total (only if printed)
-history.claims.N.date, .amount, .status (open or closed), .cause, .claimant, .location (the location's number), .description (what happened, in the insurer's words) (one N for each claim in the claims history)
+history.claims.N.date, .amount, .status (open or closed), .cause (all the words listed for it beside the amount and date, never words out of a longer description), .claimant, .location (the location's number), .description (what happened, in the insurer's words) (one N for each claim in the claims history)
 locations.N.address, .state, .construction, .yearBuilt, .lastUpdateYear (the latest year of major updates such as roof or wiring), .floorArea, .use, .sprinklers (yes, partial or no), .buildingValue, .contentsValue, .stories, .roof (what it's made of), .roofYear (the year it was replaced, or "Original"), .wiring, .plumbing, .heating (the year each was replaced, or as written), .protectionClass, .hydrant and .fireStation (how far away), .alarms, .exposures (what stands on each side)
 Number the locations in the order the application lists them, or the order in the sheet if there's no application. The same building has the same number in every document.
 

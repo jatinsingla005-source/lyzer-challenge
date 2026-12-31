@@ -188,13 +188,14 @@ const CLAIM_TEXT = /^(history\.claims\.\d+)\.(cause|description)$/;
 
 /**
  * Short papers only name a claim's cause, and the Reader may give those words twice, or cut one short.
- * The fuller one is the cause. A description is something the insurer wrote besides that.
+ * The fuller one is the cause. Anything of more than one sentence is a real description, and stays.
  */
 export function withoutRepeatedCauses(readings: readonly Reading[]): Reading[] {
   const claimOf = ({ key }: Reading) => CLAIM_TEXT.exec(key)?.[1];
   const text = ({ value }: Reading) => String(value).toLowerCase();
+  const isLong = (reading: Reading) => /[.!?]\s+\S/.test(text(reading));
   const isRepeat = (one: Reading, other: Reading) =>
-    one.key !== other.key && claimOf(one) !== undefined && claimOf(one) === claimOf(other) && one.sources.join() === other.sources.join() && (text(one).includes(text(other)) || text(other).includes(text(one)));
+    !isLong(one) && !isLong(other) && one.key !== other.key && claimOf(one) !== undefined && claimOf(one) === claimOf(other) && one.sources.join() === other.sources.join() && (text(one).includes(text(other)) || text(other).includes(text(one)));
   return readings.flatMap((reading) => {
     const repeat = readings.find((other) => isRepeat(reading, other));
     if (!repeat) return [reading];

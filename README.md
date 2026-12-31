@@ -152,7 +152,7 @@ npm run eval -- report final-checker-on   # free: prints a saved run
 npm ci --prefix scripts/copilot           # needed once, before a new run
 ```
 
-New runs use Copilot credits, or the Claude API with `--api`, so each needs a limit. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
+New runs use Copilot credits, or the Claude API with `--api`, so each needs a limit. They have a database of their own too: run `createdb jlyzer_eval_dev` once. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
 
 ## The sample submissions
 
@@ -161,6 +161,7 @@ New runs use Copilot credits, or the Claude API with `--api`, so each needs a li
 The eight demo submissions look like what brokers send: a full application, a schedule of values, a loss run for each policy term and a short email. [What brokers really send](docs/broker-submissions.md) has the research. Four of the practice and four of the final test submissions are just as full. The other 32 are simpler.
 
 ```sh
+createdb jlyzer_record_dev   # once: recording has a database of its own
 npm run data:generate   # only after changing data/cases
 npm run data:record     # then this, if a demo submission changed. It costs about $3 to $5 and stops at $6
 ```

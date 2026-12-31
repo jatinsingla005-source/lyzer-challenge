@@ -180,6 +180,13 @@ describe("a claim that only names its cause", () => {
     expect(facts).toEqual([["history.claims.1.cause", full], ["history.claims.1.description", more]]);
   });
 
+  it("keeps a fuller description, even when the cause was read from its first sentence", async () => {
+    const [first, whole] = ["Three skylights cracked", "Three skylights cracked and were replaced. Closed 06/02/2023."];
+    const papers = materialFrom({ emails: [said(whole)] });
+    const { facts } = await read(papers, { readings: [reading("history.claims.1.cause", first, first, "E1-L2"), reading("history.claims.1.description", whole, whole, "E1-L2")] }).result;
+    expect(facts.map(({ values }) => values[0]!.value)).toEqual([first, whole]);
+  });
+
   it("keeps a description when no cause was read", async () => {
     expect(await claim(reading("history.claims.1.description", full, full, "E1-L2"))).toEqual([["history.claims.1.description", full]]);
   });
