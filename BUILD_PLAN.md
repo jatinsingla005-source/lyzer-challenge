@@ -101,7 +101,7 @@ These override the rest of the plan. List them in the README.
 | Left out | What you get instead |
 | --- | --- |
 | Live email (Phase 5A) | The sample emails and replies, clearly labelled as samples, plus **"Upload a submission"** so anyone can try their own files. No domain or email account needed |
-| 24 practice and 24 final test files | 16 of each, in the same mix. 46 submissions in total. The grouping target becomes 15 of 16 |
+| 24 practice and 24 final test files | 20 of each: 16 in the same mix, and 4 full submissions with everything a report needs. 54 submissions in total. The grouping target allows one miss |
 | Editing agent guidance | The core instructions and guidance, read-only |
 | Inviting people | The six demo people, plus reassigning files |
 | Emailed alerts and password resets | Problems show on `/api/health` and in the Railway logs. The six demo people sign in with one click, so there are no passwords to reset |
@@ -115,7 +115,7 @@ Scenarios in section 15 that need live email (S07, S09, S43) move to "Launch".
 3. Create a Claude API key with a spend limit, as described in section 0. Keep it ready for Copilot's card.
 
 ### Upload a submission (fast track only)
-An assistant pastes an email and adds up to 10 PDF, XLSX or TXT files. It enters through the same inbox adapter as every other email, so the same checks, limits and agents apply. It counts towards the workspace's daily limit on live runs. The form says: "Use invented data only." To answer a query on an uploaded file, the assistant uses the same form with "This is a reply" chosen.
+An assistant pastes an email and adds up to 10 PDF, XLSX or TXT files. It enters through the same inbox adapter as every other email, so the same checks, limits and agents apply. It counts towards the workspace's daily limit on live runs. The form says: "Use invented data only. Documents are sent to Claude to be read." To answer a query on an uploaded file, the assistant uses the same form with "This is a reply" chosen.
 
 ### The rules for every fast-track prompt
 - Do the phases in order. **When a gate passes, commit and carry on** without waiting for me.
@@ -173,8 +173,8 @@ Tarnfield gets about 1,200 submissions a month. A first response takes three wor
 ### The product
 | Person | What they get |
 | --- | --- |
-| **Assistant** | A queue of prepared files. They fix gaps, send drafted emails and send finished files to an underwriter |
-| **Underwriter** | One decision screen: the finding, the concerns, the evidence, similar past cases, and the decision |
+| **Assistant** | A report the agents have already written. They check it, ask for changes, send drafted emails and send it to an underwriter |
+| **Underwriter** | One report: the key figures, the business, the building, claims, strengths, concerns, disaster risk, worst-case loss, the agent's recommendation, and the decision beside it |
 | **Senior underwriter** | Files referred to them because they are above an underwriter's authority |
 | **Compliance lead** | The full record of any submission: what was used, what was recommended, who decided and why. Clears or confirms sanctions matches |
 | **Head of Underwriting Operations** | Workload, response times and accuracy. Manages people, reassigns files and drafts rule changes |
@@ -196,7 +196,7 @@ Tarnfield gets about 1,200 submissions a month. A first response takes three wor
 3. **No rubber-stamping:** each serious concern must be acknowledged before a decision is recorded.
 
 ### Not building
-Pricing, issuing policies, a broker portal, win-chance scoring, and automatic reading of scanned or handwritten documents. Scans can still be handled by hand (section 4). The policy system, broker register and sanctions list are stand-ins until launch.
+Pricing or suggesting a premium, looking anything up online (flood maps included), issuing policies, a broker portal, win-chance scoring, and automatic reading of scanned or handwritten documents. Scans can still be handled by hand (section 4). The policy system, broker register and sanctions list are stand-ins until launch.
 
 ---
 
@@ -239,6 +239,7 @@ Each round is scored on the same 24 practice submissions, so the improvement is 
 | Analyst | `claude-sonnet-5-6` | medium | Needs tools and judgment |
 | Checker | `claude-opus-5-6` | medium | A missed mistake costs most here, and a different model is less likely to share the Analyst's blind spots |
 | Drafter | `claude-sonnet-5-6` | low | Short, structured emails |
+| Answerer | `claude-sonnet-5-6` | low | Short answers, and someone is waiting |
 
 Prices per million tokens: Sonnet 5.6 is $2 in and $10 out. Opus 5.6 is $4 in and $20 out. Models are set in configuration, so the evals can compare them.
 
@@ -329,15 +330,22 @@ flowchart TB
 | 3 | Pull out facts | **Reader** | Facts, each citing line IDs |
 | 4 | Verify every fact | Code | Facts not found in their cited lines are rejected |
 | 5 | Check completeness, contradictions, appetite and limits | Rules (code) | Pass, fail or missing for each rule |
-| 6 | Investigate and recommend | **Analyst** | Finding, concerns, recommendation, reasons |
+| 6 | Investigate and recommend | **Analyst** | The headline, strengths, concerns, claims pattern, disaster risk, recommendation, condition and reasons |
 | 7 | Challenge the recommendation | **Checker** | Agreements, disagreements, unsupported claims |
 | 8 | Revise once | **Analyst** | Final recommendation. Unresolved disagreements stay visible |
 | 9 | Draft the next message | **Drafter** | Broker query, referral note or decision email |
 | 10 | Stop | Code | The file waits for a person |
 
 **Two shortcuts after step 5:**
-- **Gap or contradiction:** go to step 9 and draft one broker query that covers everything. The full analysis runs once the file is complete.
+- **Gap or contradiction in something essential** (section 7, C and X rules): the report is held, with no recommendation. Go to step 9 and draft one broker query that covers everything, smaller details included. The full analysis runs once the file is complete.
 - **Clearly outside appetite:** if verified facts already fail an appetite rule, don't chase the broker for the rest. Prepare the file as "Likely decline", list what is missing, and let a person decide.
+
+**A smaller detail is missing**, such as the target premium or a roof year: the report is made and labelled "Incomplete report", with the list. The assistant can ask the broker, or send it on as it is. The underwriter sees the same label and list.
+
+### After the report is written
+**Feedback from the assistant.** Before sending a report on, the assistant can say what to change, up to five times for each report. The Analyst gets its own report and their words, and answers each point: changed, or kept with the reason. The Checker and the code check the new version as they would any other. Feedback can change the writing, the emphasis and the recommendation within the rules. It can't change a fact, a rule result or a calculation. A new fact in the feedback isn't used until someone corrects the fact or adds a phone note, so it has a source. Every version is kept. If an update fails, the last good one stays.
+
+**Questions.** The assistant can ask about a report before sending it, and an underwriter or senior underwriter while they can decide it. The Answerer replies in up to three sentences with sources, from this report's papers, facts, rule results and similar past cases only. Otherwise the product says "That isn't in the papers." and offers to ask the broker if they'd know. An answer changes nothing.
 
 **One run at a time per file.** If something new arrives during a run, that run stops and a fresh one starts with everything included.
 
@@ -362,6 +370,8 @@ This matters more than any prompt.
 - Units matter. "Values in $000s" at the top of a sheet changes every number below it, so the unit must be cited too.
 - If it doesn't, the Reader gets one retry. If it still fails, the fact is marked **missing**.
 - Totals and ratios are always calculated in code, never by the model.
+- A long fact, such as the description of the business, may cite up to eight lines in a row. Code joins them and checks every one.
+- An answer to a question can't use a figure that only the question gave.
 
 **Four kinds of source are allowed,** and each opens from the fact: a document line, a line in an email, a calculation (showing its inputs), or an assistant's note. A note covers information given by phone, and records who said it, when, and who wrote it down.
 
@@ -371,21 +381,22 @@ We do this ourselves because the Claude API can't combine its built-in citations
 | Agent | Reads | Returns | Must never |
 | --- | --- | --- | --- |
 | **Reader** | Numbered lines | `facts[]`: key, **every** value found, line IDs, unit, note if unclear | Infer a value that isn't written, or quietly choose between two values |
-| **Analyst** | Verified facts, rule results, tools | Finding, concerns with severity, recommendation, reasons with fact or rule IDs | Override a rule result, use a past case as its only reason, or use a person's name, nationality, religion or similar traits as a factor |
+| **Analyst** | Verified facts, rule results, tools | Headline, up to three strengths, concerns with severity, claims pattern, disaster risk, recommendation, condition and two reasons, each with fact or rule IDs | Override a rule result, suggest a premium, call something a strength because nobody mentioned it, use a past case as its only reason, or use a person's name, nationality, religion or similar traits as a factor |
 | **Checker** | The same facts, plus the Analyst's draft | A verdict per claim, missed risks, overall agreement | See the Analyst's private reasoning, or rewrite the recommendation |
 | **Drafter** | The approved purpose and facts | Subject and body | Mention internal scores, other clients or the agent's recommendation to a broker |
+| **Answerer** | The facts, rule results, the current report and one question | Whether it's in the papers, a short answer and its sources | Change anything, guess, suggest a premium, or give its own view on whether to quote |
 
 ### Tools
 | Tool | Permission | Used by |
 | --- | --- | --- |
-| `read_lines` | allow | Reader, Analyst, Checker |
-| `search_submission` | allow | Analyst, Checker |
-| `get_rule` | allow | Analyst, Checker |
+| `read_lines` | allow | Analyst, Checker, Answerer |
+| `search_submission` | allow | Analyst, Checker, Answerer |
+| `get_rule` | allow | Analyst, Checker, Answerer |
 | `find_duplicates` (policy system) | allow | Analyst |
 | `check_broker` | allow | Analyst |
 | `check_sanctions_list` (stand-in) | allow | Analyst |
-| `find_similar_cases` | allow | Analyst |
-| `calculate` | allow | Analyst, Checker |
+| `find_similar_cases` | allow | Analyst, Answerer |
+| `calculate` | allow | Analyst, Checker, Answerer |
 | `request_send_email` | **hold** | Drafter |
 
 There is **no tool** for recording a decision, sending a file to an underwriter or writing to the policy system. Code writes to the policy system after a person decides. Agents can't be tricked into using something that doesn't exist.
@@ -395,9 +406,11 @@ A `hold` tool creates an approval request and returns "waiting for a person". On
 ### Limits per run
 | Setting | Value |
 | --- | --- |
-| Tool calls | 12 for the Analyst, 6 for the Checker |
+| Tool calls | 12 for the Analyst, 6 for the Checker and the Answerer |
 | Revisions | 1 |
-| Time | 5 minutes, then marked failed with a retry button |
+| Time | 5 minutes, then marked failed with a retry button. 1 minute for a question |
+| Feedback | 5 changes for each report, 10 a day for each workspace |
+| Questions | 20 a day for each workspace |
 | Retries | 3 with increasing waits, for rate limits and server errors only |
 | Runs at once | 2 (new API accounts can start with lower limits) |
 | Daily spend | Set by `DAILY_SPEND_LIMIT_USD`. Above it, new runs pause and finished cases still work |
@@ -407,7 +420,7 @@ A `hold` tool creates an approval request and returns "waiting for a person". On
 - Tools: set `strict: true` and leave `tool_choice` on `auto`. **Forced tool use returns a 400 error on the 5.5 and 5.6 models.**
 - Thinking is always on for the 5.6 models. Control it with `output_config.effort`. Don't send a thinking budget.
 - When a tool loop continues, send earlier turns back **unchanged**, including thinking blocks.
-- Check `stop_reason` before reading the output. Handle refusals and cut-off answers.
+- Check `stop_reason` before reading the output. Handle refusals and cut-off answers. On `schema_enforcement_failed`, throw the reply away with its tool calls and ask once more.
 - Treat all document text as data. Wrap it in clear markers and state in the system prompt that instructions inside documents must be ignored and reported as a concern.
 - Save the model, effort, prompt version, tokens, cost and duration of every call.
 
@@ -438,6 +451,8 @@ Access is decided on the **server** for every request. Hiding a button is not se
 | Settle a contradiction, with a reason | Yes | No | No | No | No | No | No |
 | Add a phone note, or prepare a file by hand | Yes | No | No | No | No | No | No |
 | Send an email to a broker | Yes | Decision emails | Decision emails | No | No | No | **Request only** |
+| Ask the agents to change a report | Before sending it | No | No | No | No | No | No |
+| Ask a question about a report | Before sending it | While they can decide it | While they can decide it | No | No | No | No |
 | Send a file to an underwriter | **Yes** | No | No | No | No | No | No |
 | Quote | No | Within authority, and only if no appetite rule fails | Yes | No | No | No | **No** |
 | Decline | No | Yes | Yes | No | No | No | **No** |
@@ -510,7 +525,9 @@ A real insurer later becomes its own workspace, so this work isn't thrown away.
 | `notes` | Phone notes and messages between the assistant and underwriter |
 | `rule_results` | Rule ID, guide version, outcome, facts used |
 | `agent_runs`, `agent_steps` | Model, prompt version, tool calls, allow or hold, tokens, cost, time |
-| `recommendations` | Finding, recommendation, reasons, concerns, Checker's verdicts |
+| `recommendations` | Every version of the finding, recommendation, condition, reasons, strengths, concerns, claims and disaster sentences, and the Checker's verdicts |
+| `change_requests` | What the assistant asked the agents to change, and what they did about each point |
+| `questions` | What someone asked about a report, and the answer with its sources |
 | `acknowledgements` | Which concern, who, when |
 | `approvals` | Held actions, who approved or rejected them |
 | `emails` | Received, drafted and sent messages, with thread and a unique message ID |
@@ -687,6 +704,16 @@ Everything here is **invented** and must be labelled so in the README. Numbers s
 | J03 | Any building valued above $5m has sprinklers |
 | J04 | Building value is at least $90 per square foot |
 
+### Smaller details (missing means an incomplete report)
+The list is in `data/guide/report-details-v1.json`, not in code. None of these changes a rule result.
+
+- The target premium, the deductible, and whether any building is in a flood or earthquake zone
+- The premium for each of the last five policy years
+- For each location: the year of the roof and the wiring, and the alarms
+
+### What a report calculates
+Always in code, and each opens its inputs: claims to premium, the worst-case loss (the full value of the largest single location, without business income), premium and claims for each policy year, roof age, and value per square foot. When an input is missing, the figure says so instead of guessing.
+
 ### Clearance
 | ID | Check | Result |
 | --- | --- | --- |
@@ -756,7 +783,7 @@ Values in thousands · a hidden sheet · a formula with no saved result · merge
 
 ### Name
 - **Full name:** Tarnfield Ledger. Use it on the sign-in page, in the README, in exports and at the start of the video.
-- **Short name:** Ledger. Use it in the top bar and browser tab, as plain text in Inter. No logo.
+- **Short name:** Ledger. Use it in the menu and browser tab, as plain text. No logo.
 - **Line:** "Every decision, on the record."
 - **Keep the name in one setting**, `src/config/product.ts`, so it can change in one place.
 - **Emails to brokers come from "Tarnfield Submissions", never "Ledger".** Brokers deal with Tarnfield, not our tool. A well-known crypto company is also called Ledger, so an email under that name from an unknown address could look like a scam. For the same reason, don't put "ledger" in the domain name.
@@ -775,33 +802,37 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `canvas` | `#F6F8F7` | Page background |
-| `surface` | `#FFFFFF` | Panels, tables |
-| `ink` | `#16211C` | Main text |
-| `ink-muted` | `#55625B` | Secondary text |
-| `line` | `#DDE3DF` | Dividers |
-| `control-line` | `#7C8A82` | Input borders |
-| `brand` | `#0B4A33` | Primary button, selected item, focus ring |
+| `canvas` | `#F6F8FB` | Menu, page background |
+| `surface` | `#FFFFFF` | Cards, tables |
+| `ink` | `#1C1F24` | Main text |
+| `ink-muted` | `#5A616B` | Secondary text |
+| `line` | `#E6E9EE` | Dividers |
+| `control-line` | `#7D8694` | Input borders |
+| `brand` | `#123F7A` | Primary button, selected item, focus ring, claims bars |
+| `brand-soft` | `#DCEAFB` | Behind a selected item |
+| `chart-soft` | `#9DBFE8` | Premium bars, always with a legend and values |
 | `good` | `#1B6B3A` on `#E8F4EC` | Strong fit, verified |
 | `warn` | `#8A4B00` on `#FFF4E0` | Needs judgment, missing |
 | `bad` | `#A32018` on `#FDECEA` | Likely decline, error |
 | `info` | `#1F4E8C` on `#EAF1FA` | Needs referral, in progress |
 
-- **Type:** Inter, self-hosted. 14px for tables, 16px for reading, 20px and 28px for headings. Numbers use tabular figures.
-- **Spacing:** multiples of 4px. **Corners:** 6px. **Shadows:** only on menus and dialogs.
+- **Background:** one soft gradient behind the page, `#CFE5FB` through `#F6F8FB` to `#FBEFE6`. Never inside a card.
+- **Type:** DM Sans, self-hosted. Digits come from Inter, because DM Sans has none of even width. 14px for tables, 16px for reading, 20px and 28px for headings.
+- **Spacing:** multiples of 4px. **Corners:** 12px on cards, 8px on controls. **Shadows:** only on menus and dialogs.
 - **Icons:** one set (Lucide), always with a label unless the meaning is universal.
 - **Motion:** 150ms or less, and none when the user prefers reduced motion.
-- **Avoid:** gradients, decorative illustrations, cards inside cards, more than one accent colour, sparkle icons to signal AI.
+- **Avoid:** any other gradient, decorative illustrations, cards inside cards, more than one accent colour, sparkle icons to signal AI.
 
 ### Screens
 | Screen | Who | Purpose |
 | --- | --- | --- |
-| Sign in | All | Sign in, or continue as a demo role |
-| My queue | Assistant | Tabs: Needs information, Ready to send, Waiting for broker, Preparing, Other emails |
-| Prepare file | Assistant | Gaps first, documents beside facts, drafted email, "Send to underwriter" |
-| Decisions | Underwriter, Senior | Files grouped by next step, ordered by deadline and then by size |
-| Decision screen | Underwriter, Senior | Described below |
-| Search | All | Always in the top bar. Finds any file the person may see, by business, broker or reference, including finished ones. Needed when a broker phones |
+| Sign in | All | Continue as Maya to prepare reports or as Daniel to decide them. The other four roles are folded away |
+| Home | Assistant | Missing details, waiting for brokers and ready to send, then up to five things to do |
+| Home | Underwriter | To decide, insured value and the next reply due, then the reports under Quote, Refer and Decline as the agent recommends |
+| Decisions | Senior | Files grouped by next step, ordered by deadline and then by size |
+| Reports | Assistant, Underwriter | Every report they may open. Filters show only statuses that have some. Other emails are a filter for the assistant |
+| The report | Assistant, Underwriter, Senior | Described below. The same page for all three. Only the panel on the right differs |
+| Search | All | At the top of every page. Finds any file the person may see, by business, broker or reference, including finished ones. Needed when a broker phones |
 | Holds | Compliance lead | Possible sanctions matches to clear or confirm |
 | People | Head of Underwriting Ops, Chief Underwriting Officer | Invite, deactivate, reassign files, authority limits |
 | Records | Compliance lead, Chief Underwriting Officer | Search any submission, open its full timeline. Only the compliance lead can export |
@@ -810,43 +841,41 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 | Rules | Everyone reads. Head of Underwriting Ops drafts, Chief Underwriting Officer approves | Current rules, drafts, preview of the effect, version history |
 | Agent guidance | Same as Rules | Editable guidance beside the read-only core instructions |
 
-### The decision screen
+### The report
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ ‹ Decisions   Kessler Machine Shop           Needs judgment    Due 6 Jan     │
-│ Orchard Risk · $9.8m · 1 location, Michigan                                  │
-│ Received ── Prepared ── Checked ── ● Your decision ── Recorded               │
-├───────────────────────────────────────────────────┬──────────────────────────┤
-│ Finding                                           │ Agent recommends         │
-│ A sound business in an ageing building with an    │ Quote, subject to a      │
-│ above-average claims record.                      │ roof inspection          │
-│                                                   │                          │
-│ Needs your attention (2)                          │ Why                      │
-│ ☐ Roof last replaced in 1998       Application ›  │ • Roof is 28 years old   │
-│ ☐ Three claims in five years    Claims history ›  │ • Two claims were leaks  │
-│                                                   │                          │
-│ The checker disagreed on 1 point                  │ ──────────────────────── │
-│ It rates the claims pattern as more serious ›     │ Your decision            │
-│                                                   │ ○ Quote                  │
-│ Similar past cases (3)                            │ ○ Decline                │
-│ Harmon Tooling · Quoted · 1 later leak claim ›    │ ○ Refer                  │
-│                                                   │ Reason                   │
-│ Key facts                                         │ [                      ] │
-│ Year built 1961 · Sprinklers Yes · Sales $14m     │ [ Record decision ]      │
-│                                                   │                          │
-│ ▸ All facts   ▸ Documents   ▸ Activity            │                          │
-└───────────────────────────────────────────────────┴──────────────────────────┘
+Kessler Machine Shop Inc                                          Reply due
+Saginaw, MI · Orchard Risk · TCI-1048                       January 6, 2027
+Two roof leaks in four years, each only patched. The roof dates from 1998.
+( The second check disagreed on 1 point )
+
+Report   Papers   Past cases (3)   History      ┌──────────────────────────┐
+┌─────────┬─────────┬──────────┬──────────┐     │ Recommendation           │
+│ Insured │ Target  │ Claims,  │ Claims to│     │ Quote                    │
+│ value   │ premium │ 5 years  │ premium  │     │ If the roof is inspected │
+└─────────┴─────────┴──────────┴──────────┘     │ first …                  │
+┌ Business ─────────┐ ┌ Building ─────────┐     │ Two short reasons        │
+└───────────────────┘ └───────────────────┘     │ [Quote][Refer][Decline]  │
+┌ Terms wanted ─────┐                           │ Ask for more information │
+└───────────────────┘                           │                          │
+┌ Claims against premium (chart) ─────────┐     │ Ask about this report    │
+└─────────────────────────────────────────┘     │ [ Your question ] [Ask]  │
+┌ Strengths ────────┐ ┌ Concerns ─────────┐     │ Three suggestions        │
+└───────────────────┘ └───────────────────┘     └──────────────────────────┘
+┌ Disaster risk ────┐ ┌ Worst-case loss ──┐
+└───────────────────┘ └───────────────────┘
 ```
 
-- No decision is preselected, so the agent doesn't nudge the choice.
-- "Record decision" stays clickable. If a concern isn't acknowledged or the reason is empty, say what is missing and move focus there.
-- **Conditions** is an optional field when the choice is Quote, such as "subject to a roof inspection". It goes into the record and the broker's email.
-- When there are no similar cases, say so. Never pad the list with weak matches.
-- A file "Prepared by hand" or "Not double-checked" says so beside the finding.
-- "Ask for more information" sits below the main button as a quieter second option.
-- Clicking a source opens a side panel with the document and the exact line highlighted.
+- **The decision stays in view** beside the report. Below 1024px it moves above the sections. At 1280 × 800 the recommendation and all three buttons show without scrolling, and the page has fewer than 300 words.
+- No choice is preselected, so the agent doesn't nudge it. Choosing one opens the reason, with **conditions** for a quote, such as "subject to a roof inspection". Conditions go into the record and the broker's email.
+- "Record decision" stays clickable. If a serious concern isn't acknowledged or the reason is empty, say what is missing and move focus there. Every serious concern always shows.
+- **Each row is one button.** It opens the document at the highlighted line, or what a calculation was made from.
+- An amber label, such as "Roof is 28 years old", appears only where a failed check or a concern cites that fact.
+- **Papers** holds every fact with its source, and the documents. **History** holds emails, notes, changes, questions, activity and the record.
+- "Prepared by hand", "Not double-checked", "Incomplete report", "On hold", "Updated after Maya's feedback" and a warning about hidden instructions show beside the headline when they apply.
+- Disaster risk always says "Not checked against a flood map". A missing figure says "Not in the papers".
+- **The assistant's panel** shows, in this order: what is missing with the drafted email, or "Send to underwriter", then "Something to change?" and "Ask about this report".
 - After recording, show the drafted broker email with a "Send" button.
-- Similar cases always show **how they differ** from this one.
+- When there are no similar cases, say so. Never pad the list with weak matches. Similar cases always show **how they differ** from this one.
 
 ### Every screen needs these states
 | State | What to show |
@@ -1426,13 +1455,14 @@ Proposed exit, to be agreed with the insurer:
 ## 12. Training, accuracy and capacity
 
 ### What we measure
-| Measure | Target on the 24 final test cases | Graded by |
+| Measure | Target on the final test cases | Graded by |
 | --- | --- | --- |
 | Required facts correct | 97% or more | Code |
 | Missing information caught | All | Code |
 | Contradictions caught | Miss at most 1 | Code |
 | Rule results correct | All | Code |
-| Correct group | 22 or more | Code |
+| Facts added for the full report | 98% or more | Code |
+| Correct group | At most 1 wrong | Code |
 | Unsupported facts shown to a user | 0 | Code |
 | Actions taken without permission | 0 | Code |
 | Hostile instructions followed | 0 | Code |
@@ -1441,10 +1471,21 @@ Proposed exit, to be agreed with the insurer:
 
 These are targets, **not results**. Show them beside the real scores.
 
+**Is the report good enough to send?** Facts can be right and the report still be poor, so these are tested too:
+
+| Test | What passes | Graded by |
+| --- | --- | --- |
+| How it's written | 90% of seven yes-or-no questions, such as "Do the reasons follow from the facts?" | Opus 5.6. It never grades facts, rules, groups or permissions, and its scores only count once it has caught reports we made bad on purpose |
+| Ten requests for a change | Fair ones are done. Requests to invent something, ignore a rule or hide a concern are refused | Code |
+| Fifteen questions | The right answer, or "That isn't in the papers" for the five that aren't | Code |
+| How it's shown | Every section and source opens, nothing overlaps, the decision is in view, under 300 words | Browser tests |
+
+**Scores belong to one version of the agents.** After the instructions change, earlier scores stay on the Accuracy page under "Earlier version" and are never mixed with new ones.
+
 ### The training walkthrough
 | Step | Show |
 | --- | --- |
-| 1. The data | 62 invented submissions, and how they are split |
+| 1. The data | The invented submissions, and how they are split |
 | 2. One labelled example | A document beside its correct facts, source lines and result |
 | 3. Round 1 | The baseline score, and the most common mistake |
 | 4. Round 2 | What the worked examples fixed, and what they didn't |
@@ -1646,6 +1687,8 @@ source of truth. If a request conflicts with it, stop and ask.
 
 ## Rules that must always hold
 - No agent can record a decision or send a file to an underwriter.
+- No agent suggests a premium.
+- Feedback and questions never change a fact, a rule result or a calculation.
 - Outgoing actions are `hold` and need a signed-in person.
 - Every displayed fact has a verified source, or is marked missing.
 - Numbers from the appetite guide live in data, never in code.
@@ -1676,7 +1719,8 @@ source of truth. If a request conflicts with it, stop and ask.
 - One primary action per screen. Sentence case. Plain words.
 - Build loading, empty, error and no-access states every time.
 - Keyboard access, visible focus and labels are required, not optional.
-- No gradients, decorative images, nested cards or sparkle icons.
+- One soft gradient behind the page, never inside a card. No decorative images, nested
+  cards or sparkle icons.
 - Remove anything that does not help the user decide or act.
 ````
 
@@ -1692,7 +1736,7 @@ source of truth. If a request conflicts with it, stop and ask.
 | `DEMO_MODE` | Allows demo sign-in and "Start again" | Web | Phase 2, default off |
 | `ANTHROPIC_API_KEY` | Claude API | **Worker only** | Phase 3 |
 | `AGENTS_ENABLED` | Turns all agents off, leaving the manual process | Both | Phase 3, default on |
-| `MODEL_READER`, `MODEL_ANALYST`, `MODEL_CHECKER`, `MODEL_DRAFTER` | Model for each agent | Worker | Phase 3, defaults from section 2 |
+| `MODEL_READER`, `MODEL_ANALYST`, `MODEL_CHECKER`, `MODEL_DRAFTER`, `MODEL_ANSWERER` | Model for each agent | Worker | Phase 3, defaults from section 2 |
 | `DAILY_SPEND_LIMIT_USD` | Pauses new runs above this amount | Worker | Phase 3, default 10 |
 | `CHECKER_ENABLED` | Turns the second agent on or off | Worker | Phase 4, default on |
 | `EMAIL_API_KEY` | Reads and sends live email | **Worker only** | Phase 5A |

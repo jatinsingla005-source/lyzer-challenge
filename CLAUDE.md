@@ -19,6 +19,7 @@ with it, stop and ask. `PROGRESS.md` says what is built and what is open.
 
 ## Rules that must always hold
 - No agent can record a decision or send a file to an underwriter. Outgoing actions are `hold` and need a signed-in person.
+- No agent suggests a premium. Feedback and questions never change a fact, a rule result or a calculation.
 - Every displayed fact has a verified source, or is marked missing.
 - Appetite guide numbers live in data, never in code. Code does all arithmetic, never a model.
 - The server enforces permissions through `can` and `viewFor`. Only the six roles in the plan exist.
@@ -38,6 +39,6 @@ with it, stop and ask. `PROGRESS.md` says what is built and what is open.
 - Check current official docs for the Claude API and Next.js. Don't rely on memory.
 
 ## Interface
-- Use the design tokens and existing components. No one-off colours or sizes, gradients, decorative images, nested cards or sparkle icons.
+- Use the design tokens and existing components. No one-off colours or sizes, decorative images, nested cards or sparkle icons. One soft gradient behind the page, never inside a card.
 - One primary action per screen. Sentence case. Plain words. Remove anything that doesn't help the user decide or act.
 - Always build loading, empty, error and no-access states, keyboard access, visible focus and labels.

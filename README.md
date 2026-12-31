@@ -1,6 +1,6 @@
 # Tarnfield Ledger
 
-Prepares insurance submissions so a Tarnfield underwriter can make a decision, with the evidence for every fact one click away. A person makes every decision.
+AI agents read a broker's papers and write the underwriting report. An assistant checks it and sends it on. An underwriter decides from one page, with the evidence for every fact one click away. A person makes every decision.
 
 All people, businesses and documents in this project are invented.
 
@@ -8,16 +8,16 @@ All people, businesses and documents in this project are invented.
 
 ## Try it
 
-Choose a person on the first page. You get your own copy of the product, so nothing you do affects other visitors. To change person, choose "Switch role". Your work stays. "Start again" gives you a fresh set of samples.
+Choose a person on the first page. You get your own copy of the product, so nothing you do affects other visitors. To change person, open the menu under your name. You stay on the same report if that person may see it. "Reset demo" gives you a fresh set of samples.
 
-Start as Maya to follow a submission from the broker's email. To go straight to deciding, start as Daniel and choose "Send Maya's finished samples", because a file only reaches an underwriter once the assistant sends it. When the next step is somebody else's, the file page offers to carry on as them.
+Start as Maya to follow a submission from the broker's email. To go straight to deciding, start as Daniel: Maya's finished reports are sent to him first, because a report only reaches an underwriter once the assistant sends it. When the next step is somebody else's, the report offers to carry on as them.
 
 The two main roles also have their own links: `/assistant` and `/underwriter`.
 
 | Continue as | Try this |
 | --- | --- |
-| Maya Brooks, Assistant | Open **Delmar Print Works**. Send the drafted questions, choose "Simulate broker reply", then send the file to an underwriter. Send **Kessler** and **Benning** too |
-| Daniel Reyes, Underwriter | See what is waiting, what stands out in each file and what the agents recommend. Open **Kessler**, click a source to see where a fact is printed, then quote, decline or refer it. Or ask for more information, and carry on as Maya |
+| Maya Brooks, Assistant | Open **Delmar Print Works**. Send the drafted questions, choose "Simulate broker reply", then send the report to an underwriter. On **Kessler**, ask a question about the report, or ask the agents to change something, before you send it |
+| Daniel Reyes, Underwriter | Open **Kessler** from Home. Click any row to see where it is printed or how it was calculated, then quote, refer or decline. Or ask for more information, and carry on as Maya |
 | Ellen Park, Senior underwriter | Decide a file Daniel referred, such as **Benning**, which is above Daniel's authority |
 | Thomas Reed, Compliance lead | Open Records and export the full history of any file. No sample is on hold, so the Holds page says how to make one |
 | Dana Whitfield, Head of Underwriting Operations | Draft a rule change and see which files it would affect. Read how the agents scored under Results, then Accuracy |
@@ -85,26 +85,31 @@ The eight sample submissions use recorded answers, and so do the three that have
 | Agent | What it does | What it can't do |
 | --- | --- | --- |
 | Reader | Copies the facts out of the documents, with the line each one came from | Use any tool |
-| Analyst | Looks into the file and recommends quote, decline or refer, with reasons | Go against a rule, or rely only on a past case |
+| Analyst | Writes the report: the headline, strengths, concerns, claims pattern, disaster risk, and a recommendation with two reasons. Changes it when the assistant asks | Go against a rule, suggest a premium, or rely only on a past case |
 | Checker | Tests every statement the Analyst made ([why](docs/decisions/0004-a-second-agent.md)) | Choose the recommendation |
 | Drafter | Writes the email asking the broker for what is missing | Send it. A person does |
+| Answerer | Answers a question about a report, from that report's own papers | Change anything, or answer what the papers don't say |
 
 Our own code, not an agent, runs the rules and picks the group. No tool can record a decision or pass a file on. Decision and referral emails also come from code, so they can't promise something nobody agreed.
 
-- **The samples use recorded answers.** For each sample submission, the agents' real answers were saved in `data/recorded` and are played back. Every check still runs on them.
+- **Missing means missing.** If something essential isn't in the papers, the report is held and an email to the broker is drafted. If a smaller detail isn't, the report is made and labelled "Incomplete report", with the list.
+- **Code does every calculation**, such as claims to premium and the worst-case loss, and each one opens to show what it was made from.
+- **Feedback can't change a fact, a rule result or a calculation.** The agent says what it changed and what it kept, and every version stays in History.
+- **Answers to questions need a source.** Code refuses one without a source, or with a figure that isn't in the papers or calculated. Then the panel says "That isn't in the papers."
+- **The samples use recorded answers.** For each sample submission, the agents' real answers were saved in `data/recorded` and are played back, with the answers to its suggested questions. Every check still runs on them.
 - **The Reader can't invent a number.** It must cite a line for every fact. Code looks for the exact text on that line and works out the value again. A fact that fails is dropped, tried once more, and then treated as missing.
 - **People hurt in a claim aren't named to the model.** Names are replaced with "Claimant 1" first. They're found by their labels in the documents, so a name in an unlabelled sentence, or in a file sent without its claims history, isn't recognised.
 - **Documents are opened in a separate process** with no settings, no network and a time limit. It uses Node's permission model. Node calls that a seat belt, not a sandbox against hostile code.
 - **Instructions hidden in a document are ignored** and shown to the underwriter.
 - **Anthropic keeps what is sent to the Checker's Opus model for 30 days.** Everything here is invented, but real submissions would need an agreement about that first, or the Checker could use Sonnet instead.
 - **If the agents fail or are switched off** (`AGENTS_ENABLED=false`), the assistant can prepare a file by hand.
-- **Spending is capped** by `DAILY_SPEND_LIMIT_USD`, and at 10 live runs a day for each demo workspace.
+- **Spending is capped** by `DAILY_SPEND_LIMIT_USD`, and for each demo workspace at 10 live runs, 10 changes and 20 questions a day.
 
 ## Who may do what
 
 | | Sees | Can |
 | --- | --- | --- |
-| Assistant | Files being prepared, and the status after a referral | Correct facts, question brokers, send files to an underwriter |
+| Assistant | Files being prepared, and the status after a referral | Correct facts, question brokers, ask the agents to change a report, send it to an underwriter |
 | Underwriter | Files sent to them, and their own referrals | Decline anything. Quote up to $25 million when no appetite rule fails. Refer the rest |
 | Senior underwriter | Everything sent to an underwriter | Decide referrals and reopen decisions already sent |
 | Compliance lead | Every file and its record, but not the original documents | Clear or confirm a possible sanctions match, and export records |
@@ -117,7 +122,9 @@ Our own code, not an agent, runs the rules and picks the group. No tool can reco
 
 The agents were tested on submissions with known answers. The live site shows every score and every mistake under **Results**, then **Accuracy**, for Thomas, Dana or Victoria. The saved runs are in `data/evals`.
 
-**The final test met every target**, on 16 submissions the agents had never seen:
+**These scores describe the earlier version of the agents.** The agents now write a fuller report, and that version hasn't been through the final test yet. The Accuracy page keeps the two apart.
+
+The earlier version met every target, on 16 submissions it had never seen:
 
 | Measure | Target | Score |
 | --- | --- | --- |
@@ -138,18 +145,20 @@ Please read these with care. It is a small test, and we wrote both the documents
 
 The Copilot tests use the same Claude models, instructions, tools and settings as the product. Copilot adds the date and allows longer answers, so the test puts both back, and it refuses to save a run where anything else differs. Their costs are worked out at Claude API prices.
 
+The new version is tested on 20 submissions, and on three more things: whether the reports are well written, whether the agents do ten requests for a change without being talked out of the rules, and whether they answer fifteen questions correctly.
+
 ```sh
 npm run eval -- report final-checker-on   # free: prints a saved run
 npm ci --prefix scripts/copilot           # needed once, before a new run
 ```
 
-New runs use Copilot credits, so each needs a limit. `scripts/eval.ts` explains the commands.
+New runs use Copilot credits, so each needs a limit. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
 
 ## The sample submissions
 
-`data/cases` holds the truth for 46 invented submissions: 8 for the demo, 6 worked examples, 16 for practice and 16 for the final test. The documents in `data/generated` are drawn from it, so grading is exact.
+`data/cases` holds the truth for 54 invented submissions: 8 for the demo, 6 worked examples, 20 for practice and 20 for the final test. The documents in `data/generated` are drawn from it, so grading is exact.
 
-The eight demo submissions look like what brokers send: a full application, a schedule of values, a loss run for each policy term and a short email. [What brokers really send](docs/broker-submissions.md) has the research. The practice and final test papers are simpler.
+The eight demo submissions look like what brokers send: a full application, a schedule of values, a loss run for each policy term and a short email. [What brokers really send](docs/broker-submissions.md) has the research. Four of the practice and four of the final test submissions are just as full. The other 32 are simpler.
 
 ```sh
 npm run data:generate   # only after changing data/cases
@@ -229,10 +238,11 @@ It refuses a damaged backup or a database that already has data. It checks every
 ## Known limits
 
 - **No sample shows a serious concern or an open disagreement between the agents.** The product handles both, and tests cover them with stand-in agents, but no real answer we saved has one.
-- **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours. The scored papers are also simpler than the demo's.
+- **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours. Most of the scored papers are also simpler than the demo's.
 - **Nothing is deleted automatically.** Real use needs a rule for how long to keep records, which differs by state. Demo workspaces also stay until someone removes them.
 - **The demo has one person in each role.** So reassigning a file or making someone inactive can only show an explained refusal. The tests cover the real thing with more people.
 - **No alerts are sent.** Problems show on `/api/health` and in the Railway logs, so someone has to look.
+- **Flood zones aren't looked up.** The report shows what the papers say, and that it wasn't checked against a flood map.
 - **It hasn't had an outside security test.** Four moderate warnings remain in `npm audit`, all in a development tool that never reaches the live site.
 
 ## What's next
@@ -246,8 +256,8 @@ It refuses a damaged backup or a database that already has data. It checks every
 
 | Left out | What you get instead |
 | --- | --- |
-| Live email | Sample emails, labelled as samples, plus "Upload a submission" |
-| 48 test files | 32: 16 for practice and 16 for the final test. 46 submissions in total |
+| Live email | Sample emails, labelled as samples, plus "New submission" for your own invented files |
+| 48 test files | 40: 20 for practice and 20 for the final test. 54 submissions in total |
 | Editing agent guidance | Read-only guidance |
 | Inviting people | Six demo people, plus reassigning files |
 | Emailed alerts and password resets | `/api/health` and the Railway logs. Demo people sign in with one click |

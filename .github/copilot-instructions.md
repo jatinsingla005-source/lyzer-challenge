@@ -28,6 +28,8 @@ source of truth. If a request conflicts with it, stop and ask.
 
 ## Rules that must always hold
 - No agent can record a decision or send a file to an underwriter.
+- No agent suggests a premium.
+- Feedback and questions never change a fact, a rule result or a calculation.
 - Outgoing actions are `hold` and need a signed-in person.
 - Every displayed fact has a verified source, or is marked missing.
 - Numbers from the appetite guide live in data, never in code.
@@ -58,5 +60,6 @@ source of truth. If a request conflicts with it, stop and ask.
 - One primary action per screen. Sentence case. Plain words.
 - Build loading, empty, error and no-access states every time.
 - Keyboard access, visible focus and labels are required, not optional.
-- No gradients, decorative images, nested cards or sparkle icons.
+- One soft gradient behind the page, never inside a card. No decorative images, nested
+  cards or sparkle icons.
 - Remove anything that does not help the user decide or act.

@@ -1,6 +1,6 @@
 # Progress
 
-Fast track. Updated Wednesday 30 December 2026.
+Fast track. Updated Thursday 31 December 2026.
 
 ## Phase 0: Foundations
 
@@ -282,3 +282,35 @@ Not on the live site yet.
 - **Quote, decline and refer are on the file, not in the list.** The plan puts the decision beside the evidence, and serious concerns must be acknowledged first.
 - **"Send Maya's finished samples" is a shortcut for a visitor's own clicks.** It signs in as the assistant, uses the normal send action, and signs back in. The server gives it no extra permission, and the record shows Maya sent them.
 - **Only the two strongest reasons show at first** under "Agent recommends", so the decision is close to the top. The rest are one click away.
+
+## The report becomes the product
+
+**Built, but not finished and not on the live site.** The [design](docs/superpowers/specs/2026-12-31-main-journey-redesign-design.md) was approved on 31 December 2026. Everything that doesn't need a model is done. What's left needs an API key and up to $10.
+
+| Change | Test |
+| --- | --- |
+| About 30 new facts, long facts copied from several lines, and answer keys for them | `tests/unit/{facts,reader,broker-papers,cases}.test.ts` |
+| Claims to premium, worst-case loss, yearly figures, roof age and value per square foot, worked out in code | `tests/unit/report-figures.test.ts` |
+| Something essential missing holds the report. Something smaller marks it "Incomplete report". One email asks for everything | `tests/unit/{missing-details,question-email}.test.ts`, `tests/e2e/assistant.spec.ts` |
+| Strengths, a condition, and claims and disaster sentences, within strict limits. Never a premium | `tests/unit/agents.test.ts` |
+| The assistant asks for a change, and sees what was changed or kept | `tests/unit/agents.test.ts`, `tests/integration/feedback.test.ts`, `tests/e2e/assistant.spec.ts` |
+| Questions about a report, answered only from its papers | `tests/unit/agents.test.ts`, `tests/integration/questions.test.ts`, `tests/e2e/{report,assistant}.spec.ts` |
+| The report as a dashboard, with the decision in view at 1280 × 800 and a source behind every row | `tests/unit/{report,evidence}.test.ts`, `tests/e2e/report.spec.ts` |
+| A Home for the assistant and one for the underwriter, one Reports page, and a side menu | `tests/unit/screens.test.ts`, `tests/e2e/{assistant,handoffs,sign-in}.spec.ts` |
+| Tests of the writing, ten requests for a change and fifteen questions | `tests/unit/evals.test.ts`, `tests/integration/evals.test.ts` |
+
+### Found by the tests
+- An underwriter's question to the broker was hidden behind the draft about smaller details. One email now asks both.
+- When a model's reply was cut off or refused, our client library reported a broken format instead of the real reason. The right reason now shows.
+
+### Still open
+- **The sample answers have to be recorded again**, because the agents' instructions changed. Until then 22 integration tests fail, and `npm run verify` with them. All of them replay saved answers.
+- **Practice, the final test and the quality tests haven't been run** on the new agents. The published scores describe the earlier version, and say so.
+- With long sample text, Kessler's report has 326 words, above the design's limit of 300. Check it again with the real answers.
+- The live checks (`npm run test:live`) were rewritten for the new pages and can only run after a deploy.
+
+### Decisions to check
+- **A question skips the limit on live runs**, but not the spending limit, and has its own 20 a day.
+- **Each person sees their own questions on the report.** Everyone's are in History.
+- **The other four roles keep their pages** and get only the new menu and colors.
+- The design lets the owner grade five reports to compare with the model grader. That comparison isn't built.
