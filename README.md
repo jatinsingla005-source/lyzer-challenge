@@ -4,7 +4,7 @@ AI agents read a broker's papers and write the underwriting report. An assistant
 
 The businesses, documents and people in this project are invented, except the client contact named in the brief.
 
-**Live:** <https://web-production-c86bc646.up.railway.app>. No account needed. [PROGRESS.md](PROGRESS.md) lists what was built, the test behind each part, and what is still open. [ASSUMPTIONS.md](ASSUMPTIONS.md) lists what we assumed.
+**Live:** <https://web-production-c86bc646.up.railway.app>. No account needed. [PROGRESS.md](PROGRESS.md) lists what was built, the test behind each part, and what is still open. [ASSUMPTIONS.md](ASSUMPTIONS.md) lists what we assumed. The [business case](docs/business-case.pdf) shows what a faster reply could be worth to Tarnfield.
 
 ## Try it
 

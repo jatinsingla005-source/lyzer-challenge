@@ -69,6 +69,7 @@ Flood and earthquake risk is what the papers say. We don't look it up.
 - **If the broker gives no date**, a file is due three working days after it arrived. Working days follow US federal holidays and Eastern time.
 - **The number of underwriters needed is a calculation, not a forecast.** It assumes 160 working hours a month, 70% of them on new submissions. Pricing time and cover for absence aren't included.
 - **Time saved hasn't been measured** with real users.
+- **The [business case](docs/business-case.pdf) rests on estimates.** It aims for a first reply within 4 working hours. The share of quotes won, premium, profit, minutes per file and costs are ours or come from published sources, and it lists each one.
 
 ## What the accuracy scores rest on
 
