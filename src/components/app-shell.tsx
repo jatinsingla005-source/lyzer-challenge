@@ -1,13 +1,14 @@
+import clsx from "clsx";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { product } from "@/config/product";
 import { linksFor } from "@/domain/navigation";
 import type { Person } from "@/domain/people";
-import { Account } from "./account";
 import { Navigation } from "./navigation";
+import { ProfileMenu } from "./profile-menu";
 import { Search } from "./search";
 
-/** `person` is left out on pages anyone can see. */
+/** `person` is left out on pages anyone can see, which have no menu. */
 export function AppShell({ children, person }: { children: ReactNode; person?: Person }) {
   return (
     <>
@@ -17,25 +18,36 @@ export function AppShell({ children, person }: { children: ReactNode; person?: P
       >
         Skip to main content
       </a>
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-8 gap-y-2 py-2">
-            <Link href="/" className="inline-flex min-h-6 items-center font-semibold">
-              {product.shortName}
-            </Link>
-            {person && (
-              <>
-                <Search />
-                <Account name={person.name} role={person.role} />
-              </>
-            )}
-          </div>
-          {person && <Navigation links={linksFor(person)} />}
-        </div>
+      <header
+        className={clsx(
+          "flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3",
+          person && "border-b border-line bg-canvas lg:fixed lg:inset-y-0 lg:left-0 lg:w-55 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-6 lg:border-r lg:border-b-0 lg:p-4",
+        )}
+      >
+        <Link href="/" className="inline-flex min-h-10 items-center text-xl font-semibold text-brand lg:px-3">
+          {product.shortName}
+        </Link>
+        {person && (
+          <>
+            <Navigation links={linksFor(person)} />
+            <div className="ml-auto min-w-0 lg:mt-auto lg:ml-0">
+              <ProfileMenu person={{ name: person.name, role: person.role }} />
+            </div>
+          </>
+        )}
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto max-w-7xl px-6 py-8 outline-none">
-        {children}
-      </main>
+      <div className={clsx(person && "lg:pl-55")}>
+        <div className="mx-auto max-w-7xl px-6">
+          {person && (
+            <div className="pt-6">
+              <Search />
+            </div>
+          )}
+          <main id="main" tabIndex={-1} className="py-6 outline-none">
+            {children}
+          </main>
+        </div>
+      </div>
     </>
   );
 }

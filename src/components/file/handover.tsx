@@ -23,13 +23,13 @@ const Messages = ({ messages }: { messages: readonly Message[] }) => messages.ma
 export function Asked({
   file,
   handover: { by, at, text },
-  written,
+  letterId,
   signedBy,
 }: {
   file: FullView;
   handover: Extract<Handover, { kind: "asked" }>;
-  /** There's already an unsent email to the broker on the file. */
-  written: boolean;
+  /** The unsent email about smaller details. This one replaces it, so the broker gets one email and not two. */
+  letterId: string | undefined;
   signedBy: string;
 }) {
   return (
@@ -43,7 +43,7 @@ export function Asked({
           </div>
         )}
       </Section>
-      {!written && file.actions.includes("send_email") && (
+      {file.gaps.length === 0 && file.actions.includes("send_email") && (
         <Section title="Ask the broker" id="query">
           <p className="text-sm text-ink-muted">The question is in {by}&apos;s own words. Check they suit the broker before you send it.</p>
           <LetterForm
@@ -51,7 +51,8 @@ export function Asked({
             file={file}
             action="send_email"
             input={{ kind: "query" }}
-            draft={draftQuestion(text, { contact: file.brokerContact, insured: file.insuredName, signedBy })}
+            emailId={letterId}
+            draft={draftQuestion(text, { contact: file.brokerContact, insured: file.insuredName, signedBy }, file.missing.map(({ ask }) => ask))}
             to={file.brokerEmail}
             confirmSender={file.confirmSender}
           />

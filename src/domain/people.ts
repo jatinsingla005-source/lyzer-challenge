@@ -17,6 +17,16 @@ export const ROLE_NAMES: Record<Role, string> = {
   chief_underwriting_officer: "Chief Underwriting Officer",
 };
 
+/** The six invented people in every demo workspace. Daniel's limit matches the referral rule. */
+export const DEMO_PEOPLE: Record<Role, { name: string; authorityLimit?: number }> = {
+  assistant: { name: "Maya Brooks" },
+  underwriter: { name: "Daniel Reyes", authorityLimit: 25_000_000 },
+  senior_underwriter: { name: "Ellen Park" },
+  compliance_lead: { name: "Thomas Reed" },
+  operations_head: { name: "Dana Whitfield" },
+  chief_underwriting_officer: { name: "Victoria Lane" },
+};
+
 export const AGENTS = ["reader", "analyst", "checker", "drafter"] as const;
 export type AgentName = (typeof AGENTS)[number];
 export const AGENT_NAMES: Record<string, string> = { reader: "Reader", analyst: "Analyst", checker: "Checker", drafter: "Drafter" } satisfies Record<AgentName, string>;

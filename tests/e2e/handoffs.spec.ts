@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, test } from "../support/browser";
+import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, test } from "../support/browser";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const row = (page: Page, name: string) => page.getByRole("row").filter({ hasText: name });
@@ -10,11 +10,11 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await expect(heading(page)).toHaveText("Decide submissions");
   await expectAccessible(page);
   await button(page, "Continue as Underwriter").click();
-  await expect(heading(page)).toHaveText("Decisions");
+  await expect(heading(page)).toHaveText("Home");
   await button(page, "Send Maya's finished samples").click();
 
   await expect(row(page, "Kessler Machine Shop")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("banner")).toContainText("Daniel Reyes");
+  await signedInAs(page, "underwriter");
   await expect(row(page, "Kessler Machine Shop")).toContainText("New");
   await expect(page.getByRole("columnheader", { name: "What stands out" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: "Agent recommends" })).toBeVisible();
@@ -61,9 +61,9 @@ test("the assistant's own way in leads to their work, and skips the choice once 
   await page.goto("/assistant");
   await expect(heading(page)).toHaveText("Prepare submissions");
   await button(page, "Continue as Assistant").click();
-  await expect(heading(page)).toHaveText("Submissions");
+  await expect(heading(page)).toHaveText("Home");
   await page.goto("/assistant");
-  await expect(heading(page)).toHaveText("Submissions");
+  await expect(heading(page)).toHaveText("Home");
   await page.goto("/underwriter");
   await expect(heading(page)).toHaveText("Decide submissions");
   await expect(page.getByRole("link", { name: "Back to your own work" })).toBeVisible();

@@ -5,18 +5,19 @@ import { useState, useTransition } from "react";
 import type { Role } from "@/domain/people";
 import type { Queue } from "@/domain/views";
 import { get, post } from "./api";
-import { Problem, useRequest } from "./request";
+import { Problem } from "./request";
+import { useSwitchPerson } from "./switch-person";
 import { Button } from "./ui/button";
 
 /** The visitor plays everyone in the demo, so the next step may be somebody else's. The page stays on the same file. */
 export function HandOn({ role, name }: { role: Role; name: string }) {
-  const { send, running, problem } = useRequest();
+  const { switchTo, running, problem } = useSwitchPerson();
   return (
     <aside aria-label="Demo" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded border border-line bg-surface p-4">
       <p>
         <strong className="font-medium">Demo only.</strong> The next step is {name}&apos;s. You can carry on as them.
       </p>
-      <Button variant="secondary" pendingLabel={running ? "Signing in" : undefined} onClick={() => void send(role, "auth/sign-in/demo", { role })}>
+      <Button variant="secondary" pendingLabel={running ? "Signing in" : undefined} onClick={() => void switchTo(role)}>
         {`Continue as ${name}`}
       </Button>
       <Problem>{problem}</Problem>

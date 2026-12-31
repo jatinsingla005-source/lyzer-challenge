@@ -200,7 +200,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 **Files:** modify `src/app/globals.css`, `src/app/layout.tsx`, `src/components/app-shell.tsx`, `src/components/navigation.tsx`, `src/domain/navigation.ts`; create `src/components/profile-menu.tsx`; add `@fontsource-variable/dm-sans`; test `tests/e2e/foundations.spec.ts`, `tests/unit/screens.test.ts`.
 
 - Token values are in the spec under "Look". Switching person is one request that signs in as them, then returns to the same report, or Home if they can't open it.
-- [ ] Tests: switching from a report keeps it open, switching to someone without access goes Home, keyboard use, axe at three widths. Implement, commit.
+- [x] Tests: switching from a report keeps it open, switching to someone without access goes Home, keyboard use, axe at three widths. Implement, commit.
 
 ### Task 14: The report object
 

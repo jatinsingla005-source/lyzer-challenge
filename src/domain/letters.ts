@@ -30,10 +30,11 @@ export const draftDecision = (kind: "quote" | "decline", conditions: string | nu
       ]);
 
 /** An underwriter's question for the broker. It's written for a colleague, so the assistant checks the wording before it goes. */
-export const draftQuestion = (questions: string, details: LetterDetails): Draft =>
+export const draftQuestion = (questions: string, details: LetterDetails, /** Smaller details to ask for at the same time. */ also: readonly string[] = []): Draft =>
   write(details, "a question", [
     `We're reviewing ${details.insured}, and we need a little more information before we can decide:`,
     questions.trim(),
+    ...(also.length ? ["If you have them, please also send:", also.map((item, index) => `${index + 1}. ${item}`).join("\n")] : []),
     "You can reply to this email with the answer or any documents that show it.",
   ]);
 

@@ -1,31 +1,37 @@
 "use client";
 
 import clsx from "clsx";
+import { Archive, BookOpen, ChartColumn, House, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavigationLink } from "@/domain/navigation";
 
+const ICONS: Record<string, LucideIcon> = { "/": House, "/records": Archive, "/people": Users, "/results": ChartColumn, "/rules": BookOpen };
 const within = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
 export function Navigation({ links }: { links: readonly NavigationLink[] }) {
   const path = usePathname();
-  // A submission has no screen of its own in the list, so it belongs to the first one.
+  // A report belongs to the first screen, where its reader found it.
   const current = links.find(({ href }) => href !== "/" && within(path, href))?.href ?? "/";
   return (
-    <nav aria-label="Main" className="flex flex-wrap gap-x-6">
-      {links.map(({ href, label }) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={href === current ? "page" : undefined}
-          className={clsx(
-            "-mb-px inline-flex min-h-10 items-center border-b-2 text-sm font-medium",
-            href === current ? "border-brand text-brand" : "border-transparent text-ink-muted hover:text-ink",
-          )}
-        >
-          {label}
-        </Link>
-      ))}
+    <nav aria-label="Main" className="flex flex-wrap gap-1 lg:flex-col">
+      {links.map(({ href, label }) => {
+        const Icon = ICONS[href];
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={href === current ? "page" : undefined}
+            className={clsx(
+              "inline-flex min-h-10 items-center gap-3 rounded px-3 text-sm font-medium",
+              href === current ? "bg-brand-soft text-brand" : "text-ink-muted hover:bg-surface hover:text-ink",
+            )}
+          >
+            {Icon && <Icon aria-hidden className="size-4 shrink-0" />}
+            {label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

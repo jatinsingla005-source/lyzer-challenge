@@ -3,13 +3,15 @@
 import clsx from "clsx";
 import { X } from "lucide-react";
 import { Dialog as Radix } from "radix-ui";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode, RefObject } from "react";
 
 type OverlayProps = Pick<ComponentProps<typeof Radix.Root>, "open" | "defaultOpen" | "onOpenChange"> & {
   title: string;
   description?: string;
   trigger?: ReactNode;
   footer?: ReactNode;
+  /** Gets the focus back when nothing in the page opened it directly, such as a menu that has closed. */
+  returnFocusTo?: RefObject<HTMLElement | null>;
   children?: ReactNode;
 };
 
@@ -18,6 +20,7 @@ function Overlay({
   description,
   trigger,
   footer,
+  returnFocusTo,
   children,
   placement,
   ...root
@@ -29,6 +32,11 @@ function Overlay({
         <Radix.Overlay className="fixed inset-0 z-40 bg-ink/50" />
         <Radix.Content
           {...(description ? {} : { "aria-describedby": undefined })}
+          onCloseAutoFocus={(event) => {
+            if (!returnFocusTo?.current) return;
+            event.preventDefault();
+            returnFocusTo.current.focus();
+          }}
           className={clsx("fixed z-50 flex flex-col bg-surface shadow-overlay", placement)}
         >
           <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
@@ -59,7 +67,7 @@ export function Dialog(props: OverlayProps) {
   return (
     <Overlay
       {...props}
-      placement="top-1/2 left-1/2 max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] -translate-1/2 rounded"
+      placement="top-1/2 left-1/2 max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] -translate-1/2 rounded-card"
     />
   );
 }

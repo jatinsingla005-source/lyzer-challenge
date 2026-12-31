@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, test as base, type Page } from "@playwright/test";
 import { HOME } from "@/domain/navigation";
-import { ROLE_NAMES, type Role } from "@/domain/people";
+import { DEMO_PEOPLE, ROLE_NAMES, type Role } from "@/domain/people";
 
 export { expect };
 
@@ -33,10 +33,22 @@ export const PATIENTLY = { timeout: 30_000 };
 export const button = (page: Page | Locator, name: string) => page.getByRole("button", { name, exact: true });
 export const more = (page: Page, title: string) => page.locator("summary").filter({ hasText: title });
 
+export const nameOf = (role: Role) => `${DEMO_PEOPLE[role].name} ${ROLE_NAMES[role]}`;
+/** Opens the menu that holds everything about the person who is signed in. */
+export const personMenu = (page: Page) => page.getByRole("banner").getByRole("button", { name: new RegExp(`(${Object.values(ROLE_NAMES).join("|")})$`) });
+export const signedInAs = (page: Page, role: Role) => expect(personMenu(page)).toHaveAccessibleName(nameOf(role), PATIENTLY);
+
+export async function switchTo(page: Page, role: Role) {
+  await personMenu(page).click();
+  await page.getByRole("menuitemradio", { name: nameOf(role) }).click();
+  await signedInAs(page, role);
+}
+
 export async function become(page: Page, role: Role) {
   await page.goto("/");
-  if (await button(page, "Switch role").count()) await button(page, "Switch role").click();
-  await button(page, `Continue as ${ROLE_NAMES[role]}`).click();
+  if (await personMenu(page).count()) await switchTo(page, role);
+  else await button(page, `Continue as ${ROLE_NAMES[role]}`).click();
+  await signedInAs(page, role);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(HOME[role]);
 }
 

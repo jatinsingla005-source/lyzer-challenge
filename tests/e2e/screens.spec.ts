@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { linksFor } from "@/domain/navigation";
-import { ROLE_NAMES, ROLES, type Role } from "@/domain/people";
-import { become, button, expect, expectAccessible, listLoaded, more, openFile, PATIENTLY, test } from "../support/browser";
+import { DEMO_PEOPLE, ROLES, type Role } from "@/domain/people";
+import { become, button, expect, expectAccessible, listLoaded, more, nameOf, openFile, PATIENTLY, personMenu, signedInAs, test } from "../support/browser";
 
 const LARGE = "Benning Hotels Inc";
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -27,8 +27,14 @@ async function type(page: Page, target: Locator, text: string) {
   await page.keyboard.type(text);
 }
 async function switchTo(page: Page, role: Role) {
-  await press(page, button(page, "Switch role"));
-  await press(page, button(page, `Continue as ${ROLE_NAMES[role]}`));
+  await press(page, personMenu(page));
+  await expect(page.getByRole("menuitemradio").first()).toBeFocused();
+  await page.keyboard.type(DEMO_PEOPLE[role].name.split(" ")[0]!);
+  await expect(page.getByRole("menuitemradio", { name: nameOf(role) })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await signedInAs(page, role);
+  // An open report stays open for someone who may see it, so they go to their own first screen.
+  await press(page, page.getByRole("link", { name: linksOf(role)[0]!.label, exact: true }));
   await expect(heading(page)).toHaveText(linksOf(role)[0]!.label);
 }
 /** Moves between tabs with the arrow keys. */
@@ -249,7 +255,7 @@ test("a screen that isn't for this role sends them to their own work", async ({ 
   await become(page, "underwriter");
   for (const screen of ["/submissions/new", "/people", "/results", "/records", "/rules/change", "/records/00000000-0000-4000-8000-000000000000"]) {
     await page.goto(screen);
-    await expect(page, screen).toHaveURL(/3100\/(rules)?$/);
+    await expect(page, screen).toHaveURL(/:\d+\/(rules)?$/);
   }
 });
 

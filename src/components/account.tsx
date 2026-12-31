@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { ROLE_NAMES, type Role, ROLES } from "@/domain/people";
 import { Problem, useRequest } from "./request";
 import { Button } from "./ui/button";
-import { Dialog, DialogClose } from "./ui/dialog";
 
 export function ContinueAs({ role, primary = false }: { role: Role; primary?: boolean }) {
   const { send, running, problem } = useRequest();
@@ -66,49 +64,6 @@ export function DemoSignIn({ people }: { people: Record<Role, { name: string; do
           ))}
         </ul>
       </section>
-    </div>
-  );
-}
-
-export function Account({ name, role }: { name: string; role: Role }) {
-  const { send, running, problem } = useRequest();
-  const [asking, setAsking] = useState(false);
-  const startAgain = async () => {
-    if (await send("again", "auth/demo/start-again")) setAsking(false);
-  };
-  return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <p className="text-sm">
-        {name}
-        <span className="text-ink-muted">, {ROLE_NAMES[role]}</span>
-      </p>
-      <Dialog
-        open={asking}
-        onOpenChange={setAsking}
-        title="Start again?"
-        description="You get a new copy of the eight sample submissions. The old copy's records are kept, but you can't go back to it."
-        trigger={<Button variant="quiet">Start again</Button>}
-        footer={
-          <>
-            <DialogClose asChild>
-              <Button variant="secondary">Cancel</Button>
-            </DialogClose>
-            <Button pendingLabel={running === "again" ? "Starting" : undefined} onClick={() => void startAgain()}>
-              Start again
-            </Button>
-          </>
-        }
-      >
-        {problem && <Problem>{problem}</Problem>}
-      </Dialog>
-      <Button
-        variant="quiet"
-        pendingLabel={running === "out" ? "Signing out" : undefined}
-        onClick={() => void send("out", "auth/sign-out")}
-      >
-        Switch role
-      </Button>
-      {!asking && <Problem>{problem}</Problem>}
     </div>
   );
 }

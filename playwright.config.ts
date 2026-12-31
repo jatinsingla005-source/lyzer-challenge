@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 import { testDatabaseUrl } from "./tests/support/database";
 
-const port = 3100;
+/** Another port lets parts of the tests run beside each other, each with its own database. */
+const port = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://localhost:${port}`;
 const shared = { DATABASE_URL: testDatabaseUrl(), APP_URL: baseURL };
 

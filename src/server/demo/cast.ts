@@ -1,5 +1,4 @@
-import { type Role, ROLES } from "@/domain/people";
-import { DEMO_PEOPLE } from "@/server/workspaces/create";
+import { DEMO_PEOPLE, type Role, ROLES } from "@/domain/people";
 
 const DOES: Record<Role, string> = {
   assistant: "Checks what the AI agents prepared, asks brokers for what's missing, and sends finished files to an underwriter.",

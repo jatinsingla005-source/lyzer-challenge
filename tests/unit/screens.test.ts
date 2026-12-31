@@ -5,7 +5,7 @@ import { capacityRows, peopleNeeded } from "@/domain/capacity";
 import { differsFromAdvice } from "@/domain/advice";
 import { decisionQueue, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
-import { linksFor } from "@/domain/navigation";
+import { linksFor, RULES_UNDER_NAME } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
 import { currentTexts, readRuleForm } from "@/domain/rule-form";
 import { factSections } from "@/domain/fact-list";
@@ -122,14 +122,17 @@ it.each([
 ])("%i minutes a file needs %i people", (minutes, people) => expect(peopleNeeded(minutes)).toBe(people));
 
 it.each<[Role, string[]]>([
-  ["assistant", ["Submissions", "Rules"]],
-  ["underwriter", ["Decisions", "Rules"]],
+  ["assistant", ["Home"]],
+  ["underwriter", ["Home"]],
   ["senior_underwriter", ["Decisions", "Rules"]],
   ["compliance_lead", ["Holds", "Records", "Results", "Rules"]],
   ["operations_head", ["Submissions", "People", "Results", "Rules"]],
   ["chief_underwriting_officer", ["Records", "People", "Results", "Rules"]],
 ])("%s gets links only to screens they can use", (role, labels) => {
-  expect(linksFor({ kind: "person", id: "p", workspaceId: "w", name: "P", role, authorityLimit: null }).map(({ label }) => label)).toEqual(labels);
+  const links = linksFor({ kind: "person", id: "p", workspaceId: "w", name: "P", role, authorityLimit: null });
+  expect(links.map(({ label }) => label)).toEqual(labels);
+  // Everyone can read the rules. The two busiest roles find them under their name.
+  expect(labels.includes("Rules")).toBe(!RULES_UNDER_NAME.includes(role));
 });
 
 describe("the rule change form", () => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HOME } from "@/domain/navigation";
 import { formatDate } from "@/domain/dates";
 import { decisionQueue, type DecisionQueue as Waiting, summaryOf } from "@/domain/decision-queue";
 import type { Group } from "@/domain/grouping";
@@ -43,7 +44,7 @@ export function AssistantQueue({ queue: { files }, emails }: { queue: Queue; ema
   const active = files.filter(({ status }) => status !== "closed" && status !== "decided").map(({ id, reference, insuredName }) => ({ id, name: `${insuredName} (${reference})` }));
   return (
     <ListPage
-      title="Submissions"
+      title={HOME.assistant}
       action={
         <Link
           href="/submissions/new"
@@ -120,7 +121,7 @@ export function DecisionQueue({ role, queue, hint, fill }: { role: Role; queue: 
   const { toDecide, toReply, elsewhere, finished, wroteAgain } = mine;
   const waiting = toDecide.reduce((total, { files }) => total + files.length, 0);
   return (
-    <ListPage title="Decisions">
+    <ListPage title={HOME[role]}>
       {queue.files.length > 0 && <Overview queue={mine} />}
       {wroteAgain.length > 0 && (
         <ul className="grid gap-1">

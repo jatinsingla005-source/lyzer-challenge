@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Role } from "@/domain/people";
+import { DEMO_PEOPLE, type Role } from "@/domain/people";
 import { DEFAULT_TIME_ZONE } from "@/domain/working-time";
 import { recordEvent } from "@/server/audit";
 import type { Database, Transaction } from "@/server/database/client";
@@ -16,16 +16,6 @@ import { receiveEmail } from "@/server/files/inbox";
 import { referenceData, type Sample, SAMPLES, sampleEmail } from "./reference-data";
 
 export type Workspace = typeof workspaces.$inferSelect;
-
-/** The six invented people in every demo workspace. Daniel's limit matches the referral rule. */
-export const DEMO_PEOPLE: Record<Role, { name: string; authorityLimit?: number }> = {
-  assistant: { name: "Maya Brooks" },
-  underwriter: { name: "Daniel Reyes", authorityLimit: 25_000_000 },
-  senior_underwriter: { name: "Ellen Park" },
-  compliance_lead: { name: "Thomas Reed" },
-  operations_head: { name: "Dana Whitfield" },
-  chief_underwriting_officer: { name: "Victoria Lane" },
-};
 
 const newCode = () => randomBytes(6).toString("hex");
 const emailFor = (name: string, code: string) => `${name.toLowerCase().replace(" ", ".")}+${code}@tarnfield.example.com`;

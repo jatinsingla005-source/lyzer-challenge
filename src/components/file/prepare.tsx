@@ -127,8 +127,8 @@ function NextStep({ file, handover, signedBy }: { file: FullView; handover: Hand
           )}
         </Section>
       )}
-      {handover?.kind === "asked" && <Asked file={file} handover={handover} written={letter !== undefined} signedBy={signedBy} />}
-      {status === "needs_information" && letter && actions.includes("send_email") && (
+      {handover?.kind === "asked" && <Asked file={file} handover={handover} letterId={letter?.id} signedBy={signedBy} />}
+      {status === "needs_information" && letter && (handover?.kind !== "asked" || file.gaps.length > 0) && actions.includes("send_email") && (
         <Section title="Ask the broker" id="query">
           {letter.status === "failed" && <p className="text-bad">This email didn&apos;t go out last time. Nothing was lost.</p>}
           <LetterForm

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HOME } from "@/domain/navigation";
 import { formatDate } from "@/domain/dates";
 import { factSections } from "@/domain/fact-list";
 import { showValue } from "@/domain/labels";
@@ -35,7 +36,7 @@ export function More({ title, open = false, children }: { title: string; open?: 
   );
 }
 
-export function FileHeader({ file, back = "Submissions", backTo = "/", line, badge }: { file: FileView; back?: string; backTo?: string; line?: string | undefined; badge?: ReactNode }) {
+export function FileHeader({ file, back = HOME.assistant, backTo = "/", line, badge }: { file: FileView; back?: string; backTo?: string; line?: string | undefined; badge?: ReactNode }) {
   const people = [file.people.assistant, file.people.underwriter, file.people.senior].filter((name) => name !== null).join(", ");
   return (
     <header className="grid gap-2">

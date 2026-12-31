@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { ROLE_NAMES } from "@/domain/people";
-import { expect, test } from "../support/browser";
+import { expect, switchTo, test } from "../support/browser";
 
 const FOLDER = "data/generated/practice/practice-02-maple-hollow";
 
@@ -30,10 +30,8 @@ test("a new submission goes from an upload to a decision, read by the real agent
   await page.getByRole("button", { name: "Send to underwriter" }).first().click();
   await expect(page.getByRole("button", { name: "Send to underwriter" })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Switch role" }).click();
-  await page.getByRole("button", { name: `Continue as ${ROLE_NAMES.underwriter}` }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decisions");
-  await page.goto(file);
+  await switchTo(page, "underwriter");
+  await expect(page).toHaveURL(file);
   await page.getByRole("radio", { name: "Quote", exact: true }).check();
   await page.getByRole("textbox", { name: /^Reason/ }).fill("Low-hazard stock and a light claims record.");
   await page.getByRole("button", { name: "Record decision" }).click();
