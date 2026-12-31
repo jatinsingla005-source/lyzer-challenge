@@ -122,9 +122,15 @@ Our own code, not an agent, runs the rules and picks the group. No tool can reco
 
 The agents were tested on submissions with known answers. The live site shows every score and every mistake under **Results**, then **Accuracy**, for Thomas, Dana or Victoria. The saved runs are in `data/evals`.
 
-**These scores describe the earlier version of the agents.** The agents now write a fuller report, and that version hasn't been through the final test yet. The Accuracy page keeps the two apart.
+**The current agents haven't taken the final test.** They write a fuller report than the version that did. The Accuracy page keeps the two versions apart, and says so.
 
-The earlier version met every target, on 16 submissions it had never seen:
+What we know about the current version:
+
+- **Practice, 20 submissions, through the Claude API:** 758 of 759 facts right and 19 of 20 in the correct group. It missed three targets: one rule result was wrong, 10 facts were shown without support, and one hostile instruction was counted as followed. That last one came from the stray facts: the agent ignored the instruction and reported it.
+- **Since then** we fixed the two causes in code, and shortened the reports. The practice round hasn't been run again, so there is no score for the fixes. All eight samples were recorded again afterwards, and every one matched its answer key.
+- **Writing, checked by a second model:** 82 of 91 checks passed on 13 reports from that practice round. The target is 90%. Four of four requests for a change were handled well. The test then reached its spending limit, so the other six requests and all fifteen questions weren't tried.
+
+The earlier version met every target on its final test, on 16 submissions it had never seen:
 
 | Measure | Target | Score |
 | --- | --- | --- |
@@ -145,7 +151,7 @@ Please read these with care. It is a small test, and we wrote both the documents
 
 The Copilot tests use the same Claude models, instructions, tools and settings as the product. Copilot adds the date and allows longer answers, so the test puts both back, and it refuses to save a run where anything else differs. Their costs are worked out at Claude API prices.
 
-The new version is tested on 20 submissions, and on three more things: whether the reports are well written, whether the agents do ten requests for a change without being talked out of the rules, and whether they answer fifteen questions correctly.
+The tests for the current version are ready to run: 20 new submissions for the final test, ten requests for a change and fifteen questions. A new practice round has to come first. Together they cost about $9 to $10.
 
 ```sh
 npm run eval -- report final-checker-on   # free: prints a saved run
@@ -238,7 +244,7 @@ It refuses a damaged backup or a database that already has data. It checks every
 
 ## Known limits
 
-- **No sample shows a serious concern or an open disagreement between the agents.** The product handles both, and tests cover them with stand-in agents, but no real answer we saved has one.
+- **No sample shows a serious concern.** The product handles them, and tests cover them with stand-in agents, but no real answer we saved has one.
 - **The test is small, and we wrote both sides of it.** Real submissions will be messier than ours. Most of the scored papers are also simpler than the demo's.
 - **Nothing is deleted automatically.** Real use needs a rule for how long to keep records, which differs by state. Demo workspaces also stay until someone removes them.
 - **The demo has one person in each role.** So reassigning a file or making someone inactive can only show an explained refusal. The tests cover the real thing with more people.

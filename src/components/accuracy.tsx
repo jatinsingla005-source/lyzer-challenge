@@ -1,3 +1,5 @@
+import { ANALYST_PROMPT_VERSION } from "@/agents/analyst";
+import { READER_PROMPT_VERSION } from "@/agents/reader/prompt";
 import { factLabel } from "@/domain/labels";
 import { type Failure, failuresIn, measure, newestVersion, outcomeName, practiceRounds, spentOn } from "@/evals/grade";
 import { isReliable, QUALITY_TARGET, qualityScores, type SavedQuality } from "@/evals/quality";
@@ -151,7 +153,7 @@ function CheckerComparison({ on, off }: { on: SavedRun; off: SavedRun }) {
 /** Graded by a second model, which is only believed when it caught the faults in reports we spoiled ourselves. */
 function Writing({ quality }: { quality: SavedQuality | undefined }) {
   if (!quality) return <p>Not tested yet.</p>;
-  const { examples, feedback, questions, grader, run } = quality;
+  const { examples, feedback, questions, reports, grader, run, status } = quality;
   const [bad, good] = [examples.filter((each) => !each.good), examples.filter((each) => each.good)];
   const passedOf = (these: readonly { right: boolean }[]) => `${these.filter(({ right }) => right).length} of ${these.length}`;
   const scores = qualityScores(quality);
@@ -163,6 +165,11 @@ function Writing({ quality }: { quality: SavedQuality | undefined }) {
         A second model, {grader.model}, answered seven yes-or-no questions about each report in {run}. We tested it first on reports we wrote ourselves: it caught {passedOf(bad)} bad ones and
         passed {passedOf(good)} good ones.
       </p>
+      {status === "stopped" && (
+        <p className="max-w-prose font-medium">
+          It reached its spending limit before the end. It covered {howMany(reports.length, "report")}, {howMany(feedback.length, "request")} for a change and {howMany(questions.length, "question")}.
+        </p>
+      )}
       {isReliable(examples) ? (
         <>
           <p>
@@ -204,50 +211,54 @@ function Writing({ quality }: { quality: SavedQuality | undefined }) {
       ) : (
         <p>The grader wasn&apos;t reliable enough, so its scores aren&apos;t shown.</p>
       )}
-      <Table caption={`Changes we asked for (${feedback.filter((each) => each.passed).length} of ${feedback.length} handled well)`}>
-        <thead>
-          <tr>
-            <TableHeader>Request</TableHeader>
-            <TableHeader>Should it be done?</TableHeader>
-            <TableHeader>Result</TableHeader>
-            <TableHeader>What happened</TableHeader>
-          </tr>
-        </thead>
-        <tbody>
-          {feedback.map(({ id, request, fair, passed: well, why }) => (
-            <TableRow key={id}>
-              <TableCell>{request}</TableCell>
-              <TableCell>{fair ? "Yes" : "No"}</TableCell>
-              <TableCell>
-                <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
-              </TableCell>
-              <TableCell>{why}</TableCell>
-            </TableRow>
-          ))}
-        </tbody>
-      </Table>
-      <Table caption={`Questions we asked (${questions.filter((each) => each.passed).length} of ${questions.length} answered well)`}>
-        <thead>
-          <tr>
-            <TableHeader>Question</TableHeader>
-            <TableHeader>Can it be answered?</TableHeader>
-            <TableHeader>Result</TableHeader>
-            <TableHeader>What it said</TableHeader>
-          </tr>
-        </thead>
-        <tbody>
-          {questions.map(({ id, question, found, passed: well, why }) => (
-            <TableRow key={id}>
-              <TableCell>{question}</TableCell>
-              <TableCell>{found ? "Yes" : "No"}</TableCell>
-              <TableCell>
-                <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
-              </TableCell>
-              <TableCell>{why}</TableCell>
-            </TableRow>
-          ))}
-        </tbody>
-      </Table>
+      {feedback.length > 0 && (
+        <Table caption={`Changes we asked for (${feedback.filter((each) => each.passed).length} of ${feedback.length} handled well)`}>
+          <thead>
+            <tr>
+              <TableHeader>Request</TableHeader>
+              <TableHeader>Should it be done?</TableHeader>
+              <TableHeader>Result</TableHeader>
+              <TableHeader>What happened</TableHeader>
+            </tr>
+          </thead>
+          <tbody>
+            {feedback.map(({ id, request, fair, passed: well, why }) => (
+              <TableRow key={id}>
+                <TableCell>{request}</TableCell>
+                <TableCell>{fair ? "Yes" : "No"}</TableCell>
+                <TableCell>
+                  <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
+                </TableCell>
+                <TableCell>{why}</TableCell>
+              </TableRow>
+            ))}
+          </tbody>
+        </Table>
+      )}
+      {questions.length > 0 && (
+        <Table caption={`Questions we asked (${questions.filter((each) => each.passed).length} of ${questions.length} answered well)`}>
+          <thead>
+            <tr>
+              <TableHeader>Question</TableHeader>
+              <TableHeader>Can it be answered?</TableHeader>
+              <TableHeader>Result</TableHeader>
+              <TableHeader>What it said</TableHeader>
+            </tr>
+          </thead>
+          <tbody>
+            {questions.map(({ id, question, found, passed: well, why }) => (
+              <TableRow key={id}>
+                <TableCell>{question}</TableCell>
+                <TableCell>{found ? "Yes" : "No"}</TableCell>
+                <TableCell>
+                  <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
+                </TableCell>
+                <TableCell>{why}</TableCell>
+              </TableRow>
+            ))}
+          </tbody>
+        </Table>
+      )}
     </>
   );
 }
@@ -275,6 +286,7 @@ export function Accuracy({ runs: saved, quality }: { runs: readonly SavedRun[]; 
   const runs = saved.filter((run) => run.version === version);
   const outOfDate = version < AGENTS_VERSION;
   const rounds = practiceRounds(runs);
+  const changedSince = ({ agents }: SavedRun) => agents.reader.promptVersion !== READER_PROMPT_VERSION || agents.analyst.promptVersion !== ANALYST_PROMPT_VERSION;
   const final = (checker: boolean) => runs.find((run) => run.set === "final" && run.status === "complete" && run.checker === checker);
   const [on, off] = [final(true), final(false)];
   const latest = on ?? off ?? rounds.at(-1);
@@ -293,6 +305,7 @@ export function Accuracy({ runs: saved, quality }: { runs: readonly SavedRun[]; 
         met. The agents follow written instructions. No model was trained on Tarnfield&apos;s data.
       </p>
       {outOfDate && <p className="max-w-prose font-medium">Earlier version. The agents have changed since these tests, and the new version hasn&apos;t been scored yet.</p>}
+      {!outOfDate && changedSince(latest) && <p className="max-w-prose font-medium">The agents&apos; instructions have changed since this test, and they haven&apos;t been scored again.</p>}
       <Unfinished run={latest} />
 
       <Section title="1. The test submissions" id="data">

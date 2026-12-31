@@ -185,11 +185,11 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 ### Task 12: Practice and sample answers
 
-- [ ] `npm run env:check`, then `npm run eval -- try practice-17-…` to see that everything connects.
-- [ ] `npm run eval -- practice --limit 3 --change "Fuller reports"`. List failures by cause. Fix causes, not single cases.
+- [x] `npm run env:check`, then `npm run eval -- try practice-17-…` to see that everything connects.
+- [x] `npm run eval -- practice --limit 3 --change "Fuller reports"`. List failures by cause. Fix causes, not single cases.
 - [ ] Quality and feedback evals, limit $1.50.
-- [ ] `npm run data:record`, which stops at $6 by itself. Continue only if it ends with "Everything matches".
-- [ ] Full test suite passes. Commit the runs, the answers and the spend.
+- [x] `npm run data:record`, which stops at $6 by itself. Continue only if it ends with "Everything matches".
+- [x] Full test suite passes. Commit the runs, the answers and the spend.
 
 ---
 
@@ -251,7 +251,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 ### Task 20
 
 - [ ] Freeze the agents, then run `final` with and without the Checker, `--limit 2` each, and the quality evals on the result.
-- [ ] Update `BUILD_PLAN.md` sections 4 to 8 and 12 and Appendix A, `.github/copilot-instructions.md`, `CLAUDE.md`, `README.md` and `PROGRESS.md`.
+- [x] Update `BUILD_PLAN.md` sections 4 to 8 and 12 and Appendix A, `.github/copilot-instructions.md`, `CLAUDE.md`, `README.md` and `PROGRESS.md`.
 - [ ] `npm run verify` and `npm run secrets` pass in full.
 
 ## Phase 6: deploy

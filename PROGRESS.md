@@ -244,7 +244,7 @@ Not on the live site yet. It needs `npm run deploy`.
 
 ## Demo submissions rebuilt as full broker papers
 
-**Recording done.** On 31 December 2026 `npm run data:record` saved the agents' real answers to the new papers. Every answer matched the answer key, and the run cost $1.99.
+**Recorded twice.** The first answers cost $1.99. They were replaced later on 31 December 2026, when the report became the product (see below).
 
 | Change | Test |
 | --- | --- |
@@ -285,7 +285,7 @@ Not on the live site yet.
 
 ## The report becomes the product
 
-**Built, but not finished and not on the live site.** The [design](docs/superpowers/specs/2026-12-31-main-journey-redesign-design.md) was approved on 31 December 2026. Everything that doesn't need a model is done. What's left needs an API key and up to $10.
+**Built. The final accuracy test hasn't been taken.** The [design](docs/superpowers/specs/2026-12-31-main-journey-redesign-design.md) was approved on 31 December 2026. Real model use cost $11.19 in total, out of the $13.10 that was allowed.
 
 | Change | Test |
 | --- | --- |
@@ -300,14 +300,16 @@ Not on the live site yet.
 | Tests of the writing, ten requests for a change and fifteen questions | `tests/unit/evals.test.ts`, `tests/integration/evals.test.ts` |
 
 ### Found by the tests
+- Kessler's first real report had 375 words. The agent's word limits are tighter now, and the page no longer says the same thing twice.
+- Six browser and database tests depended on stand-in answers, on timing or on files left by earlier tests. Their setup is fixed, and two expect what the real answers say.
 - An underwriter's question to the broker was hidden behind the draft about smaller details. One email now asks both.
 - When a model's reply was cut off or refused, our client library reported a broken format instead of the real reason. The right reason now shows.
 - The final review found two gaps, both fixed with a test that failed first. Feedback could make a serious concern look less serious, so the underwriter could quote without reading it. And a restored backup left a report that was being changed locked for good.
 
 ### Still open
-- **The sample answers have to be recorded again**, because the agents' instructions changed. Until then 22 integration tests fail, and `npm run verify` with them. All of them replay saved answers.
-- **Practice, the final test and the quality tests haven't been run** on the new agents. The published scores describe the earlier version, and say so.
-- With long sample text, Kessler's report has 326 words, above the design's limit of 300. Check it again with the real answers.
+- **The final test hasn't been taken, and practice hasn't been run again since the last changes.** Practice round 3 found two causes behind its 12 mistakes: a claim's cause repeated as its description, and "X Company" not matching "X Company LLC". Both are fixed in code, with tests. Then the reports were made shorter. A new practice round, the final test and the rest of the quality tests cost about $9 to $10.
+- **Six requests for a change and fifteen questions weren't tried**, because the quality test reached its limit.
+- Kessler's report has 297 words for the underwriter, within the limit of 300. The assistant's view has 315, because it also has the box for asking for a change.
 - The live checks (`npm run test:live`) were rewritten for the new pages and can only run after a deploy.
 
 ### Decisions to check

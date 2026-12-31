@@ -2,7 +2,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Accuracy } from "@/components/accuracy";
-import { loadRuns } from "@/evals/load";
+import { ANALYST_PROMPT_VERSION } from "@/agents/analyst";
+import { READER_PROMPT_VERSION } from "@/agents/reader/prompt";
+import { loadQuality, loadRuns } from "@/evals/load";
 import { QUALITY_CHECKS, type SavedQuality, type Verdicts } from "@/evals/quality";
 import { AGENTS_VERSION, type SavedRun } from "@/evals/run";
 
@@ -31,6 +33,27 @@ describe("Accuracy", () => {
     expect(both).not.toContain("The agents have changed since these tests");
     expect(both.split("Final test, beside the targets")).toHaveLength(2);
     expect(both).toContain("Earlier version");
+  });
+
+  it("says when the instructions changed after the newest test, even within one version", () => {
+    const newest = loadRuns().find(({ name }) => name === "practice-3")!;
+    const pageFor = (analyst: string) => {
+      const agents = { ...newest.agents, reader: { ...newest.agents.reader, promptVersion: READER_PROMPT_VERSION }, analyst: { ...newest.agents.analyst, promptVersion: analyst } };
+      return renderToStaticMarkup(createElement(Accuracy, { runs: [{ ...newest, agents }] }));
+    };
+    const changed = "The agents&#x27; instructions have changed since this test";
+    expect(pageFor("analyst-1")).toContain(changed);
+    expect(pageFor(ANALYST_PROMPT_VERSION)).not.toContain(changed);
+  });
+
+  it("says what the writing test left out when it reached its spending limit, and shows no empty table", () => {
+    const quality = loadQuality().find(({ name }) => name === "quality-1")!;
+    const page = renderToStaticMarkup(createElement(Accuracy, { runs: loadRuns(), quality }));
+    expect(page).toContain("It reached its spending limit before the end");
+    expect(page).toContain("Changes we asked for (4 of 4 handled well)");
+    expect(page).not.toContain("0 of 0");
+    const complete = renderToStaticMarkup(createElement(Accuracy, { runs: loadRuns(), quality: { ...quality, status: "complete" } }));
+    expect(complete).not.toContain("It reached its spending limit");
   });
 
   it("shows how good the writing is only when the grader was reliable", () => {
