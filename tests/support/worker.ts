@@ -2,12 +2,15 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Ask } from "@/agents/llm";
 import { requireVariable } from "@/config/environment";
+import { PREPARE_FILE, webQueue } from "@/server/jobs/queues";
 import { startWorker } from "@/worker/run";
 import { adviceFor, anAnswer, briefOf, scriptedAgents, STATEMENT, standInAgents } from "./agents";
-import { dropWaitingFiles } from "./queue";
 
 /** The real worker for the browser tests, with recorded replies in place of the models. */
-await dropWaitingFiles(requireVariable("DATABASE_URL"));
+// Other tests leave files waiting, and they would be prepared first.
+const queue = await webQueue();
+await queue.deleteQueuedJobs(PREPARE_FILE);
+await queue.stop();
 // Once Delmar's broker has replied, its real recording is set aside: the stand-in Analyst has a serious concern and the Checker objects to one point.
 const agents = scriptedAgents({
   analyst: [
@@ -42,6 +45,8 @@ const ask: Ask = async (request) => {
 const answered = z.array(z.object({ hash: z.string() })).parse(JSON.parse(readFileSync("data/recorded/agents/demo-02-delmar.reply.json", "utf8")));
 const recorded = new Map(service.analysis!.recorded);
 for (const { hash } of answered) recorded.delete(hash);
-const worker = await startWorker(requireVariable("DATABASE_URL"), { ...service, ask, recorded: readings, analysis: { ...service.analysis!, recorded } });
+// Every test shares this queue, and each new visitor adds eight files. Two workers keep the wait well inside the tests' limits.
+const start = () => startWorker(requireVariable("DATABASE_URL"), { ...service, ask, recorded: readings, analysis: { ...service.analysis!, recorded } });
+const workers = [await start(), await start()];
 console.log("Worker started.");
-process.on("SIGTERM", () => void worker.stop().then(() => process.exit(0)));
+process.on("SIGTERM", () => void Promise.all(workers.map((worker) => worker.stop())).then(() => process.exit(0)));
