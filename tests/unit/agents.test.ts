@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { type Advice, adviceProblems, analyse, LIMITS, revise } from "@/agents/analyst";
+import { type Advice, adviceProblems, analyse, ANALYST_INSTRUCTIONS, LIMITS, revise } from "@/agents/analyst";
 import { answerQuestion } from "@/agents/answerer";
 import { writeBrief } from "@/agents/brief";
 import { answered, doubleCheck, pointsOf } from "@/agents/checker";
@@ -111,15 +111,15 @@ describe("a recommendation", () => {
     ["raises a concern without a source", { ...good, concerns: [{ severity: "low", title: "Odd", ...reason("Something is odd.") }] }, /needs a source/],
     ["gives one reason", { ...good, reasons: good.reasons.slice(1) }, /exactly two reasons/],
     ["gives three reasons", withReasons(...good.reasons, reason("It is modern.", "locations.1.yearBuilt")), /exactly two reasons/],
-    ["has a long headline", { ...good, finding: words(LIMITS.finding + 1) }, /finding.*21 words.*20/],
-    ["has a long reason", withReasons(reason(words(LIMITS.reason + 1), "A01")), /reason.*26 words.*25/],
-    ["has a long condition", { ...good, condition: reason(words(LIMITS.condition + 1), "A01") }, /condition.*26 words.*25/],
+    ["has a long headline", { ...good, finding: words(LIMITS.finding + 1) }, /finding.*15 words.*14/],
+    ["has a long reason", withReasons(reason(words(LIMITS.reason + 1), "A01")), /reason.*15 words.*14/],
+    ["has a long condition", { ...good, condition: reason(words(LIMITS.condition + 1), "A01") }, /condition.*15 words.*14/],
     ["has a condition with no source", { ...good, condition: reason("Replace the roof.") }, /condition needs a source/i],
-    ["has a long strength", { ...good, strengths: [reason(words(LIMITS.strength + 1), "insured.operations")] }, /strength.*11 words.*10/],
+    ["has a long strength", { ...good, strengths: [reason(words(LIMITS.strength + 1), "insured.operations")] }, /strength.*7 words.*6/],
     ["has a strength with no source", { ...good, strengths: [reason("Well kept.")] }, /strength needs a fact key or a line ID/i],
     ["counts a passed check as a strength", { ...good, strengths: [reason("Passes every check.", "A01")] }, /strength needs a fact key or a line ID/i],
     ["has four strengths", { ...good, strengths: Array.from({ length: 4 }, () => reason("Has sprinklers.", "locations.1.sprinklers")) }, /at most three strengths/],
-    ["has a long concern title", { ...good, concerns: [{ severity: "low", title: words(9), ...reason("It is old.", "A01") }] }, /title.*9 words.*8/],
+    ["has a long concern title", { ...good, concerns: [{ severity: "low", title: words(LIMITS.title + 1), ...reason("It is old.", "A01") }] }, /title.*7 words.*6/],
     ["has four small concerns", { ...good, concerns: Array.from({ length: 4 }, () => ({ severity: "low" as const, title: "Old roof", ...reason("It is old.", "A01") })) }, /at most three concerns/],
     ["says nothing about the claims", { ...good, claimsPattern: null }, /Describe the claims/],
     ["describes the claims without a source", { ...good, claimsPattern: reason("One small claim.") }, /claims sentence needs a source/i],
@@ -127,6 +127,10 @@ describe("a recommendation", () => {
     ["suggests a price", { ...good, condition: reason("Charge a higher premium for the roof.", "A01") }, /Never suggest a premium/],
   ])("is refused when it %s", (_, advice, problem) => {
     expect(adviceProblems(advice, group, brief.context, brief.text).join("\n")).toMatch(problem);
+  });
+
+  it("is told every word limit that's checked", () => {
+    for (const [part, most] of Object.entries(LIMITS)) expect(ANALYST_INSTRUCTIONS, part).toMatch(new RegExp(`at most ${most} words`));
   });
 
   it("may write a rule's limit out in full", () => {

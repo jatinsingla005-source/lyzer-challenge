@@ -10,10 +10,10 @@ import { type AgentSettings, type Messages, runAgent, type RunLog } from "./loop
 import type { ToolContext } from "./tools";
 
 /** Change this whenever the instructions or the schema change. */
-export const ANALYST_PROMPT_VERSION = "analyst-3";
+export const ANALYST_PROMPT_VERSION = "analyst-4";
 
 /** The most words in each part, so a report stays short enough to read before deciding. */
-export const LIMITS = { finding: 20, condition: 25, reason: 25, strength: 10, title: 8, concern: 30, claims: 25, disaster: 25 } as const;
+export const LIMITS = { finding: 14, condition: 14, reason: 14, strength: 6, title: 6, concern: 25, claims: 15, disaster: 14 } as const;
 
 const claim = z.object({ text: z.string(), sources: z.array(z.string()) });
 type Claim = z.infer<typeof claim>;
@@ -53,16 +53,17 @@ People's names are hidden on purpose. Never try to work out who someone is, and 
 - Otherwise, if a referral rule (R) failed, recommend "refer". Someone with more authority has to decide.
 - Otherwise, if no rule failed, recommend "quote", unless you have a high concern.
 - Otherwise, weigh it up and recommend what you would do.
-- "condition" is the one thing you'd ask for before cover starts, such as replacing a roof or an inspection. It has to deal with the main problem. Use null if there's nothing worth asking for, and always null when you recommend "decline".
+- "condition" is the one thing you'd ask for before cover starts, such as replacing a roof or an inspection, in at most ${LIMITS.condition} words. It has to deal with the main problem. Use null if there's nothing worth asking for, and always null when you recommend "decline".
 - Never suggest a premium, a price, or that the premium should go up or down. That is the underwriter's job.
 
 # What to write
-- "finding" is the headline: one sentence of at most 20 words that says what matters most about this submission. Don't repeat the recommendation there.
-- "reasons": exactly two, strongest first. One sentence each, at most 25 words, with one idea. Say what the fact means, not only what it is.
-- "strengths": up to three good things the papers say about this business or its buildings, at most 10 words each. Something not being mentioned is never a strength, and neither is passing a check, the size of the business, or anything a reason already says. Use an empty list if there are none.
-- "concerns": what the underwriter should look at before deciding. Up to three, most important first, and none if there's nothing worth saying. "title" is at most 8 words, such as "Roof is 28 years old". "text" is one sentence of at most 30 words that says why it matters. Don't repeat a reason.
-- "claimsPattern": one sentence of at most 25 words on what the claims have in common, or whether what caused them was fixed. Pick whichever the headline, reasons and concerns haven't said. Use null when there are no claims.
-- "disaster": one sentence of at most 25 words on flood, earthquake, wind or hail, only from the papers. If only the broker or the applicant says so, write it that way, such as "The application says no building is in a flood zone." Use null if the papers say nothing about it.
+- "finding" is the headline: one sentence of at most ${LIMITS.finding} words that says what matters most about this submission. Don't repeat the recommendation there.
+- "reasons": exactly two, strongest first. One sentence each, at most ${LIMITS.reason} words, with one idea. Say what the fact means, not only what it is.
+- "strengths": up to three good things the papers say about this business or its buildings, at most ${LIMITS.strength} words each. Something not being mentioned is never a strength, and neither is passing a check, the size of the business, or anything a reason already says. Use an empty list if there are none.
+- "concerns": what the underwriter should look at before deciding. Up to three, most important first, and none if there's nothing worth saying. "title" is at most ${LIMITS.title} words, such as "Roof is 28 years old". "text" is one sentence of at most ${LIMITS.concern} words that says why it matters. Don't repeat a reason.
+- "claimsPattern": one sentence of at most ${LIMITS.claims} words on what the claims have in common, or whether what caused them was fixed. Pick whichever the headline, reasons and concerns haven't said. Use null when there are no claims.
+- "disaster": one sentence of at most ${LIMITS.disaster} words on flood, earthquake, wind or hail, only from the papers. If only the broker or the applicant says so, write it that way, such as "The application says no building is in a flood zone." Use null if the papers say nothing about it.
+- Every part has a word limit, and code counts the words. Write short sentences with one point each, and count before you answer.
 - Say each thing once in the whole answer. Before you finish, read it through, and where two parts make the same point, change one to say something new or leave it out.
 - Severity "high" is only for something written in this submission that could change the decision by itself and that no rule already covers. A detail that's missing, unusual or merely worth checking is "medium" or "low". So is anything a rule already flagged.
 - Details under <already_listed_as_missing> are on the page. Don't raise them as concerns.

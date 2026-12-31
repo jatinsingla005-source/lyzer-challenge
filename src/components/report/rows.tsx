@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { evidenceOf } from "@/domain/evidence";
-import type { ReportFigure, ReportRow } from "@/domain/report";
+import { mayFold, type ReportFigure, type ReportRow } from "@/domain/report";
 import type { FullView, Statement } from "@/domain/views";
 import { Badge } from "../ui/badge";
 import { type Proof, Proven } from "./evidence";
@@ -11,9 +11,9 @@ export const proofOf = (file: FullView, { how, inputs, sources }: ReportFigure):
     ? { documents: [], others: [], how, inputs: inputs.map(({ label, text, sources: from }) => ({ label, text, documents: evidenceOf(file, from).documents })) }
     : evidenceOf(file, sources);
 
-/** `extra` rows wait under "More". One that needs a look is never folded away. */
+/** `extra` rows wait under "More". One with a real problem is never folded away. */
 export function Rows({ file, rows, extra = [] }: { file: FullView; rows: readonly ReportRow[]; extra?: readonly string[] }) {
-  const folded = rows.filter(({ label, flag }) => !flag && extra.includes(label));
+  const folded = rows.filter((row) => mayFold(row) && extra.includes(row.label));
   if (folded.length) {
     return (
       <>

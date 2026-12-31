@@ -150,10 +150,10 @@ Choosing a button opens the reason box below it, with conditions for a quote or 
 
 | Part | Limit |
 | --- | --- |
-| Headline | 20 words |
-| Recommendation, and a condition if there is one | 25 words for the condition |
-| Reasons | Two, 25 words each |
-| Strengths | Up to three, 10 words each |
+| Headline | 14 words |
+| Recommendation, and a condition if there is one | 14 words for the condition |
+| Reasons | Two, 14 words each |
+| Strengths | Up to three, 6 words each |
 | Concerns | Up to three, a short title and one sentence. More only if serious |
 | Claims pattern | One sentence, or none if there are no claims |
 | Disaster risk | One sentence, from the papers only. The page adds "Not checked against a flood map" |

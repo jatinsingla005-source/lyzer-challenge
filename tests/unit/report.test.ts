@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { expectedFacts, receivedOn } from "@/domain/case-truth";
 import type { Fact } from "@/domain/facts";
-import { type Report, type ReportFile, type ReportRow, reportOf } from "@/domain/report";
+import { mayFold, type Report, type ReportFile, type ReportRow, reportOf } from "@/domain/report";
 import type { Concern, Recommendation, RuleView } from "@/domain/views";
 import { loadCases } from "../../scripts/data/load";
 
@@ -63,7 +63,7 @@ describe("Kessler's report", () => {
     expect(report.buildings).toHaveLength(1);
     expect(texts(report.buildings[0]!.rows)).toEqual([
       ["Construction", "Joisted masonry, 1 story"],
-      ["Built", "1961, last updated 1998"],
+      ["Built", "1961"],
       ["Roof", "Built-up on wood deck, replaced 1998, 28 years ago"],
       ["Systems", "Wiring 1998, plumbing original, heating 1998"],
       ["Used for", "Machine shop"],
@@ -73,6 +73,11 @@ describe("Kessler's report", () => {
       ["Fire service", "Class 3, hydrant 200 ft, station 1.3 miles"],
       ["Neighbors", "Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft."],
     ]);
+  });
+
+  it("gives the last update beside the year it was built only when the roof doesn't already say it", () => {
+    const facts = kessler.map((fact) => (fact.key === "locations.1.lastUpdateYear" ? { ...fact, values: [{ ...fact.values[0]!, value: 2015 }] } : fact));
+    expect(rowIn(reportOf(file(facts)).buildings[0]!.rows, "Built").text).toBe("1961, last updated 2015");
   });
 
   it("puts claims beside premium for each year, newest claim first in the list", () => {
@@ -98,12 +103,26 @@ describe("the amber labels", () => {
   it("appear only on the rows a failed check or a concern cites", () => {
     expect(flags({})).toEqual([]);
     expect(flags({ rules: [rule("J01", ["locations.1.yearBuilt", "locations.1.lastUpdateYear"])] })).toEqual([["Built", "Rule J01"]]);
-    expect(flags({ recommendation: advice({ concerns: [concern("roof", "medium", ["locations.1.roofYear"], "Roof is 28 years old")] }) })).toEqual([["Roof", "Roof is 28 years old"]]);
+    expect(flags({ recommendation: advice({ concerns: [concern("roof", "medium", ["locations.1.roofYear"], "Roof is 28 years old")] }) })).toEqual([["Roof", "Worth checking"]]);
   });
 
   it("don't appear for a check that passed, one that's waiting, or a minor point", () => {
     expect(flags({ rules: [rule("J01", ["locations.1.yearBuilt"], "pass"), rule("J02", ["history.claims.1.amount"], "missing")] })).toEqual([]);
     expect(flags({ recommendation: advice({ concerns: [concern("a", "low", ["insured.employees"])] }) })).toEqual([]);
+  });
+
+  it("show once among the four figures, on the first one they're about", () => {
+    const { figures } = reportOf(file(kessler, { rules: [rule("J02", ["history.claims.1.amount"])] }));
+    expect(figures.map(({ flag }) => flag)).toEqual([null, null, "Rule J02", null]);
+  });
+
+  it("never fold away a failed check, a disagreement or a serious concern", () => {
+    const rows = (changes: Partial<ReportFile>) => reportOf(file(kessler, changes)).business;
+    const about = (severity: Concern["severity"]) => ({ recommendation: advice({ concerns: [concern("a", severity, ["insured.employees"])] }) });
+    expect(mayFold(rowIn(rows({}), "Staff"))).toBe(true);
+    expect(mayFold(rowIn(rows(about("medium")), "Staff"))).toBe(true);
+    expect(mayFold(rowIn(rows(about("high")), "Staff"))).toBe(false);
+    expect(mayFold(rowIn(rows({ rules: [rule("J02", ["insured.employees"])] }), "Staff"))).toBe(false);
   });
 
   it("don't blame the size of a building for a rule about its value", () => {
@@ -113,11 +132,11 @@ describe("the amber labels", () => {
 
   it("put a failed check before a concern, and the most serious concern first", () => {
     const concerns = [concern("some", "medium", ["locations.1.yearBuilt"]), concern("worst", "high", ["locations.1.yearBuilt"])];
-    expect(flags({ recommendation: advice({ concerns }) })).toEqual([["Built", "Concern worst"]]);
+    expect(flags({ recommendation: advice({ concerns }) })).toEqual([["Built", "Serious concern"]]);
     expect(flags({ recommendation: advice({ concerns }), rules: [rule("J01", ["locations.1.yearBuilt"])] })).toEqual([["Built", "Rule J01"]]);
   });
 
-  it("have words even in a report made before concerns had titles", () => {
+  it("say how much a concern matters, because its title is in the list of concerns", () => {
     const old = { ...concern("a", "high", ["locations.1.roofYear"]) };
     delete old.title;
     expect(flags({ recommendation: advice({ concerns: [old] }) })).toEqual([["Roof", "Serious concern"]]);
@@ -198,6 +217,9 @@ describe("other shapes of report", () => {
     const labels = (changes: Partial<ReportFile>) => reportOf(file(kessler, { recommendation: advice({ disaster }), ...changes })).disaster.map(({ label }) => label);
     expect(labels({})).toEqual(["Wind and hail deductible"]);
     expect(labels({ facts: without(kessler, /^risk\.catastrophe/) })).toEqual(["Flood or earthquake zone", "Wind and hail deductible"]);
+    const both = advice({ disaster: { ...disaster, sources: ["risk.catastrophe", "terms.windAndHail"] } });
+    expect(labels({ recommendation: both })).toEqual([]);
+    expect(labels({ recommendation: both, facts: without(kessler, /^terms\.windAndHail/) })).toEqual(["Wind and hail deductible"]);
   });
 
   it("says when cover was declined before, and only then", () => {

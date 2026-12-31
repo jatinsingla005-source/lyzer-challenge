@@ -25,7 +25,7 @@ const Stack = ({ children }: { children: ReactNode }) => <div className="grid co
 function Sections({ file, report, listMissing }: { file: FullView; report: Report; listMissing: boolean }) {
   const business = (
     <Card title="Business" id="business">
-      <Rows file={file} rows={report.business} extra={["Staff", "Hazards on site", "Safety program"]} />
+      <Rows file={file} rows={report.business} extra={["Staff", "Annual sales", "Hazards on site", "Safety program"]} />
     </Card>
   );
   const building = <Building file={file} buildings={report.buildings} />;

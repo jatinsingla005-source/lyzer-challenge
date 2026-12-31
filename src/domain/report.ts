@@ -92,6 +92,11 @@ const SEVERITIES: Concern["severity"][] = ["high", "medium", "low"];
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const bySeverity = (concerns: readonly Concern[]) => concerns.toSorted((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity));
 
+const WORTH_CHECKING = "Worth checking";
+
+/** A smaller concern is in the list of concerns already, so its row can stay folded. Anything worse can't. */
+export const mayFold = ({ flag }: ReportRow) => flag === null || flag === WORTH_CHECKING;
+
 /** Reads one report's facts into rows. */
 function rowsFrom({ facts, rules, recommendation }: ReportFile) {
   const book = openFacts(facts);
@@ -116,7 +121,7 @@ function rowsFrom({ facts, rules, recommendation }: ReportFile) {
     const check = failed.find(({ factsUsed }) => cites(factsUsed));
     if (check) return check.title;
     const concern = concerns.find(({ sources }) => cites(sources));
-    return concern ? (concern.title ?? (concern.severity === "high" ? "Serious concern" : "Worth checking")) : null;
+    return concern ? (concern.severity === "high" ? "Serious concern" : WORTH_CHECKING) : null;
   }
 
   /** `write` gets each fact as text. A part that isn't known is left out, and the row is missing when nothing is left. */
@@ -178,7 +183,7 @@ function buildingOf({ book, row }: Rows, number: number, asOf: IsoDate): ReportB
     value: sumOf(book, valueKeys(number)).exact ?? null,
     rows: [
       row("Construction", keys("construction", "stories"), (what, stories) => together(what, stories && `${stories} ${stories === "1" ? "story" : "stories"}`)),
-      row("Built", keys("yearBuilt", "lastUpdateYear"), (built, updated) => together(built, updated && `last updated ${updated}`)),
+      row("Built", keys("yearBuilt", "lastUpdateYear"), (built, updated) => together(built, updated && updated !== String(book.value(locationKey(number, "roofYear"))) && `last updated ${updated}`)),
       row("Roof", keys("roof", "roofYear"), (kind, year) =>
         together(kind, year && (year === "Original" ? "original to the building" : `replaced ${year}`), age !== null && (year === "Original" ? `${age.value} years old` : years(age))),
       ),
@@ -240,7 +245,7 @@ function figuresOf({ book, show, figure }: Rows, { totalValue, asOf }: ReportFil
   const claimed = !recent ? null : !total ? "None" : total.exact === undefined ? `At least ${fullDollars(total.atLeast)}` : fullDollars(total.exact);
   const ratio = claimsToPremium(book, asOf);
   const running = policyYears(book, asOf).some((policy) => policy.running);
-  return [
+  const figures = [
     figure("Insured value", book.locations.flatMap(valueKeys), totalValue === null ? null : fullDollars(totalValue), { how: "Buildings and contents at every location, added up." }),
     figure("Target premium", ["premium.target"], target.amount, { note: target.rest }),
     figure(`Claims, ${CLAIM_YEARS} years`, amounts, claimed, { note: amounts.length ? `${amounts.length} ${amounts.length === 1 ? "claim" : "claims"}` : null, how: `Claims dated in the last ${CLAIM_YEARS} years, added up.` }),
@@ -248,6 +253,8 @@ function figuresOf({ book, show, figure }: Rows, { totalValue, asOf }: ReportFil
       how: `Claims in the listed policy years, divided by the premium paid for them.${running ? " The latest policy is still running, so this can change." : ""}`,
     }),
   ];
+  // Two figures can come from the same claims. One label is enough.
+  return figures.map((each, index) => (figures.findIndex(({ flag }) => flag === each.flag) === index ? each : { ...each, flag: null }));
 }
 
 function worstCaseOf({ book, figure }: Rows): ReportFigure | null {
@@ -271,7 +278,9 @@ export function reportOf(file: ReportFile): Report {
   const zone = row("Flood or earthquake zone", ["risk.catastrophe", "risk.catastropheDetail"], (answer, detail) =>
     answer === "No" ? "No, according to the application" : ((answer === "Yes" ? (detail ?? "Yes, according to the application") : answer) ?? null),
   );
-  const alreadySaid = recommendation?.disaster && zone.state === "known" && !zone.flag;
+  const wind = row("Wind and hail deductible", ["terms.windAndHail"]);
+  const says = (key: string, { state, flag }: ReportRow) => recommendation?.disaster?.sources.includes(key) && state === "known" && !flag;
+  const zoneSaid = recommendation?.disaster && zone.state === "known" && !zone.flag;
   return {
     place: placeOf(rows),
     figures: figuresOf(rows, file),
@@ -283,10 +292,7 @@ export function reportOf(file: ReportFile): Report {
     concerns: concerns.slice(0, shown),
     moreConcerns: concerns.slice(shown),
     terms: [row("Cover starts", ["cover.start"]), row("Deductible", ["terms.deductible"]), row("Business income", ["terms.businessIncome"])],
-    disaster: [
-      ...(alreadySaid ? [] : [zone]),
-      row("Wind and hail deductible", ["terms.windAndHail"]),
-    ],
+    disaster: [...(zoneSaid ? [] : [zone]), ...(says("terms.windAndHail", wind) ? [] : [wind])],
     disasterNote: recommendation?.disaster ?? null,
     worstCase: worstCaseOf(rows),
   };
