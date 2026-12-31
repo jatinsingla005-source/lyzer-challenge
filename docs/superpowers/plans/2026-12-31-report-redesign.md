@@ -252,11 +252,11 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 - [ ] Freeze the agents, then run `final` with and without the Checker, `--limit 2` each, and the quality evals on the result.
 - [x] Update `BUILD_PLAN.md` sections 4 to 8 and 12 and Appendix A, `.github/copilot-instructions.md`, `CLAUDE.md`, `README.md` and `PROGRESS.md`.
-- [ ] `npm run verify` and `npm run secrets` pass in full.
+- [x] `npm run verify` and `npm run secrets` pass in full.
 
 ## Phase 6: deploy
 
 ### Task 21
 
-- [ ] Clean tree, everything pushed, `railway` linked to the right project. `npm run deploy`, without skipping a check.
-- [ ] On the live site: start as Daniel, open Kessler, check sources, decide. Start as Maya, request a change, send a report. Upload one new submission.
+- [x] Clean tree, everything pushed, `railway` linked to the right project. `npm run deploy`, without skipping a check.
+- [x] On the live site: start as Daniel, open Kessler, check sources, decide. Start as Maya, request a change, send a report. Upload one new submission.

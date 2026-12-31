@@ -310,7 +310,16 @@ Not on the live site yet.
 - **The final test hasn't been taken, and practice hasn't been run again since the last changes.** Practice round 3 found two causes behind its 12 mistakes: a claim's cause repeated as its description, and "X Company" not matching "X Company LLC". Both are fixed in code, with tests. Then the reports were made shorter. A new practice round, the final test and the rest of the quality tests cost about $9 to $10.
 - **Six requests for a change and fifteen questions weren't tried**, because the quality test reached its limit.
 - Kessler's report has 297 words for the underwriter, within the limit of 300. The assistant's view has 315, because it also has the box for asking for a change.
-- The live checks (`npm run test:live`) were rewritten for the new pages and can only run after a deploy.
+
+### On the live site
+
+Version `84ca197` went live on 31 December 2026. Every check passed first: 1,351 unit and database tests, 49 browser tests, 56 of 56 scenarios and the search for secrets.
+
+- Delmar went from an email to a decision in 22 seconds, on saved answers. All eight samples were ready 18 seconds after the first sign-in.
+- One uploaded submission was read by the real agents, corrected, sent on and quoted, in 1.4 minutes.
+- On Kessler, the assistant asked for a change (28 seconds) and asked a question (6 seconds). The underwriter then recorded a quote.
+- The first upload check stopped, because its sample papers are from October and their claims history had just passed 90 days. Ledger was right to hold the report. The check now corrects both old dates first.
+- The first deploy stopped at a browser test. Another test had emptied the queue they share. That cleanup is gone, and the browser tests now have two workers.
 
 ### Decisions to check
 - **A question skips the limit on live runs**, but not the spending limit, and has its own 20 a day.
