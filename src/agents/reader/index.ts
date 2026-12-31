@@ -76,7 +76,7 @@ export async function readSubmission(material: Material, ask: Ask, settings: Rea
     });
     usage = total(usage, again.usage);
     const checked = verify(again.output, prepared);
-    const has = new Set(readings.map(({ key, source }) => `${key} ${source}`));
+    const has = new Set(readings.map(({ key, sources }) => `${key} ${sources[0]}`));
     // The second try may cite a different line, so any new reading of a fact answers for it.
     const corrected = new Set(checked.readings.map(({ key }) => key));
     readings = [...readings, ...checked.readings];

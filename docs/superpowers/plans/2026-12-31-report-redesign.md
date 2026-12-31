@@ -64,8 +64,8 @@
 
 **Produces:** a reading may have `through: string | null`, the last line ID when a value runs over several lines. Only keys where `inOwnWords(key)` is true may use it. At most eight lines, all in the same document and in order. Every line becomes a source.
 
-- [ ] Tests: a three-line description is joined with single spaces; a range over two documents, backwards, over eight lines, or on `insured.annualSales` is rejected; words not on the lines are rejected.
-- [ ] Implement, run the test, commit.
+- [x] Tests: a three-line description is joined with single spaces; a range over two documents, backwards, over eight lines, or on `insured.annualSales` is rejected; words not on the lines are rejected.
+- [x] Implement, run the test, commit.
 
 ### Task 3: Answer keys for the new facts
 

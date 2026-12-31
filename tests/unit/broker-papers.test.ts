@@ -46,7 +46,7 @@ function perfectReading({ id }: CaseTruth, email: { subject: string; text: strin
       const found = lines.find((line) => ("cell" in place ? line.line === `S1-${place.cell}` : line.text === place.line && (!("page" in place) || line.page === place.page)));
       if (!found) throw new Error(`${id}: ${key} isn't where the answer key says.`);
       const source = `${document === "email" ? "E1" : `D${DOCUMENTS.indexOf(document) + 1}`}-${found.line}`;
-      return [{ key, printed: "printed" in place ? place.printed : String(value), value: String(value), source, unit: "one" as const, unitSource: null }];
+      return [{ key, printed: "printed" in place ? place.printed : String(value), value: String(value), source, through: null, unit: "one" as const, unitSource: null }];
     }),
     tables: [{
       sheet: "D2-S1", layout: "rows", unit: "one", unitSource: null,

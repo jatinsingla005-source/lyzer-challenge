@@ -54,7 +54,7 @@ const upload = (changes: Partial<UploadInput> = {}): UploadInput => ({
   files: [{ name: "notes.txt", content: base64("Named insured: Fernhill Paper LLC") }],
   ...changes,
 });
-const fernhill = { readings: [{ key: "insured.name", printed: "Fernhill Paper LLC", value: "Fernhill Paper LLC", source: "D1-P1-L1", unit: "one" as const, unitSource: null }] };
+const fernhill = { readings: [{ key: "insured.name", printed: "Fernhill Paper LLC", value: "Fernhill Paper LLC", source: "D1-P1-L1", through: null, unit: "one" as const, unitSource: null }] };
 
 async function ask(file: Submission, assistant: Parameters<typeof act>[1]) {
   const draft = (await queryOf(file))!;
@@ -109,7 +109,7 @@ describe("the broker's answer", () => {
     const before = (await queryOf(file))!.text;
     expect(before).toMatch(/sales/i);
     await act(db, people.assistant, "add_note", file, { kind: "phone", text: "Annual sales are $9,000,000." });
-    const sales = { key: "insured.annualSales", printed: "$9,000,000", value: "9000000", source: "N1-L1", unit: "one" as const, unitSource: null };
+    const sales = { key: "insured.annualSales", printed: "$9,000,000", value: "9000000", source: "N1-L1", through: null, unit: "one" as const, unitSource: null };
     const after = await read(file, readerWith(scripted({ readings: [...fernhill.readings, sales] }).ask));
     expect((await factOf(after, "insured.annualSales"))!.values).toEqual([{ value: 9_000_000, sources: ["N1-L1"] }]);
     expect((await queryOf(file))!.text).not.toMatch(/sales/i);
@@ -121,7 +121,7 @@ describe("the Reader's runs", () => {
     const { workspace, people } = await newWorkspace(db);
     const { submissionId } = (await uploadEmail(db, people.assistant, upload(), randomUUID())) as { submissionId: string };
     const file = { workspaceId: workspace.id, id: submissionId } as Submission;
-    const invented = { key: "insured.annualSales", printed: "$9,000,000", value: "9000000", source: "D1-P1-L1", unit: "one" as const, unitSource: null };
+    const invented = { key: "insured.annualSales", printed: "$9,000,000", value: "9000000", source: "D1-P1-L1", through: null, unit: "one" as const, unitSource: null };
     const done = await read(file, readerWith(scripted({ readings: [...fernhill.readings, invented] }, { readings: [invented] }).ask));
     expect(await factOf(done, "insured.annualSales")).toBeUndefined();
     expect((await runsOf(file))[0]!.result!.rejected).toMatchObject([{ key: "insured.annualSales" }]);

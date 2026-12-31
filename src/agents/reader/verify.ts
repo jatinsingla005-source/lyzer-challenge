@@ -1,4 +1,5 @@
-import { CLAIM_STATUSES, type Fact, type FactValue, isFactKey, isNumericKey, type ObservedValue, readFactValue, sameValue, SPRINKLERS } from "@/domain/facts";
+import { CLAIM_STATUSES, type Fact, type FactValue, isDateKey, isFactKey, isNumericKey, isYesNoKey, type ObservedValue, ORIGINAL, readFactValue, sameValue, SPRINKLERS } from "@/domain/facts";
+import { isMoneyKey } from "@/domain/labels";
 import { inOwnWords, sameReading } from "@/domain/merging";
 import type { Prepared } from "./material";
 import type { ReaderOutput } from "./prompt";
@@ -6,9 +7,9 @@ import type { ReaderOutput } from "./prompt";
 export type Unit = "one" | "thousand" | "million";
 const TIMES: Record<Unit, number> = { one: 1, thousand: 1_000, million: 1_000_000 };
 
-const MONEY = /(annualSales|statedTotal|claims\.total|\.amount|buildingValue|contentsValue)$/;
-const YEAR = /(yearBuilt|lastUpdateYear)$/;
-const DATE = /^(cover\.start|broker\.answerBy|history\.(valuedOn|from)|history\.claims\.\d+\.date)$/;
+const YEAR = /(yearBuilt|lastUpdateYear|startedYear|roofYear)$/;
+/** The longest description that can be copied from several lines. */
+const MOST_LINES = 8;
 const OTHER_CURRENCY = /\b(CAD|EUR|GBP|AUD|MXN|CHF|JPY|INR|C\$|A\$)|[€£¥₹]|\b(euros?|pounds|pesos)\b/i;
 const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -29,7 +30,7 @@ const tidy = (text: string) => text.replace(/\s*\|\s*/g, " ").replace(/\s+/g, " 
 /** Reads an amount such as "$7,200,000", "7.2m" or "USD 26,100". */
 function amount(printed: string, unit: Unit): number | undefined {
   if (OTHER_CURRENCY.test(printed)) return undefined;
-  const match = /^[^\d-]*?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(thousand|million|mm|[km])?\b(?![.,]?\d)/i.exec(printed);
+  const match = /^[^\d-]*?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(thousand|million|mm|[km])?\b(?![.,]?\d|\s*%)/i.exec(printed);
   if (!match) return undefined;
   const suffix = match[3]?.toLowerCase();
   const times = !suffix ? TIMES[unit] : suffix.startsWith("t") || suffix === "k" ? 1_000 : 1_000_000;
@@ -58,15 +59,16 @@ function date(printed: string): string | undefined {
 export function meaningOf(key: string, printed: string, unit: Unit = "one"): FactValue | undefined {
   const text = tidy(printed);
   let value: FactValue | undefined;
-  if (YEAR.test(key)) {
+  if (key.endsWith(".roofYear") && sameValue(text, ORIGINAL)) value = ORIGINAL;
+  else if (YEAR.test(key)) {
     const years = new Set(text.match(/\b(1[789]|20)\d{2}\b/g));
     value = years.size === 1 ? Number([...years][0]) : undefined;
-  } else if (MONEY.test(key)) value = amount(text, unit);
+  } else if (isMoneyKey(key)) value = amount(text, unit);
   else if (isNumericKey(key)) {
     const word = NUMBER_WORDS.indexOf(text.toLowerCase().split(" ")[0]!);
     value = /^(none|nil|zero)\b/i.test(text) ? 0 : word >= 0 ? word : amount(text, "one");
-  } else if (DATE.test(key)) value = date(text);
-  else if (key.endsWith(".sprinklers")) value = SAME_WORD[text.toLowerCase()];
+  } else if (isDateKey(key)) value = date(text);
+  else if (key.endsWith(".sprinklers") || isYesNoKey(key)) value = SAME_WORD[text.toLowerCase()];
   else if (/^history\.claims\.\d+\.status$/.test(key)) value = SAME_STATUS[text.toLowerCase()];
   else if (key.endsWith(".state")) value = /\b[A-Z]{2}\b(?=[^A-Z]*$)/.exec(text)?.[0] ?? STATES[text.toLowerCase()];
   else value = /^(-|–|—|n\/?a|tbc|tba|unknown|not known|\?)$/i.test(text) ? undefined : text;
@@ -92,7 +94,8 @@ export function isPrinted(printed: string, line: string): boolean {
 export interface Reading {
   key: string;
   value: FactValue;
-  source: string;
+  /** The line it's on, or every line of a longer description. */
+  sources: string[];
 }
 export interface Rejected {
   key: string;
@@ -109,31 +112,43 @@ const LISTED = new Set<string>([...SPRINKLERS, ...CLAIM_STATUSES]);
 export function verify(output: ReaderOutput, { lines, masked }: Prepared): { readings: Reading[]; rejected: Rejected[] } {
   const readings: Reading[] = [];
   const rejected: Rejected[] = [];
-  const keep = (key: string, value: FactValue, source: string) =>
-    readings.push({ key, value: typeof value === "string" ? masked.unmask(value) : value, source });
+  const keep = (key: string, value: FactValue, sources: string[]) =>
+    readings.push({ key, value: typeof value === "string" ? masked.unmask(value) : value, sources });
+  const order = [...lines.keys()];
+  /** The cited lines, or why they can't be used together. */
+  const linesFrom = (key: string, source: string, through: string | null): { sources: string[]; text: string } | { why: string } => {
+    const last = through ?? source;
+    for (const each of [source, last]) if (!lines.has(each)) return { why: `There is no line ${each}.` };
+    if (last !== source && !inOwnWords(key)) return { why: `${key} has to be on one line.` };
+    const sources = order.slice(order.indexOf(source), order.indexOf(last) + 1);
+    const documentOf = (each: string) => each.split("-")[0];
+    if (!sources.length || documentOf(source) !== documentOf(last)) return { why: `${source} to ${last} isn't one passage.` };
+    if (sources.length > MOST_LINES) return { why: `${source} to ${last} is more than ${MOST_LINES} lines.` };
+    return { sources, text: sources.map((each) => lines.get(each)!.text).join(" ") };
+  };
   const unitProblem = (unit: Unit, source: string | null) => {
     if (unit === "one") return undefined;
     const line = source ? lines.get(source) : undefined;
     return line && statesUnit(line.text, unit) ? undefined : `No line was cited that says amounts are in ${unit}s.`;
   };
 
-  for (const { key, printed, value, source, unit, unitSource } of output.readings) {
+  for (const { key, printed, value, source, through, unit, unitSource } of output.readings) {
     const reject = (why: string) => rejected.push({ key, source, why });
-    const line = lines.get(source);
-    const badUnit = MONEY.test(key) ? unitProblem(unit, unitSource) : undefined;
+    const cited = linesFrom(key, source, through);
+    const badUnit = isMoneyKey(key) ? unitProblem(unit, unitSource) : undefined;
     if (!isFactKey(key)) reject("This isn't one of the facts to find.");
-    else if (!line) reject(`There is no line ${source}.`);
-    else if (!isPrinted(printed, line.text)) reject(`"${printed}" isn't printed on ${source}.`);
+    else if ("why" in cited) reject(cited.why);
+    else if (!isPrinted(printed, cited.text)) reject(`"${printed}" isn't printed on ${source}.`);
     else if (badUnit) reject(badUnit);
     else {
       let meaning = meaningOf(key, printed, unit);
       // A word we don't know, such as "Wet system". The Reader's meaning stands if it's an allowed one.
       if (meaning === undefined && LISTED.has(value) && /\.(sprinklers|status)$/.test(key)) meaning = value;
-      const claimed = isNumericKey(key) ? Number(value.replace(/[$,\s]/g, "")) : value.trim();
-      const free = typeof meaning === "string" && !DATE.test(key) && !/\.(sprinklers|status|state)$/.test(key);
+      const claimed = typeof meaning === "number" ? Number(value.replace(/[$,\s]/g, "")) : value.trim();
+      const free = typeof meaning === "string" && !isDateKey(key) && !isYesNoKey(key) && !/\.(sprinklers|status|state)$/.test(key);
       if (meaning === undefined) reject(`"${printed}" can't be read as a value for ${key}.`);
       else if (!free && !sameValue(meaning, claimed)) reject(`"${printed}" means ${meaning}, not ${value}.`);
-      else keep(key, meaning, source);
+      else keep(key, meaning, cited.sources);
     }
   }
 
@@ -145,7 +160,7 @@ export function verify(output: ReaderOutput, { lines, masked }: Prepared): { rea
         rejected.push({ key: field, source: sheet, why: "This isn't one of the facts to find." });
         continue;
       }
-      if (badUnit && MONEY.test(`.${field}`)) {
+      if (badUnit && isMoneyKey(`.${field}`)) {
         rejected.push({ key: field, source: sheet, why: badUnit });
         continue;
       }
@@ -160,7 +175,7 @@ export function verify(output: ReaderOutput, { lines, masked }: Prepared): { rea
         const line = lines.get(source);
         const value = line && meaningOf(key, line.text, unit);
         // An empty cell is simply missing. The rules will ask for it.
-        if (value !== undefined) keep(key, value, source);
+        if (value !== undefined) keep(key, value, [source]);
         else if (line && !/^\W*$/.test(line.text)) rejected.push({ key, source, why: `"${line.text}" can't be read as a value for ${key}.` });
       }
     }
@@ -178,13 +193,13 @@ export interface Answer extends ObservedValue {
  * broker's answer or a person settles it.
  */
 export function toFacts(readings: readonly Reading[], answers: ReadonlySet<string>): { facts: Fact[]; settled: Answer[] } {
-  const isAnswer = ({ source }: Reading) => answers.has(source.split("-")[0]!);
+  const isAnswer = ({ sources }: Reading) => answers.has(sources[0]!.split("-")[0]!);
   const facts = new Map<string, Fact>();
-  const add = (values: ObservedValue[], { key, value, source }: Reading) => {
+  const add = (values: ObservedValue[], { key, value, sources }: Reading) => {
     const seen = values.find((each) => sameReading(key, each.value, value));
     if (!seen && values.length && inOwnWords(key)) return;
-    if (!seen) values.push({ value, sources: [source] });
-    else if (!seen.sources.includes(source)) seen.sources.push(source);
+    if (!seen) values.push({ value, sources: [...sources] });
+    else seen.sources.push(...sources.filter((source) => !seen.sources.includes(source)));
   };
   for (const reading of readings.filter((each) => !isAnswer(each))) {
     const fact = facts.get(reading.key) ?? { key: reading.key, values: [] };

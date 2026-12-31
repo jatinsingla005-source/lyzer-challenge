@@ -11,6 +11,8 @@ export const readerSchema = z.object({
       printed: z.string(),
       value: z.string(),
       source: z.string(),
+      /** The last line, when a description runs over several. Recordings from before this have none. */
+      through: z.string().nullable().default(null),
       unit,
       unitSource: z.string().nullable(),
     }),

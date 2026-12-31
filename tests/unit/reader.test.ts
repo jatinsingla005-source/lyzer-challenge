@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { type Material, prepareMaterial } from "@/agents/reader/material";
 import { hashOf, type ReaderOutput, readSubmission } from "@/agents/reader";
-import { meaningOf, verify } from "@/agents/reader/verify";
+import { meaningOf, toFacts, verify } from "@/agents/reader/verify";
 import { AgentProblem } from "@/agents/llm";
 import { CASE_SETS, type CaseTruth } from "@/domain/case-truth";
 import { openFacts } from "@/domain/facts";
@@ -18,7 +18,7 @@ type Email = { subject: string; text: string };
 const materialFrom = (changes: Partial<Material> = {}): Material => ({ documents: [], emails: [], notes: [], questions: [], ...changes });
 const said = (text: string, answer = false) => ({ subject: "Hello", text, receivedOn: "2026-12-28", answer });
 const reading = (key: string, printed: string, value: string, source: string, more: Partial<ReaderOutput["readings"][number]> = {}) => ({
-  key, printed, value, source, unit: "one" as const, unitSource: null, ...more,
+  key, printed, value, source, through: null, unit: "one" as const, unitSource: null, ...more,
 });
 const output = (changes: Partial<ReaderOutput>): ReaderOutput => ({ readings: [], tables: [], unclear: [], instructions: [], businesses: [], ...changes });
 const read = (material: Material, ...replies: (Partial<ReaderOutput> | Error)[]) => {
@@ -131,6 +131,61 @@ describe("checking what the model says", () => {
     await expect(result).rejects.toMatchObject({ message: "The AI's answer was cut off.", usage: { inputTokens: 1_005, outputTokens: 107 } });
   });
 });
+
+describe("a description that runs over several lines", () => {
+  const lines = ["Machines and assembles steel parts for", "farm equipment makers. Two shifts,", "with welding in a separate bay.", "Annual sales are $7,200,000."];
+  const page = (number: number, from: string[]) => ({ number, name: `${number}.pdf`, notes: [], lines: from.map((text, index) => ({ line: `P1-L${index + 1}`, text, page: 1 })) });
+  const long = Array.from({ length: 9 }, (_, index) => `part ${index + 1}`);
+  const material = prepareMaterial(materialFrom({ documents: [page(1, lines), page(2, long)] }));
+  const check = (key: string, printed: string, source: string, through: string | null) =>
+    verify(output({ readings: [reading(key, printed, printed, source, { through })] }), material);
+
+  it("is joined into one value, and every line is a source", () => {
+    const printed = "Machines and assembles steel parts for farm equipment makers. Two shifts, with welding in a separate bay.";
+    const { readings, rejected } = check("insured.description", printed, "D1-P1-L1", "D1-P1-L3");
+    expect(rejected).toEqual([]);
+    expect(toFacts(readings, new Set()).facts).toEqual([
+      { key: "insured.description", values: [{ value: printed, sources: ["D1-P1-L1", "D1-P1-L2", "D1-P1-L3"] }] },
+    ]);
+  });
+
+  it.each([
+    ["words that aren't there", "insured.description", "Machines and assembles aircraft parts", "D1-P1-L1", "D1-P1-L2"],
+    ["two documents", "insured.description", "part 1", "D1-P1-L4", "D2-P1-L1"],
+    ["lines in the wrong order", "insured.description", "farm equipment makers", "D1-P1-L3", "D1-P1-L2"],
+    ["more than eight lines", "insured.description", long.join(" "), "D2-P1-L1", "D2-P1-L9"],
+    ["a line that doesn't exist", "insured.description", "farm equipment makers", "D1-P1-L2", "D1-P1-L9"],
+    ["a fact that fits on one line", "insured.annualSales", "$7,200,000", "D1-P1-L3", "D1-P1-L4"],
+  ])("is refused for %s", (_why, key, printed, source, through) => {
+    const { readings, rejected } = check(key, printed, source, through);
+    expect(readings).toEqual([]);
+    expect(rejected).toHaveLength(1);
+  });
+
+  it("keeps the first wording when two documents describe the business differently", () => {
+    const { facts } = toFacts([
+      { key: "insured.description", value: "Makes steel parts.", sources: ["D1-P1-L1"] },
+      { key: "insured.description", value: "A machine shop.", sources: ["E1-L2"] },
+    ], new Set());
+    expect(facts).toEqual([{ key: "insured.description", values: [{ value: "Makes steel parts.", sources: ["D1-P1-L1"] }] }]);
+  });
+});
+
+it.each([
+  ["insured.startedYear", "In business since 1958", 1958],
+  ["locations.1.roofYear", "1998", 1998],
+  ["locations.1.roofYear", "Original", "Original"],
+  ["locations.1.roofYear", "Replaced in 1998 and 2004", undefined],
+  ["risk.catastrophe", "No", "no"],
+  ["risk.catastrophe", "Partial", undefined],
+  ["terms.deductible", "$10,000", 10_000],
+  ["terms.deductible", "2%", undefined],
+  ["terms.windAndHail", "2%", "2%"],
+  ["policies.1.start", "02/05/2026", "2026-02-05"],
+  ["policies.1.premium", "$52,300", 52_300],
+  ["locations.1.protectionClass", "3", 3],
+  ["locations.1.stories", "2", 2],
+])("works out what %s printed as %s means", (key, printed, value) => expect(meaningOf(key, printed)).toBe(value));
 
 describe("spreadsheets in thousands", () => {
   const table = (unitSource: string | null) => ({
