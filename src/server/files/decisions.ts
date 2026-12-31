@@ -1,5 +1,5 @@
 import { and, eq, inArray, isNull, max } from "drizzle-orm";
-import { differsFromAdvice } from "@/domain/advice";
+import { differsFromAdvice, reasonFromAdvice } from "@/domain/advice";
 import { openFacts } from "@/domain/facts";
 import type { Person } from "@/domain/people";
 import { claimantNames, maskAll } from "@/domain/views";
@@ -35,11 +35,11 @@ async function requireAcknowledged(tx: Transaction, person: Person, recommendati
 }
 
 /** Each decision becomes an example for later files, unless it's reopened. */
-async function keepAsPastCase(tx: Transaction, person: Person, file: Submission, decision: typeof decisions.$inferSelect) {
+async function keepAsPastCase(tx: Transaction, person: Person, file: Submission, decision: typeof decisions.$inferSelect, why: string) {
   const saved = await currentFacts(tx, file);
   const book = openFacts(saved);
   // People on other files will read this, so no claimant is named in it.
-  const { reason, conditions } = maskAll({ reason: decision.reason, conditions: decision.conditions }, claimantNames(saved));
+  const { reason, conditions } = maskAll({ reason: why, conditions: decision.conditions }, claimantNames(saved));
   const results = await currentResults(tx, file);
   const { rules } = await guideFor(tx, file);
   const failed = results.filter(({ outcome }) => outcome === "fail").map(({ ruleId }) => rules[ruleId].title);
@@ -69,10 +69,12 @@ async function keepAsPastCase(tx: Transaction, person: Person, file: Submission,
 export async function decide(
   { tx, person, file, apply }: ActionContext,
   kind: "quote" | "decline",
-  { reason, conditions = null }: { reason: string; conditions?: string | null },
+  { reason: note, conditions = null }: { reason?: string | undefined; conditions?: string | null },
 ) {
   const { latest: advice, high } = await concernsOf(tx, file);
   if (advice) await requireAcknowledged(tx, person, advice.id, high);
+  const reason = note ?? reasonFromAdvice(advice?.recommendation, kind, person.role);
+  const agreed = !note && advice?.recommendation === kind;
   const [earlier] = await tx
     .select({ version: max(decisions.version) })
     .from(decisions)
@@ -91,7 +93,8 @@ export async function decide(
       differsFromAgent: differsFromAdvice(advice?.recommendation, kind, person.role),
     })
     .returning();
-  await keepAsPastCase(tx, person, file, decision!);
+  // Agreeing with the agent means agreeing with its reasons, so a later file sees those too.
+  await keepAsPastCase(tx, person, file, decision!, agreed ? [reason, ...advice.reasons.map(({ text }) => text)].join(" ") : reason);
   await tx
     .update(decisionTimings)
     .set({ decisionId: decision!.id })
@@ -107,7 +110,7 @@ export async function decide(
     event: "decision.recorded",
     move: "decide",
     set: kind === "quote" ? { policyState: "pending" } : {},
-    details: { decision: kind, version: decision!.version, reason, conditions, differsFromAgent: decision!.differsFromAgent },
+    details: { decision: kind, version: decision!.version, reason, automatic: !note, conditions, differsFromAgent: decision!.differsFromAgent, recommendationId: advice?.id ?? null },
   });
 }
 

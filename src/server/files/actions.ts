@@ -1,5 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
+import { reasonFromAdvice } from "@/domain/advice";
 import { type FactValue, isFactKey, type ObservedValue, openFacts, readFactValue, sameValue } from "@/domain/facts";
 import { LONGEST_FEEDBACK } from "@/domain/feedback";
 import { LONGEST_QUESTION } from "@/domain/questions";
@@ -45,13 +46,14 @@ export const ACTION_INPUTS = {
   ask: z.strictObject({ question: words(LONGEST_QUESTION) }),
   send_to_underwriter: z.strictObject({ email: letter.optional(), confirmSender: z.boolean().optional() }),
   split_file: z.strictObject({ documentIds: z.array(z.uuid()).min(1, "Choose at least one document.").max(10) }),
-  quote: z.strictObject({ reason, conditions: words(2_000).nullish() }),
-  decline: z.strictObject({ reason }),
+  /** Without a note, the record says how the decision compares with the agent's recommendation. */
+  quote: z.strictObject({ reason: reason.optional(), conditions: words(2_000).nullish() }),
+  decline: z.strictObject({ reason: reason.optional() }),
   acknowledge_concern: z.strictObject({ recommendationId: z.uuid(), concernId: z.string().min(1).max(100) }),
   reopen: z.strictObject({ reason }),
   clear_match: z.strictObject({ reason }),
   confirm_match: z.strictObject({ reason }),
-  refer: z.strictObject({ reason, email: letter.optional() }),
+  refer: z.strictObject({ reason: reason.optional(), email: letter.optional() }),
   ask_for_more: z.strictObject({ questions: words(4_000) }),
   close: z.strictObject({ reason }),
   reassign: z.strictObject({ role: z.enum(Object.keys(SLOTS) as [FileRole, ...FileRole[]]), personId: z.uuid() }),
@@ -257,11 +259,18 @@ const HANDLERS: { [A in ActionName]: (context: ActionContext, input: Input<A>, s
       set: { closedReason: CLOSED_BY_COMPLIANCE },
       details: { reason },
     })),
-  refer: async (context, { reason, email }, services) => {
+  refer: async (context, { reason: note, email }, services) => {
     const { tx, file, person, apply } = context;
     const seniorId = await assigneeFor(tx, file.workspaceId, "senior_underwriter", { current: file.seniorId });
-    await writeNote(context, "message", reason);
-    await apply({ event: "file.referred", move: "refer", set: { seniorId, referredBy: person.id }, details: { reason, seniorId } });
+    if (note) await writeNote(context, "message", note);
+    const { latest: advice } = await concernsOf(tx, file);
+    const reason = note ?? reasonFromAdvice(advice?.recommendation, "refer", person.role);
+    await apply({
+      event: "file.referred",
+      move: "refer",
+      set: { seniorId, referredBy: person.id },
+      details: { reason, automatic: !note, seniorId, recommendationId: advice?.id ?? null },
+    });
     return sendAlong(context, "referred", email, services);
   },
   ask_for_more: async (context, { questions }) => {

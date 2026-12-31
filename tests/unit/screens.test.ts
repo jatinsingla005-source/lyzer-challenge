@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { actionsFor } from "@/domain/action-list";
 import { dollarsFrom } from "@/domain/amounts";
 import { capacityRows, peopleNeeded } from "@/domain/capacity";
-import { differsFromAdvice } from "@/domain/advice";
+import { differsFromAdvice, reasonFromAdvice } from "@/domain/advice";
 import { byRecommendation, decisionQueue, isFinished, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
 import { linksFor, WORKS_IN_REPORTS } from "@/domain/navigation";
@@ -271,6 +271,19 @@ describe("whether a decision differs from the AI's advice", () => {
   ] as const)("%s", (_what, advised, decided, role, expected) => expect(differsFromAdvice(advised, decided, role)).toBe(expected));
 });
 
+describe("the reason kept for a decision nobody wrote a note for", () => {
+  it.each([
+    ["quote", "quote", "underwriter", "Agreed with the agent, which recommended quoting it."],
+    ["decline", "decline", "underwriter", "Agreed with the agent, which recommended declining it."],
+    ["refer", "refer", "underwriter", "Agreed with the agent, which recommended referring it."],
+    ["quote", "decline", "underwriter", "Went against the agent, which recommended quoting it."],
+    ["refer", "decline", "underwriter", "Went against the agent, which recommended referring it."],
+    ["quote", "refer", "underwriter", "Went against the agent, which recommended quoting it."],
+    ["refer", "quote", "senior_underwriter", "The agent recommended a referral, and left this decision to a senior underwriter."],
+    [undefined, "quote", "underwriter", "There was no recommendation from the agent."],
+  ] as const)("advice %s, decided %s by the %s", (advised, decided, role, expected) => expect(reasonFromAdvice(advised, decided, role)).toBe(expected));
+});
+
 describe("the owner's name", () => {
   const ownerLine = (value: string) => factSections([{ key: "insured.owner", values: [{ value, sources: ["D1-P1-L4"] }] }])[0]!.lines[0]!.value;
 
@@ -283,6 +296,8 @@ describe("the record in words", () => {
     const note = (details: object) => describeEvent("decision.recorded", { decision: "quote", reason: "A sound risk.", ...details }).note;
     expect(note({ conditions: "A roof inspection.", differsFromAgent: true })).toBe("A sound risk.\nConditions: A roof inspection.\nThis differs from what the AI recommended.");
     expect(note({ conditions: null, differsFromAgent: false })).toBe("A sound risk.");
+    // A reason we filled in already says it went against the agent.
+    expect(note({ reason: "Went against the agent.", automatic: true, differsFromAgent: true })).toBe("Went against the agent.");
   });
 
   it("shows what the AI recommended, why, and what the second agent made of it", () => {

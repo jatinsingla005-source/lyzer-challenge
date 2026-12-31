@@ -95,7 +95,8 @@ function linesFor(event: string, details: Details): string[] {
     text(details.question),
     text(details.reason) || text(details.answer) || text(details.questions) || text(details.feedback) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
     conditions && `Conditions: ${conditions}`,
-    details.differsFromAgent === true ? "This differs from what the AI recommended." : "",
+    // A reason we filled in says so already.
+    details.differsFromAgent === true && details.automatic !== true ? "This differs from what the AI recommended." : "",
   ];
 }
 

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AgentProblem, type TakeTurn } from "@/agents/llm";
 import type { Group } from "@/domain/grouping";
@@ -6,7 +6,7 @@ import { describeEvent } from "@/domain/record";
 import type { Status } from "@/domain/statuses";
 import type { FullView } from "@/domain/views";
 import type { Database } from "@/server/database/client";
-import { agentRuns, agentSteps, approvals, decisions, emails, guidanceVersions, recommendations } from "@/server/database/schema";
+import { agentRuns, agentSteps, approvals, decisions, emails, guidanceVersions, pastCases, recommendations } from "@/server/database/schema";
 import type { AnalysisService } from "@/server/files/analysis";
 import type { Submission } from "@/server/files/change";
 import { receiveEmail } from "@/server/files/inbox";
@@ -215,6 +215,30 @@ it("S32 records when a person decides differently from the agent", async () => {
   await act(db, people.underwriter, "decline", file, { reason: "We have enough storage in this town." });
   const view = (await readFile(db, people.compliance_lead, file.id)) as { decisions: unknown[] };
   expect(view.decisions).toMatchObject([{ kind: "decline", differsFromAgent: true, reason: "We have enough storage in this town." }]);
+});
+
+it("one click is enough to decide, and the record says how the decision compares with the agent's", async () => {
+  const { file, people } = await newWorkspace(db);
+  await run(file, withTurns(scriptedAgents().turn));
+  await act(db, people.assistant, "send_to_underwriter", file, {});
+  await act(db, people.underwriter, "quote", file, {});
+  const { decisions: made } = (await readFile(db, people.underwriter, file.id)) as { decisions: unknown[] };
+  expect(made).toMatchObject([{ kind: "quote", differsFromAgent: false, reason: "Agreed with the agent, which recommended quoting it." }]);
+  // Later files read it as an example, so it carries the reasons that were agreed with.
+  const [advice] = await db.select().from(recommendations).where(eq(recommendations.submissionId, file.id));
+  const [example] = await db.select().from(pastCases).where(and(eq(pastCases.workspaceId, file.workspaceId), isNotNull(pastCases.decisionId)));
+  expect(example!.reason).toBe(`Agreed with the agent, which recommended quoting it. ${advice!.reasons.map(({ text }) => text).join(" ")}`);
+  const line = (await readAudit(db, people.underwriter, file.id)).find(({ event }) => event === "decision.recorded");
+  expect(line!.details).toMatchObject({ automatic: true, recommendationId: advice!.id });
+
+  await act(db, people.underwriter, "reopen", file, { reason: "A second look" });
+  await act(db, people.underwriter, "refer", file, {});
+  const referred = (await readFile(db, people.senior_underwriter, file.id)) as { notes: unknown[]; status: string };
+  expect(referred.status).toBe("with_senior");
+  // Nobody wrote a note, so none is shown in their name.
+  expect(referred.notes).toEqual([]);
+  const why = (await readAudit(db, people.senior_underwriter, file.id)).find(({ event }) => event === "file.referred");
+  expect(why!.details).toMatchObject({ automatic: true, reason: "Went against the agent, which recommended quoting it." });
 });
 
 it("saves every part of a report, and still opens one made before those parts existed", async () => {
