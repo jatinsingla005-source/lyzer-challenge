@@ -69,7 +69,7 @@
     "eval": "DATABASE_URL=postgres://localhost:5432/jlyzer_eval_dev node --env-file-if-exists=.env.worker --import tsx scripts/eval.ts",
     "eval:quality": "DATABASE_URL=postgres://localhost:5432/jlyzer_eval_dev node --env-file-if-exists=.env.worker --import tsx scripts/eval-quality.ts",
     "data:generate": "tsx scripts/generate-data.ts",
-    "data:record": "node --env-file-if-exists=.env.worker --import tsx scripts/record-readings.ts"
+    "data:record": "DATABASE_URL=postgres://localhost:5432/jlyzer_eval_dev node --env-file-if-exists=.env.worker --import tsx scripts/record-readings.ts"
   },
   "overrides": {
     "exceljs": {

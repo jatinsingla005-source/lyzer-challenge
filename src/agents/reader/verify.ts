@@ -184,6 +184,28 @@ export function verify(output: ReaderOutput, { lines, masked }: Prepared): { rea
 }
 
 
+const RENEWED = /^locations\.(\d+)\.(roofYear|wiring|plumbing|heating)$/;
+
+/**
+ * Replacing the roof, wiring, plumbing or heating is a major update, so the newest one gives the year
+ * when the papers don't state it. If papers disagree about the roof, they disagree about this too.
+ */
+export function withLastUpdates(readings: readonly Reading[]): Reading[] {
+  const renewed = readings.flatMap(({ key, value, sources }) => {
+    const [, location, part] = RENEWED.exec(key) ?? [];
+    const year = Number(value);
+    return location && year >= 1700 && year < 2100 ? [{ key: `locations.${location}.lastUpdateYear`, value: year, sources, part }] : [];
+  });
+  const stated = new Set(readings.map(({ key }) => key));
+  const worked = [...Map.groupBy(renewed.filter(({ key }) => !stated.has(key)), ({ key }) => key).values()].flatMap((years) => {
+    const roofs = years.filter(({ part }) => part === "roofYear");
+    if (new Set(roofs.map(({ value }) => value)).size > 1) return roofs;
+    const newest = Math.max(...years.map(({ value }) => value));
+    return years.filter(({ value }) => value === newest);
+  });
+  return [...readings, ...worked.map(({ key, value, sources }) => ({ key, value, sources }))];
+}
+
 export interface Answer extends ObservedValue {
   key: string;
 }

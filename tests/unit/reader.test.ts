@@ -71,6 +71,37 @@ describe("claimant names", () => {
   });
 });
 
+describe("the last major update", () => {
+  const given = (...texts: string[]) => materialFrom({ emails: texts.map((text) => said(text)) });
+  const updated = async (material: Material, ...readings: ReturnType<typeof reading>[]) =>
+    (await read(material, { readings }).result).facts.find(({ key }) => key === "locations.1.lastUpdateYear");
+
+  it("is the year the roof was replaced, when the papers don't state one", async () => {
+    const material = given("Roof replaced 1998\nWiring Original");
+    const facts = [reading("locations.1.roofYear", "1998", "1998", "E1-L2"), reading("locations.1.wiring", "Original", "Original", "E1-L3")];
+    expect(await updated(material, ...facts)).toEqual({ key: "locations.1.lastUpdateYear", values: [{ value: 1998, sources: ["E1-L2"] }] });
+  });
+
+  it("is the newest of the roof, wiring, plumbing and heating, with only its own line as the source", async () => {
+    const material = given("Roof replaced 1998\nWiring 2015");
+    const facts = [reading("locations.1.roofYear", "1998", "1998", "E1-L2"), reading("locations.1.wiring", "2015", "2015", "E1-L3")];
+    expect(await updated(material, ...facts)).toEqual({ key: "locations.1.lastUpdateYear", values: [{ value: 2015, sources: ["E1-L3"] }] });
+  });
+
+  it("stays a disagreement when two papers give different years for the roof", async () => {
+    const material = given("Roof replaced 1998", "Roof replaced 2016");
+    const facts = [reading("locations.1.roofYear", "1998", "1998", "E1-L2"), reading("locations.1.roofYear", "2016", "2016", "E2-L2")];
+    expect((await updated(material, ...facts))!.values.map(({ value }) => value)).toEqual([1998, 2016]);
+  });
+
+  it("is never worked out when the papers state it, or when nothing was replaced", async () => {
+    const material = given("Last major update 2011\nRoof replaced 1998\nRoof original");
+    const stated = [reading("locations.1.lastUpdateYear", "2011", "2011", "E1-L2"), reading("locations.1.roofYear", "1998", "1998", "E1-L3")];
+    expect((await updated(material, ...stated))!.values).toEqual([{ value: 2011, sources: ["E1-L2"] }]);
+    expect(await updated(material, reading("locations.1.roofYear", "original", "Original", "E1-L4"))).toBeUndefined();
+  });
+});
+
 describe("checking what the model says", () => {
   const material = materialFrom({ emails: [said("Annual sales are $7,200,000.\nThe Akron building went up in 1994.")] });
 

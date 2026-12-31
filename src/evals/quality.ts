@@ -20,7 +20,7 @@ export const QUALITY_CHECKS = {
   strengths: { name: "Strengths are real", question: "Is every strength something good about this business or its buildings that the papers say? Answer yes if none are listed." },
   concerns: { name: "Concerns are worth reading", question: "Is every concern worth an underwriter's time before deciding? Answer yes if none are listed and none were needed." },
   plain: { name: "Plain words", question: "Would a new assistant understand every sentence without looking anything up?" },
-  repeated: { name: "Nothing repeated", question: "Does the report say each thing only once?" },
+  repeated: { name: "Nothing repeated", question: "Does each part add something? The headline may sum up what a later part explains, and a fact may come up again to make a new point. Say no when two parts make the same point." },
   condition: { name: "The condition fits the problem", question: "Would the condition deal with the main problem in the papers? Answer yes if there is no condition and none was needed." },
 } as const;
 export type QualityCheck = keyof typeof QUALITY_CHECKS;
@@ -33,7 +33,7 @@ export type Verdicts = z.infer<typeof verdictsSchema>;
 
 /** A different and stronger model than the one that writes the reports. */
 export const GRADER = { model: "claude-opus-5-6", effort: "low" } as const;
-export const GRADER_PROMPT_VERSION = "grader-1";
+export const GRADER_PROMPT_VERSION = "grader-2";
 
 const INSTRUCTIONS = `You check how well short insurance reports are written. An underwriter reads each report beside the facts, and then decides.
 
