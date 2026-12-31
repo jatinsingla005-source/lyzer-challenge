@@ -162,8 +162,8 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 - Only the assistant, only in `ready_to_send`, 1,000 characters, five times for each preparation. It runs as a job. The file's status doesn't change, and `updatingSince` marks it as being updated.
 - Feedback is masked like document text, then sent inside `<assistant_feedback>`. `adviceProblems` still decides what's allowed.
 - "Send to underwriter" is refused while an update runs. A broker reply during an update stops it.
-- [ ] Tests: allowed roles and statuses, the sixth request, a new fact gives `needs_source`, asking for "quote" when a referral rule failed is refused, a failed run keeps the old version, versions and audit events are saved, no feedback text in the logs.
-- [ ] Implement, commit.
+- [x] Tests: allowed roles and statuses, the sixth request, a new fact gives `needs_source`, asking for "quote" when a referral rule failed is refused, a failed run keeps the old version, versions and audit events are saved, no feedback text in the logs.
+- [x] Implement, commit.
 
 ### Task 10: Incomplete reports
 

@@ -18,6 +18,8 @@ export interface FileAccess {
   failedRules: readonly RuleId[];
   /** Compliance confirmed a sanctions match and closed it. */
   closedByCompliance: boolean;
+  /** The agents are working on a change the assistant asked for. */
+  updating: boolean;
 }
 
 const withCompliance = ({ status, closedByCompliance }: FileAccess) => status === "compliance_hold" || closedByCompliance;
@@ -130,6 +132,9 @@ function reopenable(person: Person, file: FileAccess): Permission {
 /** Who holds the file for deciding. This differs from `decidedBy` once a leaver's files are handed over. */
 const deciderOf = ({ referredBy, assigned }: FileAccess) => (referredBy ? assigned.senior : assigned.underwriter);
 
+const notUpdating = (_: Person, { updating }: FileAccess): Permission =>
+  updating ? refuse("status", "The report is being updated. Wait for the new version, then try again.") : YES;
+
 const namesVisible = (person: Person, file: FileAccess): Permission =>
   isAssigned(person, file) ? YES : refuse("not_yours", "Only the people assigned to this file can see claimant names.");
 
@@ -158,7 +163,9 @@ const RULES = {
         ? YES
         : refuse("not_yours", "The person who decided this file sends the reply."),
   },
-  send_to_underwriter: { roles: ["assistant"], statuses: ["ready_to_send"] },
+  /** Feedback on the agents' report, before the underwriter sees it. */
+  request_change: { roles: ["assistant"], statuses: ["ready_to_send"], check: notUpdating },
+  send_to_underwriter: { roles: ["assistant"], statuses: ["ready_to_send"], check: notUpdating },
   quote: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: quotable },
   decline: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },
   acknowledge_concern: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },

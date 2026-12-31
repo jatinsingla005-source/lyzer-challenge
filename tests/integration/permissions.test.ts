@@ -129,6 +129,15 @@ const CAN_DO: [row: string, roles: Role[], setUp: SetUp, tooLateFor?: Role][] = 
       return click(await act(db, w.people.senior_underwriter, "decline", w.file, { reason }), "send_decision_email", letter);
     },
   ],
+  [
+    "ask for a change to a report",
+    [ASSISTANT],
+    async (w) => {
+      const file = await ready(w);
+      await recommend(w);
+      return click(file, "request_change", { feedback: "Say more about the roof." });
+    },
+  ],
   ["send a file to an underwriter", [ASSISTANT], async (w) => click(await ready(w), "send_to_underwriter")],
   ["quote", [UNDERWRITER, SENIOR], async (w) => click(await sent(w), "quote", { reason })],
   [

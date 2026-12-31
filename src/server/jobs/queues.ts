@@ -3,6 +3,7 @@ import { requireVariable } from "@/config/environment";
 
 export const SYSTEM_CHECK = "system-check";
 export const PREPARE_FILE = "prepare-file";
+export const UPDATE_REPORT = "update-report";
 export const BACK_UP = "back-up";
 
 const logQueueError = (error: Error) => console.error("Job queue error:", error.name);
@@ -18,8 +19,10 @@ export async function prepareQueues(connectionString: string): Promise<void> {
     // Longer than the Reader and the other agents may take together. The update reaches queues made by an earlier release.
     // The heartbeat is how a job whose worker was killed starts again within two minutes, not after that whole time.
     const preparing = { retryLimit: 2, retryDelay: 5, retryBackoff: true, expireInSeconds: 900, heartbeatSeconds: 60 };
-    await boss.createQueue(PREPARE_FILE, preparing);
-    await boss.updateQueue(PREPARE_FILE, preparing);
+    for (const name of [PREPARE_FILE, UPDATE_REPORT]) {
+      await boss.createQueue(name, preparing);
+      await boss.updateQueue(name, preparing);
+    }
   } finally {
     await boss.stop({ graceful: false });
   }

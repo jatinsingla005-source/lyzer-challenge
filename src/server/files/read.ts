@@ -29,6 +29,7 @@ import {
 } from "@/server/database/schema";
 import { Problem, refusalProblem } from "@/server/problems";
 import { accessTo, NO_FILE, recordRefusal, type Submission, toAccess } from "./change";
+import { changesTo } from "./feedback";
 import { materialOf, numberedDocuments, writtenOn } from "./material";
 import { concernsOf, currentFacts, currentResults, guideFor, matchesFor, pastCasesFor } from "./preparation";
 import { hasSampleReply } from "./sample-reply";
@@ -235,6 +236,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
       differsFromAgent,
     })),
     recommendation: await recommendationOf(db, person, file),
+    changes: await changesTo(db, file),
     // A file's own earlier decision isn't a past case for itself.
     similarCases: similarCases(
       shapeOf(openFacts(allFacts)),

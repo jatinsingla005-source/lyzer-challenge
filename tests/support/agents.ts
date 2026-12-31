@@ -1,5 +1,6 @@
 import type { Advice, Revision } from "@/agents/analyst";
 import type { Check } from "@/agents/checker";
+import type { Update } from "@/agents/feedback";
 import type { TakeTurn, TurnRequest } from "@/agents/llm";
 import type { AnalysisService } from "@/server/files/analysis";
 import type { ReaderService } from "@/server/files/reading";
@@ -7,7 +8,7 @@ import { analysisSettings, loadRecordedTurns } from "@/worker/reader";
 import { standInReader } from "./reader";
 
 type Agent = "analyst" | "checker" | "drafter";
-type Answer = Partial<Advice> | Partial<Revision> | Partial<Check>;
+type Answer = Partial<Advice> | Partial<Revision> | Partial<Update> | Partial<Check>;
 /** One turn: an answer, some tool calls, or a failure. */
 export type Reply = Answer | { calls: { name: string; input: unknown }[] } | Error;
 type Script = Partial<Record<Agent, (Reply | ((request: TurnRequest) => Reply | Promise<Reply>))[]>>;

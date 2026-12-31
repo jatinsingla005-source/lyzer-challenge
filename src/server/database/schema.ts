@@ -19,6 +19,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { Findings } from "@/agents/reader";
 import type { ObservedValue } from "@/domain/facts";
+import { CHANGE_STATUSES, type ChangeAnswer, type ReportChange } from "@/domain/feedback";
 import type { Group } from "@/domain/grouping";
 import type { Guide, RuleId } from "@/domain/guide";
 import { type AgentName, type Role, ROLES } from "@/domain/people";
@@ -231,6 +232,8 @@ export const submissions = pgTable(
     /** Names on the sanctions list that the compliance lead decided are someone else. */
     clearedMatches: jsonb("cleared_matches").$type<string[]>().notNull().default([]),
     closedReason: text("closed_reason"),
+    /** Set while the agents work on a change the assistant asked for. */
+    updatingSince: moment("updating_since"),
     /** "pending" until the policy system confirms what it was told. */
     policyState: text("policy_state").$type<(typeof POLICY_STATES)[number]>().notNull().default("none"),
     updatedAt: moment("updated_at").notNull().defaultNow(),
@@ -551,6 +554,33 @@ export const recommendations = pgTable(
     unique("recommendations_workspace_id").on(table.workspaceId, table.id),
     unique("recommendations_revision").on(table.submissionId, table.preparation, table.revision),
     linked("recommendations_submission", table.workspaceId, table.submissionId, () => submissions),
+  ],
+);
+
+/** What the assistant asked the agents to change in a report, and what they did about it. */
+export const changeRequests = pgTable(
+  "change_requests",
+  {
+    id: id(),
+    workspaceId: workspaceId(),
+    submissionId: submissionId(),
+    preparation: integer("preparation").notNull(),
+    requestedBy: uuid("requested_by").notNull(),
+    text: text("text").notNull(),
+    status: text("status").$type<ReportChange["status"]>().notNull(),
+    problem: text("problem"),
+    answers: jsonb("answers").$type<ChangeAnswer[]>(),
+    /** The version it led to. */
+    recommendationId: uuid("recommendation_id"),
+    createdAt: createdAt(),
+    finishedAt: moment("finished_at"),
+  },
+  (table) => [
+    index("change_requests_by_submission").on(table.submissionId),
+    check("change_requests_status", oneOf(table.status, CHANGE_STATUSES)),
+    linked("change_requests_submission", table.workspaceId, table.submissionId, () => submissions),
+    linked("change_requests_requested_by", table.workspaceId, table.requestedBy, () => users),
+    linked("change_requests_recommendation", table.workspaceId, table.recommendationId, () => recommendations),
   ],
 );
 

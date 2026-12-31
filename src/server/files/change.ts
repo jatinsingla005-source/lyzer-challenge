@@ -47,6 +47,7 @@ export function toAccess(file: Submission, decidedBy: string | null, replySent: 
     replySent,
     totalValue: file.totalValue,
     failedRules: file.failedRules,
+    updating: file.updatingSince !== null,
     closedByCompliance: file.status === "closed" && file.closedReason === CLOSED_BY_COMPLIANCE && file.failedRules.includes("K03"),
   };
 }
@@ -88,6 +89,8 @@ export async function applyChange(tx: Transaction, actor: Actor, file: Submissio
       ...change.set,
       // A referral ends when the file goes back to be prepared.
       ...(status === "preparing" || status === "needs_information" ? { referredBy: null } : {}),
+      // A new round, or a file that moves on, has no use for a change to the old report.
+      ...(starting || status !== file.status ? { updatingSince: null } : {}),
       ...(starting ? await nextPreparation(tx, file) : {}),
       status,
       ...(status === file.status ? {} : { statusSince: new Date() }),

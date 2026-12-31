@@ -27,7 +27,7 @@ const advice = {
   claimsPattern: claim.nullable(),
   disaster: claim.nullable(),
 };
-const adviceSchema = z.object(advice);
+export const adviceSchema = z.object(advice);
 export type Advice = z.infer<typeof adviceSchema>;
 const revisionSchema = z.object({
   answers: z.array(z.object({ point: z.int(), did: z.enum(["changed", "kept"]), why: z.string() })),

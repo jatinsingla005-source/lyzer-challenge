@@ -1,5 +1,6 @@
 import type { IsoDate } from "./dates";
 import type { Fact } from "./facts";
+import type { ReportChange } from "./feedback";
 import type { Gap } from "./gaps";
 import type { Group } from "./grouping";
 import type { Person } from "./people";
@@ -127,6 +128,8 @@ export interface FileRecord {
     differsFromAgent: boolean | null;
   }[];
   recommendation: Recommendation | null;
+  /** What the assistant asked the agents to change in this report, oldest first. */
+  changes: ReportChange[];
   /** The closest past decisions, worked out again each time the file is opened. */
   similarCases: SimilarCase[];
   activity: Activity[];
@@ -156,6 +159,8 @@ export type FullView = Omit<StatusView, "level" | "insuredName"> &
     totalValue: number | null;
     activity: (Omit<Activity, "details"> & { details?: unknown })[];
     replyNotSent: boolean;
+    /** The agents are working on a change. The version shown stays until they finish. */
+    updating: boolean;
     /** Why this underwriter can't quote, when they can't. */
     whyNoQuote: string | null;
   };
@@ -239,6 +244,7 @@ export function viewFor(person: Person, record: FileRecord): FileView | null {
       claimantNames(record.facts),
     ),
     replyNotSent: access.status === "decided" && !access.replySent,
+    updating: access.updating,
     whyNoQuote: deciding && quote.allowed === false ? quote.message : null,
   };
 }

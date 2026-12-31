@@ -40,6 +40,9 @@ const TITLES: Record<string, string | ((details: Details) => string)> = {
   "email.uploaded": "Uploaded the email",
   "sender.confirmed": "Confirmed who the sender is",
   "recommendation.written": ({ recommendation }) => ADVISED[text(recommendation)] ?? "Wrote a recommendation",
+  "report.change_requested": "Asked the agents to change the report",
+  "report.updated": "Updated the report",
+  "report.update_failed": "Couldn't update the report",
   "decision.recorded": ({ decision }) => (decision === "decline" ? "Declined it" : "Decided to quote"),
   "decision.reopened": "Reopened the decision",
   "concern.acknowledged": "Acknowledged a concern",
@@ -69,9 +72,11 @@ function secondCheck(value: unknown): string {
 
 /** What someone reading the record needs besides the title. */
 function linesFor(event: string, details: Details): string[] {
-  if (event === "recommendation.written") {
+  if (event === "recommendation.written" || event === "report.updated") {
     const listed = (heading: string, points: string[]) => (points.length ? [heading, ...points.map((point) => `- ${point}`)] : []);
+    const answers = Array.isArray(details.answers) ? details.answers.map((each) => `${text((each as Details).asked)}: ${text((each as Details).why)}`) : [];
     return [
+      ...listed("What was asked for:", answers),
       text(details.finding),
       ...listed("Why:", textsOf(details.reasons)),
       ...[statement(details.condition)].filter(Boolean).map((condition) => `Condition: ${condition}`),
@@ -84,7 +89,7 @@ function linesFor(event: string, details: Details): string[] {
   }
   const conditions = text(details.conditions);
   return [
-    text(details.reason) || text(details.questions) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
+    text(details.reason) || text(details.questions) || text(details.feedback) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
     conditions && `Conditions: ${conditions}`,
     details.differsFromAgent === true ? "This differs from what the AI recommended." : "",
   ];

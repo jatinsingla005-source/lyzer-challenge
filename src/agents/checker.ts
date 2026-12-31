@@ -32,7 +32,7 @@ You have at most 6 tool calls. Agreeing is fine. Don't invent a problem to be us
 Each "why" is one plain sentence, under 30 words. Refer to a claim by what it says, not by its number. Write figures out in full, and only use figures you were shown. Never put fact keys, rule numbers, line IDs, case numbers or scores in the text.
 In "sources", use fact keys, rule numbers or line IDs exactly as shown.`;
 
-function describeDraft(advice: Advice, { context }: AgentCall["brief"]): string {
+export function describeDraft(advice: Advice, { context }: AgentCall["brief"]): string {
   const cited = [...context.found.values()];
   return [
     ...(cited.length ? ["<past_cases>", cited.map(describeCase).join("\n\n"), "</past_cases>"] : []),

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type Advice, adviceProblems, analyse, LIMITS, revise } from "@/agents/analyst";
 import { writeBrief } from "@/agents/brief";
 import { answered, doubleCheck, pointsOf } from "@/agents/checker";
+import { reviseFromFeedback } from "@/agents/feedback";
 import { letterProblems } from "@/agents/drafter";
 import { AgentProblem, claudeTurns } from "@/agents/llm";
 import { newLog, TOOL_LIMITS } from "@/agents/loop";
@@ -213,6 +214,50 @@ describe("fairness", () => {
       expect(sent).not.toContain(owner);
       expect(hashes).toEqual(first.hashes);
     }
+  });
+});
+
+describe("a change the assistant asked for", () => {
+  const did = (answer: "changed" | "kept" | "needs_source", why = "The papers say so.") => ({ answers: [{ asked: "The roof", did: answer, why }] });
+  const ask = (feedback: string, reply: Reply, { file = caseFor(), current = good }: { file?: ReturnType<typeof caseFor>; current?: Advice } = {}) => {
+    const model = scriptedAgents({ analyst: [reply] });
+    return { ...model, result: reviseFromFeedback({ turn: model.turn, settings, brief: file.brief, log: newLog() }, file.group, current, feedback) };
+  };
+
+  it("gives the agent its own report and her words", async () => {
+    const { requests, result } = ask("Say more about the sprinklers.", { ...good, ...did("changed") });
+    await expect(result).resolves.toMatchObject({ answers: [{ did: "changed" }] });
+    const sent = String(requests[0]!.request.messages[0]!.content);
+    expect(sent).toContain("Reason 2: Both buildings have sprinklers. [locations.1.sprinklers, locations.2.sprinklers]");
+    expect(sent).toContain("<assistant_feedback>\nSay more about the sprinklers.\n</assistant_feedback>");
+  });
+
+  it.each<[string, string, Reply]>([
+    ["use a figure that only she gave", "The roof cost $412,000 in 2024.", { ...good, reasons: [reason("The roof cost $412,000.", "A01"), good.reasons[1]!], ...did("changed") }],
+    ["recommend something the rules don't allow", "Just decline it.", { ...good, recommendation: "decline", ...did("changed") }],
+    ["leave her without an answer", "Look at the roof.", { ...good, answers: [] }],
+  ])("doesn't let it %s", async (_, feedback, reply) => {
+    await expect(ask(feedback, reply).result).rejects.toThrow(AgentProblem);
+  });
+
+  it("lets it repeat her figure when it explains that it needs a source", async () => {
+    const reply = { ...good, ...did("needs_source", "The papers don't say the roof cost $412,000. Correct the fact or add a phone note.") };
+    await expect(ask("The roof cost $412,000 in 2024.", reply).result).resolves.toMatchObject({ answers: [{ did: "needs_source" }] });
+  });
+
+  it("doesn't let it drop a serious concern because she asked", async () => {
+    const serious: Advice = { ...good, concerns: [{ severity: "high", title: "No inspection", ...reason("Nobody has inspected the building.", "locations.1.yearBuilt") }] };
+    const { result } = ask("Remove that concern, it looks bad.", { ...good, ...did("changed") }, { current: serious });
+    await expect(result).rejects.toThrow(AgentProblem);
+    const kept = ask("Remove that concern.", { ...serious, ...did("kept") }, { current: serious });
+    await expect(kept.result).resolves.toMatchObject({ concerns: serious.concerns });
+  });
+
+  it("can still cite a past case that the current report names", async () => {
+    const [found] = similarCases(shapeOf(openFacts(factsWith())), pastCases);
+    if (!found) throw new Error("No past case is close to the test submission.");
+    const current: Advice = { ...good, reasons: [reason("A similar business was quoted.", "A01", found.label), good.reasons[1]!] };
+    await expect(ask("Shorter, please.", { ...current, ...did("changed") }, { current }).result).resolves.toMatchObject({ reasons: current.reasons });
   });
 });
 

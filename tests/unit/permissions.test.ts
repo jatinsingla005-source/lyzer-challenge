@@ -14,6 +14,7 @@ const file: FileAccess = {
   totalValue: 1_000_000,
   failedRules: [],
   closedByCompliance: false,
+  updating: false,
 };
 const person = (id: string, role: Person["role"]): Person => ({ kind: "person", id, workspaceId: "w", name: id, role, authorityLimit: null });
 

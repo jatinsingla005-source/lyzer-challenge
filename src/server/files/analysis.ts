@@ -31,10 +31,10 @@ export interface AnalysisService {
 }
 
 /** All the agents together, for one round of one file. */
-const TIME_LIMIT_MS = 270_000;
-const CHECKER_TIME_LIMIT_MS = 120_000;
+export const TIME_LIMIT_MS = 270_000;
+export const CHECKER_TIME_LIMIT_MS = 120_000;
 
-async function caseFile(db: Database, file: Submission, facts: CaseFile["facts"], { results, context }: Judged): Promise<CaseFile> {
+export async function caseFile(db: Database, file: Submission, facts: CaseFile["facts"], { results, context }: Judged): Promise<CaseFile> {
   const [reading] = await db
     .select({ result: agentRuns.result })
     .from(agentRuns)
@@ -67,7 +67,7 @@ async function caseFile(db: Database, file: Submission, facts: CaseFile["facts"]
 
 type Saved = Omit<Recommendation, "id" | "acknowledged">;
 
-function toSave({ finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster }: Advice, input: CaseFile, checker: Saved["checker"]): Saved {
+export function toSave({ finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster }: Advice, input: CaseFile, checker: Saved["checker"]): Saved {
   return {
     finding,
     recommendation,
@@ -84,7 +84,7 @@ function toSave({ finding, recommendation, condition, reasons, strengths, concer
 /** Runs one agent, with its replies recorded or live, and its limits and record in one place. */
 type Runner = <T>(start: RunStart, work: (call: { turn: TakeTurn; log: RunLog; signal: AbortSignal }) => Promise<T>, limitMs?: number) => Promise<T>;
 
-function runnerFor(db: Database, file: Submission, { turn, recorded = new Map() }: AnalysisService, spending: Spending, watching: Watch): Runner {
+export function runnerFor(db: Database, file: Submission, { turn, recorded = new Map() }: AnalysisService, spending: Spending, watching: Watch): Runner {
   return (start, work, limitMs) => {
     const replies = withRecorded(turn, recorded, () => checkAnalysisLimits(db, file, spending));
     return recordRun(db, file, start, watching, {
@@ -96,7 +96,7 @@ function runnerFor(db: Database, file: Submission, { turn, recorded = new Map() 
 }
 
 /** An agent that isn't essential can fail without stopping the file. Anything else still does. */
-async function unlessItFails<T>(work: Promise<T>): Promise<T | undefined> {
+export async function unlessItFails<T>(work: Promise<T>): Promise<T | undefined> {
   try {
     return await work;
   } catch (error) {
