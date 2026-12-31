@@ -125,7 +125,7 @@ export function missingDetails(facts: readonly Fact[], list: ReportDetails): Mis
 
 - Lists the new facts, the `through` rule, and what to leave alone: a deductible offered in an email isn't `terms.deductible`, and any other question answered "Yes" goes under `unclear`.
 - Spreadsheet `fields` may also use `stories`, `protectionClass`, `roof` and `roofYear`. One column may give two fields.
-- [ ] Tests, implement, commit.
+- [x] Tests, implement, commit.
 
 ### Task 8: Analyst and Checker
 

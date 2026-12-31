@@ -3,9 +3,10 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { type Material, prepareMaterial } from "@/agents/reader/material";
 import { hashOf, type ReaderOutput, readSubmission } from "@/agents/reader";
+import { READER_INSTRUCTIONS } from "@/agents/reader/prompt";
 import { meaningOf, toFacts, verify } from "@/agents/reader/verify";
 import { AgentProblem } from "@/agents/llm";
-import { CASE_SETS, type CaseTruth } from "@/domain/case-truth";
+import { CASE_SETS, type CaseTruth, expectedFacts } from "@/domain/case-truth";
 import { openFacts } from "@/domain/facts";
 import { parseFile } from "@/parser";
 import { DATA, loadCases } from "../../scripts/data/load";
@@ -186,6 +187,30 @@ it.each([
   ["locations.1.protectionClass", "3", 3],
   ["locations.1.stories", "2", 2],
 ])("works out what %s printed as %s means", (key, printed, value) => expect(meaningOf(key, printed)).toBe(value));
+
+describe("what the Reader is told to find", () => {
+  it("names every fact an answer key expects", () => {
+    const keys = new Set(loadCases(...CASE_SETS).flatMap((truth) => expectedFacts(truth).map(({ key }) => key.replace(/\.\d+\./, ".N."))));
+    const told = (key: string) => {
+      const at = key.lastIndexOf(".");
+      const [group, field] = [key.slice(0, at), key.slice(at)];
+      const line = READER_INSTRUCTIONS.split("\n").find((each) => each.startsWith(`${group}.`) || each.includes(` ${group}.`));
+      return line !== undefined && new RegExp(`\\${field}\\b`).test(READER_INSTRUCTIONS);
+    };
+    expect([...keys].filter((key) => !told(key))).toEqual([]);
+  });
+
+  it("lets a spreadsheet give every location fact a full one shows", () => {
+    const allowed = /"fields" may only use: ([^.]+)\./.exec(READER_INSTRUCTIONS)![1]!.split(", ");
+    expect(allowed).toEqual(expect.arrayContaining(["stories", "protectionClass", "roof", "roofYear"]));
+    const { readings, rejected } = verify(
+      output({ tables: [{ sheet: "D1-S1", layout: "rows", fields: [{ field: "roof", at: "A" }, { field: "roofYear", at: "A" }], locations: [{ number: 1, at: "2" }], unit: "one", unitSource: null }] }),
+      prepareMaterial(materialFrom({ documents: [{ number: 1, name: "values.xlsx", notes: [], lines: [{ line: "S1-A2", sheet: "Values", text: "Metal, replaced 2015" }] }] })),
+    );
+    expect(rejected).toEqual([]);
+    expect(readings.map(({ key, value }) => [key, value])).toEqual([["locations.1.roof", "Metal, replaced 2015"], ["locations.1.roofYear", 2015]]);
+  });
+});
 
 describe("spreadsheets in thousands", () => {
   const table = (unitSource: string | null) => ({
