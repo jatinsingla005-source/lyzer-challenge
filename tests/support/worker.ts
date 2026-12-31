@@ -2,15 +2,12 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Ask } from "@/agents/llm";
 import { requireVariable } from "@/config/environment";
-import { PREPARE_FILE, webQueue } from "@/server/jobs/queues";
 import { startWorker } from "@/worker/run";
 import { adviceFor, anAnswer, briefOf, scriptedAgents, STATEMENT, standInAgents } from "./agents";
+import { dropWaitingFiles } from "./queue";
 
 /** The real worker for the browser tests, with recorded replies in place of the models. */
-// Other tests leave files waiting, and they would be prepared first.
-const queue = await webQueue();
-await queue.deleteQueuedJobs(PREPARE_FILE);
-await queue.stop();
+await dropWaitingFiles(requireVariable("DATABASE_URL"));
 // Once Delmar's broker has replied, its real recording is set aside: the stand-in Analyst has a serious concern and the Checker objects to one point.
 const agents = scriptedAgents({
   analyst: [

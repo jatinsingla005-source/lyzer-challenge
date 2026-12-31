@@ -2,6 +2,8 @@ import type { Page } from "@playwright/test";
 import { HOME, WORKS_IN_REPORTS } from "@/domain/navigation";
 import { ROLE_NAMES, type Role, ROLES } from "@/domain/people";
 import { become, expect, expectAccessible, listLoaded, more, nameOf, openFile, PATIENTLY, personMenu, signedInAs, startAs, switchTo, test } from "../support/browser";
+import { testDatabaseUrl } from "../support/database";
+import { dropWaitingFiles } from "../support/queue";
 
 const BUSINESS = "Kessler Machine Shop";
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -110,6 +112,7 @@ test("a first visit fills up by itself, and a filter the visitor picked stays pi
   test.setTimeout(90_000);
   const todo = page.getByRole("region", { name: "To do" });
   const filter = (name: RegExp) => page.getByRole("navigation", { name: "Filter by status" }).getByRole("link", { name });
+  await dropWaitingFiles(testDatabaseUrl());
   await page.goto("/");
   await continueAs(page, "assistant");
   await expect(todo.getByRole("listitem").filter({ hasText: "Delmar" })).toContainText("Year built is missing for Akron.", PATIENTLY);
