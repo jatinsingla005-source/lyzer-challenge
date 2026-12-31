@@ -45,8 +45,6 @@ const ask: Ask = async (request) => {
 const answered = z.array(z.object({ hash: z.string() })).parse(JSON.parse(readFileSync("data/recorded/agents/demo-02-delmar.reply.json", "utf8")));
 const recorded = new Map(service.analysis!.recorded);
 for (const { hash } of answered) recorded.delete(hash);
-// Every test shares this queue, and each new visitor adds eight files. Two workers keep the wait well inside the tests' limits.
-const start = () => startWorker(requireVariable("DATABASE_URL"), { ...service, ask, recorded: readings, analysis: { ...service.analysis!, recorded } });
-const workers = [await start(), await start()];
+const worker = await startWorker(requireVariable("DATABASE_URL"), { ...service, ask, recorded: readings, analysis: { ...service.analysis!, recorded } });
 console.log("Worker started.");
-process.on("SIGTERM", () => void Promise.all(workers.map((worker) => worker.stop())).then(() => process.exit(0)));
+process.on("SIGTERM", () => void worker.stop().then(() => process.exit(0)));

@@ -24,12 +24,13 @@ export default defineConfig({
       url: `${baseURL}/api/health`,
       env: { ...shared, INCLUDE_GALLERY: "1", AUTH_SECRET: "browser-tests-only-not-a-real-secret", DEMO_MODE: "true" },
     },
-    {
-      name: "worker",
+    // Every test shares one queue, and each new visitor adds eight files. Two workers keep the wait well inside the tests' limits.
+    ...["worker", "second worker"].map((name) => ({
+      name,
       command: "node --import tsx tests/support/worker.ts",
       wait: { stdout: /Worker started/ },
-      gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
+      gracefulShutdown: { signal: "SIGTERM" as const, timeout: 10_000 },
       env: shared,
-    },
+    })),
   ],
 });
