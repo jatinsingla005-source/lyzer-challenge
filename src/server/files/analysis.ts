@@ -25,6 +25,7 @@ export interface AnalysisService {
   analyst: AgentSettings;
   checker: AgentSettings;
   drafter: AgentSettings;
+  answerer: AgentSettings;
   /** Off, a file carries on and says it isn't double-checked. */
   checkerEnabled: boolean;
   recorded?: ReadonlyMap<string, RecordedTurn>;
@@ -84,9 +85,17 @@ export function toSave({ finding, recommendation, condition, reasons, strengths,
 /** Runs one agent, with its replies recorded or live, and its limits and record in one place. */
 type Runner = <T>(start: RunStart, work: (call: { turn: TakeTurn; log: RunLog; signal: AbortSignal }) => Promise<T>, limitMs?: number) => Promise<T>;
 
-export function runnerFor(db: Database, file: Submission, { turn, recorded = new Map() }: AnalysisService, spending: Spending, watching: Watch): Runner {
+export function runnerFor(
+  db: Database,
+  file: Submission,
+  { turn, recorded = new Map() }: AnalysisService,
+  spending: Spending,
+  watching: Watch,
+  /** Checked before anything is spent. */
+  allowed = () => checkAnalysisLimits(db, file, spending),
+): Runner {
   return (start, work, limitMs) => {
-    const replies = withRecorded(turn, recorded, () => checkAnalysisLimits(db, file, spending));
+    const replies = withRecorded(turn, recorded, allowed);
     return recordRun(db, file, start, watching, {
       work: (log, signal) => work({ turn: replies.turn, log, signal }),
       ...(limitMs ? { signal: AbortSignal.any([watching.signal, AbortSignal.timeout(limitMs)]) } : {}),

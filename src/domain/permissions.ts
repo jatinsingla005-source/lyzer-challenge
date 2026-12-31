@@ -135,6 +135,12 @@ const deciderOf = ({ referredBy, assigned }: FileAccess) => (referredBy ? assign
 const notUpdating = (_: Person, { updating }: FileAccess): Permission =>
   updating ? refuse("status", "The report is being updated. Wait for the new version, then try again.") : YES;
 
+/** The assistant asks before sending a report on. After that, it's for whoever decides it. */
+function askable(person: Person, file: FileAccess): Permission {
+  const theirs: readonly Status[] = person.role === "assistant" ? ["ready_to_send"] : DECIDING;
+  return theirs.includes(file.status) ? decidable(person, file) : refuse("status", `This can't be done while the file is "${STATUS_NAMES[file.status]}".`);
+}
+
 const namesVisible = (person: Person, file: FileAccess): Permission =>
   isAssigned(person, file) ? YES : refuse("not_yours", "Only the people assigned to this file can see claimant names.");
 
@@ -165,6 +171,8 @@ const RULES = {
   },
   /** Feedback on the agents' report, before the underwriter sees it. */
   request_change: { roles: ["assistant"], statuses: ["ready_to_send"], check: notUpdating },
+  /** A question about the report. The answer changes nothing. */
+  ask: { roles: ["assistant", "underwriter", "senior_underwriter"], needsFullView: true, check: askable },
   send_to_underwriter: { roles: ["assistant"], statuses: ["ready_to_send"], check: notUpdating },
   quote: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: quotable },
   decline: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },

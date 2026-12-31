@@ -77,7 +77,7 @@ async function stop(db: Queryable, job: UpdateJob): Promise<"out_of_date"> {
 }
 
 /** The saved report as the agent wrote it, without what code added. */
-function asWritten({ finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster }: Pick<Recommendation, keyof Advice>, input: CaseFile): Advice {
+export function asWritten({ finding, recommendation, condition, reasons, strengths, concerns, claimsPattern, disaster }: Pick<Recommendation, keyof Advice>, input: CaseFile): Advice {
   const added = new Set(reportedInstructions(input).map(({ text }) => text));
   return {
     finding,

@@ -48,6 +48,27 @@ test("the assistant asks for a change, reads what the agent did, and sends the n
   await expect(page.getByText("Updated after Maya's feedback")).toBeVisible();
 });
 
+test("the assistant asks a suggested question before sending, and can put one to the broker", async ({ page }) => {
+  test.setTimeout(120_000);
+  await become(page, "assistant");
+  await openFile(page, "Kessler Machine Shop Inc", "Ready to send");
+  const ask = yourPart(page).getByRole("region", { name: "Ask about this report" });
+  const suggested = ask.getByRole("button", { name: /\?$/ });
+  await expect(suggested).toHaveCount(3);
+  const first = (await suggested.first().textContent())!;
+  await suggested.first().click();
+  await expect(ask.getByText("This is what the business does.")).toBeVisible(PATIENTLY);
+  // It isn't offered again once it's been answered.
+  await expect(button(ask, first)).toHaveCount(0);
+  await ask.getByLabel("Your question").fill("When was the roof last inspected?");
+  await button(ask, "Ask").click();
+  await expect(ask.getByText("That isn't in the papers.")).toBeVisible(PATIENTLY);
+  await more(page, "Ask the broker this").click();
+  await expect(ask.getByLabel("Message")).toHaveValue(/When was the roof last inspected\?/);
+  await expectAccessible(page);
+  await expect(button(page, "Send to underwriter")).toBeVisible();
+});
+
 test("a report made without some details says so to both people, and the assistant can still ask for them", async ({ page }) => {
   test.setTimeout(120_000);
   await become(page, "assistant");

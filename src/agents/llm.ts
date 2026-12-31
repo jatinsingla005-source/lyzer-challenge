@@ -94,6 +94,7 @@ export const costMicros = (model: string, { inputTokens, outputTokens, cacheWrit
   return Math.ceil(input * price.input + outputTokens * price.output);
 };
 
+export const UNUSABLE = "The AI's answer couldn't be used.";
 export const RUN_TIME_LIMIT_MS = 5 * 60_000;
 
 type Body = Pick<Anthropic.MessageStreamParams, "model" | "max_tokens" | "system" | "messages" | "output_config" | "tools" | "tool_choice" | "cache_control">;
@@ -101,7 +102,7 @@ type Body = Pick<Anthropic.MessageStreamParams, "model" | "max_tokens" | "system
 function connection(apiKey: string, fetch?: typeof globalThis.fetch) {
   // The SDK waits longer before each retry, and only retries rate limits and server errors.
   const client = new Anthropic({ apiKey, maxRetries: 3, timeout: RUN_TIME_LIMIT_MS, ...(fetch ? { fetch } : {}) });
-  return async (body: Body, signal?: AbortSignal) => {
+  const once = async (body: Body, signal?: AbortSignal) => {
     const response = await client.messages
       .stream(body, { signal })
       .finalMessage()
@@ -125,8 +126,25 @@ function connection(apiKey: string, fetch?: typeof globalThis.fetch) {
     if (reason === "max_tokens" || reason === "model_context_window_exceeded") {
       throw new AgentProblem("The submission is too long for the AI to finish.", usage);
     }
-    return { content, usage };
+    return { content, usage, broken: reason === "schema_enforcement_failed" };
   };
+  /** A reply that broke its own format is thrown away with its tool calls. Asking once more often works. */
+  return async (body: Body, signal?: AbortSignal) => {
+    const first = await once(body, signal);
+    if (!first.broken) return first;
+    const second = await once(body, signal).catch((error: unknown) => {
+      throw error instanceof AgentProblem ? new AgentProblem(error.message, addUsage(first.usage, error.usage)) : error;
+    });
+    const usage = addUsage(first.usage, second.usage);
+    if (second.broken) throw new AgentProblem(UNUSABLE, usage);
+    return { content: second.content, usage };
+  };
+}
+
+/** The format without the SDK's own reading of it, which would hide why a reply was cut off. We read the answer ourselves. */
+function formatOf(schema: z.ZodType): Anthropic.JSONOutputFormat {
+  const format = zodOutputFormat(schema);
+  return { type: format.type, schema: format.schema };
 }
 
 /** What the model wrote as its answer, or undefined when it doesn't fit the schema. */
@@ -142,11 +160,11 @@ export function claude(apiKey: string): Ask {
   const send = connection(apiKey);
   return async ({ model, effort, system, messages, schema, maxTokens, signal }) => {
     const { content, usage } = await send(
-      { model, max_tokens: maxTokens, system, messages, output_config: { effort, format: zodOutputFormat(schema) } },
+      { model, max_tokens: maxTokens, system, messages, output_config: { effort, format: formatOf(schema) } },
       signal,
     );
     const output = answerIn(content, schema);
-    if (output === undefined) throw new AgentProblem("The AI's answer couldn't be used.", usage);
+    if (output === undefined) throw new AgentProblem(UNUSABLE, usage);
     return { output, usage, message: { role: "assistant", content } };
   };
 }
@@ -171,7 +189,7 @@ export function claudeTurns(apiKey: string, fetch?: typeof globalThis.fetch): Ta
         tools: tools.map(toolParam),
         tool_choice: { type: "auto" },
         cache_control: { type: "ephemeral" },
-        output_config: { effort, ...(schema ? { format: zodOutputFormat(schema) } : {}) },
+        output_config: { effort, ...(schema ? { format: formatOf(schema) } : {}) },
       },
       signal,
     );

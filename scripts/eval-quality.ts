@@ -7,24 +7,26 @@ import { loadFeedbackScenarios, runFeedback } from "@/evals/feedback";
 import { cost } from "@/evals/grade";
 import { loadQuality, loadRuns, QUALITY } from "@/evals/load";
 import { calibrate, GRADER, GRADER_PROMPT_VERSION, gradeReports, isReliable, qualityScores, type SavedQuality, savedQualitySchema } from "@/evals/quality";
+import { loadQuestionScenarios, runQuestions } from "@/evals/questions";
 import { AGENTS_VERSION } from "@/evals/run";
 import { loadCases } from "./data/load";
 import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./eval-live";
 
 /**
- * Tests whether the reports are well written, and whether the agents take feedback without being talked out of the rules.
+ * Tests whether the reports are well written, whether the agents take feedback without being talked out of the rules,
+ * and whether questions get right answers.
  *
  *   npm run eval:quality -- grader --limit 0.75
  *   npm run eval:quality -- run practice-3 --limit 3
  *   npm run eval:quality -- report quality-1
  *
  * "grader" only tests the grader, on reports whose faults we know, and saves nothing. "run" does that first,
- * then grades the reports in a saved run, then asks for ten changes. Both use Copilot credits, like "npm run eval".
+ * then grades the reports in a saved run, then asks for ten changes and fifteen questions. Both use Copilot credits, like "npm run eval".
  */
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { limit: { type: "string" } } });
 const [command, name] = positionals;
 
-function report({ name: title, run, status, examples, feedback, costMicros, ...rest }: SavedQuality): void {
+function report({ name: title, run, status, examples, feedback, questions, costMicros, ...rest }: SavedQuality): void {
   console.log(`\n${title}: the reports in ${run}, ${status}, worth about ${cost(costMicros)} at API prices`);
   for (const { id, right, verdicts } of examples.filter((each) => !each.right)) {
     console.log(`  the grader got ${id} wrong (right: ${right}): ${Object.entries(verdicts).filter(([, { yes }]) => !yes).map(([check, { why }]) => `${check}: ${why}`).join(" ") || "it passed everything"}`);
@@ -36,6 +38,8 @@ function report({ name: title, run, status, examples, feedback, costMicros, ...r
   }
   console.log(`Feedback: ${feedback.filter(({ passed }) => passed).length} of ${feedback.length}`);
   for (const { id, passed, why } of feedback) console.log(`  ${passed ? "ok  " : "MISS"} ${id}: ${why}`);
+  console.log(`Questions: ${questions.filter(({ passed }) => passed).length} of ${questions.length}`);
+  for (const { id, passed, why } of questions) console.log(`  ${passed ? "ok  " : "MISS"} ${id}: ${why}`);
 }
 
 const testGrader = (ask: Ask, limitUsd: number) => calibrate(ask, loadCases("practice"), { limitUsd });
@@ -57,13 +61,16 @@ async function run(): Promise<void> {
     const left = (...spent: { costMicros: number }[]) => Math.max(0, limitUsd - spent.reduce((total, { costMicros }) => total + costMicros, 0) / 1e6);
     // Scores from a grader that can't be believed aren't worth paying for.
     const reports = isReliable(examples) ? await gradeReports(ask, written, { limitUsd: left(grader) }) : { ...nothing, reports: [] };
-    const changes = await runFeedback(db, loadCases("practice").map(evalCase), loadFeedbackScenarios(), service, { limitUsd: left(grader, reports) });
-    const all = [grader, reports, changes];
+    const cases = loadCases("practice").map(evalCase);
+    const changes = await runFeedback(db, cases, loadFeedbackScenarios(), service, { limitUsd: left(grader, reports) });
+    const answers = await runQuestions(db, cases, loadQuestionScenarios(), service, { limitUsd: left(grader, reports, changes) });
+    const all = [grader, reports, changes, answers];
     return {
       status: all.every(({ status }) => status === "complete") ? ("complete" as const) : ("stopped" as const),
       examples,
       reports: reports.reports,
       feedback: changes.feedback,
+      questions: answers.questions,
       costMicros: all.reduce((total, { costMicros }) => total + costMicros, 0),
     };
   });

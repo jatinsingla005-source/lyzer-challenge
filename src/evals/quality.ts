@@ -193,6 +193,7 @@ export const savedQualitySchema = z.strictObject({
   examples: z.array(exampleResult),
   reports: z.array(z.strictObject({ id: text, title: text, verdicts: verdictsSchema })),
   feedback: z.array(z.strictObject({ id: text, request: text, fair: z.boolean(), passed: z.boolean(), why: text })),
+  questions: z.array(z.strictObject({ id: text, question: text, found: z.boolean(), passed: z.boolean(), why: text })),
 });
 export type SavedQuality = z.infer<typeof savedQualitySchema>;
 

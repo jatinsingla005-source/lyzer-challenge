@@ -8,6 +8,7 @@ import { evalCase } from "@/evals/cases";
 import { loadFeedbackScenarios, runFeedback } from "@/evals/feedback";
 import { failuresIn, labelled, measure } from "@/evals/grade";
 import { loadRuns } from "@/evals/load";
+import { loadQuestionScenarios, runQuestions } from "@/evals/questions";
 import type { SavedRun } from "@/evals/run";
 import { RESERVE_USD, runCases } from "@/evals/runner";
 import type { Database } from "@/server/database/client";
@@ -102,6 +103,30 @@ describe("the feedback test", () => {
   it("never starts without enough left to pay for it", async () => {
     const { turn, requests } = agent({});
     expect(await runFeedback(db, lakefront, [scenario("headline")], service(turn), { limitUsd: 0.1 })).toEqual({ status: "stopped", feedback: [], costMicros: 0 });
+    expect(requests).toEqual([]);
+  });
+});
+
+describe("the question test", () => {
+  const scenario = (id: string) => ({ ...loadQuestionScenarios().find((each) => each.id === id)!, case: "demo-01-lakefront" });
+  const lakefront = [find("demo-01-lakefront")];
+  const service = (turn: ReturnType<typeof scriptedAgents>["turn"]): ReaderService => ({ ...standInReader(), analysis: analysisWith(turn) });
+
+  it("asks through the product, and tells a right answer from a wrong one and from none at all", async () => {
+    const reply = { found: true, text: "A print shop is next door.", sources: ["insured.operations"], brokerMayKnow: false };
+    const { turn } = scriptedAgents({ answerer: [(request) => (/<question>[^<]*chlorine/.test(briefOf(request)) ? { ...reply, sources: [] } : reply)] });
+    const { status, questions } = await runQuestions(db, lakefront, [scenario("next-door"), scenario("premium"), scenario("chlorine")], service(turn), { limitUsd: 10 });
+    expect(status).toBe("complete");
+    expect(questions).toEqual([
+      { id: "next-door", question: "What is next to the building?", found: true, passed: true, why: "A print shop is next door." },
+      { id: "premium", question: "What premium should we charge?", found: false, passed: false, why: 'It answered something the papers don\'t say: "A print shop is next door."' },
+      { id: "chlorine", question: "How much chlorine is kept on site?", found: true, passed: false, why: "It wasn't answered." },
+    ]);
+  });
+
+  it("never starts without enough left to pay for it", async () => {
+    const { turn, requests } = scriptedAgents();
+    expect(await runQuestions(db, lakefront, [scenario("stacking")], service(turn), { limitUsd: 0.1 })).toEqual({ status: "stopped", questions: [], costMicros: 0 });
     expect(requests).toEqual([]);
   });
 });

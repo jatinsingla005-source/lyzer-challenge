@@ -20,6 +20,7 @@ import {
 import type { Findings } from "@/agents/reader";
 import type { ObservedValue } from "@/domain/facts";
 import { CHANGE_STATUSES, type ChangeAnswer, type ReportChange } from "@/domain/feedback";
+import { type AskedQuestion, QUESTION_STATUSES, type QuestionAnswer } from "@/domain/questions";
 import type { Group } from "@/domain/grouping";
 import type { Guide, RuleId } from "@/domain/guide";
 import { type AgentName, type Role, ROLES } from "@/domain/people";
@@ -581,6 +582,31 @@ export const changeRequests = pgTable(
     linked("change_requests_submission", table.workspaceId, table.submissionId, () => submissions),
     linked("change_requests_requested_by", table.workspaceId, table.requestedBy, () => users),
     linked("change_requests_recommendation", table.workspaceId, table.recommendationId, () => recommendations),
+  ],
+);
+
+/** What someone asked about a report, and the answer. */
+export const questions = pgTable(
+  "questions",
+  {
+    id: id(),
+    workspaceId: workspaceId(),
+    submissionId: submissionId(),
+    preparation: integer("preparation").notNull(),
+    askedBy: uuid("asked_by").notNull(),
+    text: text("text").notNull(),
+    status: text("status").$type<AskedQuestion["status"]>().notNull(),
+    problem: text("problem"),
+    answer: jsonb("answer").$type<QuestionAnswer>(),
+    createdAt: createdAt(),
+    finishedAt: moment("finished_at"),
+  },
+  (table) => [
+    index("questions_by_submission").on(table.submissionId),
+    index("questions_by_day").on(table.workspaceId, table.createdAt),
+    check("questions_status", oneOf(table.status, QUESTION_STATUSES)),
+    linked("questions_submission", table.workspaceId, table.submissionId, () => submissions),
+    linked("questions_asked_by", table.workspaceId, table.askedBy, () => users),
   ],
 );
 

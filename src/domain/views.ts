@@ -1,6 +1,7 @@
 import type { IsoDate } from "./dates";
 import type { Fact } from "./facts";
 import type { ReportChange } from "./feedback";
+import type { AskedQuestion } from "./questions";
 import type { Gap } from "./gaps";
 import type { MissingDetail } from "./missing-details";
 import type { Group } from "./grouping";
@@ -135,6 +136,10 @@ export interface FileRecord {
   recommendation: Recommendation | null;
   /** What the assistant asked the agents to change in this report, oldest first. */
   changes: ReportChange[];
+  /** What the reader has asked about this report, oldest first. */
+  questions: AskedQuestion[];
+  /** Why nobody can ask anything at the moment. */
+  whyNoAsk: string | null;
   /** The closest past decisions, worked out again each time the file is opened. */
   similarCases: SimilarCase[];
   activity: Activity[];

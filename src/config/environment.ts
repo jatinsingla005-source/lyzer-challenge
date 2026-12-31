@@ -39,6 +39,7 @@ export const variables = {
   MODEL_ANALYST: { services: ["worker"], phase: 3, schema: text, hasDefault: true },
   MODEL_CHECKER: { services: ["worker"], phase: 3, schema: text, hasDefault: true },
   MODEL_DRAFTER: { services: ["worker"], phase: 3, schema: text, hasDefault: true },
+  MODEL_ANSWERER: { services: ["worker"], phase: 3, schema: text, hasDefault: true },
   DAILY_SPEND_LIMIT_USD: {
     services: ["worker"],
     phase: 3,

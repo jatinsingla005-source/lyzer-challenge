@@ -27,9 +27,9 @@ export const DEMO_PEOPLE: Record<Role, { name: string; authorityLimit?: number }
   chief_underwriting_officer: { name: "Victoria Lane" },
 };
 
-export const AGENTS = ["reader", "analyst", "checker", "drafter"] as const;
+export const AGENTS = ["reader", "analyst", "checker", "drafter", "answerer"] as const;
 export type AgentName = (typeof AGENTS)[number];
-export const AGENT_NAMES: Record<string, string> = { reader: "Reader", analyst: "Analyst", checker: "Checker", drafter: "Drafter" } satisfies Record<AgentName, string>;
+export const AGENT_NAMES: Record<string, string> = { reader: "Reader", analyst: "Analyst", checker: "Checker", drafter: "Drafter", answerer: "Answerer" } satisfies Record<AgentName, string>;
 
 export interface Person {
   kind: "person";

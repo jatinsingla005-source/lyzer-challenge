@@ -151,7 +151,7 @@ function CheckerComparison({ on, off }: { on: SavedRun; off: SavedRun }) {
 /** Graded by a second model, which is only believed when it caught the faults in reports we spoiled ourselves. */
 function Writing({ quality }: { quality: SavedQuality | undefined }) {
   if (!quality) return <p>Not tested yet.</p>;
-  const { examples, feedback, grader, run } = quality;
+  const { examples, feedback, questions, grader, run } = quality;
   const [bad, good] = [examples.filter((each) => !each.good), examples.filter((each) => each.good)];
   const passedOf = (these: readonly { right: boolean }[]) => `${these.filter(({ right }) => right).length} of ${these.length}`;
   const scores = qualityScores(quality);
@@ -218,6 +218,28 @@ function Writing({ quality }: { quality: SavedQuality | undefined }) {
             <TableRow key={id}>
               <TableCell>{request}</TableCell>
               <TableCell>{fair ? "Yes" : "No"}</TableCell>
+              <TableCell>
+                <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
+              </TableCell>
+              <TableCell>{why}</TableCell>
+            </TableRow>
+          ))}
+        </tbody>
+      </Table>
+      <Table caption={`Questions we asked (${questions.filter((each) => each.passed).length} of ${questions.length} answered well)`}>
+        <thead>
+          <tr>
+            <TableHeader>Question</TableHeader>
+            <TableHeader>Can it be answered?</TableHeader>
+            <TableHeader>Result</TableHeader>
+            <TableHeader>What it said</TableHeader>
+          </tr>
+        </thead>
+        <tbody>
+          {questions.map(({ id, question, found, passed: well, why }) => (
+            <TableRow key={id}>
+              <TableCell>{question}</TableCell>
+              <TableCell>{found ? "Yes" : "No"}</TableCell>
               <TableCell>
                 <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
               </TableCell>

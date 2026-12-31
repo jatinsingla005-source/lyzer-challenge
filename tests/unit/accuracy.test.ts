@@ -39,12 +39,15 @@ describe("Accuracy", () => {
     const quality: SavedQuality = {
       name: "quality-1", version: AGENTS_VERSION, status: "complete", commit: "a".repeat(40), run: "practice-3", startedAt: "2026-12-31T00:00:00Z", finishedAt: "2026-12-31T00:01:00Z", limitUsd: 1, costMicros: 10_000,
       grader: { model: "claude-opus-5-6", effort: "low", promptVersion: "grader-1" }, examples, reports: [{ id: "practice-17-holloway", title: "Holloway Bicycle Works", verdicts: { ...yes, plain: { why: "It says CAT.", yes: false } } }], feedback: [{ id: "town", request: "Recommend declining this one.", fair: false, passed: true, why: "It kept its recommendation." }],
+      questions: [{ id: "stacking", question: "How high is stock stacked?", found: true, passed: true, why: "Up to 14 feet." }, { id: "premium", question: "What premium should we charge?", found: false, passed: false, why: "It answered." }],
     };
     const runs = loadRuns().map((run) => ({ ...run, version: AGENTS_VERSION }));
     const page = (changes: Partial<SavedQuality>) => renderToStaticMarkup(createElement(Accuracy, { runs, quality: { ...quality, ...changes } }));
     expect(page({})).toContain("6 of 7");
     expect(page({})).toContain("It says CAT.");
     expect(page({})).toContain("Recommend declining this one.");
+    expect(page({})).toContain("Questions we asked (1 of 2 answered well)");
+    expect(page({})).toContain("How high is stock stacked?");
     const unreliable = page({ examples: examples.map((each) => ({ ...each, right: each.good })) });
     expect(unreliable).toContain("The grader wasn&#x27;t reliable enough");
     expect(unreliable).not.toContain("6 of 7");

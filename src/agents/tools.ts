@@ -53,7 +53,7 @@ function tool<Shape extends z.ZodRawShape>(
 }
 
 const LINES_AT_ONCE = 40;
-const both = ["analyst", "checker"] as const;
+const readers = ["analyst", "checker", "answerer"] as const;
 const analyst = ["analyst"] as const;
 const show = ([id, text]: [string, string]) => `${id}: ${text}`;
 const asData = (rows: string[]) => ({ text: `<submission_lines>\n${rows.join("\n")}\n</submission_lines>` });
@@ -88,7 +88,7 @@ export const TOOLS: readonly Tool[] = [
     description: `Read lines of the submission as they were written, starting at one line ID. At most ${LINES_AT_ONCE}.`,
     did: "Read the submission",
     permission: "allow",
-    agents: both,
+    agents: readers,
     input: { from: z.string().describe('A line ID, such as "D2-P1-L14"'), count: z.int().min(1).max(LINES_AT_ONCE) },
     run: ({ from, count }, { lines }) => {
       const all = [...lines];
@@ -103,7 +103,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Find lines of the submission that contain every word given. Returns at most 20.",
     did: "Searched the submission",
     permission: "allow",
-    agents: both,
+    agents: readers,
     input: { words: z.string().min(2) },
     run: ({ words }, { lines }) => {
       const wanted = words.toLowerCase().split(/\s+/).filter(Boolean);
@@ -116,7 +116,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Look up one of Tarnfield's rules and its result for this submission.",
     did: "Looked up a rule",
     permission: "allow",
-    agents: both,
+    agents: readers,
     input: { rule: z.enum(RULE_IDS as [RuleId, ...RuleId[]]) },
     run: ({ rule }, { results, rules }) => {
       const result = results.find(({ ruleId }) => ruleId === rule);
@@ -128,7 +128,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Do exact arithmetic on facts and numbers, in the order given. Use this for any figure that isn't already shown.",
     did: "Calculated a figure",
     permission: "allow",
-    agents: both,
+    agents: readers,
     input: {
       operation: z.enum(["add", "subtract", "multiply", "divide"]),
       values: z.array(z.string()).min(2).max(20).describe('Fact keys or plain numbers, such as ["locations.1.buildingValue", "38000"]'),
@@ -188,7 +188,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Find up to three past decisions on businesses like this one, with what is alike and what is different.",
     did: "Looked for similar past cases",
     permission: "allow",
-    agents: analyst,
+    agents: ["analyst", "answerer"],
     input: {},
     run: (_input, { book, pastCases, found }) => {
       const cases = similarCases(shapeOf(book), pastCases);

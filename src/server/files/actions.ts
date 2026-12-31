@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { type FactValue, isFactKey, type ObservedValue, openFacts, readFactValue, sameValue } from "@/domain/facts";
 import { LONGEST_FEEDBACK } from "@/domain/feedback";
+import { LONGEST_QUESTION } from "@/domain/questions";
 import type { Person } from "@/domain/people";
 import type { Action } from "@/domain/permissions";
 import { factLabel } from "@/domain/labels";
@@ -16,6 +17,7 @@ import { type ActionContext, type ActionRequest, actOnFile, CLOSED_BY_COMPLIANCE
 import { outcomeEvent, sendToBroker, type SentKind } from "./correspondence";
 import { decide, reopen } from "./decisions";
 import { requestChange } from "./feedback";
+import { askQuestion } from "./questions";
 import { syncPolicy } from "./policy";
 import { requireKnownSender } from "./sender";
 import { splitFile } from "./split";
@@ -40,6 +42,7 @@ export const ACTION_INPUTS = {
   send_email: z.strictObject({ kind: z.enum(["query", "reminder", "complete"]), confirmSender: z.boolean().optional(), ...letter.shape }),
   send_decision_email: letter,
   request_change: z.strictObject({ feedback: words(LONGEST_FEEDBACK) }),
+  ask: z.strictObject({ question: words(LONGEST_QUESTION) }),
   send_to_underwriter: z.strictObject({ email: letter.optional(), confirmSender: z.boolean().optional() }),
   split_file: z.strictObject({ documentIds: z.array(z.uuid()).min(1, "Choose at least one document.").max(10) }),
   quote: z.strictObject({ reason, conditions: words(2_000).nullish() }),
@@ -229,6 +232,7 @@ const HANDLERS: { [A in ActionName]: (context: ActionContext, input: Input<A>, s
   },
   split_file: splitFile,
   request_change: requestChange,
+  ask: askQuestion,
   send_to_underwriter: async (context, { email, confirmSender }, services) => {
     if (email) await requireKnownSender(context, confirmSender);
     const { tx, file, apply } = context;

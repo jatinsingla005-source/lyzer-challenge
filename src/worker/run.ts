@@ -6,12 +6,13 @@ import type { BackupStorage } from "@/server/backup/storage";
 import { connect } from "@/server/database/client";
 import { kindOf } from "@/server/errors";
 import { failUpdate, updateReport } from "@/server/files/feedback";
+import { answerAsked, failQuestion } from "@/server/files/questions";
 import { retryPolicy } from "@/server/files/policy";
 import { failPreparation } from "@/server/files/preparation";
 import { prepareFile, type ReaderService } from "@/server/files/reading";
 import { checkHealth, recordHeartbeat } from "@/server/health";
-import type { PreparationJob, UpdateJob } from "@/server/jobs/preparation";
-import { BACK_UP, createWorkerQueue, PREPARE_FILE, SYSTEM_CHECK, UPDATE_REPORT } from "@/server/jobs/queues";
+import type { PreparationJob, QuestionJob, UpdateJob } from "@/server/jobs/preparation";
+import { ANSWER_QUESTION, BACK_UP, createWorkerQueue, PREPARE_FILE, SYSTEM_CHECK, UPDATE_REPORT } from "@/server/jobs/queues";
 
 const HEARTBEAT_EVERY_MS = 15_000;
 const POLICY_RETRY_EVERY_MS = 30_000;
@@ -55,6 +56,12 @@ export async function startWorker(connectionString: string, reader: ReaderServic
     { doing: "Updating the report for file", otherwise: "The report couldn't be updated." },
     (job) => updateReport(db, job, reader),
     (job, problem) => failUpdate(db, job, problem),
+  );
+  await agentWork<QuestionJob>(
+    ANSWER_QUESTION,
+    { doing: "Answering a question about file", otherwise: "The question couldn't be answered." },
+    (job) => answerAsked(db, job, reader),
+    (job, problem) => failQuestion(db, job, problem),
   );
 
   if (backups) {

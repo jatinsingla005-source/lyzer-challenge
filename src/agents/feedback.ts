@@ -4,6 +4,7 @@ import { shapeOf, similarCases } from "@/domain/similar-cases";
 import { type Advice, type AgentCall, adviceProblems, adviceSchema, ANALYST_INSTRUCTIONS, claimsIn, proseProblems } from "./analyst";
 import { describeDraft } from "./checker";
 import { runAgent } from "./loop";
+import type { ToolContext } from "./tools";
 
 /** Change this whenever the request below or its schema changes. */
 export const FEEDBACK_PROMPT_VERSION = "feedback-1";
@@ -30,12 +31,16 @@ Give one entry in "answers" for each thing she asked for, up to ${MOST_ANSWERS}.
 const dropped = (before: Advice, after: Advice) =>
   before.concerns.filter(({ severity, sources }) => severity === "high" && !after.concerns.some((each) => each.sources.some((source) => sources.includes(source))));
 
+/** The current report may name past cases, so they can be cited again without looking them up. */
+export function allowCitedCases(context: ToolContext, current: Advice): void {
+  const cited = new Set(claimsIn(current).flatMap(({ sources }) => sources));
+  for (const past of similarCases(shapeOf(context.book), context.pastCases)) if (cited.has(past.label)) context.found.set(past.label, past);
+}
+
 /** Writes a new version of a report after the assistant's feedback. Every check on a report still applies. */
 export async function reviseFromFeedback({ turn, settings, brief, log, signal }: AgentCall, group: Group, current: Advice, feedback: string): Promise<Update> {
   const { context } = brief;
-  // The current report may name past cases, so they can be cited again without looking them up.
-  const cited = new Set(claimsIn(current).flatMap(({ sources }) => sources));
-  for (const past of similarCases(shapeOf(context.book), context.pastCases)) if (cited.has(past.label)) context.found.set(past.label, past);
+  allowCitedCases(context, current);
 
   const { output } = await runAgent({
     agent: "analyst",

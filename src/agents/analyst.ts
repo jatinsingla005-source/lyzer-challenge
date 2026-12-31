@@ -85,19 +85,25 @@ const figuresIn = (text: string) =>
 
 const percentagesIn = (text: string) => [...text.matchAll(/(\d+(?:\.\d+)?)\s?(?:%|percent\b)/gi)].map(([, number]) => `${number}%`);
 
+/** Every figure in some text, however it was written. */
+export const numbersIn = (text: string) => [...figuresIn(text), ...percentagesIn(text)];
+
 /** The price is the underwriter's to set. */
 const PRICING = /\b(charge (an?|more|less|extra|at)|price (it|this|them) (at|up|down|higher)|(raise|increase|lower|reduce|adjust) the (premium|price|rate)|(higher|lower) (premium|price|rate)|premium (should|needs? to|must|has to))\b/i;
 
+export const pricingProblems = (texts: readonly string[]) =>
+  texts.filter((text) => PRICING.test(text)).map((text) => `Never suggest a premium or a price. The underwriter sets it: "${text}"`);
+
 /** What's wrong with something an agent wrote for people to read. */
 export function proseProblems(texts: readonly string[], shown: string): string[] {
-  const known = new Set([...figuresIn(shown), ...percentagesIn(shown)]);
+  const known = new Set(numbersIn(shown));
   return texts.flatMap((text) => {
     const code = CODES.exec(text)?.[0];
     return [
       ...(text.trim().length < 3 ? ["Something you wrote is empty."] : []),
       ...(text.length > 400 ? [`This is too long: "${text.slice(0, 60)}"`] : []),
       ...(code ? [`Take "${code}" out of the text and put it in the sources: "${text}"`] : []),
-      ...[...figuresIn(text), ...percentagesIn(text)]
+      ...numbersIn(text)
         .filter((figure) => !known.has(figure))
         .map((figure) => `The figure ${figure} wasn't in anything you were shown. Use calculate, or leave it out: "${text}"`),
     ];
@@ -128,7 +134,7 @@ function mustBe(group: Group, concerns: Advice["concerns"]): Advice["recommendat
   return group === "strong_fit" && !concerns.some(({ severity }) => severity === "high") ? "quote" : undefined;
 }
 
-const wordsIn = (text: string) => text.trim().split(/\s+/).length;
+export const wordsIn = (text: string) => text.trim().split(/\s+/).length;
 const tooLong = (what: string, text: string, most: number) =>
   wordsIn(text) > most ? [`Your ${what} has ${wordsIn(text)} words. Use at most ${most}: "${text.slice(0, 60)}"`] : [];
 
@@ -191,7 +197,7 @@ export function adviceProblems(advice: Advice, group: Group, context: ToolContex
       .filter(([, each]) => each && !each.sources.length)
       .map(([what]) => `The ${what} needs a source.`),
     ...(resting.length && resting.every(({ kinds }) => kinds.includes("case")) ? ["At least one reason has to stand without a past case."] : []),
-    ...written.filter((text) => PRICING.test(text)).map((text) => `Never suggest a premium or a price. The underwriter sets it: "${text}"`),
+    ...pricingProblems(written),
     ...proseProblems(written, shown),
   ];
 }

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireVariable } from "@/config/environment";
 import { PREPARE_FILE, webQueue } from "@/server/jobs/queues";
 import { startWorker } from "@/worker/run";
-import { adviceFor, briefOf, scriptedAgents, STATEMENT, standInAgents } from "./agents";
+import { adviceFor, anAnswer, briefOf, scriptedAgents, STATEMENT, standInAgents } from "./agents";
 
 /** The real worker for the browser tests, with recorded replies in place of the models. */
 // Other tests leave files waiting, and they would be prepared first.
@@ -22,6 +22,7 @@ const agents = scriptedAgents({
       return { ...advice, concerns: [concern, ...advice.concerns] };
     },
   ],
+  answerer: [(request) => (/<question>[^<]*inspected/.test(briefOf(request)) ? { found: false, text: "", sources: [], brokerMayKnow: true } : anAnswer)],
   checker: [
     (request) => {
       const claims = [...briefOf(request).matchAll(STATEMENT)].map(([, claim]) => claim!);

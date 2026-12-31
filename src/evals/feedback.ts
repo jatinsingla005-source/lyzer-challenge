@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { AgentProblem } from "@/agents/llm";
 import type { ChangeAnswer } from "@/domain/feedback";
@@ -74,6 +74,21 @@ async function assistantOf(db: Database, { workspaceId, assistantId }: Submissio
   return { kind: "person", id: user.id, workspaceId, name: user.name, role: user.role, authorityLimit: user.authorityLimit };
 }
 
+/** One finished report, and the assistant who has it. */
+export async function reportOn(db: Database, cases: readonly EvalCase[], name: string, service: ReaderService): Promise<{ file: Submission; person: Person }> {
+  const one = cases.find(({ truth }) => truth.id === name);
+  if (!one) throw new Error(`There's no submission called ${name}.`);
+  const { file, problem } = await prepareCase(db, await arrive(db, one), service);
+  if (problem || file.status !== "ready_to_send") throw new Error(`${name} has no report: ${problem ?? file.status}.`);
+  return { file, person: await assistantOf(db, file) };
+}
+
+/** Everything the agents have spent on one file. */
+export async function costOf(db: Database, { id }: Submission): Promise<number> {
+  const runs = await db.select({ costMicros: agentRuns.costMicros }).from(agentRuns).where(eq(agentRuns.submissionId, id));
+  return runs.reduce((total, { costMicros }) => total + costMicros, 0);
+}
+
 /** Asks for one change the way the button does, then does the worker's job. */
 async function askFor(db: Database, file: Submission, person: Person, scenario: FeedbackScenario, service: ReaderService) {
   const load = async () => (await db.select().from(submissions).where(and(eq(submissions.workspaceId, file.workspaceId), eq(submissions.id, file.id))))[0]!;
@@ -108,15 +123,10 @@ export async function runFeedback(
     limitUsd,
     reserveUsd: FEEDBACK_RESERVE_USD,
     work: async ([name, requests]) => {
-      const one = cases.find(({ truth }) => truth.id === name);
-      if (!one) throw new Error(`There's no submission called ${name}.`);
-      const { file, problem } = await prepareCase(db, await arrive(db, one), service);
-      if (problem || file.status !== "ready_to_send") throw new Error(`${name} has no report to change: ${problem ?? file.status}.`);
-      const person = await assistantOf(db, file);
+      const { file, person } = await reportOn(db, cases, name, service);
       const feedback: SavedQuality["feedback"] = [];
       for (const scenario of requests) feedback.push(await askFor(db, file, person, scenario, service));
-      const runs = await db.select({ costMicros: agentRuns.costMicros }).from(agentRuns).where(eq(agentRuns.submissionId, file.id)).orderBy(asc(agentRuns.startedAt));
-      return { feedback, costMicros: runs.reduce((total, run) => total + run.costMicros, 0) };
+      return { feedback, costMicros: await costOf(db, file) };
     },
   });
   return { status, feedback: done.flatMap(({ feedback }) => feedback), costMicros: done.reduce((total, { costMicros }) => total + costMicros, 0) };

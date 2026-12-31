@@ -34,6 +34,7 @@ import { accessTo, NO_FILE, recordRefusal, type Submission, toAccess } from "./c
 import { changesTo } from "./feedback";
 import { materialOf, numberedDocuments, writtenOn } from "./material";
 import { concernsOf, currentFacts, currentResults, guideFor, matchesFor, pastCasesFor } from "./preparation";
+import { questionsBy, whyNoAsk } from "./questions";
 import { hasSampleReply } from "./sample-reply";
 import { mustConfirmSender } from "./sender";
 
@@ -242,6 +243,8 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     })),
     recommendation: await recommendationOf(db, person, file),
     changes: await changesTo(db, file),
+    questions: await questionsBy(db, person, file),
+    whyNoAsk: await whyNoAsk(db, workspaceId),
     // A file's own earlier decision isn't a past case for itself.
     similarCases: similarCases(
       shapeOf(openFacts(allFacts)),

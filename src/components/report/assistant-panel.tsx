@@ -14,6 +14,7 @@ import { Asked } from "../file/handover";
 import { LetterForm, SendToUnderwriter, SimulateReply } from "../file/letter";
 import { RefreshWhilePreparing } from "../file/live";
 import { More, Section } from "../file/parts";
+import { AskAboutReport } from "./ask";
 import { ChangeResult } from "./changes";
 import { Advice, whereItIs } from "./decision-panel";
 import { RequestChange } from "./request-change";
@@ -285,6 +286,7 @@ export function AssistantPanel({ file, record, signedBy, next }: { file: FullVie
       <SeveralBusinesses file={file} />
       {file.recommendation && file.status !== "decided" && <Advice file={file} recommendation={file.recommendation} />}
       <YourPart file={file} record={record ?? []} signedBy={signedBy} />
+      <AskAboutReport file={file} signedBy={signedBy} />
       {next}
       <OtherActions file={file} />
     </>

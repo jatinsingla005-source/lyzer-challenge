@@ -138,6 +138,8 @@ const CAN_DO: [row: string, roles: Role[], setUp: SetUp, tooLateFor?: Role][] = 
       return click(file, "request_change", { feedback: "Say more about the roof." });
     },
   ],
+  ["ask about a report before it's sent", [ASSISTANT], async (w) => click(await ready(w), "ask", { question: "What do they do?" })],
+  ["ask about a report while it's being decided", [UNDERWRITER, SENIOR], async (w) => click(await sent(w), "ask", { question: "What do they do?" }), ASSISTANT],
   ["send a file to an underwriter", [ASSISTANT], async (w) => click(await ready(w), "send_to_underwriter")],
   ["quote", [UNDERWRITER, SENIOR], async (w) => click(await sent(w), "quote", { reason })],
   [

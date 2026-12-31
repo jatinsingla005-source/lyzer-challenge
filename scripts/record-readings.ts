@@ -3,6 +3,7 @@ import path from "node:path";
 import { and, asc, eq, gte } from "drizzle-orm";
 import { requireVariable } from "@/config/environment";
 import { differences } from "@/evals/grade";
+import { askSuggested } from "@/evals/questions";
 import { readBack } from "@/evals/runner";
 import { type Ask, claude, claudeTurns, costMicros, type TakeTurn, type Usage } from "@/agents/llm";
 import { hashOf } from "@/agents/reader";
@@ -12,7 +13,7 @@ import { connect } from "@/server/database/client";
 import { migrateDatabase } from "@/server/database/migrate";
 import { agentRuns, submissions, users } from "@/server/database/schema";
 import { materialOf } from "@/server/files/material";
-import { prepareFile } from "@/server/files/reading";
+import { prepareFile, type ReaderService } from "@/server/files/reading";
 import { REPLIES } from "@/server/files/sample-reply";
 import { webQueue } from "@/server/jobs/queues";
 import { createWorkspace } from "@/server/workspaces/create";
@@ -24,7 +25,7 @@ import { localDatabaseUrl } from "./local-database";
 
 /**
  * Prepares the demo's own files with the real models, in the same way the worker does, and keeps the
- * replies. A file whose sample broker answers is recorded again after the answer. Anything whose recording still matches exactly costs nothing.
+ * replies, with the answers to the questions each finished report suggests. A file whose sample broker answers is recorded again after the answer. Anything whose recording still matches exactly costs nothing.
  * Each result is compared with the answer key. It never starts another sample past the limit.
  */
 const LIMIT_USD = 6;
@@ -75,13 +76,21 @@ async function record(name: string, workspaceId: string, submissionId: string): 
   })(loadRecordedTurns());
   const started = new Date();
   const job = { workspaceId, submissionId, preparation: file.preparation };
-  await prepareFile(db, job, { ask, settings, enabled: true, dailyLimitUsd: 5, recorded: loadRecorded(), analysis: { turn, ...analysisSettings(), recorded } });
+  const service: ReaderService = { ask, settings, enabled: true, dailyLimitUsd: 5, recorded: loadRecorded(), analysis: { turn, ...analysisSettings(), recorded } };
+  await prepareFile(db, job, service);
   const after = await load();
   const found = await readBack(db, after);
   const wrong = differences(truths.get(name.replace(/\.reply$/, ""))!, found, name.endsWith(".reply"));
   mistakes += wrong.length;
   console.log(`${name}: ${wrong.length ? "DIFFERENT from the answer key" : "matches the answer key"}, recommends ${found.advice?.recommendation ?? "nothing yet"}${outputs.length ? "" : " (already read)"}`);
   for (const each of wrong) console.log(`  ${each}`);
+  if (after.status === "ready_to_send") {
+    const [assistant] = await db.select().from(users).where(and(eq(users.workspaceId, workspaceId), eq(users.role, "assistant")));
+    for (const { question, answer } of await askSuggested(db, asPerson(assistant!), after, service)) {
+      if (!answer?.found) mistakes += 1;
+      console.log(`  ${question} ${answer?.text ?? "NOT ANSWERED"}`);
+    }
+  }
   const runs = await db
     .select()
     .from(agentRuns)

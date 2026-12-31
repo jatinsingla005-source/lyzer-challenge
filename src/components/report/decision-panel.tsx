@@ -8,6 +8,7 @@ import { Decided } from "../file/decided";
 import { ReasonAction } from "../file/forms";
 import { WhyHere } from "../file/handover";
 import { Section } from "../file/parts";
+import { AskAboutReport } from "./ask";
 import { DecisionForm } from "./decision-form";
 import { Said } from "./rows";
 
@@ -139,6 +140,7 @@ export function DecisionPanel({ file, record, signedBy, next }: { file: FullView
       <WhyHere handover={handover} reader={signedBy} />
       {file.recommendation && <Advice file={file} recommendation={file.recommendation} />}
       <YourPart file={file} asked={handover?.kind === "asked"} signedBy={signedBy} />
+      <AskAboutReport file={file} signedBy={signedBy} />
       {next}
     </>
   );

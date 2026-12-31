@@ -55,6 +55,7 @@ export const analysisSettings = (source: NodeJS.ProcessEnv = process.env): Omit<
   analyst: { model: source.MODEL_ANALYST || "claude-sonnet-5-6", effort: "medium" },
   checker: { model: source.MODEL_CHECKER || "claude-opus-5-6", effort: "medium" },
   drafter: { model: source.MODEL_DRAFTER || "claude-sonnet-5-6", effort: "low" },
+  answerer: { model: source.MODEL_ANSWERER || "claude-sonnet-5-6", effort: "low" },
   checkerEnabled: source.CHECKER_ENABLED !== "false",
 });
 

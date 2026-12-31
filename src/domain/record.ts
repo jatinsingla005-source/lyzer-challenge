@@ -43,6 +43,9 @@ const TITLES: Record<string, string | ((details: Details) => string)> = {
   "report.change_requested": "Asked the agents to change the report",
   "report.updated": "Updated the report",
   "report.update_failed": "Couldn't update the report",
+  "question.asked": "Asked about the report",
+  "question.answered": "Answered a question about the report",
+  "question.failed": "Couldn't answer a question about the report",
   "decision.recorded": ({ decision }) => (decision === "decline" ? "Declined it" : "Decided to quote"),
   "decision.reopened": "Reopened the decision",
   "concern.acknowledged": "Acknowledged a concern",
@@ -89,7 +92,8 @@ function linesFor(event: string, details: Details): string[] {
   }
   const conditions = text(details.conditions);
   return [
-    text(details.reason) || text(details.questions) || text(details.feedback) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
+    text(details.question),
+    text(details.reason) || text(details.answer) || text(details.questions) || text(details.feedback) || text(details.problem) || list(details.attachments).join(", ") || list(details.documents).join(", "),
     conditions && `Conditions: ${conditions}`,
     details.differsFromAgent === true ? "This differs from what the AI recommended." : "",
   ];

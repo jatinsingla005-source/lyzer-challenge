@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { fromDrizzle } from "pg-boss";
 import type { Transaction } from "@/server/database/client";
-import { PREPARE_FILE, UPDATE_REPORT, webQueue } from "./queues";
+import { ANSWER_QUESTION, PREPARE_FILE, UPDATE_REPORT, webQueue } from "./queues";
 
 export interface PreparationJob {
   workspaceId: string;
@@ -26,4 +26,16 @@ export interface UpdateJob {
 export async function enqueueUpdate(tx: Transaction, job: UpdateJob): Promise<void> {
   const queue = await webQueue();
   await queue.send(UPDATE_REPORT, job, { db: fromDrizzle(tx, sql) });
+}
+
+export interface QuestionJob {
+  workspaceId: string;
+  submissionId: string;
+  questionId: string;
+}
+
+/** Saved with the question itself, so nobody waits for an answer that has no job. */
+export async function enqueueQuestion(tx: Transaction, job: QuestionJob): Promise<void> {
+  const queue = await webQueue();
+  await queue.send(ANSWER_QUESTION, job, { db: fromDrizzle(tx, sql) });
 }

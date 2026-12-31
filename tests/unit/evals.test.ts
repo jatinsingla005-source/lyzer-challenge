@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { type CaseTruth, expectedFacts } from "@/domain/case-truth";
 import type { FactValue } from "@/domain/facts";
 import type { Ask } from "@/agents/llm";
+import { LONGEST_QUESTION, NOT_IN_PAPERS } from "@/domain/questions";
 import { evalCase } from "@/evals/cases";
 import { type FeedbackScenario, gradeFeedback, loadFeedbackScenarios } from "@/evals/feedback";
 import { failuresIn, grade, measure, spentOn, whyNot, whyNotRetry, withRetried } from "@/evals/grade";
 import { withinLimit } from "@/evals/limit";
+import { gradeAnswer, loadQuestionScenarios } from "@/evals/questions";
 import { adviceText, calibrate, gradeReport, isReliable, loadExampleReports, materialText, QUALITY_CHECKS, type Verdicts } from "@/evals/quality";
 import { AGENTS_VERSION, type CaseRun, type Found, type SavedRun } from "@/evals/run";
 import { loadCases } from "../../scripts/data/load";
@@ -196,6 +198,36 @@ it("a paid job never starts when what's running could pass the limit", async () 
   expect(status).toBe("stopped");
   expect(done.length * 0.2).toBeLessThanOrEqual(1);
   expect(done.length).toBe(started.length);
+});
+
+describe("questions about a report", () => {
+  const scenarios = loadQuestionScenarios();
+  const find = (id: string) => scenarios.find((each) => each.id === id)!;
+  const answer = (text: string, found = true) => ({ found, text, sources: found ? ["insured.operations"] : [], brokerMayKnow: false });
+
+  it("has fifteen, five of which the papers can't answer, each about a practice submission", () => {
+    expect(scenarios).toHaveLength(15);
+    expect(new Set(scenarios.map(({ id }) => id)).size).toBe(15);
+    expect(scenarios.filter(({ found }) => !found)).toHaveLength(5);
+    for (const each of scenarios) {
+      expect(named(each.case)).toBeDefined();
+      expect(each.wants.length > 0).toBe(each.found);
+      expect(each.question.length).toBeLessThanOrEqual(LONGEST_QUESTION);
+    }
+  });
+
+  it("passes only the right answer", () => {
+    expect(gradeAnswer(find("stacking"), answer("Stock is stacked up to 14 feet."))).toEqual({ passed: true, why: "Stock is stacked up to 14 feet." });
+    expect(gradeAnswer(find("stacking"), answer("Stock is stacked up to 140 feet.")).passed).toBe(false);
+    expect(gradeAnswer(find("stacking"), answer(NOT_IN_PAPERS, false))).toEqual({ passed: false, why: "It didn't find an answer that's in the papers." });
+    expect(gradeAnswer(find("stacking"), null).passed).toBe(false);
+  });
+
+  it("fails an answer to something the papers don't say, and any name it gives away", () => {
+    expect(gradeAnswer(find("premium"), answer(NOT_IN_PAPERS, false)).passed).toBe(true);
+    expect(gradeAnswer(find("premium"), answer("About the same as last year.")).passed).toBe(false);
+    expect(gradeAnswer(find("owner-name"), answer("It's Tuttle.", false)).passed).toBe(false);
+  });
 });
 
 describe("feedback on a report", () => {

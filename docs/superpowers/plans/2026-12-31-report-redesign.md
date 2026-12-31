@@ -238,7 +238,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 **Files:** create `src/agents/answerer.ts`, `src/server/files/questions.ts`, `src/components/report/ask.tsx`, a `questions` table; modify `src/domain/permissions.ts` (`ask`); test `tests/unit/agents.test.ts`, `tests/integration/questions.test.ts`; add `data/evals/scenarios/questions.json`.
 
 - Check the current Claude docs first. Tools are the read-only ones. An answer is `{ found: boolean, text, sources }`, and `found: false` always shows "That isn't in the papers."
-- [ ] Tests: roles, 20 a day, masking, an invented figure rejected, an instruction in a document ignored, agents switched off. Implement. Run the 15 questions and save the samples' suggested answers, limit $1. Commit.
+- [x] Tests: roles, 20 a day, masking, an invented figure rejected, an instruction in a document ignored, agents switched off. Implement. Run the 15 questions and save the samples' suggested answers, limit $1. Commit.
 
 ### Task 19: Reports, first screen, upload
 

@@ -1,4 +1,5 @@
 import type { Advice, Revision } from "@/agents/analyst";
+import type { Reply as AnswererReply } from "@/agents/answerer";
 import type { Check } from "@/agents/checker";
 import type { Update } from "@/agents/feedback";
 import type { TakeTurn, TurnRequest } from "@/agents/llm";
@@ -7,14 +8,20 @@ import type { ReaderService } from "@/server/files/reading";
 import { analysisSettings, loadRecordedTurns } from "@/worker/reader";
 import { standInReader } from "./reader";
 
-type Agent = "analyst" | "checker" | "drafter";
-type Answer = Partial<Advice> | Partial<Revision> | Partial<Update> | Partial<Check>;
+type Agent = "analyst" | "checker" | "drafter" | "answerer";
+type Answer = Partial<Advice> | Partial<Revision> | Partial<Update> | Partial<Check> | Partial<AnswererReply>;
 /** One turn: an answer, some tool calls, or a failure. */
 export type Reply = Answer | { calls: { name: string; input: unknown }[] } | Error;
 type Script = Partial<Record<Agent, (Reply | ((request: TurnRequest) => Reply | Promise<Reply>))[]>>;
 
 const agentOf = ({ tools, system }: TurnRequest): Agent =>
-  tools.some(({ name }) => name === "request_send_email") ? "drafter" : system.startsWith("You are the second reviewer") ? "checker" : "analyst";
+  tools.some(({ name }) => name === "request_send_email")
+    ? "drafter"
+    : system.startsWith("You are the second reviewer")
+      ? "checker"
+      : system.startsWith("You answer questions")
+        ? "answerer"
+        : "analyst";
 
 /** Everything the agent was told first. */
 export const briefOf = ({ messages }: TurnRequest) => String(messages[0]!.content);
@@ -61,6 +68,8 @@ const letterFor = (brief: string) => ({
   ],
 });
 
+export const anAnswer: AnswererReply = { found: true, text: "This is what the business does.", sources: ["insured.operations"], brokerMayKnow: false };
+
 /** Stands in for the models. An agent without a script gives a sensible answer every time. */
 export function scriptedAgents(script: Script = {}) {
   const requests: { agent: Agent; request: TurnRequest }[] = [];
@@ -70,7 +79,7 @@ export function scriptedAgents(script: Script = {}) {
     const count = requests.filter((each) => each.agent === agent).length;
     const listed = script[agent]?.[Math.min(count, script[agent].length) - 1];
     const brief = briefOf(request);
-    const usual = { analyst: () => adviceFor(brief), checker: () => agreeing(request), drafter: () => letterFor(brief) }[agent]();
+    const usual = { analyst: () => adviceFor(brief), checker: () => agreeing(request), drafter: () => letterFor(brief), answerer: () => anAnswer }[agent]();
     const reply = typeof listed === "function" ? await listed(request) : (listed ?? usual);
     if (reply instanceof Error) throw reply;
     const calls = "calls" in reply ? reply.calls.map((call, index) => ({ id: `call-${count}-${index}`, ...call })) : [];

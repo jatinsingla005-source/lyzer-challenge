@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { AgentName } from "@/domain/people";
-import { addUsage, AgentProblem, answerIn, type Effort, NO_USAGE, type TakeTurn, type ToolCall, type TurnRequest, type Usage } from "./llm";
+import { addUsage, AgentProblem, answerIn, type Effort, NO_USAGE, type TakeTurn, type ToolCall, type TurnRequest, UNUSABLE, type Usage } from "./llm";
 import { type Tool, type ToolContext, type ToolResult, TOOLS, toolsFor } from "./tools";
 
 export interface AgentSettings {
@@ -24,9 +24,8 @@ export interface RunLog {
 }
 export const newLog = (): RunLog => ({ steps: [], usage: NO_USAGE });
 
-export const TOOL_LIMITS: Record<AgentName, number> = { reader: 0, analyst: 12, checker: 6, drafter: 2 };
+export const TOOL_LIMITS: Record<AgentName, number> = { reader: 0, analyst: 12, checker: 6, drafter: 2, answerer: 6 };
 const MAX_TOKENS = 12_000;
-export const UNUSABLE = "The AI's answer couldn't be used.";
 
 export type Messages = TurnRequest["messages"];
 

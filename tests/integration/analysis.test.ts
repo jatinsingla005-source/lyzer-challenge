@@ -15,6 +15,7 @@ import { failPreparation } from "@/server/files/preparation";
 import { readAudit, readFile } from "@/server/files/read";
 import { prepareFile, type ReaderService } from "@/server/files/reading";
 import { teamResults } from "@/server/results";
+import { askSuggested } from "@/evals/questions";
 import { type Sample, sampleEmail } from "@/server/workspaces/reference-data";
 import { adviceFor, analysisWith, briefOf, scriptedAgents, STATEMENT, standInAgents } from "../support/agents";
 import { noReader, standInReader } from "../support/reader";
@@ -68,6 +69,17 @@ describe("the demo files", () => {
     const runs = await runsOf(file);
     expect(runs.length).toBeGreaterThan(1);
     expect(runs.every(({ status, costMicros, recordedAt }) => status === "finished" && costMicros === 0 && recordedAt)).toBe(true);
+  });
+
+  it.each<Sample>(["demo-01-lakefront", "demo-05-benning", "demo-06-tolland", "demo-07-kessler", "demo-08-ridgeway"])("%s answers its suggested questions without asking a model", async (sample) => {
+    const { file, people } = await newWorkspace(db, [sample]);
+    const live = scriptedAgents();
+    const service = standInAgents(live.turn);
+    await run(file, service);
+    await askSuggested(db, people.assistant, file, service);
+    expect(live.requests).toEqual([]);
+    const { questions } = (await readFile(db, people.assistant, file.id)) as FullView;
+    expect(questions.map(({ status }) => status)).toEqual(["done", "done", "done"]);
   });
 
   it.each<[Sample, Group]>([

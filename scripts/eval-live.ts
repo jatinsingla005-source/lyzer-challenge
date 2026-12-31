@@ -26,8 +26,8 @@ export function limitFrom(value: string | undefined): number {
 }
 
 export function currentAgents() {
-  const { analyst, checker, drafter } = analysisSettings();
-  const settings = { reader: readerSettings(), analyst, checker, drafter };
+  const { analyst, checker, drafter, answerer } = analysisSettings();
+  const settings = { reader: readerSettings(), analyst, checker, drafter, answerer };
   return { settings, agentsHash: agentsHashOf(settings) };
 }
 

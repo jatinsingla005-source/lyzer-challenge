@@ -16,7 +16,7 @@ export interface Spending {
   dailyLimitUsd: number;
 }
 
-async function checkSpending(db: Queryable, { enabled, dailyLimitUsd }: Spending): Promise<void> {
+export async function checkSpending(db: Queryable, { enabled, dailyLimitUsd }: Spending): Promise<void> {
   if (!enabled) throw new AgentProblem("The AI agents are switched off.");
   const [spent] = await db.select({ total: sql<string>`coalesce(sum(${agentRuns.costMicros}), 0)` }).from(agentRuns).where(lastDay());
   if (Number(spent!.total) >= dailyLimitUsd * 1_000_000) {

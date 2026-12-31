@@ -74,6 +74,7 @@ export function ReasonAction({
   input = {},
   variant = "secondary",
   submit = label,
+  initial = "",
 }: {
   file: FileRef;
   action: string;
@@ -85,9 +86,11 @@ export function ReasonAction({
   input?: Record<string, unknown>;
   variant?: "primary" | "secondary" | "quiet";
   submit?: string;
+  /** What the box already says when it opens. */
+  initial?: string;
 }) {
   const { run, running, problem, setProblem } = useFileAction(file);
-  const [reason, setReason] = useState("");
+  const [reason, setReason] = useState(initial);
   return (
     <FormDialog
       title={title}
