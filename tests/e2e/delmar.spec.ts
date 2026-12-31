@@ -75,6 +75,8 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
 });
 
 test("a file someone may not open says so, and gives nothing away", async ({ page, consoleErrors }) => {
+  // Someone who starts as the underwriter gets a full desk first, which has its own test.
+  await become(page, "assistant");
   await become(page, "underwriter");
   await page.goto("/submissions/00000000-0000-4000-8000-000000000000");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("You can't open this file");

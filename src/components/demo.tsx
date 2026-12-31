@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Role } from "@/domain/people";
 import type { Queue } from "@/domain/views";
 import { get, post } from "./api";
 import { Problem } from "./request";
 import { useSwitchPerson } from "./switch-person";
 import { Button } from "./ui/button";
+import { EmptyState, ErrorState, Skeleton } from "./ui/states";
 
 /** The visitor plays everyone in the demo, so the next step may be somebody else's. The page stays on the same file. */
 export function HandOn({ role, name }: { role: Role; name: string }) {
@@ -49,32 +50,75 @@ async function sendFinished(): Promise<string | null> {
   return "The samples are still being prepared. Try again in a minute.";
 }
 
+/** Continues as the assistant, sends the finished reports, and comes back. Returns what went wrong, if anything did. */
+async function sendAsAssistant(): Promise<string | null> {
+  const signedIn = await post("auth/sign-in/demo", { role: "assistant" });
+  if (!signedIn.ok) return signedIn.message;
+  const problem = await sendFinished();
+  const back = await post("auth/sign-in/demo", { role: "underwriter" });
+  return problem ?? (back.ok ? null : back.message);
+}
+
 /**
- * Lets a visitor who starts as the underwriter see a full desk. It takes the same steps they could
- * take by hand: continue as the assistant, send the finished files, and come back.
+ * Gives a visitor who starts as the underwriter a full desk. It takes the same steps they could take
+ * by hand, and the record shows them as the assistant's.
  */
 export function FillDesk({ assistant }: { assistant: string }) {
   const router = useRouter();
-  const [working, setWorking] = useState(false);
+  const started = useRef(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const [refreshing, startRefresh] = useTransition();
-  async function fill() {
-    setWorking(true);
+
+  const fill = useCallback(() => {
+    void sendAsAssistant().then((wrong) => {
+      if (wrong === null) router.refresh();
+      else setProblem(wrong);
+    });
+  }, [router]);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    fill();
+  }, [fill]);
+  function again() {
     setProblem(null);
-    const started = await post("auth/sign-in/demo", { role: "assistant" });
-    const wrong = started.ok ? await sendFinished() : started.message;
-    const back = started.ok ? await post("auth/sign-in/demo", { role: "underwriter" }) : started;
-    setWorking(false);
-    setProblem(wrong ?? (back.ok ? null : back.message));
-    startRefresh(() => router.refresh());
+    fill();
+  }
+
+  if (problem) {
+    return (
+      <ErrorState title="Your reports didn't arrive" action={<Button onClick={again}>Try again</Button>}>
+        {problem}
+      </ErrorState>
+    );
   }
   return (
-    <div className="grid justify-items-start gap-2">
-      <Button pendingLabel={working || refreshing ? "Sending the finished samples" : undefined} onClick={() => void fill()}>
-        {`Send ${assistant.split(" ")[0]}'s finished samples`}
-      </Button>
-      <p className="text-sm text-ink-muted">Demo only. This does {assistant}&apos;s step for you, and the record shows it as theirs.</p>
-      <Problem>{problem}</Problem>
+    <div className="grid gap-4">
+      <p role="status">{assistant} is sending you the finished reports. This takes up to a minute.</p>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {[1, 2, 3].map((column) => (
+          <Skeleton key={column} className="h-40 w-full" />
+        ))}
+      </div>
     </div>
+  );
+}
+
+/** For a visitor who has been the assistant: the reports are still on that desk. */
+export function SeeReports({ assistant }: { assistant: string }) {
+  const { switchTo, running, problem } = useSwitchPerson();
+  return (
+    <EmptyState
+      title="Nothing to decide yet"
+      action={
+        <>
+          <Button pendingLabel={running ? "Signing in" : undefined} onClick={() => void switchTo("assistant")}>
+            {`See ${assistant}'s reports`}
+          </Button>
+          <Problem>{problem}</Problem>
+        </>
+      }
+    >
+      Reports appear here once {assistant} sends them to you.
+    </EmptyState>
   );
 }

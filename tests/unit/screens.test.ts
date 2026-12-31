@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { dollarsFrom } from "@/domain/amounts";
 import { capacityRows, peopleNeeded } from "@/domain/capacity";
 import { differsFromAdvice } from "@/domain/advice";
-import { decisionQueue, summaryOf } from "@/domain/decision-queue";
+import { byRecommendation, decisionQueue, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
 import { linksFor, RULES_UNDER_NAME } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
@@ -89,6 +89,32 @@ describe("the order of the decision queue", () => {
     ]);
     expect(summaryOf(queue)).toEqual({ waiting: 3, urgent: 1, value: 16_400_000, unknownValues: 1, nextDue: "2026-12-30" });
     expect(summaryOf(decisionQueue("underwriter", []))).toEqual({ waiting: 0, urgent: 0, value: 0, unknownValues: 0, nextDue: null });
+  });
+});
+
+describe("the underwriter's columns", () => {
+  const columns = (files: FileRow[]) =>
+    byRecommendation(decisionQueue("underwriter", files)).map(({ recommendation, files: each }) => [recommendation, ...each.map(({ reference }) => reference)]);
+
+  it("are always quote, refer and decline, each in the order to work through it", () => {
+    expect(columns([])).toEqual([["quote"], ["refer"], ["decline"]]);
+    expect(
+      columns([
+        row("small", {}, { recommends: "quote" }),
+        row("large", {}, { recommends: "quote", totalValue: 9_000_000 }),
+        row("soon", { deadline: "2026-12-29" }, { recommends: "quote" }),
+        row("judgment", {}, { recommends: "quote", group: "needs_judgment" }),
+        row("no", {}, { recommends: "decline" }),
+      ]),
+    ).toEqual([["quote", "judgment", "soon", "large", "small"], ["refer"], ["decline", "no"]]);
+  });
+
+  it("gain a fourth only for reports without a recommendation, so none goes missing", () => {
+    expect(columns([row("by-hand"), row("up", {}, { recommends: "refer" })])).toEqual([["quote"], ["refer", "up"], ["decline"], [null, "by-hand"]]);
+  });
+
+  it("hold only what waits for a decision", () => {
+    expect(columns([row("done", { status: "closed" }, { recommends: "quote" })])).toEqual([["quote"], ["refer"], ["decline"]]);
   });
 });
 

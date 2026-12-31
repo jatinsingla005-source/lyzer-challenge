@@ -1,9 +1,10 @@
 import { and, count, eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { type Role, ROLES } from "@/domain/people";
+import { type Person, type Role, ROLES } from "@/domain/people";
 import { checkChain } from "@/server/audit";
 import type { Database } from "@/server/database/client";
 import { auditEvents, sessions, submissions, users, workspaces } from "@/server/database/schema";
+import { assistantHasStarted } from "@/server/demo/first-visit";
 import { cookiesFrom, send, signIn, useApi } from "../support/api";
 import { newWorkspace, openTestDatabase } from "../support/workspace";
 
@@ -44,6 +45,16 @@ describe("demo sign-in", () => {
     const [files] = await db.select({ total: count() }).from(submissions).where(eq(submissions.workspaceId, workspaceId!));
     expect(files!.total).toBe(8);
     expect(await db.select().from(sessions).where(eq(sessions.workspaceId, workspaceId!))).toHaveLength(1);
+  });
+
+  it("knows whether the visitor has been the assistant yet, in their own workspace only", async () => {
+    const started = async (cookie: string) =>
+      assistantHasStarted(db, { ...(await personBehind(cookie)), workspaceId: await workspaceBehind(cookie) } as Person);
+    const underwriter = cookiesFrom((await continueAs("underwriter")).response);
+    await continueAs("assistant");
+    expect(await started(underwriter)).toBe(false);
+    const assistant = cookiesFrom((await continueAs("assistant", underwriter)).response);
+    expect(await started(cookiesFrom((await continueAs("underwriter", assistant)).response))).toBe(true);
   });
 
   it("gives another visitor a different workspace", async () => {

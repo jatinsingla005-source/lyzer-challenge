@@ -251,6 +251,8 @@ test("every screen is accessible and never scrolls sideways, on a laptop and on 
 });
 
 test("a screen that isn't for this role sends them to their own work", async ({ page }) => {
+  // Someone who starts as the underwriter gets a full desk first, which has its own test.
+  await become(page, "assistant");
   await become(page, "underwriter");
   for (const screen of ["/submissions/new", "/people", "/results", "/records", "/rules/change", "/records/00000000-0000-4000-8000-000000000000"]) {
     await page.goto(screen);

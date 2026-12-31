@@ -59,3 +59,19 @@ export function summaryOf({ toDecide }: Pick<DecisionQueue, "toDecide">): QueueS
     nextDue: files.map(({ deadline }) => deadline).sort()[0] ?? null,
   };
 }
+
+const COLUMNS = ["quote", "refer", "decline"] as const;
+
+export interface RecommendationColumn {
+  /** Null for reports the agents gave no recommendation for. */
+  recommendation: (typeof COLUMNS)[number] | null;
+  files: FileRow[];
+}
+
+/** What waits for a decision, by what the agent recommends. The order within a column stays the queue's. */
+export function byRecommendation({ toDecide }: Pick<DecisionQueue, "toDecide">): RecommendationColumn[] {
+  const files = toDecide.flatMap((each) => each.files);
+  const recommended = (wanted: RecommendationColumn["recommendation"]) => files.filter(({ details }) => (details?.recommends ?? null) === wanted);
+  const none = recommended(null);
+  return [...COLUMNS.map((recommendation) => ({ recommendation, files: recommended(recommendation) })), ...(none.length ? [{ recommendation: null, files: none }] : [])];
+}

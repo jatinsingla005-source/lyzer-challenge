@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, tab, test } from "../support/browser";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
-const row = (page: Page, name: string) => page.getByRole("row").filter({ hasText: name });
+const waiting = (page: Page, name: string) => page.getByRole("region", { name: "Recommended" }).getByRole("listitem").filter({ hasText: name });
 
 test("someone who starts as the underwriter gets a full desk, and can decide from it", async ({ page }) => {
   test.setTimeout(120_000);
@@ -11,13 +11,11 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await expectAccessible(page);
   await button(page, "Continue as Underwriter").click();
   await expect(heading(page)).toHaveText("Home");
-  await button(page, "Send Maya's finished samples").click();
-
-  await expect(row(page, "Kessler Machine Shop")).toBeVisible({ timeout: 60_000 });
+  // Nothing to press: Maya's finished samples come by themselves on a first visit.
+  await expect(waiting(page, "Kessler Machine Shop")).toBeVisible({ timeout: 60_000 });
   await signedInAs(page, "underwriter");
-  await expect(row(page, "Kessler Machine Shop")).toContainText("New");
-  await expect(page.getByRole("columnheader", { name: "What stands out" })).toBeVisible();
-  await expect(page.getByRole("columnheader", { name: "Agent recommends" })).toBeVisible();
+  await expect(waiting(page, "Kessler Machine Shop")).toContainText("New");
+  await expect(page.getByRole("region", { name: "Recommended" }).getByRole("heading", { level: 3 })).toHaveText([/^Quote/, /^Refer/, /^Decline/]);
   await expect(page.getByRole("definition").first()).toHaveText("5");
   await expectAccessible(page);
 
@@ -32,7 +30,7 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await expect(page.getByText("Sent the file to an underwriter")).toBeVisible();
   await expect(async () => {
     await page.goto("/");
-    await expect(row(page, "Kessler Machine Shop")).not.toContainText("New", { timeout: 1_000 });
+    await expect(waiting(page, "Kessler Machine Shop")).not.toContainText("New", { timeout: 1_000 });
   }).toPass(PATIENTLY);
 });
 

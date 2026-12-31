@@ -115,8 +115,8 @@ function Overview({ queue }: { queue: Waiting }) {
   );
 }
 
-/** What an underwriter decides next, in the order to do it. */
-export function DecisionQueue({ role, queue, hint, fill }: { role: Role; queue: Queue; hint?: string | undefined; fill?: ReactNode }) {
+/** What a senior underwriter decides next, in the order to do it. */
+export function DecisionQueue({ role, queue, hint }: { role: Role; queue: Queue; hint?: string | undefined }) {
   const mine = decisionQueue(role, queue.files);
   const { toDecide, toReply, elsewhere, finished, wroteAgain } = mine;
   const waiting = toDecide.reduce((total, { files }) => total + files.length, 0);
@@ -160,10 +160,8 @@ export function DecisionQueue({ role, queue, hint, fill }: { role: Role; queue: 
                 }))}
               />
             ) : (
-              <EmptyState title="Nothing to decide" action={fill}>
-                {role === "senior_underwriter"
-                  ? "Files appear here when an underwriter refers them to you."
-                  : "Files appear here once the assistant sends them to you."}
+              <EmptyState title="Nothing to decide">
+                Files appear here when an underwriter refers them to you.
                 {hint && ` ${hint}`}
               </EmptyState>
             ),

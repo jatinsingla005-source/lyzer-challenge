@@ -81,14 +81,16 @@ test("the sign-in page is accessible and works by keyboard", async ({ page }) =>
   await expect(heading(page)).toHaveText("Home");
 });
 
-test("a first visit says who to start as, and an empty list says how to fill it", async ({ page }) => {
+test("a first visit says who to start as, and an empty desk leads back to the assistant's reports", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/^Start as Maya Brooks, the assistant\./)).toBeVisible();
-  await continueAs(page, "underwriter");
-  // Signing in refreshes the page in place, and its title is swapped for a moment. A fresh load has settled.
-  await page.goto("/");
-  await expect(page.getByText(/In this demo, that's Maya\./)).toBeVisible();
+  await continueAs(page, "assistant");
+  // Nothing has been sent yet, and whoever switches from Maya sends it themself.
+  await switchTo(page, "underwriter");
+  await expect(page.getByRole("heading", { name: "Nothing to decide yet" })).toBeVisible();
   await expectAccessible(page);
+  await page.getByRole("button", { name: "See Maya's reports" }).click();
+  await signedInAs(page, "assistant");
 });
 
 test("a first visit ends on the files that need something, unless the visitor picked a tab", async ({ page }) => {

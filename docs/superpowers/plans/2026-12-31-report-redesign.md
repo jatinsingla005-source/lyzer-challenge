@@ -221,7 +221,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 **Files:** create `src/components/home/decisions.tsx`; modify `src/components/queue.tsx`, `src/components/demo.tsx`, `src/domain/decision-queue.ts` (`byRecommendation`); test `tests/unit/screens.test.ts`, `tests/e2e/handoffs.spec.ts`.
 
-- [ ] Tests: column order, the fourth column, a first visit as Daniel isn't empty, switching from Maya doesn't fill it. Implement, commit.
+- [x] Tests: column order, the fourth column, a first visit as Daniel isn't empty, switching from Maya doesn't fill it. Implement, commit.
 
 ---
 
