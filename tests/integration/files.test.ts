@@ -437,6 +437,30 @@ describe("deciding", () => {
     expect(await row()).toMatchObject({ details: { newMessage: false } });
   });
 
+  it("tells the assistant what each file needs first, and who wrote about it", async () => {
+    const { file, people } = await newWorkspace(db);
+    await readyFile(db, file, factsWith({ "locations.2.yearBuilt": null }));
+    const details = async (person = people.assistant) => (await listFiles(db, person)).files[0]!.details;
+    expect(await details()).toMatchObject({ firstGap: expect.stringContaining("Year built is missing"), news: null });
+    expect(JSON.stringify(await listFiles(db, people.operations_head))).not.toContain("Year built");
+
+    const [draft] = (await emailsOf(file)).filter(({ status }) => status === "draft");
+    await act(db, people.assistant, "send_email", file, { kind: "query", emailId: draft!.id, subject: draft!.subject, text: draft!.text });
+    expect(await details()).toMatchObject({ firstGap: null, news: null });
+    await replyTo(file);
+    await prepare(db, await reload(db, file));
+    expect(await details()).toMatchObject({ firstGap: expect.stringContaining("Year built is missing"), news: "replied" });
+    await act(db, people.assistant, "correct_fact", file, { facts: [{ key: "locations.2.yearBuilt", value: 1994 }], reason: "In the reply" });
+    await prepare(db, await reload(db, file));
+
+    await act(db, people.assistant, "send_to_underwriter", file, {});
+    await act(db, people.underwriter, "ask_for_more", file, { questions: "How old is the roof?" });
+    expect(await details()).toMatchObject({ news: "asked" });
+    await replyTo(file);
+    await prepare(db, await reload(db, file));
+    expect(await details()).toMatchObject({ news: "replied" });
+  });
+
   it("S35 saves the first of two decisions and tells the second person what happened", async () => {
     const { file, people } = await newWorkspace(db);
     const { version } = await sentFile(db, people.assistant, file);

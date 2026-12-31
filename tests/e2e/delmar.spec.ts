@@ -1,10 +1,12 @@
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, tab, test } from "../support/browser";
+import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, tab, test, yourPart } from "../support/browser";
 
 test("Delmar goes from an email to a recorded decision, and the record shows every step", async ({ page }) => {
   test.setTimeout(90_000);
   await become(page, "assistant");
   await openFile(page, "Delmar Print Works Inc", "Needs information");
-  await expect(page.getByText("Year built is missing for Akron.")).toBeVisible();
+  await expect(yourPart(page).getByText("Year built is missing for Akron.")).toBeVisible();
+  await expect(page.getByText("On hold", { exact: true })).toBeVisible();
+  await expect(page.getByText("Every check passed.")).toHaveCount(0);
   await expect(page.getByLabel("Message")).toHaveValue(/year.*built/i);
   await expectAccessible(page);
 
@@ -14,6 +16,7 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   await button(page, "Simulate broker reply").click();
   await expect(button(page, "Send to underwriter")).toBeVisible(PATIENTLY);
 
+  await tab(page, "Papers").click();
   await expect(page.getByText("Victor Delmar", { exact: true })).toBeVisible();
   await more(page, "Location 2, Akron").click();
   const built = page.locator("dl > div").filter({ hasText: "1994" });
@@ -86,7 +89,7 @@ test("a file someone may not open says so, and gives nothing away", async ({ pag
 
 test("an upload with nothing filled in says what is missing", async ({ page, consoleErrors }) => {
   await become(page, "assistant");
-  await page.getByRole("link", { name: "Upload a submission" }).click();
+  await page.getByRole("link", { name: "New submission" }).click();
   await expectAccessible(page);
   await button(page, "Upload").click();
   await expect(page.getByRole("alert").filter({ hasText: /./ }).first()).toBeVisible();

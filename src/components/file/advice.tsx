@@ -1,9 +1,6 @@
-import clsx from "clsx";
-import { Check, Circle, CircleDot } from "lucide-react";
 import { AGENT_NAMES } from "@/domain/people";
 import { formatDate } from "@/domain/dates";
 import type { SimilarCase } from "@/domain/similar-cases";
-import type { Status } from "@/domain/statuses";
 import type { FullView } from "@/domain/views";
 import { formatMoment } from "@/domain/working-time";
 
@@ -53,45 +50,6 @@ export function SimilarCases({ file: { similarCases } }: { file: FullView }) {
         <SimilarCaseItem key={past.label} past={past} />
       ))}
     </div>
-  );
-}
-
-const STEPS = ["Received", "Prepared", "Checked", "Decision", "Recorded"] as const;
-/** The step a file is on now. Everything before it is done. */
-const AT: Partial<Record<Status, number>> = {
-  received: 1,
-  preparing: 1,
-  failed: 1,
-  needs_information: 1,
-  waiting_for_broker: 1,
-  compliance_hold: 2,
-  ready_to_send: 3,
-  with_underwriter: 3,
-  with_senior: 3,
-  decided: 5,
-};
-
-export function Progress({ file }: { file: FullView }) {
-  const at = AT[file.status];
-  if (at === undefined) return null;
-  const yours = file.actions.includes("decline");
-  return (
-    <ol aria-label="Progress" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-      {STEPS.map((step, index) => {
-        const Icon = index < at ? Check : index === at ? CircleDot : Circle;
-        return (
-          <li
-            key={step}
-            aria-current={index === at ? "step" : undefined}
-            className={clsx("flex items-center gap-1.5", index === at ? "font-medium" : "text-ink-muted")}
-          >
-            <Icon aria-hidden className={clsx("size-4 shrink-0", index === at && "text-brand")} />
-            {step === "Decision" && yours ? "Your decision" : step}
-            {index < at && <span className="sr-only">, done</span>}
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 

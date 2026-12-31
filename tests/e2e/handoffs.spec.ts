@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, tab, test } from "../support/browser";
+import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, tab, test, yourPart } from "../support/browser";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const waiting = (page: Page, name: string) => page.getByRole("region", { name: "Recommended" }).getByRole("listitem").filter({ hasText: name });
@@ -16,7 +16,7 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await signedInAs(page, "underwriter");
   await expect(waiting(page, "Kessler Machine Shop")).toContainText("New");
   await expect(page.getByRole("region", { name: "Recommended" }).getByRole("heading", { level: 3 })).toHaveText([/^Quote/, /^Refer/, /^Decline/]);
-  await expect(page.getByRole("definition").first()).toHaveText("5");
+  await expect(page.getByRole("listitem").filter({ hasText: "To decide" })).toContainText("5");
   await expectAccessible(page);
 
   await page.getByRole("link", { name: "Kessler Machine Shop" }).click();
@@ -39,7 +39,7 @@ test("S31 a question goes from the underwriter to the broker and the answer come
   await become(page, "assistant");
   await openFile(page, "Lakefront", "Ready to send").catch(async () => expect(heading(page)).toContainText("Lakefront"));
   await button(page, "Send to underwriter").first().click();
-  await expect(page.getByRole("heading", { name: "With Daniel Reyes" })).toBeVisible();
+  await expect(yourPart(page)).toContainText("Daniel Reyes is deciding this.");
 
   // The next step is Daniel's, and the page stays on this file.
   await button(page, "Continue as Daniel Reyes").click();

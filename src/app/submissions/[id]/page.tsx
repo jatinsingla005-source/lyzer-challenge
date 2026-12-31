@@ -4,7 +4,7 @@ import { z } from "zod";
 import { AppShell } from "@/components/app-shell";
 import { HandOn } from "@/components/demo";
 import { FileHeader } from "@/components/file/parts";
-import { PrepareFile } from "@/components/file/prepare";
+import { AssistantPanel } from "@/components/report/assistant-panel";
 import { DecisionPanel } from "@/components/report/decision-panel";
 import { ReportPage } from "@/components/report/page";
 import { holderOf } from "@/domain/handover";
@@ -33,14 +33,18 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   const handOn = next && <HandOn role={next} name={DEMO_CAST[next].name} />;
   return (
     <AppShell person={person}>
-      {handOn && person.role === "assistant" && <div className="pb-6">{handOn}</div>}
       {file.level === "status" ? (
         <div className="grid gap-6">
           <FileHeader file={file} back={HOME[person.role]} />
           <p>You can see where this file is, but not what&apos;s in it.</p>
         </div>
       ) : person.role === "assistant" ? (
-        <PrepareFile file={file} record={record} signedBy={person.name} />
+        <ReportPage
+          file={file}
+          record={record}
+          listMissing={holder !== "assistant"}
+          panel={<AssistantPanel file={file} record={record} signedBy={person.name} next={handOn} />}
+        />
       ) : (
         <ReportPage file={file} record={record} panel={<DecisionPanel file={file} record={record} signedBy={person.name} next={handOn} />} />
       )}

@@ -7,7 +7,7 @@ import { explainRule, type Guide } from "@/domain/guide";
 import type { Person } from "@/domain/people";
 import { can, visibilityOf } from "@/domain/permissions";
 import { shapeOf, similarCases } from "@/domain/similar-cases";
-import { claimantNames, type FileRecord, type FileSummary, type FileView, maskAll, queueFor, type Queue, type ReadingView, viewFor } from "@/domain/views";
+import { claimantNames, type FileRecord, type FileSummary, type FileView, maskAll, maskNames, queueFor, type Queue, type ReadingView, viewFor } from "@/domain/views";
 import { isUrgent, localDate, workingDaysUntil } from "@/domain/working-time";
 import { type AuditEvent, auditTrail, recordEvent } from "@/server/audit";
 import type { Database, Queryable } from "@/server/database/client";
@@ -296,6 +296,64 @@ async function lastHeard(db: Queryable, workspaceId: string) {
   return new Map(rows.map(({ submissionId, at }) => [submissionId, at]));
 }
 
+/** When we last wrote to each broker with a question or a reminder. */
+async function lastAsked(db: Queryable, workspaceId: string) {
+  const rows = await db
+    .select({ submissionId: emails.submissionId, at: max(emails.createdAt) })
+    .from(emails)
+    .where(and(eq(emails.workspaceId, workspaceId), eq(emails.status, "sent"), inArray(emails.kind, ["query", "reminder"])))
+    .groupBy(emails.submissionId);
+  return new Map(rows.map(({ submissionId, at }) => [submissionId, at]));
+}
+
+/** When an underwriter last sent each file back with a question. */
+async function lastSentBack(db: Queryable, workspaceId: string) {
+  const rows = await db
+    .select({ submissionId: auditEvents.submissionId, at: max(auditEvents.at) })
+    .from(auditEvents)
+    .where(and(eq(auditEvents.workspaceId, workspaceId), eq(auditEvents.event, "file.more_requested")))
+    .groupBy(auditEvents.submissionId);
+  return new Map(rows.map(({ submissionId, at }) => [submissionId, at]));
+}
+
+/** When someone last wrote down a phone call about each file. */
+async function lastPhoned(db: Queryable, workspaceId: string) {
+  const rows = await db
+    .select({ submissionId: notes.submissionId, at: max(notes.createdAt) })
+    .from(notes)
+    .where(and(eq(notes.workspaceId, workspaceId), eq(notes.kind, "phone")))
+    .groupBy(notes.submissionId);
+  return new Map(rows.map(({ submissionId, at }) => [submissionId, at]));
+}
+
+/** Who the assistant should answer about each file, if anyone. */
+async function newsIn(db: Queryable, workspaceId: string, heard: Awaited<ReturnType<typeof lastHeard>>) {
+  const [asked, sentBack, phoned] = [await lastAsked(db, workspaceId), await lastSentBack(db, workspaceId), await lastPhoned(db, workspaceId)];
+  return ({ id, status, sentAt }: Submission): FileSummary["news"] => {
+    if (status !== "needs_information" && status !== "ready_to_send") return null;
+    const time = (at: Date | null | undefined) => at?.getTime() ?? 0;
+    const wrote = time(heard.get(id));
+    if (status === "needs_information" && time(sentBack.get(id)) > Math.max(wrote, time(phoned.get(id)))) return "asked";
+    return asked.has(id) && wrote > Math.max(time(asked.get(id)), time(sentAt)) ? "replied" : null;
+  };
+}
+
+/** The list only shows this many, and each takes a few queries. */
+const GAPS_IN_LIST = 5;
+
+/** The first missing detail of the most pressing files, for the person who chases them. */
+async function firstGaps(db: Queryable, person: Person, files: readonly Submission[]) {
+  const found = new Map<string, string>();
+  if (person.role !== "assistant") return found;
+  for (const file of files.filter(({ status }) => status === "needs_information").slice(0, GAPS_IN_LIST)) {
+    const known = await currentFacts(db, file);
+    const papers = (await numberedDocuments(db, file)).map(({ problem, replaced }) => ({ problem: problem?.text ?? null, replaced }));
+    const [gap] = gapsIn({ facts: known, rules: await currentResults(db, file), documents: papers, asOf: (await writtenOn(db, file.workspaceId))(file) });
+    if (gap) found.set(file.id, maskNames(gap.text, claimantNames(known)));
+  }
+  return found;
+}
+
 /** The rulebooks these files were prepared with. A file keeps its own when the rules change. */
 async function guidesFor(db: Queryable, workspaceId: string, files: readonly Submission[]) {
   const used = [...new Set(files.flatMap(({ guideVersionId }) => guideVersionId ?? []))];
@@ -342,6 +400,8 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
       const openedAt = new Map(openings.map((opening) => [opening.submissionId, opening.openedAt]));
       const recommended = await recommendedFor(tx, workspaceId);
       const heard = await lastHeard(tx, workspaceId);
+      const newsOf = await newsIn(tx, workspaceId, heard);
+      const gaps = await firstGaps(tx, person, files);
       const guides = await guidesFor(tx, workspaceId, files);
       const now = new Date();
       const today = localDate(now, timeZone);
@@ -370,6 +430,8 @@ export async function listFiles(db: Database, person: Person): Promise<Queue> {
           recommends: recommended.get(file.id) ?? null,
           decision: decision?.kind ?? null,
           newMessage: Boolean(decision && wrote && wrote > decision.decidedAt && (!opened || opened < wrote)),
+          news: newsOf(file),
+          firstGap: gaps.get(file.id) ?? null,
         };
       });
       return queueFor(person, summaries);

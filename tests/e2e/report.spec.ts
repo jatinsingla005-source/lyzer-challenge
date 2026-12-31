@@ -1,8 +1,7 @@
 import type { Page } from "@playwright/test";
-import { act, become, button, expect, expectAccessible, more, openFile, tab, test, wordsOnScreen } from "../support/browser";
+import { act, become, button, expect, expectAccessible, more, openFile, tab, test, wordsOnScreen, yourPart } from "../support/browser";
 
 const KESSLER = "Kessler Machine Shop Inc";
-const panel = (page: Page) => page.getByRole("complementary", { name: "Your part" });
 
 /** Opens a report as the underwriter, once Maya has sent it. */
 async function reportFor(page: Page, name = KESSLER) {
@@ -65,7 +64,7 @@ test("the report reads well on a phone, a tablet and a laptop, with the decision
       await expectAccessible(page);
     }
     await tab(page, "Report").click();
-    const [decision, details] = await Promise.all([panel(page).boundingBox(), page.getByRole("region", { name: "Business" }).boundingBox()]);
+    const [decision, details] = await Promise.all([yourPart(page).boundingBox(), page.getByRole("region", { name: "Business" }).boundingBox()]);
     if (width < 1024) expect(decision!.y).toBeLessThan(details!.y);
     else expect(decision!.x).toBeGreaterThan(details!.x);
   }
@@ -80,7 +79,7 @@ test("the decision is recorded from the report, and reopening it brings the butt
   await expect(page.getByRole("textbox", { name: /^Reason/ })).toBeFocused();
   await page.getByRole("textbox", { name: /^Reason/ }).fill("The roof has leaked twice.");
   await button(page, "Record decision").click();
-  await expect(panel(page).getByRole("heading", { name: "Decision: Decline" })).toBeVisible();
+  await expect(yourPart(page).getByRole("heading", { name: "Decision: Decline" })).toBeVisible();
   await expect(button(page, "Quote")).toHaveCount(0);
   await expectAccessible(page);
   await button(page, "Reopen this decision").click();
@@ -94,13 +93,13 @@ test("the panel says who has the report when it isn't this person's turn", async
   const url = await reportFor(page);
   await act(page, "ask_for_more", { questions: "When was the roof last inspected?" });
   await page.reload();
-  await expect(panel(page)).toContainText("Maya Brooks is getting the answer to a question.");
+  await expect(yourPart(page)).toContainText("Maya Brooks is getting the answer to a question.");
   await expect(button(page, "Quote")).toHaveCount(0);
   await expectAccessible(page);
 
   await become(page, "compliance_lead");
   await page.goto(url);
-  await expect(panel(page)).toContainText("Maya Brooks is getting the answer to a question.");
+  await expect(yourPart(page)).toContainText("Maya Brooks is getting the answer to a question.");
   await tab(page, "History").click();
   await more(page, "The record").click();
   await expect(page.getByText("When was the roof last inspected?").first()).toBeVisible();

@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { actionsFor } from "@/domain/action-list";
 import { dollarsFrom } from "@/domain/amounts";
 import { capacityRows, peopleNeeded } from "@/domain/capacity";
 import { differsFromAdvice } from "@/domain/advice";
 import { byRecommendation, decisionQueue, summaryOf } from "@/domain/decision-queue";
 import type { Guide } from "@/domain/guide";
-import { linksFor, RULES_UNDER_NAME } from "@/domain/navigation";
+import { linksFor, WORKS_IN_REPORTS } from "@/domain/navigation";
 import type { Role } from "@/domain/people";
 import { currentTexts, readRuleForm } from "@/domain/rule-form";
 import { factSections } from "@/domain/fact-list";
@@ -27,7 +28,7 @@ const row = (reference: string, changes: Partial<Omit<FileRow, "details">> = {},
   statusName: "With underwriter",
   mine: true,
   insuredName: "Café Noir Bakery",
-  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, standsOut: [], recommends: null, decision: null, newMessage: false, ...details },
+  details: { brokerFirm: "Harbor Brokers", group: "strong_fit", policy: "none", closedReason: null, totalValue: 1_000_000, replyNotSent: false, standsOut: [], recommends: null, decision: null, newMessage: false, news: null, firstGap: null, ...details },
   ...changes,
 });
 
@@ -118,6 +119,55 @@ describe("the underwriter's columns", () => {
   });
 });
 
+describe("the assistant's list of things to do", () => {
+  const missing = (reference: string, deadline = "2026-12-30", details: Partial<Details> = {}) =>
+    row(reference, { status: "needs_information", deadline }, { firstGap: "Year built is missing for Akron.", ...details });
+  const listed = (files: FileRow[], emails = 0) => actionsFor(files, emails).map(({ kind, file }) => (file ? `${kind} ${file.reference}` : kind));
+
+  it("puts people's answers and questions first, then failures, missing details, finished reports and other emails", () => {
+    const files = [
+      row("ready", { status: "ready_to_send", deadline: "2026-12-01" }),
+      missing("later", "2027-01-08"),
+      missing("sooner", "2027-01-04"),
+      row("failed", { status: "failed", deadline: "2027-01-09" }),
+    ];
+    expect(listed(files, 2)).toEqual(["failed failed", "missing sooner", "missing later", "ready ready", "emails"]);
+    expect(listed([...files, missing("asked", "2027-02-01", { news: "asked" }), row("replied", { status: "ready_to_send", deadline: "2027-01-02" }, { news: "replied" })])).toEqual([
+      "replied replied",
+      "asked asked",
+      "failed failed",
+      "missing sooner",
+      "missing later",
+    ]);
+  });
+
+  it("leaves out what waits for the agents, the broker or somebody else", () => {
+    const others = ["received", "preparing", "waiting_for_broker", "with_underwriter", "with_senior", "compliance_hold", "decided", "closed"] as const;
+    expect(listed(others.map((status) => row(status, { status })))).toEqual([]);
+  });
+
+  it("says in words what each one needs", () => {
+    const files = [
+      missing("gap"),
+      row("ready", { status: "ready_to_send" }),
+      row("failed", { status: "failed" }),
+      missing("asked", undefined, { news: "asked", firstGap: null }),
+      row("replied", { status: "ready_to_send" }, { news: "replied" }),
+    ];
+    const said = Object.fromEntries(actionsFor(files, 0).map(({ file, text }) => [file!.reference, text]));
+    expect(said).toEqual({
+      gap: "Year built is missing for Akron.",
+      ready: "Ready to send",
+      failed: "Couldn't be prepared",
+      asked: "Daniel asked a question",
+      replied: "The broker replied. Ready to send",
+    });
+    expect(actionsFor([missing("both", undefined, { news: "replied" })], 0)[0]!.text).toBe("The broker replied. Year built is missing for Akron.");
+    expect(actionsFor([], 1)).toEqual([{ kind: "emails", file: null, text: "1 other email to sort" }]);
+    expect(actionsFor([], 3)[0]!.text).toBe("3 other emails to sort");
+  });
+});
+
 describe("search", () => {
   const files = [row("TCI-2026-0001"), row("TCI-2026-0002", { insuredName: "Orrin Cold Storage" }, { brokerFirm: "Lake Street Agency" })];
   const found = (query: string) => searchFiles(files, query).map(({ reference }) => reference);
@@ -148,8 +198,8 @@ it.each([
 ])("%i minutes a file needs %i people", (minutes, people) => expect(peopleNeeded(minutes)).toBe(people));
 
 it.each<[Role, string[]]>([
-  ["assistant", ["Home"]],
-  ["underwriter", ["Home"]],
+  ["assistant", ["Home", "Reports"]],
+  ["underwriter", ["Home", "Reports"]],
   ["senior_underwriter", ["Decisions", "Rules"]],
   ["compliance_lead", ["Holds", "Records", "Results", "Rules"]],
   ["operations_head", ["Submissions", "People", "Results", "Rules"]],
@@ -158,7 +208,7 @@ it.each<[Role, string[]]>([
   const links = linksFor({ kind: "person", id: "p", workspaceId: "w", name: "P", role, authorityLimit: null });
   expect(links.map(({ label }) => label)).toEqual(labels);
   // Everyone can read the rules. The two busiest roles find them under their name.
-  expect(labels.includes("Rules")).toBe(!RULES_UNDER_NAME.includes(role));
+  expect(labels.includes("Rules")).toBe(!WORKS_IN_REPORTS.includes(role));
 });
 
 describe("the rule change form", () => {

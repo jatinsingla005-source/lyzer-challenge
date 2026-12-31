@@ -279,6 +279,10 @@ export interface FileSummary {
   decision: "quote" | "decline" | null;
   /** The broker has written since the decision, and the viewer hasn't opened the file since then. */
   newMessage: boolean;
+  /** Who the assistant should answer first: the broker has replied, or the underwriter has asked. */
+  news: "replied" | "asked" | null;
+  /** The first thing that's missing, in words. */
+  firstGap: string | null;
 }
 
 export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receivedAt" | "deadline" | "urgent" | "waitingDays" | "isNew"> & {
@@ -287,7 +291,7 @@ export type FileRow = Pick<FileSummary, "id" | "reference" | "people" | "receive
   mine: boolean;
   insuredName?: string;
   /** Only for people who can see the whole file. */
-  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason" | "standsOut" | "recommends" | "decision" | "newMessage"> & {
+  details?: Pick<FileSummary, "brokerFirm" | "group" | "policy" | "closedReason" | "standsOut" | "recommends" | "decision" | "newMessage" | "news" | "firstGap"> & {
     totalValue: number | null;
     replyNotSent: boolean;
   };
@@ -331,6 +335,8 @@ export function queueFor(person: Person, files: readonly FileSummary[]): Queue {
               recommends: file.recommends,
               decision: file.decision,
               newMessage: file.newMessage,
+              news: file.news,
+              firstGap: file.firstGap,
               totalValue: file.access.totalValue,
               replyNotSent: status === "decided" && !file.access.replySent,
             },

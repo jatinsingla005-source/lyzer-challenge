@@ -8,20 +8,11 @@ import type { FileRow, Queue } from "@/domain/views";
 import { ListPage } from "../queue";
 import { Badge } from "../ui/badge";
 import { EmptyState } from "../ui/states";
+import { Figures } from "./figures";
 
 const NAMES = { quote: "Quote", refer: "Refer", decline: "Decline" } as const;
 
 const nameOf = ({ insuredName, reference }: FileRow) => insuredName ?? reference;
-
-function Figure({ label, value, note }: { label: string; value: string; note?: string | undefined }) {
-  return (
-    <div className="grid content-start gap-1 bg-surface p-5">
-      <dt className="text-sm text-ink-muted">{label}</dt>
-      <dd className="text-2xl font-semibold">{value}</dd>
-      {note && <dd className="text-sm text-ink-muted">{note}</dd>}
-    </div>
-  );
-}
 
 /** Decisions the broker hasn't heard about, and brokers who wrote after one. */
 function Unfinished({ toReply, wroteAgain }: { toReply: readonly FileRow[]; wroteAgain: readonly FileRow[] }) {
@@ -101,11 +92,13 @@ export function Decisions({ queue, empty }: { queue: Queue; empty?: ReactNode })
         (empty ?? <EmptyState title="Nothing to decide">Reports appear here once the assistant sends them to you.</EmptyState>)
       ) : (
         <>
-          <dl className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
-            <Figure label="To decide" value={String(waiting)} note={urgent ? `${urgent} urgent` : undefined} />
-            <Figure label="Insured value" value={fullDollars(value)} note={unknownValues ? `Without ${unknownValues} not known yet` : undefined} />
-            <Figure label="Next reply due" value={nextDue ? formatDate(nextDue) : "None"} />
-          </dl>
+          <Figures
+            figures={[
+              { label: "To decide", value: String(waiting), note: urgent ? `${urgent} urgent` : undefined },
+              { label: "Insured value", value: fullDollars(value), note: unknownValues ? `Without ${unknownValues} not known yet` : undefined },
+              { label: "Next reply due", value: nextDue ? formatDate(nextDue) : "None" },
+            ]}
+          />
           <section aria-labelledby="recommended" className="grid gap-3">
             <h2 id="recommended" className="text-xl font-semibold">
               Recommended

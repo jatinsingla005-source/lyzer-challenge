@@ -55,17 +55,20 @@ export async function become(page: Page, role: Role) {
 /** A list shows grey bars until the server has sent it. */
 export const listLoaded = (page: Page) => expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
 
-/** Opens a file once the worker has prepared it. */
+/** Opens a report from the list, once it has got as far as this status. */
 export async function openFile(page: Page, name: string, status: string) {
-  const row = page.getByRole("row").filter({ hasText: name });
+  const row = page.getByRole("row").filter({ hasText: name }).filter({ hasText: status });
   await expect(async () => {
-    await page.reload();
-    await page.getByRole("tab", { name: status }).click();
+    await page.goto("/reports");
+    await listLoaded(page);
     await expect(row).toBeVisible({ timeout: 500 });
   }).toPass(PATIENTLY);
   await row.getByRole("link", { name }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
 }
+
+/** The reader's own part of a report, on the right. */
+export const yourPart = (page: Page) => page.getByRole("complementary", { name: "Your part" });
 
 export const tab = (page: Page, name: string) => page.getByRole("tab", { name: new RegExp(`^${name}`) });
 

@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { DropdownMenu as Radix } from "radix-ui";
 import { useRef, useState } from "react";
 import { DEMO_PEOPLE, type Person, ROLE_NAMES, type Role, ROLES } from "@/domain/people";
-import { RULES_UNDER_NAME } from "@/domain/navigation";
+import { WORKS_IN_REPORTS } from "@/domain/navigation";
 import { Problem, useRequest } from "./request";
 import { useSwitchPerson } from "./switch-person";
 import { Button } from "./ui/button";
@@ -68,7 +68,7 @@ export function ProfileMenu({ person: { name, role } }: { person: Pick<Person, "
               ))}
             </Radix.RadioGroup>
             <Radix.Separator className="my-2 h-px bg-line" />
-            {RULES_UNDER_NAME.includes(role) && (
+            {WORKS_IN_REPORTS.includes(role) && (
               <Radix.Item asChild className={item}>
                 <Link href="/rules">
                   <Icon of={BookOpen} />

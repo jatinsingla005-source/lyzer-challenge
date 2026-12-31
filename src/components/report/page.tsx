@@ -10,6 +10,7 @@ import { Card } from "../ui/card";
 import { Loading, Skeleton } from "../ui/states";
 import { Tabs } from "../ui/tabs";
 import { Building } from "./building";
+import { ChangeResult } from "./changes";
 import { Claims } from "./claims-chart";
 import { KeyFigures } from "./figures";
 import { ReportHeader } from "./header";
@@ -21,7 +22,7 @@ import { Disaster, Missing, Noticed, Terms, WorstCase } from "./terms";
 const Pair = ({ children }: { children: ReactNode }) => <div className="grid gap-4 xl:grid-cols-2 xl:*:only:col-span-2">{children}</div>;
 const Stack = ({ children }: { children: ReactNode }) => <div className="grid content-start gap-4 empty:hidden">{children}</div>;
 
-function Sections({ file, report }: { file: FullView; report: Report }) {
+function Sections({ file, report, listMissing }: { file: FullView; report: Report; listMissing: boolean }) {
   const business = (
     <Card title="Business" id="business">
       <Rows file={file} rows={report.business} extra={["Staff", "Hazards on site", "Safety program"]} />
@@ -32,7 +33,7 @@ function Sections({ file, report }: { file: FullView; report: Report }) {
   return (
     <div className="grid gap-4">
       <KeyFigures file={file} figures={report.figures} />
-      <Missing file={file} />
+      {listMissing && <Missing file={file} />}
       {report.buildings.length > 1 ? (
         <>
           <Pair>
@@ -69,22 +70,16 @@ function Sections({ file, report }: { file: FullView; report: Report }) {
 /** Each change the assistant asked for, and what the agent did about it. */
 function Changes({ file }: { file: FullView }) {
   if (!file.changes.length) return null;
-  const DID = { changed: "Changed", kept: "Kept", needs_source: "Needs a source" } as const;
   return (
     <Card title="Changes asked for" id="changes">
       <ol className="grid gap-4 text-sm">
-        {file.changes.map(({ id, text, by, at, problem, answers }) => (
-          <li key={id} className="grid gap-1">
-            <p className="font-medium wrap-anywhere">{text}</p>
+        {file.changes.map((change) => (
+          <li key={change.id} className="grid gap-1">
+            <p className="font-medium wrap-anywhere">{change.text}</p>
             <p className="text-ink-muted">
-              {by}, {formatMoment(at)}
+              {change.by}, {formatMoment(change.at)}
             </p>
-            {problem && <p className="text-bad">{problem}</p>}
-            {answers.map(({ asked, did, why }) => (
-              <p key={asked} className="wrap-anywhere">
-                <span className="font-medium">{DID[did]}:</span> {why}
-              </p>
-            ))}
+            <ChangeResult change={change} />
           </li>
         ))}
       </ol>
@@ -131,9 +126,22 @@ function Preparing({ file }: { file: FullView }) {
 }
 
 /** The report, with the reader's own part beside it. Below a laptop's width that part comes first. */
-export function ReportPage({ file, record, panel }: { file: FullView; record: readonly AuditLine[] | null; panel: ReactNode }) {
+export function ReportPage({
+  file,
+  record,
+  panel,
+  listMissing = true,
+}: {
+  file: FullView;
+  record: readonly AuditLine[] | null;
+  panel: ReactNode;
+  /** Off when the panel already lists what's missing. */
+  listMissing?: boolean;
+}) {
   const working = file.status === "received" || file.status === "preparing";
   const report = reportOf(file);
+  // Nothing was read, so there is no report yet. The papers are still here.
+  const unread = file.facts.length === 0;
   return (
     <div className="grid gap-6">
       <Viewing fileId={file.id} />
@@ -151,9 +159,9 @@ export function ReportPage({ file, record, panel }: { file: FullView; record: re
           <div className="lg:col-start-1 lg:row-start-1">
             <Tabs
               label="Parts of the report"
-              defaultValue="report"
+              defaultValue={unread ? "papers" : "report"}
               tabs={[
-                { value: "report", label: "Report", content: <Sections file={file} report={report} /> },
+                ...(unread ? [] : [{ value: "report", label: "Report", content: <Sections file={file} report={report} listMissing={listMissing} /> }]),
                 {
                   value: "papers",
                   label: "Papers",

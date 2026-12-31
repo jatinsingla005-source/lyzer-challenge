@@ -4,16 +4,11 @@ import { HOME } from "@/domain/navigation";
 import { formatDate } from "@/domain/dates";
 import { decisionQueue, type DecisionQueue as Waiting, summaryOf } from "@/domain/decision-queue";
 import type { Group } from "@/domain/grouping";
-import { isNewsForAssistant } from "@/domain/handover";
 import { fullDollars } from "@/domain/labels";
 import type { Role } from "@/domain/people";
-import type { Status } from "@/domain/statuses";
 import type { Queue } from "@/domain/views";
-import type { listOtherEmails } from "@/server/files/sorting";
-import { RefreshWhilePreparing } from "./file/live";
 import { Figure } from "./figure";
 import { countOf, FileTable } from "./file-table";
-import { OtherEmails } from "./other-emails";
 import { GroupBadge } from "./status-badge";
 import { EmptyState } from "./ui/states";
 import { Tabs } from "./ui/tabs";
@@ -29,67 +24,6 @@ export const ListPage = ({ title, action, children }: { title: string; action?: 
     {children}
   </div>
 );
-
-const TABS: { value: string; label: string; statuses: readonly Status[]; empty: string }[] = [
-  { value: "needs", label: "Needs information", statuses: ["needs_information", "failed"], empty: "Files with something missing, or that couldn't be prepared, appear here." },
-  { value: "ready", label: "Ready to send", statuses: ["ready_to_send"], empty: "Complete files appear here, ready for an underwriter." },
-  { value: "waiting", label: "Waiting for broker", statuses: ["waiting_for_broker"], empty: "Files appear here after you ask the broker a question." },
-  { value: "preparing", label: "Preparing", statuses: ["received", "preparing"], empty: "New submissions appear here while the documents are read." },
-  { value: "sent", label: "Sent on", statuses: ["with_underwriter", "with_senior", "compliance_hold", "decided", "closed"], empty: "Files that others are working on, and finished ones, appear here." },
-];
-
-/** The assistant's day, grouped by what to do next. */
-export function AssistantQueue({ queue: { files }, emails }: { queue: Queue; emails: Awaited<ReturnType<typeof listOtherEmails>> }) {
-  const groups = TABS.map((tab) => ({ ...tab, files: files.filter(({ status }) => tab.statuses.includes(status)) }));
-  const active = files.filter(({ status }) => status !== "closed" && status !== "decided").map(({ id, reference, insuredName }) => ({ id, name: `${insuredName} (${reference})` }));
-  return (
-    <ListPage
-      title={HOME.assistant}
-      action={
-        <Link
-          href="/submissions/new"
-          className="inline-flex min-h-10 items-center rounded border border-control-line bg-surface px-4 py-2 text-sm font-medium hover:bg-canvas"
-        >
-          Upload a submission
-        </Link>
-      }
-    >
-      {groups[3]!.files.length > 0 && <RefreshWhilePreparing />}
-      <Tabs
-        label="Submissions by next step"
-        defaultValue={groups.find((group) => group.files.length)?.value ?? "needs"}
-        tabs={[
-          ...groups.map(({ value, label, files: rows, statuses, empty }) => ({
-            value,
-            label,
-            count: rows.length,
-            content: rows.length ? (
-              <FileTable
-                files={rows}
-                caption={soonest(rows.length)}
-                waiting={value === "waiting"}
-                markNew={({ status }) => isNewsForAssistant(status)}
-                hide={value === "sent" ? [] : statuses.length > 1 ? ["assigned"] : ["status", "assigned"]}
-              />
-            ) : (
-              <EmptyState title="Nothing here">{empty}</EmptyState>
-            ),
-          })),
-          {
-            value: "other",
-            label: "Other emails",
-            count: emails.length,
-            content: emails.length ? (
-              <OtherEmails emails={emails} files={active} />
-            ) : (
-              <EmptyState title="Nothing here">Emails that don&apos;t belong to a submission appear here, for you to sort.</EmptyState>
-            ),
-          },
-        ]}
-      />
-    </ListPage>
-  );
-}
 
 const WHY: Record<Group, string> = {
   likely_decline: "Outside what we cover",

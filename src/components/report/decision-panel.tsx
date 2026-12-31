@@ -71,7 +71,7 @@ function Hold({ file }: { file: FullView }) {
 }
 
 /** Who has the report, for someone who can only read it. */
-function whereItIs({ status, people, closedReason }: FullView, asked: boolean): string | null {
+export function whereItIs({ status, people, closedReason }: FullView, asked: boolean): string | null {
   const assistant = people.assistant ?? "The assistant";
   switch (status) {
     case "needs_information":

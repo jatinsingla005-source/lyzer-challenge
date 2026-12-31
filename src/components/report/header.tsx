@@ -58,9 +58,11 @@ function SecondCheck({ file }: { file: FullView }) {
 }
 
 export function ReportHeader({ file, report, working }: { file: FullView; report: Report; working: boolean }) {
-  const headline = file.recommendation?.finding ?? (file.group ? HEADLINES[file.group] : null);
   const change = file.changes.findLast(({ status }) => status === "done");
+  const onHold = file.gaps.length > 0 && (file.status === "needs_information" || file.status === "waiting_for_broker");
   const incomplete = file.gaps.length + file.missing.length > 0;
+  // While something essential is missing, "Every check passed" would mislead.
+  const headline = file.recommendation?.finding ?? (file.group && !onHold ? HEADLINES[file.group] : null);
   return (
     <header className="grid gap-3">
       <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
@@ -82,7 +84,7 @@ export function ReportHeader({ file, report, working }: { file: FullView; report
         <>
           {headline && <p className="max-w-prose">{headline}</p>}
           <div className="flex flex-wrap gap-2 empty:hidden">
-            {incomplete && <Badge tone="warn">Incomplete report</Badge>}
+            {incomplete && <Badge tone="warn">{onHold ? "On hold" : "Incomplete report"}</Badge>}
             {file.byHand && <Badge tone="warn">Prepared by hand</Badge>}
             <SecondCheck file={file} />
             {change && <Badge tone="neutral">{`Updated after ${change.by.split(" ")[0]}'s feedback`}</Badge>}

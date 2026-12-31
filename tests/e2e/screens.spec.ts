@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { linksFor } from "@/domain/navigation";
 import { DEMO_PEOPLE, ROLES, type Role } from "@/domain/people";
-import { become, button, expect, expectAccessible, listLoaded, more, nameOf, openFile, PATIENTLY, personMenu, signedInAs, test } from "../support/browser";
+import { become, button, expect, expectAccessible, listLoaded, more, nameOf, openFile, PATIENTLY, personMenu, signedInAs, tab, test } from "../support/browser";
 
 const LARGE = "Benning Hotels Inc";
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -170,10 +170,11 @@ test("S44 shows how long a quiet broker has been waiting, with a reminder alread
   await more(page, "Send a reminder").click();
   await expect(page.getByLabel("Message")).toHaveValue(/Delmar/);
   await button(page, "Send reminder").click();
+  await tab(page, "History").click();
   await more(page, "The record").click();
   await expect(page.getByText(/reminder/i).first()).toBeVisible();
-  await page.goto("/");
-  await page.getByRole("tab", { name: "Waiting for broker" }).click();
+  await page.goto("/reports");
+  await page.getByRole("link", { name: /^Waiting for broker/ }).click();
   await expect(page.getByRole("columnheader", { name: "Waiting" })).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: "Delmar" })).toContainText(/Since today|working day/);
 });
@@ -212,6 +213,7 @@ test("the Holds page says how to see one in the demo, and following it works", a
   await expect(page.getByText(/open Lakefront Self Storage LLC, and change its business name to Tavrin Industrial/)).toBeVisible();
   await become(page, "assistant");
   await openFile(page, "Lakefront Self Storage LLC", "Ready to send");
+  await tab(page, "Papers").click();
   await page.getByRole("button", { name: "Change business name, the business" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox", { name: "Business name" }).fill("Tavrin Industrial");
@@ -269,8 +271,8 @@ test("a very long name and a very large value don't break the layout", async ({ 
   });
   await become(page, "assistant");
   await openFile(page, LARGE, "Ready to send");
-  await page.goto("/");
-  await page.getByRole("tab", { name: "Ready to send" }).click();
+  await page.goto("/reports");
+  await listLoaded(page);
   // The page is drawn on the server, so the long text is put into the row that's already there.
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 800 });

@@ -113,18 +113,13 @@ export function SendToUnderwriter({ file, draft, to, confirmSender }: { file: Fi
   );
 }
 
-/** Stands in for the broker in the demo, and says so. */
+/** Stands in for the broker in the demo, through the same inbox as any other email. */
 export function SimulateReply({ fileId }: { fileId: string }) {
   const { send, running, problem } = useRequest();
   const click = useClick();
   return (
-    <div className="grid justify-items-start gap-2 rounded border border-line bg-canvas p-4">
-      <p className="text-sm">
-        <strong className="font-medium">Demo only.</strong> The brokers here are invented, so nobody will write back. This sends the sample
-        broker&apos;s reply through the same inbox as any other email.
-      </p>
+    <div className="grid justify-items-start gap-2">
       <Button
-        variant="secondary"
         pendingLabel={running ? "Sending" : undefined}
         onClick={() => void send("reply", `submissions/${fileId}/simulate-reply`, { requestId: click.current() }).then((data) => data && click.done())}
       >

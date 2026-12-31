@@ -1,18 +1,19 @@
 "use client";
 
 import clsx from "clsx";
-import { Archive, BookOpen, ChartColumn, House, Users, type LucideIcon } from "lucide-react";
+import { Archive, BookOpen, ChartColumn, Files, House, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavigationLink } from "@/domain/navigation";
 
-const ICONS: Record<string, LucideIcon> = { "/": House, "/records": Archive, "/people": Users, "/results": ChartColumn, "/rules": BookOpen };
+const ICONS: Record<string, LucideIcon> = { "/": House, "/reports": Files, "/records": Archive, "/people": Users, "/results": ChartColumn, "/rules": BookOpen };
 const within = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
 export function Navigation({ links }: { links: readonly NavigationLink[] }) {
   const path = usePathname();
-  // A report belongs to the first screen, where its reader found it.
-  const current = links.find(({ href }) => href !== "/" && within(path, href))?.href ?? "/";
+  // An open report belongs to Reports, or to the first screen for people without that link.
+  const place = within(path, "/submissions") ? "/reports" : path;
+  const current = links.find(({ href }) => href !== "/" && within(place, href))?.href ?? "/";
   return (
     <nav aria-label="Main" className="flex flex-wrap gap-1 lg:flex-col">
       {links.map(({ href, label }) => {

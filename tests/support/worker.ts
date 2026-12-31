@@ -15,6 +15,8 @@ const agents = scriptedAgents({
   analyst: [
     (request) => {
       const advice = adviceFor(briefOf(request));
+      const asked = /<assistant_feedback>\n(.+)\n<\/assistant_feedback>/.exec(briefOf(request))?.[1];
+      if (asked) return { ...advice, finding: "A plain summary, now with the roof.", answers: [{ asked, did: "changed" as const, why: "The headline now covers it." }] };
       if (!briefOf(request).includes("Delmar")) return advice;
       const concern = { severity: "high" as const, title: "Roof never inspected", text: "The roof at Akron has never been inspected.", sources: ["locations.2.yearBuilt"] };
       return { ...advice, concerns: [concern, ...advice.concerns] };

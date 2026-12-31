@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
 import { FillDesk, SeeReports } from "@/components/demo";
 import { Decisions } from "@/components/home/decisions";
-import { AssistantQueue, DecisionQueue, HoldsQueue, RecordsList, StatusQueue } from "@/components/queue";
+import { AssistantHome } from "@/components/home/assistant";
+import { DecisionQueue, HoldsQueue, RecordsList, StatusQueue } from "@/components/queue";
 import { ListLoading } from "@/components/ui/states";
 import { product } from "@/config/product";
 import type { Person, Role } from "@/domain/people";
@@ -35,7 +36,7 @@ async function Home({ person }: { person: Person }) {
   const queue = await listFiles(db, person);
   switch (person.role) {
     case "assistant":
-      return <AssistantQueue queue={queue} emails={await listOtherEmails(db, person)} />;
+      return <AssistantHome queue={queue} otherEmails={(await listOtherEmails(db, person)).length} />;
     case "underwriter":
       return <Decisions queue={queue} {...(inDemo() && queue.files.length === 0 ? { empty: await emptyDesk(db, person) } : {})} />;
     case "senior_underwriter":

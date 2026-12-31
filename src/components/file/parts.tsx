@@ -56,26 +56,6 @@ export function FileHeader({ file, back = HOME.assistant, backTo = "/", line, ba
   );
 }
 
-/** Where the preparation came from, when it wasn't a live run of the agents. */
-export function HowPrepared({ file }: { file: FullView }) {
-  if (file.status === "received" || file.status === "preparing") return null;
-  return (
-    <>
-      {file.byHand && (
-        <p>
-          <Badge tone="warn">Prepared by hand</Badge>
-        </p>
-      )}
-      {file.reading?.recordedAt && !file.byHand && (
-        <p className="text-sm text-ink-muted">
-          The AI worked on this sample on {formatMoment(file.reading.recordedAt)}. Its real answers were saved and are used again here. The
-          checks ran just now.
-        </p>
-      )}
-    </>
-  );
-}
-
 export function Facts({ file }: { file: FullView }) {
   const canCorrect = file.actions.includes("correct_fact");
   const sections = factSections(file.facts);
@@ -161,31 +141,6 @@ export function Conversation({ file }: { file: FullView }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-/** Things the Reader wasn't sure of. A person should look, but they don't stop the file. */
-export function Noticed({ file }: { file: FullView }) {
-  const { reading } = file;
-  if (!reading || file.byHand) return null;
-  const { unclear, instructions } = reading;
-  if (!unclear.length && !instructions.length) return null;
-  return (
-    <Section title="Worth a look" id="noticed">
-      <ul className="grid gap-2">
-        {instructions.map(({ source, text }) => (
-          <li key={source}>
-            A document contains text that tries to tell the AI what to do. It was ignored: “{text}”{" "}
-            <Sources file={file} sources={[source]} />
-          </li>
-        ))}
-        {unclear.map(({ source, text }) => (
-          <li key={source}>
-            {text} <Sources file={file} sources={[source]} />
-          </li>
-        ))}
-      </ul>
-    </Section>
   );
 }
 

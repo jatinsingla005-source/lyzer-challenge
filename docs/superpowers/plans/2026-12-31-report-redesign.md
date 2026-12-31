@@ -231,7 +231,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 **Files:** create `src/components/home/assistant.tsx`, `src/components/report/assistant-panel.tsx`, `src/domain/action-list.ts` (`actionsFor(files: readonly FileRow[]): ActionItem[]`); test `tests/unit/screens.test.ts`, `tests/e2e/assistant.spec.ts`.
 
-- [ ] Tests: order of actions, at most five, every status in the spec's table, requesting a change and then sending, "Incomplete report" shown to both people. Implement, commit.
+- [x] Tests: order of actions, at most five, every status in the spec's table, requesting a change and then sending, "Incomplete report" shown to both people. Implement, commit.
 
 ### Task 18: Ask
 

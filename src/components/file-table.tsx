@@ -15,7 +15,7 @@ const DECIDED = { quote: "Quoted", decline: "Declined" } as const;
 
 const days = (count: number) => (count === 0 ? "Since today" : count === 1 ? "1 working day" : `${count} working days`);
 
-export const countOf = (count: number) => (count === 1 ? "1 submission" : `${count} submissions`);
+export const countOf = (count: number, thing = "submission") => (count === 1 ? `1 ${thing}` : `${count} ${thing}s`);
 
 /** One list of files. `groups` puts a heading above each part of it. */
 export function FileTable({

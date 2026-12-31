@@ -7,7 +7,7 @@ type StateProps = {
   children: ReactNode;
   action?: ReactNode;
   /** Use h1 when this is the whole page. */
-  heading?: "h1" | "h2";
+  heading?: "h1" | "h2" | "h3";
 };
 
 /** What the list is for, and what will appear in it. */

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { HOME } from "@/domain/navigation";
+import { HOME, WORKS_IN_REPORTS } from "@/domain/navigation";
 import { ROLE_NAMES, type Role } from "@/domain/people";
 import { become, expect, expectAccessible, listLoaded, nameOf, openFile, PATIENTLY, personMenu, signedInAs, switchTo, test } from "../support/browser";
 
@@ -93,40 +93,33 @@ test("a first visit says who to start as, and an empty desk leads back to the as
   await signedInAs(page, "assistant");
 });
 
-test("a first visit ends on the files that need something, unless the visitor picked a tab", async ({ page }) => {
+test("a first visit fills up by itself, and a filter the visitor picked stays picked", async ({ page }) => {
   test.setTimeout(90_000);
-  const selected = page.getByRole("tab", { selected: true });
-  const prepared = () => expect(page.getByRole("tab", { name: "Preparing (0)" })).toBeVisible(PATIENTLY);
+  const todo = page.getByRole("region", { name: "To do" });
+  const filter = (name: RegExp) => page.getByRole("navigation", { name: "Filter by status" }).getByRole("link", { name });
   await page.goto("/");
   await continueAs(page, "assistant");
-  await prepared();
-  await expect(selected).toHaveText("Needs information (3)");
-  await expect(page.getByRole("row").filter({ hasText: "Delmar" })).toBeVisible();
+  await expect(todo.getByRole("listitem").filter({ hasText: "Delmar" })).toContainText("Year built is missing for Akron.", PATIENTLY);
+  await expect(page.getByRole("status").filter({ hasText: "being prepared" })).toHaveCount(0, PATIENTLY);
+  await expect(page.getByRole("link", { name: /^Missing details/ })).toContainText("3");
 
   await choose(page, "Reset demo");
   await page.getByRole("dialog").getByRole("button", { name: "Reset demo" }).click();
-  await expect(page.getByRole("tab", { name: "Needs information (0)" })).toBeVisible();
-  await page.getByRole("tab", { name: "Waiting for broker" }).click();
-  await prepared();
-  await expect(selected).toHaveText("Waiting for broker (0)");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.goto("/reports");
+  await expect(filter(/^Needs information/)).toBeVisible(PATIENTLY);
+  await filter(/^Needs information/).click();
+  await expect(filter(/^Needs information/)).toHaveAttribute("aria-current", "true");
+  await expect(filter(/^Preparing/)).toHaveCount(0, PATIENTLY);
+  await expect(filter(/^Needs information/)).toHaveAttribute("aria-current", "true");
+  await expect(filter(/^Needs information/)).toContainText("3");
 });
 
 /** Nothing has been sent to an underwriter yet, so this is the first row of "What each role can see". */
 test("each role sees only what it may see, in the same workspace", async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto("/");
-  // The assistant's queue is in tabs, and each tab says how many files it holds.
-  const tabs = page.getByRole("tab", { name: /^(Needs information|Ready to send)/ });
   const files = page.getByRole("row").filter({ hasText: "TCI-" });
-  const shown = async (role: Role) => {
-    if (role !== "assistant") return files.count();
-    let count = 0;
-    for (const tab of await tabs.all()) {
-      await tab.click();
-      count += await files.count();
-    }
-    return count;
-  };
   const rows: [Role, number][] = [
     ["assistant", 8],
     ["underwriter", 0],
@@ -140,10 +133,12 @@ test("each role sees only what it may see, in the same workspace", async ({ page
     if (role !== "compliance_lead") await expect(heading(page)).toHaveText(HOME[role]);
     // Compliance starts with what is on hold. Everything else is under Records.
     if (role === "compliance_lead") await page.goto("/records");
+    // The assistant and the underwriter have an overview first, and every report under Reports.
+    if (WORKS_IN_REPORTS.includes(role)) await page.goto("/reports");
     await expect(async () => {
       await page.reload();
       await listLoaded(page);
-      expect(await shown(role)).toBe(count);
+      expect(await files.count()).toBe(count);
     }).toPass({ timeout: 30_000 });
     const names = role === "assistant" || role === "compliance_lead";
     expect((await page.content()).includes(BUSINESS), role).toBe(names);
