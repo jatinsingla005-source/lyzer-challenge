@@ -23,6 +23,6 @@ export function approvalCount(role: Role, files: readonly FileRow[]): number {
     return emails.length + reports.length;
   }
   if (role !== "underwriter") return 0;
-  const { toDecide, toReply } = decisionQueue(role, files);
-  return toReply.length + toDecide.reduce((total, { files: each }) => total + each.length, 0);
+  const { toDecide, toReply, wroteAgain } = decisionQueue(role, files);
+  return toReply.length + wroteAgain.length + toDecide.reduce((total, { files: each }) => total + each.length, 0);
 }

@@ -22,6 +22,15 @@ const byAgeThenSize = (a: FileRow, b: FileRow) =>
 /** The broker knows the decision, or the case was closed. Nothing is left to do. */
 export const isFinished = ({ status, details }: FileRow) => status === "closed" || (status === "decided" && !details?.replyNotSent);
 
+export type Outcome = "quoted" | "declined" | "closed" | "hidden";
+
+/** How a finished case ended. "hidden" is a decided case whose details this person may not see. */
+export function outcomeOf({ status, details }: FileRow): Outcome {
+  if (status === "closed") return "closed";
+  if (!details?.decision) return "hidden";
+  return details.decision === "quote" ? "quoted" : "declined";
+}
+
 export function decisionQueue(role: Role, files: readonly FileRow[]): DecisionQueue {
   const waitsFor = role === "senior_underwriter" ? "with_senior" : "with_underwriter";
   const deciding = files.filter(({ status }) => status === waitsFor);

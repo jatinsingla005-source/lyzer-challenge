@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isFinished } from "@/domain/decision-queue";
+import { isFinished, outcomeOf } from "@/domain/decision-queue";
 import { formatDate } from "@/domain/dates";
 import { timeTaken } from "@/domain/pace";
 import type { FileRow, Queue } from "@/domain/views";
@@ -11,11 +11,20 @@ import { Badge } from "./ui/badge";
 import { EmptyState } from "./ui/states";
 import { Table, TableCell, TableHeader, TableRow } from "./ui/table";
 
-const DECIDED = { quote: { label: "Quoted", tone: "good" }, decline: { label: "Declined", tone: "bad" } } as const;
+const OUTCOMES = {
+  quoted: { label: "Quoted", tone: "good" },
+  declined: { label: "Declined", tone: "bad" },
+  closed: { label: "Closed", tone: "neutral" },
+  hidden: { label: "Decided", tone: "neutral" },
+} as const;
+/** A referred case shows the assistant its status and nothing more. */
+const HIDDEN = "Not shown to you";
 
 function Finished({ file }: { file: FileRow }) {
   const { details } = file;
-  const decided = file.status === "decided" && details?.decision ? DECIDED[details.decision] : null;
+  const outcome = outcomeOf(file);
+  const { label, tone } = OUTCOMES[outcome];
+  const hidden = outcome === "hidden";
   return (
     <TableRow>
       <TableCell className="min-w-44 font-medium wrap-anywhere">
@@ -24,13 +33,15 @@ function Finished({ file }: { file: FileRow }) {
         </Link>
         <span className="block font-normal text-ink-muted">{[file.reference, details?.brokerFirm].filter(Boolean).join(" · ")}</span>
       </TableCell>
-      <TableCell>{details?.recommends ? RECOMMENDED[details.recommends].label : "No recommendation"}</TableCell>
+      <TableCell>{hidden ? HIDDEN : details?.recommends ? RECOMMENDED[details.recommends].label : "No recommendation"}</TableCell>
       <TableCell className="min-w-44">
-        {decided ? <Badge tone={decided.tone}>{decided.label}</Badge> : <Badge tone="neutral">Closed</Badge>}
-        {!decided && details?.closedReason && <span className="mt-1 block wrap-anywhere text-ink-muted">{details.closedReason}</span>}
+        <Badge tone={tone}>{label}</Badge>
+        {outcome === "closed" && details?.closedReason && <span className="mt-1 block wrap-anywhere text-ink-muted">{details.closedReason}</span>}
       </TableCell>
       <TableCell>
-        {decided && details ? (
+        {hidden ? (
+          HIDDEN
+        ) : outcome !== "closed" && details ? (
           <>
             {details.decidedBy}
             {details.decidedAt && <span className="block text-ink-muted">{formatMoment(details.decidedAt)}</span>}
@@ -40,7 +51,7 @@ function Finished({ file }: { file: FileRow }) {
         )}
       </TableCell>
       <TableCell className="whitespace-nowrap">{formatDate(file.receivedOn)}</TableCell>
-      <TableCell className="whitespace-nowrap">{decided && details?.repliedAt ? timeTaken(file.receivedAt, details.repliedAt) : "No reply"}</TableCell>
+      <TableCell className="whitespace-nowrap">{hidden ? HIDDEN : outcome !== "closed" && details?.repliedAt ? timeTaken(file.receivedAt, details.repliedAt) : "No reply"}</TableCell>
     </TableRow>
   );
 }
