@@ -1,4 +1,4 @@
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, test } from "../support/browser";
+import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, tab, test } from "../support/browser";
 
 test("Delmar goes from an email to a recorded decision, and the record shows every step", async ({ page }) => {
   test.setTimeout(90_000);
@@ -32,12 +32,13 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   await page.getByRole("link", { name: "Delmar Print Works Inc" }).click();
   await expect(page).toHaveURL(file);
   await expectAccessible(page);
-  await expect(page.getByText("The checker disagreed on 1 point")).toBeVisible();
+  await button(page, "The second check disagreed on 1 point").click();
+  await expect(page.getByRole("dialog")).toContainText("The application says more than this.");
+  await page.keyboard.press("Escape");
+  await tab(page, "Past cases").click();
   await expect(page.getByText("How it differs:").first()).toBeVisible();
-  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
-  await button(page, "Record decision").click();
-  await expect(page.getByRole("radio", { name: "Quote", exact: true })).toBeFocused();
-  await page.getByRole("radio", { name: "Quote", exact: true }).check();
+  await expect(button(page, "Record decision")).toHaveCount(0);
+  await button(page, "Quote").click();
   await page.getByRole("textbox", { name: /^Reason/ }).fill("Sprinklers throughout and one small claim.");
   await page.getByRole("textbox", { name: /^Conditions/ }).fill("A roof inspection at Akron within 60 days.");
   await button(page, "Record decision").click();
@@ -55,6 +56,7 @@ test("Delmar goes from an email to a recorded decision, and the record shows eve
   await button(page, "Send email").click();
   await expect(page.getByText("The broker has been told")).toBeVisible();
 
+  await tab(page, "History").click();
   await more(page, "The record").click();
   const record = page.locator("details").filter({ has: more(page, "The record") }).getByRole("listitem");
   const steps = await record.locator("p:first-child").allTextContents();

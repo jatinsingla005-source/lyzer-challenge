@@ -215,7 +215,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 **Files:** create `src/components/report/{page,header,figures,building,claims-chart,points,terms,decision-panel}.tsx`; modify `src/app/submissions/[id]/page.tsx`; delete replaced parts of `src/components/file/{review,advice,decision}.tsx`; test `tests/e2e/report.spec.ts`, and update `delmar` and `handoffs`.
 
 - Tabs: Report, Papers, Past cases, History. The panel is sticky from 1024px.
-- [ ] Tests: decision buttons in view at 1280 × 800, under 300 words, every source opens, each state in the spec's "Deciding" paragraph, axe. Implement, look at it in the browser at three widths, commit.
+- [x] Tests: decision buttons in view at 1280 × 800, under 300 words, every source opens, each state in the spec's "Deciding" paragraph, axe. Implement, look at it in the browser at three widths, commit.
 
 ### Task 16: Daniel's Home
 

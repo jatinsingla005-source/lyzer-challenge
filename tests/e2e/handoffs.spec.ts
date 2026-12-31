@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, test } from "../support/browser";
+import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, signedInAs, tab, test } from "../support/browser";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const row = (page: Page, name: string) => page.getByRole("row").filter({ hasText: name });
@@ -23,10 +23,11 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
 
   await page.getByRole("link", { name: "Kessler Machine Shop" }).click();
   await expect(heading(page)).toHaveText("Kessler Machine Shop Inc");
-  for (const choice of ["Quote", "Decline", "Refer to a senior underwriter"]) {
-    await expect(page.getByRole("radio", { name: choice, exact: true })).not.toBeChecked();
+  for (const choice of ["Quote", "Refer", "Decline"]) {
+    await expect(button(page, choice)).toHaveAttribute("aria-pressed", "false");
   }
   // The record says who sent it, as it would for any other file.
+  await tab(page, "History").click();
   await more(page, "The record").click();
   await expect(page.getByText("Sent the file to an underwriter")).toBeVisible();
   await expect(async () => {

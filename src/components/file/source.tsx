@@ -42,57 +42,69 @@ function Lines({ view, cited }: { view: SourceView; cited: ReadonlySet<string> }
   );
 }
 
+/** One document, email or note as text. It loads when it appears, so give it a new key for another one. */
+export function DocumentText({ fileId, source, cited = [] }: { fileId: string; source: string; cited?: readonly string[] }) {
+  const [loaded, setLoaded] = useState<Loaded>();
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    let wanted = true;
+    void get<SourceView>(`submissions/${fileId}/source/${source}`).then((answer) => {
+      if (wanted) setLoaded(answer.ok ? { view: answer.data } : { problem: answer.message });
+    });
+    return () => {
+      wanted = false;
+    };
+  }, [fileId, source, tries]);
+  if (!loaded) {
+    return (
+      <Loading label="Opening the document">
+        <div className="grid gap-3">
+          {Array.from({ length: 8 }, (_, index) => (
+            <Skeleton key={index} />
+          ))}
+        </div>
+      </Loading>
+    );
+  }
+  if ("problem" in loaded) {
+    const again = () => {
+      setLoaded(undefined);
+      setTries(tries + 1);
+    };
+    return (
+      <ErrorState title="This didn't open" action={<Button onClick={again}>Try again</Button>}>
+        {loaded.problem}
+      </ErrorState>
+    );
+  }
+  const { view } = loaded;
+  return (
+    <div className="grid gap-4">
+      {view.documentId && (
+        <a href={`/api/documents/${view.documentId}`} download className="inline-flex min-h-6 items-center justify-self-start text-sm text-brand underline underline-offset-4">
+          Download original
+        </a>
+      )}
+      <Lines view={view} cited={new Set(cited)} />
+    </div>
+  );
+}
+
+export const OPENS_DOCUMENT = "The highlighted text is where this came from.";
+
 /** Opens one document, email or note beside the page. `cited` are the lines a fact came from. */
 export function SourceLink({ fileId, source, cited = [], label }: { fileId: string; source: string; cited?: readonly string[]; label: string }) {
-  const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState<Loaded>();
-  async function load() {
-    setLoaded(undefined);
-    const answer = await get<SourceView>(`submissions/${fileId}/source/${source}`);
-    setLoaded(answer.ok ? { view: answer.data } : { problem: answer.message });
-  }
-  const view = loaded && "view" in loaded ? loaded.view : undefined;
   return (
     <SidePanel
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (next) void load();
-      }}
-      title={view?.title ?? label}
-      description={cited.length ? "The highlighted text is where this came from." : "The text we read from it."}
+      title={label}
+      description={cited.length ? OPENS_DOCUMENT : "The text we read from it."}
       trigger={
         <button type="button" className="min-h-6 text-left text-sm text-brand underline underline-offset-4 wrap-anywhere">
           {label}
         </button>
       }
-      footer={
-        view?.documentId && (
-          <a
-            href={`/api/documents/${view.documentId}`}
-            download
-            className="inline-flex min-h-10 items-center rounded border border-control-line bg-surface px-4 py-2 text-sm font-medium hover:bg-canvas"
-          >
-            Download original
-          </a>
-        )
-      }
     >
-      {!loaded && (
-        <Loading label="Opening the document">
-          <div className="grid gap-3">
-            {Array.from({ length: 8 }, (_, index) => (
-              <Skeleton key={index} />
-            ))}
-          </div>
-        </Loading>
-      )}
-      {loaded && "problem" in loaded && (
-        <ErrorState title="This didn't open" action={<Button onClick={() => void load()}>Try again</Button>}>
-          {loaded.problem}
-        </ErrorState>
-      )}
-      {view && <Lines view={view} cited={new Set(cited)} />}
+      <DocumentText fileId={fileId} source={source} cited={cited} />
     </SidePanel>
   );
 }

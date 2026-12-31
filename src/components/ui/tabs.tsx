@@ -17,6 +17,7 @@ export function Tabs({ label, tabs, defaultValue }: { label: string; tabs: reado
           <Radix.Trigger
             key={tab.value}
             value={tab.value}
+            data-tab={tab.value}
             disabled={tab.disabled}
             className="-mb-px min-h-10 border-b-2 border-transparent text-sm font-medium text-ink-muted hover:text-ink disabled:cursor-not-allowed disabled:line-through data-[state=active]:border-brand data-[state=active]:text-brand"
           >

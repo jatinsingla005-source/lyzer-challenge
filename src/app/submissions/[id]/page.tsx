@@ -5,7 +5,8 @@ import { AppShell } from "@/components/app-shell";
 import { HandOn } from "@/components/demo";
 import { FileHeader } from "@/components/file/parts";
 import { PrepareFile } from "@/components/file/prepare";
-import { ReviewFile } from "@/components/file/review";
+import { DecisionPanel } from "@/components/report/decision-panel";
+import { ReportPage } from "@/components/report/page";
 import { holderOf } from "@/domain/handover";
 import { HOME } from "@/domain/navigation";
 import { viewer } from "@/server/auth/page";
@@ -14,7 +15,7 @@ import { DEMO_CAST, inDemo } from "@/server/demo/cast";
 import { readAudit, readFile } from "@/server/files/read";
 import { Problem } from "@/server/problems";
 
-export const metadata: Metadata = { title: "Submission" };
+export const metadata: Metadata = { title: "Report" };
 
 export default async function FilePage({ params }: { params: Promise<{ id: string }> }) {
   const person = await viewer();
@@ -29,13 +30,10 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   const record = file.level === "full" && file.actions.includes("read_audit") ? await readAudit(database(), person, id) : null;
   const holder = holderOf(file.status);
   const next = inDemo() && holder !== person.role && ["assistant", "underwriter", "senior_underwriter"].includes(person.role) ? holder : null;
+  const handOn = next && <HandOn role={next} name={DEMO_CAST[next].name} />;
   return (
     <AppShell person={person}>
-      {next && (
-        <div className="pb-6">
-          <HandOn role={next} name={DEMO_CAST[next].name} />
-        </div>
-      )}
+      {handOn && person.role === "assistant" && <div className="pb-6">{handOn}</div>}
       {file.level === "status" ? (
         <div className="grid gap-6">
           <FileHeader file={file} back={HOME[person.role]} />
@@ -44,7 +42,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
       ) : person.role === "assistant" ? (
         <PrepareFile file={file} record={record} signedBy={person.name} />
       ) : (
-        <ReviewFile file={file} record={record} signedBy={person.name} back={HOME[person.role]} />
+        <ReportPage file={file} record={record} panel={<DecisionPanel file={file} record={record} signedBy={person.name} next={handOn} />} />
       )}
     </AppShell>
   );

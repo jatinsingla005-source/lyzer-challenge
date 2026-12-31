@@ -38,6 +38,12 @@ describe("Kessler's report", () => {
     expect(report.figures[2]!.note).toBe("3 claims");
   });
 
+  it("says where it is, or how many places there are", () => {
+    expect(report.place).toBe("Saginaw, MI");
+    expect(reportOf(file(factsOf("practice-20-copperline"))).place).toMatch(/^\d+ locations$/);
+    expect(reportOf(file([])).place).toBeNull();
+  });
+
   it("shows what a calculation was made from", () => {
     const ratio = report.figures[3]!;
     expect(ratio.inputs).toContainEqual({ label: "Premium, policy 1", text: "$52,300", sources: kessler.find(({ key }) => key === "policies.1.premium")!.values[0]!.sources });
@@ -98,6 +104,11 @@ describe("the amber labels", () => {
   it("don't appear for a check that passed, one that's waiting, or a minor point", () => {
     expect(flags({ rules: [rule("J01", ["locations.1.yearBuilt"], "pass"), rule("J02", ["history.claims.1.amount"], "missing")] })).toEqual([]);
     expect(flags({ recommendation: advice({ concerns: [concern("a", "low", ["insured.employees"])] }) })).toEqual([]);
+  });
+
+  it("don't blame the size of a building for a rule about its value", () => {
+    const labels = flags({ rules: [rule("R01", ["locations.1.buildingValue", "locations.1.contentsValue"])] }).map(([label]) => label);
+    expect(labels).toEqual(["Insured value"]);
   });
 
   it("put a failed check before a concern, and the most serious concern first", () => {
@@ -174,6 +185,19 @@ describe("other shapes of report", () => {
     expect(moreConcerns).toHaveLength(2);
     const serious = Array.from({ length: 6 }, (_, index) => concern(`${index}`, "high", []));
     expect(reportOf(file(kessler, { recommendation: advice({ concerns: [...some, ...serious] }) })).concerns).toHaveLength(8);
+  });
+
+  it("keeps minor concerns out of the way, even when there's room", () => {
+    const report = reportOf(file(kessler, { recommendation: advice({ concerns: [concern("a", "low", []), concern("b", "medium", [])] }) }));
+    expect(report.concerns.map(({ id }) => id)).toEqual(["b"]);
+    expect(report.moreConcerns.map(({ id }) => id)).toEqual(["a"]);
+  });
+
+  it("says a disaster fact once when the agent wrote about it, unless something is wrong with it", () => {
+    const disaster = { text: "It isn't in a flood zone, the application says.", sources: ["risk.catastrophe"] };
+    const labels = (changes: Partial<ReportFile>) => reportOf(file(kessler, { recommendation: advice({ disaster }), ...changes })).disaster.map(({ label }) => label);
+    expect(labels({})).toEqual(["Wind and hail deductible"]);
+    expect(labels({ facts: without(kessler, /^risk\.catastrophe/) })).toEqual(["Flood or earthquake zone", "Wind and hail deductible"]);
   });
 
   it("says when cover was declined before, and only then", () => {

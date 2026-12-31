@@ -66,3 +66,29 @@ export async function openFile(page: Page, name: string, status: string) {
   await row.getByRole("link", { name }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
 }
+
+export const tab = (page: Page, name: string) => page.getByRole("tab", { name: new RegExp(`^${name}`) });
+
+/** The words someone sees in the page's own part, without what's folded away or only read aloud. */
+export const wordsOnScreen = (page: Page) =>
+  page.locator("main").evaluate((main: HTMLElement) => {
+    const hidden = [...main.querySelectorAll<HTMLElement>(".sr-only")];
+    hidden.forEach((element) => (element.style.display = "none"));
+    const { length } = main.innerText.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+    hidden.forEach((element) => (element.style.display = ""));
+    return length;
+  });
+
+/** Does one thing to a file through the API, for the steps a test isn't about. */
+export async function act(page: Page, action: string, input: object = {}) {
+  const id = new URL(page.url()).pathname.split("/").pop()!;
+  const status = await page.evaluate(
+    async ([file, name, body]) => {
+      const { version } = (await (await fetch(`/api/submissions/${file}`)).json()) as { version: number };
+      const request = JSON.stringify({ requestId: crypto.randomUUID(), version, input: body });
+      return (await fetch(`/api/submissions/${file}/${name}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: request })).status;
+    },
+    [id, action, input] as const,
+  );
+  expect(status, action).toBe(200);
+}

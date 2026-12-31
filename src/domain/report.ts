@@ -1,6 +1,6 @@
 import { formatDate, type IsoDate, yearsBefore } from "./dates";
-import { type FactBook, openFacts } from "./facts";
-import { locationName } from "./gaps";
+import { openFacts } from "./facts";
+import { locationName, townOf } from "./gaps";
 import { factLabel, fullDollars, showValue } from "./labels";
 import { type Calculated, claimsToPremium, policyYears, type PolicyYear, roofAge, valuePerSquareFoot, worstCaseLoss } from "./report-figures";
 import { historyClaims, locationKey, sumOf, valueKeys } from "./rules/shared";
@@ -55,6 +55,8 @@ export interface ReportCheck {
 }
 
 export interface Report {
+  /** "Saginaw, MI", or "5 locations". */
+  place: string | null;
   figures: ReportFigure[];
   business: ReportRow[];
   /** Largest value first. */
@@ -118,11 +120,17 @@ function rowsFrom({ facts, rules, recommendation }: ReportFile) {
   }
 
   /** `write` gets each fact as text. A part that isn't known is left out, and the row is missing when nothing is left. */
-  function row(label: string, keys: readonly string[], write: (...parts: (string | null)[]) => string | null = (first) => first ?? null): ReportRow {
+  function row(
+    label: string,
+    keys: readonly string[],
+    write: (...parts: (string | null)[]) => string | null = (first) => first ?? null,
+    /** The facts that can raise a label, when the row also uses others. */
+    about = keys,
+  ): ReportRow {
     const known = keys.filter((key) => show(key) !== null);
     const text = write(...keys.map(show));
-    if (!text) return { label, text: NOT_FOUND, state: "missing", sources: [], flag: flagFor(keys) };
-    return { label, text: capital(text), state: known.some((key) => book.disputed(key)) ? "disputed" : "known", sources: sourcesOf(known), flag: flagFor(known) };
+    if (!text) return { label, text: NOT_FOUND, state: "missing", sources: [], flag: flagFor(about) };
+    return { label, text: capital(text), state: known.some((key) => book.disputed(key)) ? "disputed" : "known", sources: sourcesOf(known), flag: flagFor(about.filter((key) => known.includes(key))) };
   }
   const inputs = (keys: readonly string[]): ReportInput[] => keys.map((key) => ({ label: factLabel(key), text: show(key) ?? NOT_FOUND, sources: sourcesOf([key]) }));
   function figure(label: string, keys: readonly string[], text: string | null, more: { note?: string | null; how?: string } = {}): ReportFigure {
@@ -176,7 +184,7 @@ function buildingOf({ book, row }: Rows, number: number, asOf: IsoDate): ReportB
       ),
       row("Systems", keys("wiring", "plumbing", "heating"), (wiring, plumbing, heating) => together(withWord("wiring", wiring ?? null), withWord("plumbing", plumbing ?? null), withWord("heating", heating ?? null))),
       row("Used for", keys("use")),
-      row("Size", keys("floorArea", ...(perFoot ? ["buildingValue"] : [])), (area) => (area ? together(`${area} sq ft`, perFoot && `insured at ${fullDollars(perFoot.value)} for each`) : null)),
+      row("Size", keys("floorArea", ...(perFoot ? ["buildingValue"] : [])), (area) => (area ? together(`${area} sq ft`, perFoot && `insured at ${fullDollars(perFoot.value)} for each`) : null), keys("floorArea")),
       row("Sprinklers", keys("sprinklers")),
       row("Alarms", keys("alarms")),
       row("Fire service", keys("protectionClass", "hydrant", "fireStation"), (level, hydrant, station) => together(withWord("class", level ?? null), withWord("hydrant", hydrant ?? null), withWord("station", station ?? null))),
@@ -210,6 +218,12 @@ function claimsOf(rows: Rows, { recommendation, asOf }: ReportFile): Report["cla
     none: found === undefined ? "The claims history isn't in the papers." : found.length ? null : "No claims in the history.",
     pattern: recommendation?.claimsPattern ?? null,
   };
+}
+
+function placeOf({ book }: Rows): string | null {
+  const [first, ...rest] = book.locations;
+  if (first === undefined) return null;
+  return rest.length ? `${rest.length + 1} locations` : together(townOf(book, first) ?? null, book.text(locationKey(first, "state")) ?? null);
 }
 
 /** Splits "about $48,000, with a lower deductible" so that the amount can stand by itself. */
@@ -252,8 +266,14 @@ export function reportOf(file: ReportFile): Report {
   const { book, row, sourcesOf } = rows;
   const { recommendation, rules, asOf } = file;
   const concerns = bySeverity(recommendation?.concerns ?? []);
-  const shown = Math.max(CONCERNS_SHOWN, concerns.filter(({ severity }) => severity === "high").length);
+  const count = (...severities: Concern["severity"][]) => concerns.filter(({ severity }) => severities.includes(severity)).length;
+  const shown = Math.max(Math.min(CONCERNS_SHOWN, count("high", "medium")), count("high"));
+  const zone = row("Flood or earthquake zone", ["risk.catastrophe", "risk.catastropheDetail"], (answer, detail) =>
+    answer === "No" ? "No, according to the application" : ((answer === "Yes" ? (detail ?? "Yes, according to the application") : answer) ?? null),
+  );
+  const alreadySaid = recommendation?.disaster && zone.state === "known" && !zone.flag;
   return {
+    place: placeOf(rows),
     figures: figuresOf(rows, file),
     business: businessRows(rows),
     buildings: book.locations.map((location) => buildingOf(rows, location, asOf)).toSorted((a, b) => (b.value ?? -1) - (a.value ?? -1)),
@@ -264,9 +284,7 @@ export function reportOf(file: ReportFile): Report {
     moreConcerns: concerns.slice(shown),
     terms: [row("Cover starts", ["cover.start"]), row("Deductible", ["terms.deductible"]), row("Business income", ["terms.businessIncome"])],
     disaster: [
-      row("Flood or earthquake zone", ["risk.catastrophe", "risk.catastropheDetail"], (answer, detail) =>
-        answer === "No" ? "No, according to the application" : ((answer === "Yes" ? (detail ?? "Yes, according to the application") : answer) ?? null),
-      ),
+      ...(alreadySaid ? [] : [zone]),
       row("Wind and hail deductible", ["terms.windAndHail"]),
     ],
     disasterNote: recommendation?.disaster ?? null,

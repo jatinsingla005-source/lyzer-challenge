@@ -60,19 +60,18 @@ test("each role's main work can be done with the keyboard alone", async ({ page 
   await switchTo(page, "underwriter");
   await press(page, page.getByRole("link", { name: LARGE }));
   await expect(heading(page)).toHaveText(LARGE);
-  await expect(page.getByRole("radio", { name: "Quote", exact: true })).toBeDisabled();
-  await tabTo(page, page.getByRole("radio", { name: "Decline", exact: true }));
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("radio", { name: "Refer to a senior underwriter" })).toBeChecked();
+  await expect(button(page, "Quote")).toBeDisabled();
+  await press(page, button(page, "Refer"));
+  await expect(button(page, "Refer")).toHaveAttribute("aria-pressed", "true");
   await type(page, page.getByRole("textbox", { name: /^Reason/ }), "Above my limit.");
-  await press(page, button(page, "Refer this file"));
-  await expect(button(page, "Refer this file")).toHaveCount(0);
+  await press(page, button(page, "Record referral"));
+  await expect(button(page, "Record referral")).toHaveCount(0);
 
   await switchTo(page, "senior_underwriter");
   await press(page, page.getByRole("link", { name: LARGE }));
   await expect(page.getByText("This has been done, so Ellen Park decides now.")).toBeVisible();
   await expect(heading(page)).toHaveText(LARGE);
-  await press(page, page.getByRole("radio", { name: "Quote", exact: true }), "Space");
+  await press(page, button(page, "Quote"), "Space");
   await type(page, page.getByRole("textbox", { name: /^Reason/ }), "Modern building with sprinklers.");
   await press(page, button(page, "Record decision"));
   await press(page, button(page, "Send email"));

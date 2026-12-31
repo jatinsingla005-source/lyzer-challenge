@@ -13,15 +13,13 @@ import { Button } from "./ui/button";
 export function HandOn({ role, name }: { role: Role; name: string }) {
   const { switchTo, running, problem } = useSwitchPerson();
   return (
-    <aside aria-label="Demo" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded border border-line bg-surface p-4">
-      <p>
-        <strong className="font-medium">Demo only.</strong> The next step is {name}&apos;s. You can carry on as them.
-      </p>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <p className="text-sm">The next step is {name}&apos;s.</p>
       <Button variant="secondary" pendingLabel={running ? "Signing in" : undefined} onClick={() => void switchTo(role)}>
         {`Continue as ${name}`}
       </Button>
       <Problem>{problem}</Problem>
-    </aside>
+    </div>
   );
 }
 
