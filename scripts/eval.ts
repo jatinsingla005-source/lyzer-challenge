@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -8,20 +7,13 @@ import { DRAFTER_PROMPT_VERSION } from "@/agents/drafter";
 import { READER_PROMPT_VERSION } from "@/agents/reader/prompt";
 import { CASE_SETS } from "@/domain/case-truth";
 import { evalCase } from "@/evals/cases";
-import { copilotAgents, RequestCheck } from "@/evals/copilot";
 import { failuresIn, labelled, measure, practiceRounds, spentOn, whyNot, whyNotRetry, withRetried } from "@/evals/grade";
 import { EVALS, loadRuns } from "@/evals/load";
-import { type SavedRun, savedRunSchema } from "@/evals/run";
-import { agentsHashOf, RESERVE_USD, runCases } from "@/evals/runner";
-import { connect } from "@/server/database/client";
-import { migrateDatabase } from "@/server/database/migrate";
-import type { ReaderService } from "@/server/files/reading";
-import { webQueue } from "@/server/jobs/queues";
+import { AGENTS_VERSION, type SavedRun, savedRunSchema } from "@/evals/run";
+import { RESERVE_USD, runCases } from "@/evals/runner";
 import { referenceData } from "@/server/workspaces/reference-data";
-import { analysisSettings, readerSettings } from "@/worker/reader";
-import { connectCopilot } from "./copilot/connect";
 import { loadCases } from "./data/load";
-import { localDatabaseUrl } from "./local-database";
+import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./eval-live";
 
 /**
  * Sends test submissions through the real product and grades the results against known answers.
@@ -71,76 +63,32 @@ const find = () => {
   return run;
 };
 
-const git = (...args: string[]) => {
-  const { status, stdout } = spawnSync("git", args, { encoding: "utf8" });
-  if (status !== 0) throw new Error("Couldn't read the git status, so nothing was run.");
-  return stdout.trimEnd();
-};
-
-/** Saved runs don't change what's tested. */
-const unsavedFiles = () => git("status", "--porcelain").split("\n").filter((line) => line && !line.slice(3).startsWith("data/evals/")).map((line) => line.slice(3));
-
-function limit(): number {
-  const limitUsd = Number(values.limit);
-  if (!(limitUsd > 0)) throw new Error("Say how many dollars this may cost, such as --limit 3.");
-  return limitUsd;
-}
-
-function currentAgents() {
-  const { analyst, checker, drafter } = analysisSettings();
-  const settings = { reader: readerSettings(), analyst, checker, drafter };
-  return { settings, agentsHash: agentsHashOf(settings) };
-}
-
-/** Runs the submissions through the live agents, against a database of their own. */
-async function live(cases: ReturnType<typeof evalCase>[], limitUsd: number, checkerEnabled: boolean, { reader, ...others }: ReturnType<typeof currentAgents>["settings"]) {
-  const url = localDatabaseUrl();
-  await migrateDatabase(url);
-  const db = connect(url, 10);
-  const check = new RequestCheck();
-  const { client, stop } = await connectCopilot(check);
-  const { ask, turn } = copilotAgents(client, check);
-  // The limit is kept by the run itself, so the live product's own daily limit doesn't apply.
-  const service: ReaderService = {
-    ask,
-    settings: reader,
-    enabled: true,
-    dailyLimitUsd: Number.MAX_SAFE_INTEGER,
-    analysis: { turn, ...others, checkerEnabled },
-    recorded: new Map(),
-  };
-  try {
-    const result = await runCases(db, cases, service, {
+const live = (cases: ReturnType<typeof evalCase>[], limitUsd: number, checkerEnabled: boolean) =>
+  withLiveAgents(checkerEnabled, ({ db, service }) =>
+    runCases(db, cases, service, {
       limitUsd,
       onCase: ({ id, grade, seconds, costMicros, problem }) =>
         console.log(`${id}: ${grade.facts.right} of ${grade.facts.needed} facts, group ${grade.group.right ? "right" : "WRONG"}, rules ${grade.rules.right ? "right" : "WRONG"}, ${seconds} s, about $${(costMicros / 1e6).toFixed(3)}${problem ? `, ${problem}` : ""}`),
-    });
-    if (check.differences.length) throw new Error(`This didn't test the product, so nothing was saved. ${[...new Set(check.differences)].join(" ")}`);
-    return result;
-  } finally {
-    await stop();
-    await (await webQueue()).stop();
-    await db.$client.end();
-  }
-}
+    }),
+  );
 
 /** Runs one practice submission to see that everything connects. */
 async function tryOne(): Promise<void> {
   const one = loadCases("practice").find(({ id }) => id === name);
   if (!one) throw new Error("Name a practice submission, such as practice-01-tillerman.");
-  const { cases } = await live([evalCase(one)], RESERVE_USD, true, currentAgents().settings);
+  const { cases } = await live([evalCase(one)], RESERVE_USD, true);
   console.log(JSON.stringify(cases[0], null, 2));
 }
 
 async function retry(): Promise<void> {
-  const limitUsd = limit();
+  const limitUsd = limitFrom(values.limit);
   if (!values.because) throw new Error('Say why the test was cut off, such as --because "The network went down".');
   const cutOff = find();
-  const { settings, agentsHash } = currentAgents();
+  const { agentsHash } = currentAgents();
   const refusal = whyNotRetry(cutOff, agentsHash, unsavedFiles());
   if (refusal) throw new Error(refusal);
   const again = cutOff.cases.filter(({ problem }) => problem !== null).map(({ id }) => id);
-  const result = await live(loadCases(cutOff.set).filter(({ id }) => again.includes(id)).map(evalCase), limitUsd, cutOff.checker, settings);
+  const result = await live(loadCases(cutOff.set).filter(({ id }) => again.includes(id)).map(evalCase), limitUsd, cutOff.checker);
   if (result.status === "stopped") throw new Error("That limit doesn't cover every submission to retry, so nothing was saved.");
   const finished = withRetried(cutOff, result.cases, values.because, new Date().toISOString());
   save(finished);
@@ -148,7 +96,7 @@ async function retry(): Promise<void> {
 }
 
 async function run(set: SavedRun["set"]): Promise<void> {
-  const limitUsd = limit();
+  const limitUsd = limitFrom(values.limit);
   if (!values.change) throw new Error('Say what is different this time, such as --change "Added worked examples".');
   const checker = !values["no-checker"];
   const { settings, agentsHash } = currentAgents();
@@ -159,10 +107,11 @@ async function run(set: SavedRun["set"]): Promise<void> {
   const startedAt = new Date().toISOString();
   // Its two documents disagree about when the building went up, which shows what a label has to record.
   const example = evalCase(loadCases("example").find(({ id }) => id === "example-03-pell")!);
-  const result = await live(loadCases(set).map(evalCase), limitUsd, checker, settings);
+  const result = await live(loadCases(set).map(evalCase), limitUsd, checker);
   const agent = ({ model, effort }: { model: string; effort: string }, promptVersion: string) => ({ model, effort, promptVersion });
   const finished: SavedRun = {
-    name: set === "practice" ? `practice-${practiceRounds(saved).length + 1}` : `final-checker-${checker ? "on" : "off"}`,
+    name: set === "practice" ? `practice-${practiceRounds(saved).length + 1}` : `final-${AGENTS_VERSION}-checker-${checker ? "on" : "off"}`,
+    version: AGENTS_VERSION,
     set,
     route: "copilot",
     change: values.change,

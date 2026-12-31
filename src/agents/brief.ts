@@ -64,7 +64,7 @@ function describeFact({ key, values, accepted }: Fact): string {
 const dollars = (amount: number) => `$${Math.round(amount).toLocaleString("en-US")}`;
 
 /** Figures worked out by code, so no agent has to add anything up. */
-function figures({ facts, rules }: Pick<CaseFile, "facts" | "rules">): string[] {
+export function figures({ facts, rules }: { facts: readonly Fact[]; rules: Pick<RuleContext, "asOf"> }): string[] {
   const book = openFacts(facts);
   const year = Number(rules.asOf.slice(0, 4));
   const total = sumOf(book, book.locations.flatMap(valueKeys)).exact;

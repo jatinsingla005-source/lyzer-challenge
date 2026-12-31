@@ -7,14 +7,14 @@ import { ResultsView } from "@/components/results";
 import { ListLoading } from "@/components/ui/states";
 import type { Person } from "@/domain/people";
 import { can } from "@/domain/permissions";
-import { loadRuns } from "@/evals/load";
+import { loadQuality, loadRuns } from "@/evals/load";
 import { viewer } from "@/server/auth/page";
 import { database } from "@/server/database/client";
 import { teamResults } from "@/server/results";
 
 export const metadata: Metadata = { title: "Results" };
 
-const Measured = async ({ person }: { person: Person }) => <ResultsView results={await teamResults(database(), person)} runs={loadRuns()} />;
+const Measured = async ({ person }: { person: Person }) => <ResultsView results={await teamResults(database(), person)} runs={loadRuns()} quality={loadQuality().at(-1)} />;
 
 export default async function ResultsPage() {
   const person = await viewer();

@@ -13,11 +13,11 @@ import { prepareFile, type ReaderService } from "@/server/files/reading";
 import { createWorkspace } from "@/server/workspaces/create";
 import type { EvalCase } from "./cases";
 import { grade } from "./grade";
+import { withinLimit } from "./limit";
 import type { CaseRun, Found, Outcome } from "./run";
 
 /** More than any submission has cost, so a run stops before its limit and not after it. */
 export const RESERVE_USD = 0.3;
-const AT_ONCE = 4;
 
 /** Everything that decides what the agents do. Two runs with the same hash tested the same agents. */
 export function agentsHashOf(settings: unknown, root = process.cwd()): string {
@@ -63,8 +63,12 @@ export async function readBack(db: Database, file: Submission): Promise<Found> {
       ? {
           recommendation: last.recommendation,
           finding: last.finding,
+          condition: last.condition?.text ?? null,
           reasons: last.reasons.map(({ text }) => text),
-          concerns: last.concerns.map(({ severity, text }) => ({ severity, text })),
+          strengths: last.strengths?.map(({ text }) => text) ?? [],
+          concerns: last.concerns.map(({ severity, title, text }) => ({ severity, ...(title ? { title } : {}), text })),
+          claimsPattern: last.claimsPattern?.text ?? null,
+          disaster: last.disaster?.text ?? null,
         }
       : null,
     checker:
@@ -74,8 +78,8 @@ export async function readBack(db: Database, file: Submission): Promise<Found> {
   };
 }
 
-/** Sends one test submission through the real product, in a workspace of its own. */
-export async function runCase(db: Database, { truth, email, places }: EvalCase, service: ReaderService): Promise<CaseRun> {
+/** One test submission arriving by email, in a workspace of its own. */
+export async function arrive(db: Database, { truth, email }: EvalCase): Promise<Submission> {
   const { id: workspaceId } = await createWorkspace(db, { samples: [] });
   const received = await db.transaction(async (tx) => {
     // The demo's earlier submission comes with every workspace.
@@ -83,10 +87,11 @@ export async function runCase(db: Database, { truth, email, places }: EvalCase, 
     return receiveEmail(tx, workspaceId, email);
   });
   if (received.result !== "new_submission") throw new Error(`${truth.id} didn't arrive as a new submission.`);
-  const load = async () => (await db.select().from(submissions).where(eq(submissions.id, received.submissionId)))[0]!;
-  const { id: submissionId, preparation } = await load();
+  return (await db.select().from(submissions).where(eq(submissions.id, received.submissionId)))[0]!;
+}
 
-  const started = Date.now();
+/** Prepares a file as the worker does. */
+export async function prepareCase(db: Database, { workspaceId, id: submissionId, preparation }: Submission, service: ReaderService): Promise<{ file: Submission; problem: string | null }> {
   let problem: string | null = null;
   try {
     await prepareFile(db, { workspaceId, submissionId, preparation }, service);
@@ -94,9 +99,18 @@ export async function runCase(db: Database, { truth, email, places }: EvalCase, 
     if (!(error instanceof AgentProblem)) throw error;
     problem = error.message;
   }
+  return { file: (await db.select().from(submissions).where(eq(submissions.id, submissionId)))[0]!, problem };
+}
+
+/** Sends one test submission through the real product, and grades what came out. */
+export async function runCase(db: Database, one: EvalCase, service: ReaderService): Promise<CaseRun> {
+  const { truth, places } = one;
+  const arrived = await arrive(db, one);
+  const started = Date.now();
+  const { file, problem } = await prepareCase(db, arrived, service);
   const seconds = Math.round((Date.now() - started) / 100) / 10;
-  const found = await readBack(db, await load());
-  const runs = await db.select({ costMicros: agentRuns.costMicros }).from(agentRuns).where(eq(agentRuns.submissionId, submissionId));
+  const found = await readBack(db, file);
+  const runs = await db.select({ costMicros: agentRuns.costMicros }).from(agentRuns).where(eq(agentRuns.submissionId, file.id));
   const result: CaseRun = {
     id: truth.id,
     title: truth.title,
@@ -117,35 +131,21 @@ function withoutClaimants(result: CaseRun, names: readonly string[]): CaseRun {
   return JSON.parse(text) as CaseRun;
 }
 
-/**
- * Runs the cases a few at a time. A case only starts when the limit still covers it and every
- * case already running, so the limit can't be passed.
- */
+/** Runs the cases a few at a time, and stops before the limit. */
 export async function runCases(
   db: Database,
   cases: readonly EvalCase[],
   service: ReaderService,
   { limitUsd, onCase }: { limitUsd: number; onCase?: (done: CaseRun) => void },
 ): Promise<{ status: "complete" | "stopped"; cases: CaseRun[] }> {
-  const waiting = [...cases];
-  const done = new Map<string, CaseRun>();
-  const running = new Map<string, Promise<void>>();
-  let spentUsd = 0;
-  while (waiting.length || running.size) {
-    const affordable = spentUsd + (running.size + 1) * RESERVE_USD <= limitUsd;
-    if (waiting.length && affordable && running.size < AT_ONCE) {
-      const next = waiting.shift()!;
-      running.set(
-        next.truth.id,
-        runCase(db, next, service).then((result) => {
-          spentUsd += result.costMicros / 1e6;
-          done.set(result.id, result);
-          running.delete(result.id);
-          onCase?.(result);
-        }),
-      );
-    } else if (running.size) await Promise.race(running.values());
-    else break;
-  }
-  return { status: waiting.length ? "stopped" : "complete", cases: cases.flatMap(({ truth }) => done.get(truth.id) ?? []) };
+  const { status, done } = await withinLimit(cases, {
+    limitUsd,
+    reserveUsd: RESERVE_USD,
+    work: async (one) => {
+      const result = await runCase(db, one, service);
+      onCase?.(result);
+      return result;
+    },
+  });
+  return { status, cases: done };
 }

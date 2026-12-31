@@ -1,5 +1,6 @@
 import { CAPACITY, capacityRows } from "@/domain/capacity";
 import { STATUS_NAMES, STATUSES } from "@/domain/statuses";
+import type { SavedQuality } from "@/evals/quality";
 import type { SavedRun } from "@/evals/run";
 import type { teamResults } from "@/server/results";
 import { Accuracy } from "./accuracy";
@@ -109,14 +110,14 @@ function Performance({ results }: { results: Results }) {
   );
 }
 
-export function ResultsView({ results, runs }: { results: Results; runs: readonly SavedRun[] }) {
+export function ResultsView({ results, runs, quality }: { results: Results; runs: readonly SavedRun[]; quality: SavedQuality | undefined }) {
   return (
     <Tabs
       label="Results"
       defaultValue="performance"
       tabs={[
         { value: "performance", label: "Performance", content: <Performance results={results} /> },
-        { value: "accuracy", label: "Accuracy", content: <Accuracy runs={runs} /> },
+        { value: "accuracy", label: "Accuracy", content: <Accuracy runs={runs} quality={quality} /> },
       ]}
     />
   );

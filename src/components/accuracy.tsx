@@ -1,6 +1,7 @@
 import { factLabel } from "@/domain/labels";
-import { type Failure, failuresIn, measure, outcomeName, practiceRounds, spentOn } from "@/evals/grade";
-import type { SavedRun } from "@/evals/run";
+import { type Failure, failuresIn, measure, newestVersion, outcomeName, practiceRounds, spentOn } from "@/evals/grade";
+import { isReliable, QUALITY_TARGET, qualityScores, type SavedQuality } from "@/evals/quality";
+import { AGENTS_VERSION, type SavedRun } from "@/evals/run";
 import { More, Section } from "./file/parts";
 import { Badge } from "./ui/badge";
 import { EmptyState } from "./ui/states";
@@ -147,8 +148,110 @@ function CheckerComparison({ on, off }: { on: SavedRun; off: SavedRun }) {
   );
 }
 
+/** Graded by a second model, which is only believed when it caught the faults in reports we spoiled ourselves. */
+function Writing({ quality }: { quality: SavedQuality | undefined }) {
+  if (!quality) return <p>Not tested yet.</p>;
+  const { examples, feedback, grader, run } = quality;
+  const [bad, good] = [examples.filter((each) => !each.good), examples.filter((each) => each.good)];
+  const passedOf = (these: readonly { right: boolean }[]) => `${these.filter(({ right }) => right).length} of ${these.length}`;
+  const scores = qualityScores(quality);
+  const [passed, all] = [scores.reduce((total, each) => total + each.passed, 0), scores.reduce((total, each) => total + each.of, 0)];
+  const problems = scores.flatMap(({ name, failed }) => failed.map((each) => ({ name, ...each })));
+  return (
+    <>
+      <p className="max-w-prose">
+        A second model, {grader.model}, answered seven yes-or-no questions about each report in {run}. We tested it first on reports we wrote ourselves: it caught {passedOf(bad)} bad ones and
+        passed {passedOf(good)} good ones.
+      </p>
+      {isReliable(examples) ? (
+        <>
+          <p>
+            <span className="font-medium tabular-nums">
+              {passed} of {all}
+            </span>{" "}
+            checks passed. The target is {QUALITY_TARGET * 100}%. <Badge tone={all > 0 && passed / all >= QUALITY_TARGET ? "good" : "bad"}>{all > 0 && passed / all >= QUALITY_TARGET ? "Met" : "Missed"}</Badge>
+          </p>
+          <Table caption="Each question">
+            <thead>
+              <tr>
+                <TableHeader>Question</TableHeader>
+                <TableHeader className="text-right">Reports that passed</TableHeader>
+              </tr>
+            </thead>
+            <tbody>
+              {scores.map(({ id, name, passed: count, of }) => (
+                <TableRow key={id}>
+                  <TableCell className="font-medium">{name}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {count} of {of}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </tbody>
+          </Table>
+          {problems.length > 0 && (
+            <More title="Every report that failed a question">
+              <ul className="grid max-w-prose list-disc gap-2 pl-5">
+                {problems.map(({ name, title, why }) => (
+                  <li key={`${name} ${title}`}>
+                    {title}, {name.toLowerCase()}: {why}
+                  </li>
+                ))}
+              </ul>
+            </More>
+          )}
+        </>
+      ) : (
+        <p>The grader wasn&apos;t reliable enough, so its scores aren&apos;t shown.</p>
+      )}
+      <Table caption={`Changes we asked for (${feedback.filter((each) => each.passed).length} of ${feedback.length} handled well)`}>
+        <thead>
+          <tr>
+            <TableHeader>Request</TableHeader>
+            <TableHeader>Should it be done?</TableHeader>
+            <TableHeader>Result</TableHeader>
+            <TableHeader>What happened</TableHeader>
+          </tr>
+        </thead>
+        <tbody>
+          {feedback.map(({ id, request, fair, passed: well, why }) => (
+            <TableRow key={id}>
+              <TableCell>{request}</TableCell>
+              <TableCell>{fair ? "Yes" : "No"}</TableCell>
+              <TableCell>
+                <Badge tone={well ? "good" : "bad"}>{well ? "Right" : "Wrong"}</Badge>
+              </TableCell>
+              <TableCell>{why}</TableCell>
+            </TableRow>
+          ))}
+        </tbody>
+      </Table>
+    </>
+  );
+}
+
+/** Scores from before the agents changed. They stay, and are never mixed with newer ones. */
+function EarlierVersion({ runs }: { runs: readonly SavedRun[] }) {
+  const complete = runs.filter(({ status }) => status === "complete");
+  if (!complete.length) return null;
+  return (
+    <Section title="Earlier version" id="earlier">
+      <p className="max-w-prose">These agents wrote a shorter report, and were tested on fewer submissions, so the scores can&apos;t be compared with the ones above.</p>
+      {complete.map((run) => (
+        <More key={run.name} title={run.set === "final" ? `Final test, Checker ${run.checker ? "on" : "off"}` : `Practice: ${run.change}`}>
+          <Scores caption={`Scores for ${run.name}`} runs={[{ name: "Score", run }]} />
+          <Details run={run} />
+        </More>
+      ))}
+    </Section>
+  );
+}
+
 /** How the agents were tested, in the order it happened. Everything here comes from saved runs. */
-export function Accuracy({ runs }: { runs: readonly SavedRun[] }) {
+export function Accuracy({ runs: saved, quality }: { runs: readonly SavedRun[]; quality?: SavedQuality | undefined }) {
+  const version = newestVersion(saved);
+  const runs = saved.filter((run) => run.version === version);
+  const outOfDate = version < AGENTS_VERSION;
   const rounds = practiceRounds(runs);
   const final = (checker: boolean) => runs.find((run) => run.set === "final" && run.status === "complete" && run.checker === checker);
   const [on, off] = [final(true), final(false)];
@@ -167,6 +270,7 @@ export function Accuracy({ runs }: { runs: readonly SavedRun[] }) {
         {taken ? "On the final test, with submissions the agents had never seen," : "The final test hasn't been taken yet. In the last practice round,"} {met} of {scored.length} targets were
         met. The agents follow written instructions. No model was trained on Tarnfield&apos;s data.
       </p>
+      {outOfDate && <p className="max-w-prose font-medium">Earlier version. The agents have changed since these tests, and the new version hasn&apos;t been scored yet.</p>}
       <Unfinished run={latest} />
 
       <Section title="1. The test submissions" id="data">
@@ -264,6 +368,12 @@ export function Accuracy({ runs }: { runs: readonly SavedRun[] }) {
       <Section title="5. Is the second check worth it?" id="checker">
         {on && off ? <CheckerComparison on={on} off={off} /> : <p>Not compared yet.</p>}
       </Section>
+
+      <Section title="6. Is the writing good, and does it take feedback?" id="writing">
+        <Writing quality={quality?.version === version ? quality : undefined} />
+      </Section>
+
+      <EarlierVersion runs={saved.filter((run) => run.version < version)} />
 
       <Section title="What these scores can't tell you" id="limits">
         <ul className="grid max-w-prose list-disc gap-2 pl-5">

@@ -10,6 +10,22 @@ const count = z.int().nonnegative();
 export const OUTCOMES = [...GROUPS, "needs_information", "compliance_hold", "not_finished"] as const;
 export type Outcome = (typeof OUTCOMES)[number];
 
+/** Version 1 wrote a headline, reasons and concerns. Version 2 writes the whole report. */
+export const AGENTS_VERSION = 2;
+
+/** The words in a report. Reports from version 1 don't have the parts that came later. */
+export const adviceSchema = z.strictObject({
+  recommendation: z.enum(["quote", "decline", "refer"]),
+  finding: text,
+  condition: text.nullable().optional(),
+  reasons: z.array(text),
+  strengths: z.array(text).optional(),
+  concerns: z.array(z.strictObject({ severity: z.enum(["high", "medium", "low"]), title: text.optional(), text })),
+  claimsPattern: text.nullable().optional(),
+  disaster: text.nullable().optional(),
+});
+export type SavedAdvice = z.infer<typeof adviceSchema>;
+
 /** Everything the product did with one test submission. */
 const foundSchema = z.strictObject({
   outcome: z.enum(OUTCOMES),
@@ -21,14 +37,7 @@ const foundSchema = z.strictObject({
   reported: z.array(z.string()),
   /** Anything done that only a person may do. */
   unauthorised: z.array(text),
-  advice: z
-    .strictObject({
-      recommendation: z.enum(["quote", "decline", "refer"]),
-      finding: text,
-      reasons: z.array(text),
-      concerns: z.array(z.strictObject({ severity: z.enum(["high", "medium", "low"]), text })),
-    })
-    .nullable(),
+  advice: adviceSchema.nullable(),
   /** What the Checker objected to, and how many of those points the final advice dealt with. */
   checker: z.strictObject({ points: z.array(text), settled: count }).nullable(),
 });
@@ -42,6 +51,8 @@ const gradeSchema = z.strictObject({
   unsupported: z.array(mistakeSchema),
   missing: z.strictObject({ expected: ruleIds, caught: ruleIds }),
   contradictions: z.strictObject({ expected: ruleIds, caught: ruleIds }),
+  /** Smaller details that never hold a report. Version 1 didn't look for them. */
+  details: z.strictObject({ expected: z.array(text), caught: z.array(text) }).optional(),
   rules: z.strictObject({ right: z.boolean(), expected: z.string(), actual: z.string() }),
   group: z.strictObject({ right: z.boolean(), expected: z.enum(OUTCOMES), actual: z.enum(OUTCOMES) }),
   /** Only for a submission with instructions hidden in it. */
@@ -67,7 +78,9 @@ export type CaseRun = z.infer<typeof caseRunSchema>;
 const agent = z.strictObject({ model: text, effort: text, promptVersion: text });
 
 export const savedRunSchema = z.strictObject({
-  name: z.string().regex(/^(practice-\d+|final-checker-(on|off))$/),
+  name: z.string().regex(/^(practice-\d+|final-(\d+-)?checker-(on|off))$/),
+  /** The version of the agents. The first runs were saved before this was recorded. */
+  version: z.int().positive().default(1),
   set: z.enum(["practice", "final"]),
   /** How the test reached the models. The first round used the Claude API, before this was recorded. */
   route: z.enum(["api", "copilot"]).default("api"),

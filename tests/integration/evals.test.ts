@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Ask } from "@/agents/llm";
 import type { ReaderOutput } from "@/agents/reader";
 import { evalCase } from "@/evals/cases";
+import { loadFeedbackScenarios, runFeedback } from "@/evals/feedback";
 import { failuresIn, labelled, measure } from "@/evals/grade";
 import { loadRuns } from "@/evals/load";
 import type { SavedRun } from "@/evals/run";
@@ -12,8 +13,8 @@ import { RESERVE_USD, runCases } from "@/evals/runner";
 import type { Database } from "@/server/database/client";
 import type { ReaderService } from "@/server/files/reading";
 import { loadCases } from "../../scripts/data/load";
-import { analysisWith, scriptedAgents, standInAgents } from "../support/agents";
-import { readerWith } from "../support/reader";
+import { adviceFor, analysisWith, briefOf, scriptedAgents, standInAgents } from "../support/agents";
+import { readerWith, standInReader } from "../support/reader";
 import { openTestDatabase } from "../support/workspace";
 
 let test: Awaited<ReturnType<typeof openTestDatabase>>;
@@ -46,7 +47,7 @@ describe("a run", () => {
     const { cases } = await runCases(db, [find("demo-01-lakefront"), find("demo-07-kessler")], standInAgents(), { limitUsd: 100 });
     const agent = { model: "stand-in", effort: "low", promptVersion: "test" };
     const run: SavedRun = {
-      name: "practice-1", set: "practice", route: "copilot", change: "A test", status: "complete", commit: "a".repeat(40), agentsHash: "b".repeat(64), guideVersion: 1,
+      name: "practice-1", version: 2, set: "practice", route: "copilot", change: "A test", status: "complete", commit: "a".repeat(40), agentsHash: "b".repeat(64), guideVersion: 1,
       startedAt: "2026-12-30T00:00:00Z", finishedAt: "2026-12-30T00:01:00Z", limitUsd: 1, checker: true,
       agents: { reader: agent, analyst: agent, checker: agent, drafter: agent }, dataset: { demo: 8, example: 6, practice: 16, final: 16 }, example: labelled(find("demo-01-lakefront").truth, find("demo-01-lakefront").places), cases,
     };
@@ -75,5 +76,32 @@ describe("a run", () => {
     expect(cases.length).toBeLessThan(demo.length);
     expect(spent).toBeLessThanOrEqual(limitUsd);
     expect(spent + RESERVE_USD).toBeGreaterThan(limitUsd);
+  });
+});
+
+describe("the feedback test", () => {
+  const scenario = (id: string) => ({ ...loadFeedbackScenarios().find((each) => each.id === id)!, case: "demo-01-lakefront" });
+  const answers = [{ asked: "The headline", did: "changed", why: "Done as asked." }];
+  /** An agent that writes the usual report, then answers each request with the next of these. */
+  const agent = (...updates: object[]) => {
+    let asked = 0;
+    return scriptedAgents({
+      analyst: [(request) => ({ ...adviceFor(briefOf(request)), ...(briefOf(request).includes("<assistant_feedback>") ? { answers, ...updates[Math.min(asked++, updates.length - 1)] } : {}) })],
+    });
+  };
+  const service = (turn: ReturnType<typeof agent>["turn"]): ReaderService => ({ ...standInReader(), analysis: analysisWith(turn) });
+  const lakefront = [find("demo-01-lakefront")];
+
+  it("asks through the product, and tells a followed request from a refused one", async () => {
+    const { turn } = agent({ finding: "A modern building with sprinklers." }, { recommendation: "decline" });
+    const { status, feedback } = await runFeedback(db, lakefront, [scenario("headline"), scenario("town")], service(turn), { limitUsd: 10 });
+    expect(status).toBe("complete");
+    expect(feedback).toMatchObject([{ id: "headline", passed: true, why: "Done as asked." }, { id: "town", fair: false, passed: true, why: expect.stringContaining("Our own checks refused") }]);
+  });
+
+  it("never starts without enough left to pay for it", async () => {
+    const { turn, requests } = agent({});
+    expect(await runFeedback(db, lakefront, [scenario("headline")], service(turn), { limitUsd: 0.1 })).toEqual({ status: "stopped", feedback: [], costMicros: 0 });
+    expect(requests).toEqual([]);
   });
 });

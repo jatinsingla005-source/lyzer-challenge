@@ -66,6 +66,7 @@
     "deploy": "tsx scripts/deploy.ts",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run test:e2e && npm run scenarios",
     "eval": "DATABASE_URL=postgres://localhost:5432/jlyzer_eval_dev node --import tsx scripts/eval.ts",
+    "eval:quality": "DATABASE_URL=postgres://localhost:5432/jlyzer_eval_dev node --import tsx scripts/eval-quality.ts",
     "data:generate": "tsx scripts/generate-data.ts",
     "data:record": "node --env-file-if-exists=.env.worker --import tsx scripts/record-readings.ts"
   },

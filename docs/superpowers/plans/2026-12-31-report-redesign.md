@@ -180,8 +180,8 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 - Quality checklist, each answered yes or no with a reason, by `claude-opus-5-6`: covers what matters most; reasons follow from the facts; strengths are real; concerns are worth the underwriter's time; plain words; nothing repeated; the condition would fix the problem.
 - Ten deliberately bad reports. The grader is used only if it catches at least nine and passes at least four of five good ones.
 - Saved runs gain an agent version. Runs named before this stay valid and are labelled "Earlier version".
-- [ ] Tests: graders catch wrong answers, a run stops at its limit, unfair feedback counts as a failure when followed.
-- [ ] Implement, commit.
+- [x] Tests: graders catch wrong answers, a run stops at its limit, unfair feedback counts as a failure when followed.
+- [x] Implement, commit.
 
 ### Task 12: Practice and sample answers
 
