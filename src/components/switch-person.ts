@@ -27,7 +27,9 @@ export function useSwitchPerson() {
     if (!answer.ok) return setProblem(answer.message);
     const stays = theirs?.ok && theirs.data.files.some(({ id }) => id === report);
     startRefresh(() => {
-      if (!stays) router.push("/");
+      // The page may have loaded while nobody was signed in, which sends it Home. So the report is asked for by name.
+      if (stays) router.replace(`/submissions/${report}`);
+      else router.push("/");
       router.refresh();
     });
   }

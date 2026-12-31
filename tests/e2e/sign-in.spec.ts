@@ -36,6 +36,39 @@ test("switching person stays on a report they may see, and goes Home from one th
   expect(page.url()).toBe(report);
 });
 
+test("a report stays open when the person changes while the page is still loading again", async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await become(page, "assistant");
+  await openFile(page, `${BUSINESS} Inc`, "Ready to send");
+  const report = page.url();
+
+  // Sending loads the page again. That request keeps Maya's sign-in, and reaches the server after Daniel's has replaced it.
+  const signedIn = page.waitForResponse("**/api/auth/sign-in/demo");
+  let sentHome = () => {};
+  const answered = new Promise<void>((resolve) => (sentHome = resolve));
+  await page.route(`${report}?_rsc=*`, async (route) => {
+    const headers = route.request().headers();
+    if (headers["next-router-prefetch"]) return route.continue();
+    const cookie = (await context.cookies()).map(({ name, value }) => `${name}=${value}`).join("; ");
+    await page.unroute(`${report}?_rsc=*`);
+    await signedIn;
+    await route.fulfill({ response: await route.fetch({ headers: { ...headers, cookie } }) });
+    sentHome();
+  });
+  await page.route("**/api/submissions", async (route) => {
+    await answered;
+    await expect(heading(page)).toHaveText("Home");
+    await route.continue();
+  });
+
+  const sent = page.waitForResponse("**/send_to_underwriter");
+  await page.getByRole("button", { name: "Send to underwriter" }).first().click();
+  await sent;
+  await switchTo(page, "underwriter");
+  await expect(heading(page)).toContainText(BUSINESS);
+  expect(page.url()).toBe(report);
+});
+
 test("the menu under a person's name works by keyboard and says who is signed in", async ({ page }) => {
   await become(page, "assistant");
   await personMenu(page).press("Enter");
