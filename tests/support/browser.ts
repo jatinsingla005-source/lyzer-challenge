@@ -44,10 +44,16 @@ export async function switchTo(page: Page, role: Role) {
   await signedInAs(page, role);
 }
 
+/** From the first screen. Only the two people with a card are there from the start. */
+export async function startAs(page: Page, role: Role) {
+  if (role !== "assistant" && role !== "underwriter") await more(page, "Other roles").click();
+  await button(page, `Continue as ${ROLE_NAMES[role]}`).click();
+}
+
 export async function become(page: Page, role: Role) {
   await page.goto("/");
   if (await personMenu(page).count()) await switchTo(page, role);
-  else await button(page, `Continue as ${ROLE_NAMES[role]}`).click();
+  else await startAs(page, role);
   await signedInAs(page, role);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(HOME[role]);
 }

@@ -82,6 +82,10 @@ test("the decision is recorded from the report, and reopening it brings the butt
   await expect(yourPart(page).getByRole("heading", { name: "Decision: Decline" })).toBeVisible();
   await expect(button(page, "Quote")).toHaveCount(0);
   await expectAccessible(page);
+  // A decided report stays among the person's reports, under its own filter.
+  await page.goto("/reports");
+  await page.getByRole("navigation", { name: "Filter by status" }).getByRole("link", { name: /^Decided/ }).click();
+  await page.getByRole("link", { name: KESSLER }).click();
   await button(page, "Reopen this decision").click();
   await page.getByRole("dialog").getByRole("textbox").fill("New photos of the roof.");
   await button(page, "Reopen this decision").last().click();
@@ -96,6 +100,8 @@ test("the panel says who has the report when it isn't this person's turn", async
   await expect(yourPart(page)).toContainText("Maya Brooks is getting the answer to a question.");
   await expect(button(page, "Quote")).toHaveCount(0);
   await expectAccessible(page);
+  // It has left the underwriter's Home, and is still among their reports.
+  await openFile(page, KESSLER, "Needs information");
 
   await become(page, "compliance_lead");
   await page.goto(url);

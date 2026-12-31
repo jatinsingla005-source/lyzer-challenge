@@ -90,6 +90,8 @@ test("a file someone may not open says so, and gives nothing away", async ({ pag
 test("an upload with nothing filled in says what is missing", async ({ page, consoleErrors }) => {
   await become(page, "assistant");
   await page.getByRole("link", { name: "New submission" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("New submission");
+  await expect(page.getByText("Use invented data only. Documents are sent to Claude to be read.")).toBeVisible();
   await expectAccessible(page);
   await button(page, "Upload").click();
   await expect(page.getByRole("alert").filter({ hasText: /./ }).first()).toBeVisible();

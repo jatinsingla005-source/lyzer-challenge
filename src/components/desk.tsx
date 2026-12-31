@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ROLE_NAMES, type Role } from "@/domain/people";
+import { DESKS } from "@/domain/navigation";
+import { ROLE_NAMES } from "@/domain/people";
 import { viewer } from "@/server/auth/page";
 import { DEMO_CAST, inDemo } from "@/server/demo/cast";
 import { ContinueAs } from "./account";
 import { AppShell } from "./app-shell";
-
-export const DESKS = {
-  assistant: { path: "/assistant", title: "Prepare submissions" },
-  underwriter: { path: "/underwriter", title: "Decide submissions" },
-} as const satisfies Partial<Record<Role, { path: string; title: string }>>;
 
 /** One role's own way in, for a bookmark or a link. Someone already in that role goes straight to their work. */
 export async function DeskPage({ role }: { role: keyof typeof DESKS }) {

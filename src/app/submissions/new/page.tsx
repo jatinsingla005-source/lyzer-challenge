@@ -8,7 +8,7 @@ import { viewer } from "@/server/auth/page";
 import { database } from "@/server/database/client";
 import { listFiles } from "@/server/files/read";
 
-export const metadata: Metadata = { title: "Upload a submission" };
+export const metadata: Metadata = { title: "New submission" };
 
 export default async function UploadPage() {
   const person = await viewer();
@@ -18,10 +18,10 @@ export default async function UploadPage() {
   return (
     <AppShell person={person}>
       <div className="grid gap-6">
-        <Link href="/" className="inline-flex min-h-6 items-center justify-self-start text-sm text-brand underline underline-offset-4">
-          Back to submissions
+        <Link href="/reports" className="inline-flex min-h-6 items-center justify-self-start text-sm text-brand underline underline-offset-4">
+          Back to reports
         </Link>
-        <h1 className="text-2xl font-semibold">Upload a submission</h1>
+        <h1 className="text-2xl font-semibold">New submission</h1>
         <UploadForm
           open={files.filter(({ status }) => status === "waiting_for_broker").map(({ id, reference, insuredName }) => ({ id, name: insuredName ?? reference }))}
         />

@@ -1,13 +1,13 @@
 import type { Page } from "@playwright/test";
 import { HOME, WORKS_IN_REPORTS } from "@/domain/navigation";
-import { ROLE_NAMES, type Role } from "@/domain/people";
-import { become, expect, expectAccessible, listLoaded, nameOf, openFile, PATIENTLY, personMenu, signedInAs, switchTo, test } from "../support/browser";
+import { ROLE_NAMES, type Role, ROLES } from "@/domain/people";
+import { become, expect, expectAccessible, listLoaded, more, nameOf, openFile, PATIENTLY, personMenu, signedInAs, startAs, switchTo, test } from "../support/browser";
 
 const BUSINESS = "Kessler Machine Shop";
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 
 async function continueAs(page: Page, role: Role) {
-  await page.getByRole("button", { name: `Continue as ${ROLE_NAMES[role]}`, exact: true }).click();
+  await startAs(page, role);
   await signedInAs(page, role);
   await expect(heading(page)).toHaveText(HOME[role]);
 }
@@ -67,6 +67,17 @@ for (const width of [1440, 1280, 768]) {
   });
 }
 
+test("the first screen shows two people, and the other four once they're asked for", async ({ page }) => {
+  await page.goto("/");
+  const start = page.getByRole("button", { name: /^Continue as / });
+  await expect(start).toHaveText(["Continue as Assistant", "Continue as Underwriter"]);
+  await more(page, "Other roles").click();
+  await expect(start).toHaveText(ROLES.map((role) => `Continue as ${ROLE_NAMES[role]}`));
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Continue as Compliance lead", exact: true }).click();
+  await signedInAs(page, "compliance_lead");
+});
+
 test("the sign-in page is accessible and works by keyboard", async ({ page }) => {
   await page.goto("/");
   await expect(heading(page)).toHaveText("Tarnfield Ledger");
@@ -84,6 +95,8 @@ test("the sign-in page is accessible and works by keyboard", async ({ page }) =>
 test("a first visit says who to start as, and an empty desk leads back to the assistant's reports", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/^Start as Maya Brooks, the assistant\./)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Prepare reports" })).toContainText("Maya Brooks");
+  await expect(page.getByRole("region", { name: "Decide reports" })).toContainText("Daniel Reyes");
   await continueAs(page, "assistant");
   // Nothing has been sent yet, and whoever switches from Maya sends it themself.
   await switchTo(page, "underwriter");

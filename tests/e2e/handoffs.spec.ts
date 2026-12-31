@@ -7,7 +7,7 @@ const waiting = (page: Page, name: string) => page.getByRole("region", { name: "
 test("someone who starts as the underwriter gets a full desk, and can decide from it", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto("/underwriter");
-  await expect(heading(page)).toHaveText("Decide submissions");
+  await expect(heading(page)).toHaveText("Decide reports");
   await expectAccessible(page);
   await button(page, "Continue as Underwriter").click();
   await expect(heading(page)).toHaveText("Home");
@@ -58,12 +58,12 @@ test("S31 a question goes from the underwriter to the broker and the answer come
 
 test("the assistant's own way in leads to their work, and skips the choice once they're signed in", async ({ page }) => {
   await page.goto("/assistant");
-  await expect(heading(page)).toHaveText("Prepare submissions");
+  await expect(heading(page)).toHaveText("Prepare reports");
   await button(page, "Continue as Assistant").click();
   await expect(heading(page)).toHaveText("Home");
   await page.goto("/assistant");
   await expect(heading(page)).toHaveText("Home");
   await page.goto("/underwriter");
-  await expect(heading(page)).toHaveText("Decide submissions");
+  await expect(heading(page)).toHaveText("Decide reports");
   await expect(page.getByRole("link", { name: "Back to your own work" })).toBeVisible();
 });

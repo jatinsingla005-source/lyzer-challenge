@@ -91,7 +91,7 @@ The eight sample submissions use recorded answers, and so do the three that have
 
 Our own code, not an agent, runs the rules and picks the group. No tool can record a decision or pass a file on. Decision and referral emails also come from code, so they can't promise something nobody agreed.
 
-- **The samples use recorded answers.** For each sample submission, the agents' real answers were saved in `data/recorded` and are played back. The screen says so. Every check still runs on them.
+- **The samples use recorded answers.** For each sample submission, the agents' real answers were saved in `data/recorded` and are played back. Every check still runs on them.
 - **The Reader can't invent a number.** It must cite a line for every fact. Code looks for the exact text on that line and works out the value again. A fact that fails is dropped, tried once more, and then treated as missing.
 - **People hurt in a claim aren't named to the model.** Names are replaced with "Claimant 1" first. They're found by their labels in the documents, so a name in an unlabelled sentence, or in a file sent without its claims history, isn't recognised.
 - **Documents are opened in a separate process** with no settings, no network and a time limit. It uses Node's permission model. Node calls that a seat belt, not a sandbox against hostile code.

@@ -70,15 +70,7 @@ export default async function HomePage() {
         </div>
         {inDemo() ? (
           <>
-            <div className="grid max-w-prose gap-2">
-              <p>
-                Start as Maya Brooks, the assistant. Each file goes to Daniel Reyes, the underwriter, once Maya sends it on. You can switch
-                at any time.
-              </p>
-              <p className="text-ink-muted">
-                You get your own copy of eight sample submissions. Every business, person and broker in it is invented.
-              </p>
-            </div>
+            <p className="max-w-prose">Start as Maya Brooks, the assistant. Switch to Daniel Reyes to decide. All eight submissions are invented, and the copy is yours.</p>
             <DemoSignIn people={DEMO_CAST} />
           </>
         ) : (

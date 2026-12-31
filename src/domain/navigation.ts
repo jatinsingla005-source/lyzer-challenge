@@ -11,6 +11,12 @@ export const HOME: Record<Role, string> = {
   chief_underwriting_officer: "Records",
 };
 
+/** The two ways in that a visitor starts with. */
+export const DESKS = {
+  assistant: { path: "/assistant", title: "Prepare reports" },
+  underwriter: { path: "/underwriter", title: "Decide reports" },
+} as const satisfies Partial<Record<Role, { path: string; title: string }>>;
+
 export interface NavigationLink {
   href: string;
   label: string;

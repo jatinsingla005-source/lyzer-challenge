@@ -1,5 +1,6 @@
 "use client";
 
+import { DESKS } from "@/domain/navigation";
 import { ROLE_NAMES, type Role, ROLES } from "@/domain/people";
 import { Problem, useRequest } from "./request";
 import { Button } from "./ui/button";
@@ -20,22 +21,19 @@ export function ContinueAs({ role, primary = false }: { role: Role; primary?: bo
   );
 }
 
-const MAIN = [
-  { role: "assistant", title: "Prepare submissions" },
-  { role: "underwriter", title: "Decide submissions" },
-] as const;
-const REST = ROLES.filter((role) => !MAIN.some((main) => main.role === role));
+const MAIN = ["assistant", "underwriter"] as const;
+const REST = ROLES.filter((role) => !MAIN.some((main) => main === role));
 
-/** The two people who work on every submission first, then everyone else. */
+/** The two people who work on every report. The other four are folded away. */
 export function DemoSignIn({ people }: { people: Record<Role, { name: string; does: string }> }) {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-6">
       <div className="grid gap-6 md:grid-cols-2">
-        {MAIN.map(({ role, title }) => (
-          <section key={role} aria-labelledby={`desk-${role}`} className="grid content-between gap-6 rounded border border-line bg-surface p-6">
+        {MAIN.map((role) => (
+          <section key={role} aria-labelledby={`desk-${role}`} className="grid content-between gap-6 rounded-card border border-line bg-surface p-6">
             <div className="grid gap-2">
               <h2 id={`desk-${role}`} className="text-xl font-semibold">
-                {title}
+                {DESKS[role].title}
               </h2>
               <p className="font-medium">
                 {people[role].name}, {ROLE_NAMES[role]}
@@ -46,11 +44,9 @@ export function DemoSignIn({ people }: { people: Record<Role, { name: string; do
           </section>
         ))}
       </div>
-      <section aria-labelledby="everyone-else" className="grid gap-3">
-        <h2 id="everyone-else" className="text-xl font-semibold">
-          Everyone else
-        </h2>
-        <ul className="divide-y divide-line rounded border border-line bg-surface">
+      <details>
+        <summary className="min-h-6 w-fit cursor-pointer text-sm text-brand">Other roles</summary>
+        <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-surface">
           {REST.map((role) => (
             <li key={role} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4">
               <div className="min-w-0">
@@ -63,7 +59,7 @@ export function DemoSignIn({ people }: { people: Record<Role, { name: string; do
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 }

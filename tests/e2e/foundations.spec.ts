@@ -95,6 +95,8 @@ test.describe("components", () => {
     // The list takes the focus a moment after it opens.
     await expect(page.getByRole("option", { name: "Ohio" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
+    // The highlight moves a moment after the key, too.
+    await expect(page.getByRole("option", { name: "Michigan" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(select).toHaveText("Michigan");
     await expect(select).toBeFocused();

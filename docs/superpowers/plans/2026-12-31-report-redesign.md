@@ -242,7 +242,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 ### Task 19: Reports, first screen, upload
 
-- [ ] Filters show only statuses that have reports. Two starting cards and "Other roles". The upload line. The removals in the spec. Update the browser tests' wording without dropping what they check. Commit.
+- [x] Filters show only statuses that have reports. Two starting cards and "Other roles". The upload line. The removals in the spec. Update the browser tests' wording without dropping what they check. Commit.
 
 ---
 

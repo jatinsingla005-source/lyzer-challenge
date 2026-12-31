@@ -55,7 +55,7 @@ export function UploadForm({ open }: { open: readonly { id: string; name: string
       }}
     >
       <p className="rounded border border-warn bg-warn-soft p-3">
-        Use invented data only. What you add is sent to Claude, the AI model that reads it.
+        Use invented data only. Documents are sent to Claude to be read.
       </p>
       {open.length > 0 && (
         <Select
