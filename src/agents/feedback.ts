@@ -27,9 +27,11 @@ const REQUEST = `The assistant who checks your report before the underwriter see
 
 Give one entry in "answers" for each thing she asked for, up to ${MOST_ANSWERS}. "asked" repeats it in under 12 words. "did" is "changed", "kept" or "needs_source". "why" is one plain sentence of under 30 words, written to her.`;
 
-/** Serious concerns the new version no longer mentions. */
+const serious = ({ concerns }: Advice) => concerns.filter(({ severity }) => severity === "high");
+
+/** Serious concerns the new version leaves out or calls less serious. The underwriter has to read those before quoting. */
 const dropped = (before: Advice, after: Advice) =>
-  before.concerns.filter(({ severity, sources }) => severity === "high" && !after.concerns.some((each) => each.sources.some((source) => sources.includes(source))));
+  serious(before).filter(({ sources }) => !serious(after).some((each) => each.sources.some((source) => sources.includes(source))));
 
 /** The current report may name past cases, so they can be cited again without looking them up. */
 export function allowCitedCases(context: ToolContext, current: Advice): void {
@@ -59,7 +61,7 @@ export async function reviseFromFeedback({ turn, settings, brief, log, signal }:
         ...(update.answers.length ? [] : ["Answer each thing she asked for."]),
         ...(update.answers.length > MOST_ANSWERS ? [`Give at most ${MOST_ANSWERS} answers.`] : []),
         ...proseProblems(update.answers.flatMap(({ asked, why }) => [asked, why]), shown),
-        ...dropped(current, update).map(({ title, text }) => `You dropped a serious concern. Keep it: "${title}: ${text}"`),
+        ...dropped(current, update).map(({ title, text }) => `You dropped a serious concern, or made it less serious. Keep it, with severity "high": "${title}: ${text}"`),
         ...adviceProblems(update, group, context, inThePapers),
       ];
     },

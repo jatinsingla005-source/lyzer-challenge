@@ -256,6 +256,13 @@ describe("a change the assistant asked for", () => {
     await expect(kept.result).resolves.toMatchObject({ concerns: serious.concerns });
   });
 
+  it("doesn't let it call a serious concern a smaller one, because the underwriter has to read those", async () => {
+    const concern = { title: "No inspection", ...reason("Nobody has inspected the building.", "locations.1.yearBuilt") };
+    const current: Advice = { ...good, concerns: [{ severity: "high", ...concern }] };
+    const { result } = ask("Make that sound less serious.", { ...good, concerns: [{ severity: "low", ...concern }], ...did("changed") }, { current });
+    await expect(result).rejects.toThrow(AgentProblem);
+  });
+
   it("can still cite a past case that the current report names", async () => {
     const [found] = similarCases(shapeOf(openFacts(factsWith())), pastCases);
     if (!found) throw new Error("No past case is close to the test submission.");

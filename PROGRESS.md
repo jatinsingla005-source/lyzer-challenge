@@ -302,6 +302,7 @@ Not on the live site yet.
 ### Found by the tests
 - An underwriter's question to the broker was hidden behind the draft about smaller details. One email now asks both.
 - When a model's reply was cut off or refused, our client library reported a broken format instead of the real reason. The right reason now shows.
+- The final review found two gaps, both fixed with a test that failed first. Feedback could make a serious concern look less serious, so the underwriter could quote without reading it. And a restored backup left a report that was being changed locked for good.
 
 ### Still open
 - **The sample answers have to be recorded again**, because the agents' instructions changed. Until then 22 integration tests fail, and `npm run verify` with them. All of them replay saved answers.

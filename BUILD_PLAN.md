@@ -412,7 +412,7 @@ A `hold` tool creates an approval request and returns "waiting for a person". On
 | Feedback | 5 changes for each report, 10 a day for each workspace |
 | Questions | 20 a day for each workspace |
 | Retries | 3 with increasing waits, for rate limits and server errors only |
-| Runs at once | 2 (new API accounts can start with lower limits) |
+| Runs at once | 2 files being prepared, 2 reports being changed and 2 questions (new API accounts can start with lower limits) |
 | Daily spend | Set by `DAILY_SPEND_LIMIT_USD`. Above it, new runs pause and finished cases still work |
 
 ### Claude API notes for Copilot

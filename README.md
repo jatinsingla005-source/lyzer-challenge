@@ -219,7 +219,7 @@ npm run db:migrate
 npm run backup -- restore backup.gz
 ```
 
-It refuses a damaged backup or a database that already has data. It checks every audit record before keeping anything, and puts files that were being prepared back in the queue. Everyone has to sign in again. `npm run backup -- save backup.gz` makes a copy by hand.
+It refuses a damaged backup or a database that already has data. It checks every audit record before keeping anything, and puts files that were being prepared, reports that were being changed and questions that were waiting back in the queue. Everyone has to sign in again. `npm run backup -- save backup.gz` makes a copy by hand.
 
 ## Assumptions
 

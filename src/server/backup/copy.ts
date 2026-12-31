@@ -10,7 +10,7 @@ import { z } from "zod";
 import { checkChain } from "@/server/audit";
 import { migrateDatabase } from "@/server/database/migrate";
 import * as schema from "@/server/database/schema";
-import { createWorkerQueue, PREPARE_FILE } from "@/server/jobs/queues";
+import { ANSWER_QUESTION, createWorkerQueue, PREPARE_FILE, UPDATE_REPORT } from "@/server/jobs/queues";
 
 /**
  * A backup is a compressed text file: one line that describes it, one line for each row, and a last
@@ -140,7 +140,7 @@ export async function restoreBackup(file: string, connectionString: string): Pro
     // Rows arrive table by table, so links are switched on again only once everything is in.
     await client.query("set local session_replication_role = replica");
     const { takenAt, rows } = await insertRows(client, file);
-    const { submissions, workspaces } = schema;
+    const { changeRequests, questions, submissions, workspaces } = schema;
     const db = drizzle(client, { schema });
     const all = await db.select({ id: workspaces.id }).from(workspaces);
     let auditEvents = 0;
@@ -155,10 +155,20 @@ export async function restoreBackup(file: string, connectionString: string): Pro
       .select({ workspaceId: submissions.workspaceId, submissionId: submissions.id, preparation: submissions.preparation })
       .from(submissions)
       .where(eq(submissions.status, "preparing"));
+    const updates = await db
+      .select({ workspaceId: changeRequests.workspaceId, submissionId: changeRequests.submissionId, changeRequestId: changeRequests.id })
+      .from(changeRequests)
+      .where(eq(changeRequests.status, "waiting"));
+    const asked = await db
+      .select({ workspaceId: questions.workspaceId, submissionId: questions.submissionId, questionId: questions.id })
+      .from(questions)
+      .where(eq(questions.status, "waiting"));
     const queue = createWorkerQueue(connectionString);
     await queue.start();
     try {
       for (const job of preparing) await queue.send(PREPARE_FILE, job);
+      for (const job of updates) await queue.send(UPDATE_REPORT, job);
+      for (const job of asked) await queue.send(ANSWER_QUESTION, job);
     } finally {
       await queue.stop({ graceful: false });
     }

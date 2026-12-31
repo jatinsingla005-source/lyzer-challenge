@@ -10,17 +10,19 @@ import { restoreBackup, writeBackup } from "@/server/backup/copy";
 import { storageFromSettings } from "@/server/backup/storage";
 import { connect, type Database } from "@/server/database/client";
 import { migrateDatabase } from "@/server/database/migrate";
-import { auditEvents, submissions } from "@/server/database/schema";
+import { auditEvents, changeRequests, questions, submissions } from "@/server/database/schema";
+import { prepareFile } from "@/server/files/reading";
 import { checkHealth } from "@/server/health";
-import { createWorkerQueue, PREPARE_FILE, webQueue } from "@/server/jobs/queues";
+import { ANSWER_QUESTION, createWorkerQueue, PREPARE_FILE, UPDATE_REPORT, webQueue } from "@/server/jobs/queues";
 import { startWorker } from "@/worker/run";
 import { testDatabaseUrl } from "../support/database";
-import { noReader } from "../support/reader";
-import { act, newWorkspace, readyFile, sentFile } from "../support/workspace";
+import { analysisWith, scriptedAgents } from "../support/agents";
+import { noReader, standInReader } from "../support/reader";
+import { act, newWorkspace, readyFile, reload, sentFile } from "../support/workspace";
 
 const testUrl = testDatabaseUrl();
-const names = ["source", "copy", "damaged"].map((name) => `jlyzer_${process.pid}_${name}_test`);
-const [source, copy, damaged] = names.map((name) => Object.assign(new URL(testUrl), { pathname: `/${name}` }).toString()) as [string, string, string];
+const names = ["source", "copy", "damaged", "resumed"].map((name) => `jlyzer_${process.pid}_${name}_test`);
+const [source, copy, damaged, resumed] = names.map((name) => Object.assign(new URL(testUrl), { pathname: `/${name}` }).toString()) as [string, string, string, string];
 let admin: Client;
 let folder: string;
 let db: Database;
@@ -101,6 +103,30 @@ it("S58 a restored backup has every row, an intact audit record and its rules, a
     await again.$client.end();
   }
   await expect(restoreBackup(file, copy)).rejects.toThrow(/already has data/);
+}, 60_000);
+
+it("a restored backup finishes the report changes and the questions that were waiting", async () => {
+  const { file, people } = await newWorkspace(db);
+  const { workspaceId, id: submissionId, preparation } = file;
+  await prepareFile(db, { workspaceId, submissionId, preparation }, { ...standInReader(), analysis: analysisWith(scriptedAgents().turn) });
+  await act(db, people.assistant, "request_change", await reload(db, file), { feedback: "Say more about the roof." });
+  await act(db, people.assistant, "ask", await reload(db, file), { question: "How old is the roof?" });
+  const [change] = await db.select().from(changeRequests).where(eq(changeRequests.submissionId, submissionId));
+  const [question] = await db.select().from(questions).where(eq(questions.submissionId, submissionId));
+  const saved = path.join(folder, "waiting.gz");
+  await writeBackup(source, saved);
+  await restoreBackup(saved, resumed);
+
+  const queue = createWorkerQueue(resumed);
+  await queue.start();
+  try {
+    const [update] = await queue.fetch(UPDATE_REPORT);
+    expect(update?.data).toEqual({ workspaceId, submissionId, changeRequestId: change!.id });
+    const [asked] = await queue.fetch(ANSWER_QUESTION);
+    expect(asked?.data).toEqual({ workspaceId, submissionId, questionId: question!.id });
+  } finally {
+    await queue.stop({ graceful: false });
+  }
 }, 60_000);
 
 it("restores nothing from a backup that was cut short or altered", async () => {
