@@ -1,192 +1,140 @@
-import { z } from "zod";
 import { isoDate } from "./dates";
 
-const text = z.string().trim().min(1);
-const money = z.number().nonnegative();
-const wholeNumber = z.number().int().nonnegative();
-const year = z.number().int().min(1600).max(2200);
+export type FactValue = string | number;
 
-type FieldKind = "text" | "date" | "money" | "number" | "year" | "yes_no" | "state";
-type Field = { label: string; kind: FieldKind; schema: z.ZodType<FactValue> };
-
-export type FactValue = string | number | boolean;
-export const factValue = z.union([z.string(), z.number(), z.boolean()]);
-
-const field = (label: string, kind: FieldKind, schema: z.ZodType<FactValue>): Field => ({ label, kind, schema });
-
-/** Facts that appear once in a submission. */
-export const generalFields = {
-  "insured.name": field("Legal name", "text", text),
-  "insured.business": field("Business", "text", text),
-  "insured.owner": field("Owner", "text", text),
-  "cover.startDate": field("Cover start date", "date", isoDate),
-  "sales.annual": field("Annual sales", "money", money),
-  "values.total": field("Stated total insured value", "money", money),
-  "application.claimCount": field("Number of claims on the application", "number", wholeNumber),
-  "history.date": field("Claims history dated", "date", isoDate),
-  "history.from": field("Claims history covers from", "date", isoDate),
-} as const;
-
-/** Facts repeated for each location, as `location.<number>.<field>`. */
-export const locationFields = {
-  address: field("Address", "text", text),
-  state: field("State", "state", text),
-  buildingType: field("Building type", "text", text),
-  yearBuilt: field("Year built", "year", year),
-  floorArea: field("Floor area", "number", z.number().positive()),
-  use: field("Use", "text", text),
-  sprinklers: field("Sprinklers", "yes_no", z.boolean()),
-  buildingValue: field("Building value", "money", money),
-  contentsValue: field("Contents value", "money", money),
-  lastMajorUpdate: field("Last major update", "year", year),
-} as const;
-
-/** Facts repeated for each claim, as `application.claim.<n>.<field>` or `history.claim.<n>.<field>`. */
-export const claimFields = {
-  date: field("Date of loss", "date", isoDate),
-  amount: field("Amount", "money", money),
-  cause: field("Cause", "text", text),
-  status: field("Status", "text", z.enum(["open", "closed"])),
-} as const;
-
-export type LocationField = keyof typeof locationFields;
-export type ClaimField = keyof typeof claimFields;
-type ClaimSource = "application" | "history";
-
-const has = <T extends object>(object: T, key: string): key is Extract<keyof T, string> => Object.hasOwn(object, key);
-
-/** What a fact key means, or null when it isn't one we know. */
-export function fieldFor(key: string): Field | null {
-  if (has(generalFields, key)) return generalFields[key];
-  const location = /^location\.[1-9]\d*\.(\w+)$/.exec(key)?.[1];
-  if (location && has(locationFields, location)) return locationFields[location];
-  const claim = /^(?:application|history)\.claim\.[1-9]\d*\.(\w+)$/.exec(key)?.[1];
-  if (claim && has(claimFields, claim)) return claimFields[claim];
-  return null;
+export interface ObservedValue {
+  value: FactValue;
+  /** Where the value was found, such as line IDs or a phone note. */
+  sources: string[];
 }
 
-export const readingSchema = z
-  .object({ key: z.string(), value: factValue, source: z.string().min(1) })
-  .refine(({ key, value }) => fieldFor(key)?.schema.safeParse(value).success === true, {
-    message: "Unknown fact, or a value of the wrong kind",
-  });
-
-/** One value, as one document states it. A fact can have several readings. */
-export type Reading = z.infer<typeof readingSchema>;
-
-/**
- * A contradiction someone has settled. The key is a fact, or `application.claims`
- * when the broker confirms that the claims history is right.
- */
-export type Resolution = { key: string; value: FactValue };
-
-export type EarlierSubmission = { insuredName: string; brokerId: string; receivedOn: string };
-
-export type RuleInput = {
-  /** The date the file is judged on. */
-  asOf: string;
-  readings: readonly Reading[];
-  resolutions: readonly Resolution[];
-  /** Null when the sender isn't on the register. */
-  broker: { id: string; authorised: boolean } | null;
-  otherSubmissions: readonly EarlierSubmission[];
-  sanctionedNames: readonly string[];
-};
-
-export type Claim = { number: number; date?: string; amount?: number; status?: string };
-
-/** Ignores case and punctuation, so "Works, Inc." and "WORKS INC" are the same name. */
-export const plainName = (name: string) =>
-  name
-    .toLowerCase()
-    .replaceAll("&", " and ")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-
-const legalEndings = new Set(["inc", "incorporated", "llc", "ltd", "limited", "co", "company", "corp", "corporation"]);
-
-/** The name without "Inc", "LLC" and similar, for comparing one business with another. */
-export function businessName(name: string): string {
-  const words = plainName(name).split(" ");
-  while (words.length > 1 && legalEndings.has(words.at(-1) ?? "")) words.pop();
-  return words.join(" ");
+export interface Fact {
+  /** For example `insured.name` or `locations.2.yearBuilt`. */
+  key: string;
+  /** Every different value found. Two values mean the documents disagree. */
+  values: ObservedValue[];
+  /** The value to use once a contradiction is settled. The originals stay in `values`. */
+  accepted?: ObservedValue;
 }
 
-/** Reads the facts for one rule, and remembers which ones it used. */
-export class FactReader {
-  readonly used: string[] = [];
-  private readonly byKey = new Map<string, FactValue[]>();
-  private readonly settledKeys: Set<string>;
+export const SPRINKLERS = ["yes", "partial", "no"] as const;
+export const CLAIM_STATUSES = ["open", "closed"] as const;
 
-  constructor(private readonly input: Pick<RuleInput, "readings" | "resolutions">) {
-    for (const { key, value } of input.readings) {
-      const values = this.byKey.get(key) ?? [];
-      this.byKey.set(key, [...values, value]);
-    }
-    this.settledKeys = new Set(input.resolutions.map(({ key }) => key));
-    for (const { key, value } of input.resolutions) this.byKey.set(key, [value]);
-  }
+export const YES_OR_NO = ["yes", "no"] as const;
 
-  private note(key: string) {
-    if (!this.used.includes(key)) this.used.push(key);
-  }
+/** The same fact is written the same way everywhere, so each group is listed once. */
+const patternOf = (...groups: string[]) => new RegExp(`^(${groups.join("|")})$`);
 
-  private read(key: string): FactValue | undefined {
-    this.note(key);
-    return this.isContested(key) ? undefined : this.byKey.get(key)?.[0];
-  }
+const NUMERIC_KEYS = patternOf(
+  "insured\\.(annualSales|startedYear)",
+  "values\\.statedTotal",
+  "terms\\.deductible",
+  "premium\\.expiring",
+  "policies\\.\\d+\\.premium",
+  "(application|history)\\.claims\\.(count|total)",
+  "history\\.claims\\.\\d+\\.(amount|location)",
+  "locations\\.\\d+\\.(yearBuilt|lastUpdateYear|floorArea|buildingValue|contentsValue|stories|protectionClass)",
+);
 
-  /** Every value stated for a fact, whether or not they agree. */
-  every(key: string): FactValue[] {
-    if (this.byKey.has(key)) this.note(key);
-    return this.byKey.get(key) ?? [];
-  }
+const FACT_KEYS = patternOf(
+  "insured\\.(name|owner|operations|annualSales|startedYear|employees|description)",
+  "cover\\.start",
+  "broker\\.answerBy",
+  "values\\.statedTotal",
+  "risk\\.(safety|flammables|catastrophe|declined)(Detail)?",
+  "terms\\.(deductible|windAndHail|valuation|causesOfLoss|coinsurance|businessIncome)",
+  "premium\\.(expiring|target)",
+  "policies\\.\\d{1,2}\\.(start|end|insurer|premium)",
+  "(application|history)\\.claims\\.(count|total)",
+  "history\\.(valuedOn|from)",
+  "history\\.claims\\.\\d{1,3}\\.(date|amount|status|cause|claimant|location|description)",
+  "locations\\.\\d{1,3}\\.(address|state|construction|yearBuilt|lastUpdateYear|floorArea|use|sprinklers|buildingValue|contentsValue|stories|roof|roofYear|wiring|plumbing|heating|protectionClass|hydrant|fireStation|alarms|exposures)",
+);
 
-  /** Free text is worded differently in each document, so only names, numbers, dates, states and yes/no are compared. */
-  isContested(key: string): boolean {
-    const field = fieldFor(key);
-    if (!field || (field.kind === "text" && key !== "insured.name")) return false;
-    const values = this.byKey.get(key) ?? [];
-    const different = new Set(values.map((value) => (typeof value === "string" ? plainName(value) : value)));
-    return different.size > 1;
-  }
+/** The only facts the product knows about. Nothing else can be saved. */
+export const isFactKey = (key: string) => FACT_KEYS.test(key);
+export const isNumericKey = (key: string) => NUMERIC_KEYS.test(key);
 
-  wasSettled = (key: string) => this.settledKeys.has(key);
-  has = (key: string) => this.byKey.has(key);
-  text(key: string): string | undefined {
-    const value = this.read(key);
-    return typeof value === "string" ? value : undefined;
-  }
-  number(key: string): number | undefined {
-    const value = this.read(key);
-    return typeof value === "number" ? value : undefined;
-  }
-  yesNo(key: string): boolean | undefined {
-    const value = this.read(key);
-    return typeof value === "boolean" ? value : undefined;
-  }
+const DATE_KEYS = patternOf("cover\\.start", "broker\\.answerBy", "history\\.(valuedOn|from)", "history\\.claims\\.\\d+\\.date", "policies\\.\\d+\\.(start|end)");
+export const isDateKey = (key: string) => DATE_KEYS.test(key);
+/** A risk question answered yes or no. Its explanation is a fact of its own. */
+export const isYesNoKey = (key: string) => /^risk\.(safety|flammables|catastrophe|declined)$/.test(key);
 
-  keys = () => [...this.byKey.keys()];
+const isYear = (number: number) => Number.isInteger(number) && number >= 1700 && number <= 2100;
+/** What a building part that was never replaced is called. */
+export const ORIGINAL = "Original";
 
-  private numbersOf(pattern: RegExp): number[] {
-    const found = this.keys().flatMap((key) => {
-      const number = pattern.exec(key)?.[1];
-      return number ? [Number(number)] : [];
-    });
-    return [...new Set(found)].sort((a, b) => a - b);
+/** Turns what a person typed into a fact's value, or says what's wrong with it. */
+export function readFactValue(key: string, typed: FactValue): { value: FactValue } | { problem: string } {
+  const text = String(typed).trim();
+  if (!text) return { problem: "Enter a value." };
+  if (isNumericKey(key)) {
+    const number = Number(text.replace(/[$,\s]/g, ""));
+    if (!Number.isSafeInteger(number) || number < 0) return { problem: "Enter a whole number." };
+    if (/\.(yearBuilt|lastUpdateYear|startedYear)$/.test(key) && !isYear(number)) return { problem: "Enter a four-digit year." };
+    if (key.endsWith(".protectionClass") && (number < 1 || number > 10)) return { problem: "Enter a class from 1 to 10." };
+    if (/\.(stories|location)$/.test(key) && number < 1) return { problem: "Enter 1 or more." };
+    return { value: number };
   }
-
-  locations = () => this.numbersOf(/^location\.(\d+)\./);
-
-  claims(source: ClaimSource): Claim[] {
-    return this.numbersOf(new RegExp(`^${source}\\.claim\\.(\\d+)\\.`)).map((number) => {
-      const key = (field: ClaimField) => `${source}.claim.${number}.${field}`;
-      return {
-        number,
-        date: this.text(key("date")),
-        amount: this.number(key("amount")),
-        ...(source === "history" ? { status: this.text(key("status")) } : {}),
-      };
-    });
+  if (key.endsWith(".roofYear")) {
+    if (text.toLowerCase() === ORIGINAL.toLowerCase()) return { value: ORIGINAL };
+    return isYear(Number(text)) ? { value: Number(text) } : { problem: "Enter a four-digit year, or Original." };
   }
+  if (isDateKey(key) && !isoDate.safeParse(text).success) return { problem: "Enter a date, such as 2027-02-01." };
+  if (key.endsWith(".sprinklers") && !SPRINKLERS.includes(text as never)) return { problem: "Choose yes, partial or no." };
+  if (isYesNoKey(key) && !YES_OR_NO.includes(text as never)) return { problem: "Choose yes or no." };
+  if (/^history\.claims\.\d+\.status$/.test(key) && !CLAIM_STATUSES.includes(text as never)) return { problem: "Choose open or closed." };
+  if (key.endsWith(".state") && !/^[A-Z]{2}$/.test(text)) return { problem: "Enter a two-letter state code, such as OH." };
+  if (text.length > 500) return { problem: "Use 500 characters or fewer." };
+  return { value: text };
+}
+
+export function sameValue(a: FactValue, b: FactValue): boolean {
+  if (typeof a === "number" || typeof b === "number") return a === b;
+  const tidy = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
+  return tidy(a) === tidy(b);
+}
+
+export interface FactBook {
+  /** The value to rely on. Undefined when it's missing or still disputed. */
+  value(key: string): FactValue | undefined;
+  number(key: string): number | undefined;
+  text(key: string): string | undefined;
+  /** Every value the documents gave, ignoring any settlement. */
+  observed(key: string): FactValue[];
+  disputed(key: string): boolean;
+  /** True when a person or a broker's answer replaced a value in the documents. */
+  settled(key: string): boolean;
+  /** The location numbers in use, in order. */
+  locations: number[];
+}
+
+export function openFacts(facts: readonly Fact[]): FactBook {
+  const byKey = new Map(facts.map((fact) => [fact.key, fact]));
+  const observed = (key: string) => byKey.get(key)?.values.map(({ value }) => value) ?? [];
+  const disputed = (key: string) => {
+    const [first, ...rest] = observed(key);
+    return !byKey.get(key)?.accepted && first !== undefined && rest.some((value) => !sameValue(first, value));
+  };
+  const value = (key: string) => (disputed(key) ? undefined : (byKey.get(key)?.accepted?.value ?? observed(key)[0]));
+  const locations = facts.flatMap(({ key }) => /^locations\.(\d+)\./.exec(key)?.[1] ?? []).map(Number);
+
+  return {
+    value,
+    number: (key) => {
+      const found = value(key);
+      return typeof found === "number" && Number.isFinite(found) ? found : undefined;
+    },
+    text: (key) => {
+      const found = value(key);
+      return typeof found === "string" && found.trim() ? found : undefined;
+    },
+    observed,
+    disputed,
+    settled: (key) => {
+      const accepted = byKey.get(key)?.accepted;
+      return accepted !== undefined && observed(key).some((seen) => !sameValue(seen, accepted.value));
+    },
+    locations: [...new Set(locations)].sort((a, b) => a - b),
+  };
 }

@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-05-northfield@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-18T08:55:00-05:00",
+  "subject": "Northfield Clinics - three medical buildings",
+  "text": "Good morning,\n\nAttached is a high-quality portfolio of three modern medical buildings.\n\nThe insured is Northfield Clinics Inc. Cover should start on February 1, 2027.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

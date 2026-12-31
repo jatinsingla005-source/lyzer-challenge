@@ -1,6 +1,4 @@
 export async function register(): Promise<void> {
-  if (process.env.NEXT_RUNTIME === "nodejs") {
-    const { requireWebSettings } = await import("./server/start-web");
-    requireWebSettings();
-  }
+  // Imported here because process.exit doesn't exist in the Edge runtime.
+  if (process.env.NEXT_RUNTIME === "nodejs") await import("./instrumentation-node");
 }

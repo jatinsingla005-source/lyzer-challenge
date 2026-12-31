@@ -1,0 +1,62 @@
+{
+  "id": "final-05-juniper",
+  "set": "final",
+  "type": "missing",
+  "layout": "C",
+  "title": "Juniper Street Theater",
+  "receivedAt": "2026-11-20T15:56:00-05:00",
+  "broker": {
+    "firm": "Pike and Lowe",
+    "contact": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "insured": {
+    "name": "Juniper Street Theater Inc",
+    "owner": "Wendell Marsh",
+    "operations": "Live theater and rehearsal rooms",
+    "annualSales": 3800000
+  },
+  "coverStart": "2027-01-25",
+  "locations": [
+    {
+      "address": "31 Juniper St, Covington, KY 41011",
+      "state": "KY",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1987,
+      "floorArea": 24000,
+      "use": "Theater",
+      "sprinklers": "yes",
+      "buildingValue": 3120000,
+      "contentsValue": 850000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-11-11",
+    "from": "2023-11-11",
+    "claims": [
+      {
+        "date": "2024-09-19",
+        "cause": "Stage lighting fire",
+        "claimant": "Wendell Marsh",
+        "amount": 28600,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Juniper Street Theater",
+    "body": [
+      "Hello,",
+      "Enclosed is a small theater in Covington with a loyal audience and careful owners."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "C05"
+    ],
+    "missing": [],
+    "reason": "The claims history covers three years, and we need five."
+  }
+}

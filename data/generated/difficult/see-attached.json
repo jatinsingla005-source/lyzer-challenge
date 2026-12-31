@@ -1,0 +1,13 @@
+{
+  "messageId": "<difficult-see-attached@halden.example.com>",
+  "inReplyTo": "<query@tarnfield.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T10:00:00-05:00",
+  "subject": "Re: New submission",
+  "text": "Please see attached for the answers.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": []
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-13-dunmore@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-09T11:18:00-05:00",
+  "subject": "Dunmore Textile Works",
+  "text": "Hello,\n\nAttached is a fourth-generation weaving mill in Allentown.\n\nThe insured is Dunmore Textile Works Inc. Cover should start on January 31, 2027.\n\nThe building is a local landmark and has always been in the family.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-06-tolland@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T09:30:00-05:00",
+  "subject": "Tolland Furniture Company - Elkhart, IN - Property - Eff 2/20/2027",
+  "text": "Hello again,\n\nHere is a furniture seating manufacturer in Elkhart. They've been making seating for 30 years.\n\nInsured: Tolland Furniture Company\nEffective: 2/20/2027\nLocation: 1 in Elkhart, owner occupied, fully sprinklered\nCurrent insurer: Harborline Insurance, expiring premium $29,800\nTarget premium: up to $33,000\nLosses: one small fire in 2024, closed\n\nHarborline has told us it will not renew after February. The client has a good record, and the owner is still there every day.\n\nThe application, schedule and loss run are attached.\n\nThanks,\nGrace Lowe\nPike and Lowe\n(317) 555-0119",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

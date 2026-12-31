@@ -1,0 +1,999 @@
+{
+  "id": "practice-19-grayfield",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "d2bd061d5ef8dcd6a0b8e1b39e03a9e6cb4b597ece711f5610fa2ec1b66ceb75",
+      "size": 35875
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "33f1875122bd40fd820d8451845bad6138d14c6ff657808dd5f3383f28cbed69",
+      "size": 8423
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "d34c0b5144de7da6b122913690665947da45b12f0e434e5c3afbc3472ea539ad",
+      "size": 19706
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Grayfield Cannery Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Grayfield Cannery Inc",
+        "printed": "Grayfield Cannery Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1971,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1971",
+        "printed": "1971"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "118 full time, 60 in harvest season",
+      "place": {
+        "page": 1,
+        "line": "Owner Rosemary Tuttle Employees 118 full time, 60 in harvest season",
+        "printed": "118 full time, 60 in harvest season"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 21500000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $21,500,000 Industry code 311421 Fruit and vegetable canning",
+        "printed": "$21,500,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Cans vegetables and soups for grocery chains",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Cans vegetables and soups for grocery chains",
+        "printed": "Cans vegetables and soups for grocery chains"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Washes, cooks and cans vegetables and soups for three grocery chains. Cooking is by steam from two gas boilers in an attached boiler house, inspected every year. There are no fryers and no frozen storage. Finished cans are kept on pallets. Two shifts for most of the year and three from July to October.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Washes, cooks and cans vegetables and soups for three grocery chains. Cooking is by steam from two gas boilers in an attached boiler house,",
+          "inspected every year. There are no fryers and no frozen storage. Finished cans are kept on pallets. Two shifts for most of the year and three from",
+          "July to October."
+        ],
+        "printed": "Washes, cooks and cans vegetables and soups for three grocery chains. Cooking is by steam from two gas boilers in an attached boiler house, inspected every year. There are no fryers and no frozen storage. Finished cans are kept on pallets. Two shifts for most of the year and three from July to October."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-25",
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/25/2027 Total insured value $13,750,000",
+        "printed": "01/25/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 13750000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/25/2027 Total insured value $13,750,000",
+        "printed": "$13,750,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program, yearly boiler inspection, hot work permits, and battery charging moved to its own bay after the 2024 fire.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program, yearly boiler inspection, hot work permits, and battery charging moved to its own bay after the 2024 fire."
+        ],
+        "printed": "Written program, yearly boiler inspection, hot work permits, and battery charging moved to its own bay after the 2024 fire."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2026 - 01/25/2027 Lakeside Casualty LSC 44731-26 $61,200",
+        "printed": "01/25/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2026 - 01/25/2027 Lakeside Casualty LSC 44731-26 $61,200",
+        "printed": "01/25/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/25/2026 - 01/25/2027 Lakeside Casualty LSC 44731-26 $61,200",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 61200,
+      "place": {
+        "page": 1,
+        "line": "01/25/2026 - 01/25/2027 Lakeside Casualty LSC 44731-26 $61,200",
+        "printed": "$61,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2025 - 01/25/2026 Lakeside Casualty LSC 44731-25 $55,400",
+        "printed": "01/25/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2025 - 01/25/2026 Lakeside Casualty LSC 44731-25 $55,400",
+        "printed": "01/25/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/25/2025 - 01/25/2026 Lakeside Casualty LSC 44731-25 $55,400",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 55400,
+      "place": {
+        "page": 1,
+        "line": "01/25/2025 - 01/25/2026 Lakeside Casualty LSC 44731-25 $55,400",
+        "printed": "$55,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2024 - 01/25/2025 Lakeside Casualty LSC 44731-24 $48,900",
+        "printed": "01/25/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2024 - 01/25/2025 Lakeside Casualty LSC 44731-24 $48,900",
+        "printed": "01/25/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/25/2024 - 01/25/2025 Lakeside Casualty LSC 44731-24 $48,900",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 48900,
+      "place": {
+        "page": 1,
+        "line": "01/25/2024 - 01/25/2025 Lakeside Casualty LSC 44731-24 $48,900",
+        "printed": "$48,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2023 - 01/25/2024 Lakeside Casualty LSC 44731-23 $44,100",
+        "printed": "01/25/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2023 - 01/25/2024 Lakeside Casualty LSC 44731-23 $44,100",
+        "printed": "01/25/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/25/2023 - 01/25/2024 Lakeside Casualty LSC 44731-23 $44,100",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 44100,
+      "place": {
+        "page": 1,
+        "line": "01/25/2023 - 01/25/2024 Lakeside Casualty LSC 44731-23 $44,100",
+        "printed": "$44,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2022 - 01/25/2023 Lakeside Casualty LSC 44731-22 $42,600",
+        "printed": "01/25/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-01-25",
+      "place": {
+        "page": 1,
+        "line": "01/25/2022 - 01/25/2023 Lakeside Casualty LSC 44731-22 $42,600",
+        "printed": "01/25/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/25/2022 - 01/25/2023 Lakeside Casualty LSC 44731-22 $42,600",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 42600,
+      "place": {
+        "page": 1,
+        "line": "01/25/2022 - 01/25/2023 Lakeside Casualty LSC 44731-22 $42,600",
+        "printed": "$42,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 3,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 3 Total of claims $206,900",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 206900,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 3 Total of claims $206,900",
+        "printed": "$206,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "600 Cannery Row Rd, Rochelle, IL 61068",
+      "place": {
+        "page": 2,
+        "line": "Address 600 Cannery Row Rd, Rochelle, IL 61068",
+        "printed": "600 Cannery Row Rd, Rochelle, IL 61068"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Food processing",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Food processing Interest Owner, 100% occupied",
+        "printed": "Food processing"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 5",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 5,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 5",
+        "printed": "5"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1988",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1988,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1988",
+        "printed": "1988"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 61000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 61,000 Sprinklered Yes",
+        "printed": "61,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 61,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 9150000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $9,150,000 Contents limit $4,600,000",
+        "printed": "$9,150,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 4600000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $9,150,000 Contents limit $4,600,000",
+        "printed": "$4,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Built-up with gravel",
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2012",
+        "printed": "Built-up with gravel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2012,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2012,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "2012",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2012 Plumbing Original Heating 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2012 Plumbing Original Heating 2012",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2012",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2012 Plumbing Original Heating 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "220 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 220 ft Fire station 2.4 miles Alarms Central station",
+        "printed": "220 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "2.4 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 220 ft Fire station 2.4 miles Alarms Central station",
+        "printed": "2.4 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 220 ft Fire station 2.4 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: grain silo, 140 ft. Right: road, 90 ft. Front: parking, 120 ft. Rear: rail spur, 60 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: grain silo, 140 ft. Right: road, 90 ft. Front: parking, 120 ft. Rear: rail spur, 60 ft.",
+        "printed": "Left: grain silo, 140 ft. Right: road, 90 ft. Front: parking, 120 ft. Rear: rail spur, 60 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Grayfield Cannery Inc",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "600 Cannery Row Rd, Rochelle, IL 61068",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IL",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Food processing",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1988,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2012,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2012,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 61000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 5,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 9150000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 4600000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q7"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Grayfield Cannery Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Grayfield Cannery Inc Valuation date 11/04/2026",
+        "printed": "Grayfield Cannery Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-04",
+      "place": {
+        "page": 1,
+        "line": "Named insured Grayfield Cannery Inc Valuation date 11/04/2026",
+        "printed": "11/04/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-01",
+      "place": {
+        "page": 1,
+        "line": "Producer Linden Grove Insurance Loss period from 11/01/2021",
+        "printed": "11/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-04-13",
+      "place": {
+        "page": 1,
+        "line": "LK-22-010452 04/13/2022 04/14/2022 Closed 1 Hail damage to roof 92,300 4,100 0 96,400",
+        "printed": "04/13/2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "LK-22-010452 04/13/2022 04/14/2022 Closed 1 Hail damage to roof 92,300 4,100 0 96,400",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-22-010452 04/13/2022 04/14/2022 Closed 1 Hail damage to roof 92,300 4,100 0 96,400",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 96400,
+      "place": {
+        "page": 1,
+        "line": "LK-22-010452 04/13/2022 04/14/2022 Closed 1 Hail damage to roof 92,300 4,100 0 96,400",
+        "printed": "96,400"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Large hail dented the roof covering and broke 11 skylights. Roof repaired, not replaced. Closed 01/20/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-22-010452: Large hail dented the roof covering and broke 11 skylights. Roof repaired, not replaced. Closed 01/20/2023."
+        ],
+        "printed": "Large hail dented the roof covering and broke 11 skylights. Roof repaired, not replaced. Closed 01/20/2023."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.date",
+      "value": "2024-09-05",
+      "place": {
+        "page": 1,
+        "line": "LK-24-018830 09/05/2024 09/05/2024 Closed 1 Fire in label store 66,600 5,200 0 71,800",
+        "printed": "09/05/2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "LK-24-018830 09/05/2024 09/05/2024 Closed 1 Fire in label store 66,600 5,200 0 71,800",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-24-018830 09/05/2024 09/05/2024 Closed 1 Fire in label store 66,600 5,200 0 71,800",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.amount",
+      "value": 71800,
+      "place": {
+        "page": 1,
+        "line": "LK-24-018830 09/05/2024 09/05/2024 Closed 1 Fire in label store 66,600 5,200 0 71,800",
+        "printed": "71,800"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.description",
+      "value": "A battery charger overheated in the label store. Sprinklers held the fire. Labels and one wall replaced. Closed 05/02/2025.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-24-018830: A battery charger overheated in the label store. Sprinklers held the fire. Labels and one wall replaced. Closed 05/02/2025."
+        ],
+        "printed": "A battery charger overheated in the label store. Sprinklers held the fire. Labels and one wall replaced. Closed 05/02/2025."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.date",
+      "value": "2025-07-28",
+      "place": {
+        "page": 1,
+        "line": "LK-25-021196 07/28/2025 07/29/2025 Closed 1 Wind damage to loading dock 36,900 1,800 0 38,700",
+        "printed": "07/28/2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "LK-25-021196 07/28/2025 07/29/2025 Closed 1 Wind damage to loading dock 36,900 1,800 0 38,700",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-25-021196 07/28/2025 07/29/2025 Closed 1 Wind damage to loading dock 36,900 1,800 0 38,700",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.amount",
+      "value": 38700,
+      "place": {
+        "page": 1,
+        "line": "LK-25-021196 07/28/2025 07/29/2025 Closed 1 Wind damage to loading dock 36,900 1,800 0 38,700",
+        "printed": "38,700"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.description",
+      "value": "Straight-line wind tore the canopy from the loading dock. Canopy replaced with a heavier one. Closed 02/11/2026.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-25-021196: Straight-line wind tore the canopy from the loading dock. Canopy replaced with a heavier one. Closed 02/11/2026."
+        ],
+        "printed": "Straight-line wind tore the canopy from the loading dock. Canopy replaced with a heavier one. Closed 02/11/2026."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 3,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 3 Open claims 0",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Grayfield Cannery Inc",
+      "place": {
+        "line": "Insured: Grayfield Cannery Inc",
+        "printed": "Grayfield Cannery Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-25",
+      "place": {
+        "line": "Effective: 1/25/2027",
+        "printed": "1/25/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 61200,
+      "place": {
+        "line": "Current insurer: Lakeside Casualty, expiring premium $61,200",
+        "printed": "$61,200"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "around $60,000 if the wind and hail deductible stays at 2%",
+      "place": {
+        "line": "Target premium: around $60,000 if the wind and hail deductible stays at 2%",
+        "printed": "around $60,000 if the wind and hail deductible stays at 2%"
+      }
+    }
+  ]
+}

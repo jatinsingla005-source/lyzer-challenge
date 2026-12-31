@@ -1,0 +1,304 @@
+{
+  "id": "final-09-velvet",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "d9be0247aaf4bef7fb187e6e325a5584f8a6b62141be24820a9a53fbc87dceb3",
+      "size": 9944
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "0bc2818879239a27b6ebd740b229efac50aa449e4c06bed07d4029b114e058d6",
+      "size": 7156
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "3209744be9c438a47860767320416c9efb41d879afee95126b881c8f01613e30",
+      "size": 5433
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 1 Feb 2027",
+        "printed": "1 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 3000000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 3,000,000",
+        "printed": "USD 3,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 11700,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 11,700",
+        "printed": "USD 11,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Late-night venue",
+      "place": {
+        "page": 1,
+        "line": "1 Late-night venue 1998 - Masonry non-combustible 512 Broad Ripple Ln, Indianapolis, IN 46220",
+        "printed": "Late-night venue"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1998,
+      "place": {
+        "page": 1,
+        "line": "1 Late-night venue 1998 - Masonry non-combustible 512 Broad Ripple Ln, Indianapolis, IN 46220",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Late-night venue 1998 - Masonry non-combustible 512 Broad Ripple Ln, Indianapolis, IN 46220",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "512 Broad Ripple Ln, Indianapolis, IN 46220",
+      "place": {
+        "page": 1,
+        "line": "1 Late-night venue 1998 - Masonry non-combustible 512 Broad Ripple Ln, Indianapolis, IN 46220",
+        "printed": "512 Broad Ripple Ln, Indianapolis, IN 46220"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Velvet Hour Entertainment LLC",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Velvet Hour Entertainment LLC",
+        "printed": "Velvet Hour Entertainment LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Nightclub with a bar and dance floor",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Nightclub with a bar and dance floor",
+        "printed": "Nightclub with a bar and dance floor"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 5200000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 5,200,000",
+        "printed": "USD 5,200,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Velvet Hour Entertainment LLC",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "512 Broad Ripple Ln, Indianapolis, IN 46220",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2040000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 960000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1998,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 17000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Velvet Hour Entertainment LLC",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Velvet Hour Entertainment LLC",
+        "printed": "Velvet Hour Entertainment LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-18",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 18 Nov 2021",
+        "printed": "18 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-18",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 18 Nov 2026",
+        "printed": "18 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-10-29",
+      "place": {
+        "page": 1,
+        "line": "When 29 Oct 2023",
+        "printed": "29 Oct 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 11700,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 11,700",
+        "printed": "USD 11,700"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Velvet Hour Entertainment LLC",
+      "place": {
+        "line": "The insured is Velvet Hour Entertainment LLC. Cover should start on February 1, 2027.",
+        "printed": "Velvet Hour Entertainment LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "line": "The insured is Velvet Hour Entertainment LLC. Cover should start on February 1, 2027.",
+        "printed": "February 1, 2027"
+      }
+    }
+  ]
+}

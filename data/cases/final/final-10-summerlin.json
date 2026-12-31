@@ -1,0 +1,140 @@
+{
+  "id": "final-10-summerlin",
+  "set": "final",
+  "type": "outside_appetite",
+  "layout": "C",
+  "title": "Summerlin Office Parks",
+  "receivedAt": "2026-12-01T09:22:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Summerlin Office Parks Inc",
+    "owner": "Beverly Summerlin",
+    "operations": "Owner of eight suburban office buildings",
+    "annualSales": 31600000
+  },
+  "coverStart": "2027-03-01",
+  "locations": [
+    {
+      "address": "100 Summerlin Pkwy, Columbus, OH 43240",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 2003,
+      "floorArea": 112000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 13440000,
+      "contentsValue": 900000
+    },
+    {
+      "address": "200 Summerlin Pkwy, Columbus, OH 43240",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 2005,
+      "floorArea": 110000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 13200000,
+      "contentsValue": 850000
+    },
+    {
+      "address": "18 Beacon Hill Ct, Cleveland, OH 44131",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 1999,
+      "floorArea": 105000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 12600000,
+      "contentsValue": 800000
+    },
+    {
+      "address": "2400 Lakeview Center, Milwaukee, WI 53226",
+      "state": "WI",
+      "construction": "Fire resistive",
+      "yearBuilt": 2007,
+      "floorArea": 103000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 12360000,
+      "contentsValue": 780000
+    },
+    {
+      "address": "77 Prairie Glen Dr, Schaumburg, IL 60173",
+      "state": "IL",
+      "construction": "Fire resistive",
+      "yearBuilt": 2010,
+      "floorArea": 108000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 12960000,
+      "contentsValue": 820000
+    },
+    {
+      "address": "3100 Fountain Sq, Chesterfield, MO 63017",
+      "state": "MO",
+      "construction": "Fire resistive",
+      "yearBuilt": 2008,
+      "floorArea": 99000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 11880000,
+      "contentsValue": 760000
+    },
+    {
+      "address": "5 Signal Tower Rd, Minnetonka, MN 55343",
+      "state": "MN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2013,
+      "floorArea": 101000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 12120000,
+      "contentsValue": 790000
+    },
+    {
+      "address": "910 Music Valley Ct, Nashville, TN 37214",
+      "state": "TN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2014,
+      "floorArea": 97000,
+      "use": "Offices",
+      "sprinklers": "yes",
+      "buildingValue": 11640000,
+      "contentsValue": 740000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-11-20",
+    "from": "2021-11-20",
+    "claims": [
+      {
+        "date": "2024-06-26",
+        "cause": "Lightning damage to controls",
+        "claimant": "Beverly Summerlin",
+        "amount": 53400,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Summerlin Office Parks - eight buildings",
+    "body": [
+      "Good morning,",
+      "Enclosed is a high-quality office portfolio across six states. We are approaching a small number of insurers."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A03",
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $106.6m is above the $100m that Tarnfield will cover, so a senior underwriter can't approve it either."
+  }
+}

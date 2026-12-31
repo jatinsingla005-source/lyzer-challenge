@@ -1,0 +1,55 @@
+{
+  "id": "example-06-hatherly",
+  "set": "example",
+  "type": "judgment",
+  "layout": "B",
+  "title": "Hatherly Packaging",
+  "receivedAt": "2026-11-19T15:48:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Hatherly Packaging Inc",
+    "owner": "Simon Hatherly",
+    "operations": "Makes cardboard boxes and inserts",
+    "annualSales": 16900000
+  },
+  "coverStart": "2027-02-08",
+  "locations": [
+    {
+      "address": "8800 Verona Mill Rd, Battle Creek, MI 49014",
+      "state": "MI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1995,
+      "floorArea": 66000,
+      "use": "Box factory",
+      "sprinklers": "no",
+      "buildingValue": 6800000,
+      "contentsValue": 3400000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-11-12",
+    "from": "2021-11-12",
+    "claims": []
+  },
+  "email": {
+    "subject": "Hatherly Packaging",
+    "body": [
+      "Hi team,",
+      "New submission: a box maker in Battle Creek.",
+      "The owner is getting quotes for fire protection work, but nothing is agreed yet."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J03"
+    ],
+    "missing": [],
+    "reason": "The building is worth $6.8m and has no sprinklers. It is also full of cardboard."
+  }
+}

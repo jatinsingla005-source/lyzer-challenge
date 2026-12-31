@@ -1,0 +1,1188 @@
+{
+ "hash": "5b799a9e31f3449db2d8fb454b69a6b1a6e854bb1c063de0f557af4613878c6f",
+ "recordedAt": "2026-12-31T07:11:08.972Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-5",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D1-P1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "D3-S1-D2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Delmar Print Works Inc",
+     "value": "Delmar Print Works Inc",
+     "source": "E1-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.startedYear",
+     "printed": "1988",
+     "value": "1988",
+     "source": "D1-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Victor Delmar",
+     "value": "Victor Delmar",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.employees",
+     "printed": "104 full time, 14 part time",
+     "value": "104 full time, 14 part time",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$21,500,000",
+     "value": "21500000",
+     "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Commercial printing of catalogs, packaging and labels",
+     "value": "Commercial printing of catalogs, packaging and labels",
+     "source": "D1-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron. Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No newspaper or book printing, and no tenants at any location.",
+     "value": "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron. Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No newspaper or book printing, and no tenants at any location.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "02/01/2027",
+     "value": "2027-02-01",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/1/2027",
+     "value": "2027-02-01",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/1/2027",
+     "value": "2027-02-01",
+     "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "broker.answerBy",
+     "printed": "1/5",
+     "value": "2027-01-05",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "broker.answerBy",
+     "printed": "1/5/2027",
+     "value": "2027-01-05",
+     "source": "E1-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$18,400,000",
+     "value": "18400000",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$10,000",
+     "value": "10000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "1% for each location",
+     "value": "1% for each location",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$38,650",
+     "value": "38650",
+     "source": "E1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "about $36,000, and they'd take a $10,000 deductible to get there",
+     "value": "about $36,000, and they'd take a $10,000 deductible to get there",
+     "source": "E1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels.",
+     "value": "Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammablesDetail",
+     "printed": "Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are emptied each shift.",
+     "value": "Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are emptied each shift.",
+     "source": "D1-P1-L26",
+     "through": "D1-P1-L27",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L29",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "02/01/2026",
+     "value": "2026-02-01",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "02/01/2027",
+     "value": "2027-02-01",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$38,650",
+     "value": "38650",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "02/01/2025",
+     "value": "2025-02-01",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "02/01/2026",
+     "value": "2026-02-01",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$36,900",
+     "value": "36900",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "02/01/2024",
+     "value": "2024-02-01",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "02/01/2025",
+     "value": "2025-02-01",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$35,200",
+     "value": "35200",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "02/01/2023",
+     "value": "2023-02-01",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "02/01/2024",
+     "value": "2024-02-01",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$33,400",
+     "value": "33400",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "02/01/2022",
+     "value": "2022-02-01",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "02/01/2023",
+     "value": "2023-02-01",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$29,800",
+     "value": "29800",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$18,500",
+     "value": "18500",
+     "source": "D1-P1-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "11/30/2026",
+     "value": "2026-11-30",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "11/30/2021",
+     "value": "2021-11-30",
+     "source": "D2-P1-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "09/14/2022",
+     "value": "2022-09-14",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "18,500",
+     "value": "18500",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Burst pipe in press room",
+     "value": "Burst pipe in press room",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023.",
+     "value": "A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023.",
+     "source": "D2-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "1180 Joyce Mill Ave, Columbus, OH 43219",
+     "value": "1180 Joyce Mill Ave, Columbus, OH 43219",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Printing plant",
+     "value": "Printing plant",
+     "source": "D1-P2-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2001",
+     "value": "2001",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "30,700",
+     "value": "30700",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,600,000",
+     "value": "4600000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,600,000",
+     "value": "2600000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
+     "printed": "2019",
+     "value": "2019",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
+     "printed": "2019",
+     "value": "2019",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "300 ft",
+     "value": "300 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "1.5 miles",
+     "value": "1.5 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft.",
+     "value": "Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft.",
+     "source": "D1-P2-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "655 Tireworks Blvd, Akron, OH 44311",
+     "value": "655 Tireworks Blvd, Akron, OH 44311",
+     "source": "D1-P2-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Printing plant and bindery",
+     "value": "Printing plant and bindery",
+     "source": "D1-P2-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L16",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.floorArea",
+     "printed": "26,400",
+     "value": "26400",
+     "source": "D1-P2-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.buildingValue",
+     "printed": "$3,900,000",
+     "value": "3900000",
+     "source": "D1-P2-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.contentsValue",
+     "printed": "$2,200,000",
+     "value": "2200000",
+     "source": "D1-P2-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.roof",
+     "printed": "EPDM membrane",
+     "value": "EPDM membrane",
+     "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.roofYear",
+     "printed": "2014",
+     "value": "2014",
+     "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.wiring",
+     "printed": "2014",
+     "value": "2014",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.heating",
+     "printed": "2014",
+     "value": "2014",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.hydrant",
+     "printed": "250 ft",
+     "value": "250 ft",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.fireStation",
+     "printed": "1 mile",
+     "value": "1 mile",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.exposures",
+     "printed": "Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft.",
+     "value": "Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft.",
+     "source": "D1-P2-L22",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.address",
+     "printed": "3020 Ironwood Dr, Toledo, OH 43612",
+     "value": "3020 Ironwood Dr, Toledo, OH 43612",
+     "source": "D1-P2-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.state",
+     "printed": "OH",
+     "value": "OH",
+     "source": "D1-P2-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.use",
+     "printed": "Paper store and dispatch",
+     "value": "Paper store and dispatch",
+     "source": "D1-P2-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P2-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.yearBuilt",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.floorArea",
+     "printed": "25,400",
+     "value": "25400",
+     "source": "D1-P2-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.buildingValue",
+     "printed": "$3,300,000",
+     "value": "3300000",
+     "source": "D1-P2-L29",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.contentsValue",
+     "printed": "$1,800,000",
+     "value": "1800000",
+     "source": "D1-P2-L29",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.roof",
+     "printed": "Standing seam metal",
+     "value": "Standing seam metal",
+     "source": "D1-P2-L30",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.roofYear",
+     "printed": "2016",
+     "value": "2016",
+     "source": "D1-P2-L30",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.heating",
+     "printed": "2016",
+     "value": "2016",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.hydrant",
+     "printed": "400 ft",
+     "value": "400 ft",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.fireStation",
+     "printed": "2.5 miles",
+     "value": "2.5 miles",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.exposures",
+     "printed": "Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft.",
+     "value": "Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft.",
+     "source": "D1-P2-L33",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "state",
+       "at": "C"
+      },
+      {
+       "field": "floorArea",
+       "at": "D"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "E"
+      },
+      {
+       "field": "stories",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "use",
+       "at": "I"
+      },
+      {
+       "field": "roofYear",
+       "at": "J"
+      },
+      {
+       "field": "sprinklers",
+       "at": "K"
+      },
+      {
+       "field": "protectionClass",
+       "at": "L"
+      },
+      {
+       "field": "buildingValue",
+       "at": "M"
+      },
+      {
+       "field": "contentsValue",
+       "at": "N"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "8"
+      },
+      {
+       "number": 2,
+       "at": "9"
+      },
+      {
+       "number": 3,
+       "at": "10"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  },
+  {
+   "readings": [],
+   "tables": [],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 28699,
+  "outputTokens": 10525
+ }
+}

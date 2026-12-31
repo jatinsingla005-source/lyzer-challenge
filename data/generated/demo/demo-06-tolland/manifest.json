@@ -1,0 +1,919 @@
+{
+  "id": "demo-06-tolland",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "5067fe38460abca8179de701d9fa493a82f639fc6a8f29b5b31892cd40fac5bd",
+      "size": 34890
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "141976f8961cae89d0812b5088faa33082968d24b4bd11c11240aa0509544aaa",
+      "size": 8419
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "3f576e0606b274bc9309a019444de2ea2635a15af8e4afce41509226719bbbdc",
+      "size": 12222
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Tolland Furniture Company",
+      "place": {
+        "page": 1,
+        "line": "Named insured Tolland Furniture Company",
+        "printed": "Tolland Furniture Company"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1996,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1996",
+        "printed": "1996"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "73 full time",
+      "place": {
+        "page": 1,
+        "line": "Owner Everett Tolland Employees 73 full time",
+        "printed": "73 full time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 12700000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $12,700,000 Industry code 337121 Upholstered furniture",
+        "printed": "$12,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes foam cushions and upholstered seating for furniture stores",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Makes foam cushions and upholstered seating for furniture stores",
+        "printed": "Makes foam cushions and upholstered seating for furniture stores"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room with its own sprinklers. One shift, Monday to Friday.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw",
+          "lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room",
+          "with its own sprinklers. One shift, Monday to Friday."
+        ],
+        "printed": "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room with its own sprinklers. One shift, Monday to Friday."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-20",
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/20/2027 Total insured value $6,600,000",
+        "printed": "02/20/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 6600000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/20/2027 Total insured value $6,600,000",
+        "printed": "$6,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site."
+        ],
+        "printed": "Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet."
+        ],
+        "printed": "Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declinedDetail",
+      "value": "The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing."
+        ],
+        "printed": "The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing."
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2026 - 02/20/2027 Harborline Insurance HLP 61055-26 $29,800",
+        "printed": "02/20/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2026 - 02/20/2027 Harborline Insurance HLP 61055-26 $29,800",
+        "printed": "02/20/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/20/2026 - 02/20/2027 Harborline Insurance HLP 61055-26 $29,800",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 29800,
+      "place": {
+        "page": 1,
+        "line": "02/20/2026 - 02/20/2027 Harborline Insurance HLP 61055-26 $29,800",
+        "printed": "$29,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2025 - 02/20/2026 Harborline Insurance HLP 61055-25 $28,100",
+        "printed": "02/20/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2025 - 02/20/2026 Harborline Insurance HLP 61055-25 $28,100",
+        "printed": "02/20/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/20/2025 - 02/20/2026 Harborline Insurance HLP 61055-25 $28,100",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 28100,
+      "place": {
+        "page": 1,
+        "line": "02/20/2025 - 02/20/2026 Harborline Insurance HLP 61055-25 $28,100",
+        "printed": "$28,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2024 - 02/20/2025 Harborline Insurance HLP 61055-24 $24,600",
+        "printed": "02/20/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2024 - 02/20/2025 Harborline Insurance HLP 61055-24 $24,600",
+        "printed": "02/20/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/20/2024 - 02/20/2025 Harborline Insurance HLP 61055-24 $24,600",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 24600,
+      "place": {
+        "page": 1,
+        "line": "02/20/2024 - 02/20/2025 Harborline Insurance HLP 61055-24 $24,600",
+        "printed": "$24,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2023 - 02/20/2024 Harborline Insurance HLP 61055-23 $23,900",
+        "printed": "02/20/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2023 - 02/20/2024 Harborline Insurance HLP 61055-23 $23,900",
+        "printed": "02/20/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/20/2023 - 02/20/2024 Harborline Insurance HLP 61055-23 $23,900",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 23900,
+      "place": {
+        "page": 1,
+        "line": "02/20/2023 - 02/20/2024 Harborline Insurance HLP 61055-23 $23,900",
+        "printed": "$23,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2022 - 02/20/2023 Harborline Insurance HLP 61055-22 $22,700",
+        "printed": "02/20/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-20",
+      "place": {
+        "page": 1,
+        "line": "02/20/2022 - 02/20/2023 Harborline Insurance HLP 61055-22 $22,700",
+        "printed": "02/20/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/20/2022 - 02/20/2023 Harborline Insurance HLP 61055-22 $22,700",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 22700,
+      "place": {
+        "page": 1,
+        "line": "02/20/2022 - 02/20/2023 Harborline Insurance HLP 61055-22 $22,700",
+        "printed": "$22,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $27,900",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 27900,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $27,900",
+        "printed": "$27,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
+      "place": {
+        "page": 2,
+        "line": "Address 1845 Bristol Park Dr, Elkhart, IN 46514",
+        "printed": "1845 Bristol Park Dr, Elkhart, IN 46514"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Factory",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Factory Interest Owner, 100% occupied",
+        "printed": "Factory"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1999",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1999,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1999",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 31800,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 31,800 Sprinklered Yes",
+        "printed": "31,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 31,800 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,200,000 Contents limit $2,400,000",
+        "printed": "$4,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2400000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,200,000 Contents limit $2,400,000",
+        "printed": "$2,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Built-up with gravel",
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2015",
+        "printed": "Built-up with gravel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2015,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2015",
+        "printed": "2015"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2015,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2015",
+        "printed": "2015"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2015",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2015",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2015",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2015",
+        "printed": "2015"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "250 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1.9 miles Alarms Central station",
+        "printed": "250 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.9 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1.9 miles Alarms Central station",
+        "printed": "1.9 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1.9 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field.",
+        "printed": "Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Tolland Furniture Company",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 31800,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1999,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Factory",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2015,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2015,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4200000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2400000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Tolland Furniture Company",
+      "place": {
+        "page": 1,
+        "line": "Named insured Tolland Furniture Company Losses valued as of 11/20/2026",
+        "printed": "Tolland Furniture Company"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-20",
+      "place": {
+        "page": 1,
+        "line": "Named insured Tolland Furniture Company Losses valued as of 11/20/2026",
+        "printed": "11/20/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-15",
+      "place": {
+        "page": 1,
+        "line": "Producer Pike and Lowe Experience from 11/15/2021",
+        "printed": "11/15/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-08-29",
+      "place": {
+        "page": 1,
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
+        "printed": "08/29/2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 27900,
+      "place": {
+        "page": 1,
+        "line": "HI-24-30951 08/29/2024 08/29/2024 Closed 1 Small fire in cutting room 25,500 2,400 0 27,900",
+        "printed": "27,900"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "HI-24-30951: A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025."
+        ],
+        "printed": "A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Tolland Furniture Company",
+      "place": {
+        "line": "Insured: Tolland Furniture Company",
+        "printed": "Tolland Furniture Company"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-20",
+      "place": {
+        "line": "Effective: 2/20/2027",
+        "printed": "2/20/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 29800,
+      "place": {
+        "line": "Current insurer: Harborline Insurance, expiring premium $29,800",
+        "printed": "$29,800"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "up to $33,000",
+      "place": {
+        "line": "Target premium: up to $33,000",
+        "printed": "up to $33,000"
+      }
+    }
+  ]
+}

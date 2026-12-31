@@ -1,0 +1,407 @@
+{
+  "id": "final-04-pemberton",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "6bd79d2fac68ba023ff77e5a8d13266375135399980dbe1dd7739d841199a06d",
+      "size": 10998
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "c6bea7391729cac8bce86d8903a60d1427a9238c027995d753301cc1cef37297",
+      "size": 7228
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "17f47ff11759e2fe69c545e76ca21877727fa473a58f0272543465be24c63294",
+      "size": 5456
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 1 Feb 2027",
+        "printed": "1 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 13000000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 13,000,000",
+        "printed": "USD 13,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 35900,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 35,900",
+        "printed": "USD 35,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Freight terminal",
+      "place": {
+        "page": 1,
+        "line": "1 Freight terminal 2002 - Non-combustible steel 4400 Intermodal Way, Joliet, IL 60436",
+        "printed": "Freight terminal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2002,
+      "place": {
+        "page": 1,
+        "line": "1 Freight terminal 2002 - Non-combustible steel 4400 Intermodal Way, Joliet, IL 60436",
+        "printed": "2002"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "1 Freight terminal 2002 - Non-combustible steel 4400 Intermodal Way, Joliet, IL 60436",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "4400 Intermodal Way, Joliet, IL 60436",
+      "place": {
+        "page": 1,
+        "line": "1 Freight terminal 2002 - Non-combustible steel 4400 Intermodal Way, Joliet, IL 60436",
+        "printed": "4400 Intermodal Way, Joliet, IL 60436"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Freight terminal",
+      "place": {
+        "page": 1,
+        "line": "2 Freight terminal 1995 - Non-combustible steel 150 Switchyard Rd, Gary, IN 46406",
+        "printed": "Freight terminal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 1995,
+      "place": {
+        "page": 1,
+        "line": "2 Freight terminal 1995 - Non-combustible steel 150 Switchyard Rd, Gary, IN 46406",
+        "printed": "1995"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "2 Freight terminal 1995 - Non-combustible steel 150 Switchyard Rd, Gary, IN 46406",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "150 Switchyard Rd, Gary, IN 46406",
+      "place": {
+        "page": 1,
+        "line": "2 Freight terminal 1995 - Non-combustible steel 150 Switchyard Rd, Gary, IN 46406",
+        "printed": "150 Switchyard Rd, Gary, IN 46406"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Pemberton Freight Terminal LLC",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Pemberton Freight Terminal LLC",
+        "printed": "Pemberton Freight Terminal LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Freight handling and short-term storage",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Freight handling and short-term storage",
+        "printed": "Freight handling and short-term storage"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 15400000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 15,400,000",
+        "printed": "USD 15,400,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Pemberton Freight Terminal LLC",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "4400 Intermodal Way, Joliet, IL 60436",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "150 Switchyard Rd, Gary, IN 46406",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 6200000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 3800000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1900000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2002,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 1995,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 62000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 40000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Pemberton Freight Terminal LLC",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Pemberton Freight Terminal LLC",
+        "printed": "Pemberton Freight Terminal LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-09",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 9 Nov 2021",
+        "printed": "9 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-09",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 9 Nov 2026",
+        "printed": "9 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2025-02-03",
+      "place": {
+        "page": 1,
+        "line": "When 3 Feb 2025",
+        "printed": "3 Feb 2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 35900,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 35,900",
+        "printed": "USD 35,900"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Pemberton Freight Terminal LLC",
+      "place": {
+        "line": "The insured is Pemberton Freight Terminal LLC. Cover should start on February 1, 2027.",
+        "printed": "Pemberton Freight Terminal LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "line": "The insured is Pemberton Freight Terminal LLC. Cover should start on February 1, 2027.",
+        "printed": "February 1, 2027"
+      }
+    }
+  ]
+}

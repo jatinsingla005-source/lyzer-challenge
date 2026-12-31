@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-11-garrick@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-02T14:08:00-05:00",
+  "subject": "Garrick Paint and Glass, Erie",
+  "text": "Hello,\n\nEnclosed is a paint and glass store in Erie. The shop is trading as normal.\n\nThe insured is Garrick Paint and Glass Inc. Cover should start on February 20, 2027.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

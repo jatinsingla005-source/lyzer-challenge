@@ -1,0 +1,6 @@
+{
+  "name": "Tarnfield authority limits (invented)",
+  "version": 1,
+  "effectiveFrom": "2026-12-01",
+  "limits": { "underwriter": 25000000, "senior_underwriter": 100000000 }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "practice-14-verity",
+  "set": "practice",
+  "type": "judgment",
+  "layout": "B",
+  "title": "Verity Sporting Goods",
+  "receivedAt": "2026-11-10T09:33:00-05:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Verity Sporting Goods Inc",
+    "owner": "Paul Kettering",
+    "operations": "Retailer of bicycles, tents and team uniforms",
+    "annualSales": 9200000
+  },
+  "coverStart": "2027-01-20",
+  "locations": [
+    {
+      "address": "5800 Summit Ridge Rd, Peoria, IL 61614",
+      "state": "IL",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2003,
+      "floorArea": 48000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 3120000,
+      "contentsValue": 2400000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-11-01",
+    "from": "2021-11-01",
+    "claims": []
+  },
+  "email": {
+    "subject": "Verity Sporting Goods - new business",
+    "body": [
+      "Hi all,",
+      "Attached is a large sporting goods store in Peoria."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J04"
+    ],
+    "missing": [],
+    "reason": "The building is valued at $65 per square foot, below the $90 guide. It may be underinsured."
+  }
+}

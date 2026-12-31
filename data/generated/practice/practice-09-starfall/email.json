@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-09-starfall@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-02T09:58:00-05:00",
+  "subject": "Starfall Display Supply",
+  "text": "Hello,\n\nAn unusual one. Starfall supplies town displays across the Midwest and has never had a claim.\n\nThe insured is Starfall Display Supply LLC. Cover should start on January 10, 2027.\n\nRegards,\nJoanne Pruitt\nOrchard Risk",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

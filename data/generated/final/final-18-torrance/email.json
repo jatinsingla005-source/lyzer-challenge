@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-18-torrance@orchardrisk.example.com>",
+  "from": {
+    "name": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-15T11:30:00-05:00",
+  "subject": "Torrance Valley Veterinary Group LLC - property, 2/18/2027",
+  "text": "Good afternoon,\n\nI have a veterinary group with two hospitals in central Ohio.\n\nInsured: Torrance Valley Veterinary Group LLC\nEffective: 2/18/2027\nLocations: 2 in Ohio (Mansfield, Lancaster), owner occupied, all sprinklered\nCurrent insurer: Continental Lakes Insurance, expiring premium $14,900\nTarget premium: same as now, or a little less\nLosses: none in five years\n\nDr. Ibarra filled in the form between appointments and left a few boxes empty. I'll send the rest when I have it.\n\nAttached are the application, schedule and loss history.\n\nThanks,\nJoanne Pruitt\nOrchard Risk\n(419) 555-0183",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

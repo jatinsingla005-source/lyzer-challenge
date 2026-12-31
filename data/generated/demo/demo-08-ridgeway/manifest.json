@@ -1,0 +1,1212 @@
+{
+  "id": "demo-08-ridgeway",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "ee65a15a237abb075b141efc27159caab623dc16ecd3f8a1adaff991915feb4e",
+      "size": 41298
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "9175753c4a0ec895f43a50396afd06880ab528c20ddd071eba3b72bfe77a1022",
+      "size": 8594
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "2196076004ecaf8ad459de506e6cb2398b8ef856ed15afe61fe582172cacb7a0",
+      "size": 12261
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Ridgeway Foods LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Ridgeway Foods LLC",
+        "printed": "Ridgeway Foods LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 2003,
+      "place": {
+        "page": 1,
+        "line": "Entity type Limited liability company In business since 2003",
+        "printed": "2003"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "88 full time, 12 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Amelia Stroud Employees 88 full time, 12 part time",
+        "printed": "88 full time, 12 part time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 17300000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $17,300,000 Industry code 424410 Grocery wholesale",
+        "printed": "$17,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Wholesaler of packaged dry foods",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Wholesaler of packaged dry foods",
+        "printed": "Wholesaler of packaged dry foods"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks are leased. No cold storage and no cooking.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and",
+          "leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks",
+          "are leased. No cold storage and no cooking."
+        ],
+        "printed": "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks are leased. No cold storage and no cooking."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-03-15",
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/15/2027 Total insured value $13,315,000",
+        "printed": "03/15/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 13315000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/15/2027 Total insured value $13,315,000",
+        "printed": "$13,315,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Forklift training, monthly rack checks and a pest control contract.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Forklift training, monthly rack checks and a pest control contract."
+        ],
+        "printed": "Forklift training, monthly rack checks and a pest control contract."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2026 - 03/15/2027 Great Basin Mutual GB 318840-26 $27,900",
+        "printed": "03/15/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2026 - 03/15/2027 Great Basin Mutual GB 318840-26 $27,900",
+        "printed": "03/15/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "03/15/2026 - 03/15/2027 Great Basin Mutual GB 318840-26 $27,900",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 27900,
+      "place": {
+        "page": 1,
+        "line": "03/15/2026 - 03/15/2027 Great Basin Mutual GB 318840-26 $27,900",
+        "printed": "$27,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2025 - 03/15/2026 Great Basin Mutual GB 318840-25 $26,800",
+        "printed": "03/15/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2025 - 03/15/2026 Great Basin Mutual GB 318840-25 $26,800",
+        "printed": "03/15/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "03/15/2025 - 03/15/2026 Great Basin Mutual GB 318840-25 $26,800",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 26800,
+      "place": {
+        "page": 1,
+        "line": "03/15/2025 - 03/15/2026 Great Basin Mutual GB 318840-25 $26,800",
+        "printed": "$26,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2024 - 03/15/2025 Great Basin Mutual GB 318840-24 $25,500",
+        "printed": "03/15/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2024 - 03/15/2025 Great Basin Mutual GB 318840-24 $25,500",
+        "printed": "03/15/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "03/15/2024 - 03/15/2025 Great Basin Mutual GB 318840-24 $25,500",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 25500,
+      "place": {
+        "page": 1,
+        "line": "03/15/2024 - 03/15/2025 Great Basin Mutual GB 318840-24 $25,500",
+        "printed": "$25,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2023 - 03/15/2024 Great Basin Mutual GB 318840-23 $24,700",
+        "printed": "03/15/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2023 - 03/15/2024 Great Basin Mutual GB 318840-23 $24,700",
+        "printed": "03/15/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "03/15/2023 - 03/15/2024 Great Basin Mutual GB 318840-23 $24,700",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 24700,
+      "place": {
+        "page": 1,
+        "line": "03/15/2023 - 03/15/2024 Great Basin Mutual GB 318840-23 $24,700",
+        "printed": "$24,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2022 - 03/15/2023 Great Basin Mutual GB 318840-22 $23,600",
+        "printed": "03/15/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-03-15",
+      "place": {
+        "page": 1,
+        "line": "03/15/2022 - 03/15/2023 Great Basin Mutual GB 318840-22 $23,600",
+        "printed": "03/15/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "03/15/2022 - 03/15/2023 Great Basin Mutual GB 318840-22 $23,600",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 23600,
+      "place": {
+        "page": 1,
+        "line": "03/15/2022 - 03/15/2023 Great Basin Mutual GB 318840-22 $23,600",
+        "printed": "$23,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $9,750",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 9750,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $9,750",
+        "printed": "$9,750"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "place": {
+        "page": 2,
+        "line": "Address 9020 Gravois Bend Rd, St. Louis, MO 63123",
+        "printed": "9020 Gravois Bend Rd, St. Louis, MO 63123"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Food warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Food warehouse Interest Owner, 100% occupied",
+        "printed": "Food warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2005",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2005",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 40500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 40,500 Sprinklered Yes",
+        "printed": "40,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 40,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4940000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,940,000 Contents limit $3,150,000",
+        "printed": "$4,940,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 3150000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,940,000 Contents limit $3,150,000",
+        "printed": "$3,150,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2021",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2021,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2021",
+        "printed": "2021"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2021,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2021",
+        "printed": "2021"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "300 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.8 miles Alarms Central station",
+        "printed": "300 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.8 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.8 miles Alarms Central station",
+        "printed": "1.8 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.8 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft.",
+        "printed": "Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "611 Distillery Row, Peoria, IL 61605",
+      "place": {
+        "page": 2,
+        "line": "Address 611 Distillery Row, Peoria, IL 61605",
+        "printed": "611 Distillery Row, Peoria, IL 61605"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Food warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Food warehouse Interest Owner, 100% occupied",
+        "printed": "Food warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1996",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 1996,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1996",
+        "printed": "1996"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 27700,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 27,700 Sprinklered Yes",
+        "printed": "27,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 27,700 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 3325000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,325,000 Contents limit $1,900,000",
+        "printed": "$3,325,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 1900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,325,000 Contents limit $1,900,000",
+        "printed": "$1,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "EPDM membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2013",
+        "printed": "EPDM membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": 2013,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2013",
+        "printed": "2013"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2013,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2013",
+        "printed": "2013"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2013",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2013",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "2013",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2013",
+        "printed": "2013"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "350 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 350 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "350 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "2.2 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 350 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "2.2 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 350 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft.",
+        "printed": "Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Ridgeway Foods LLC",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "611 Distillery Row, Peoria, IL 61605",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MO",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 40500,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 27700,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 1996,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Food warehouse",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Food warehouse",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2021,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2021,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.lastUpdateYear",
+      "value": 2013,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.roofYear",
+      "value": 2013,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4940000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 3325000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3150000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1900000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N9"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Ridgeway Foods LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Ridgeway Foods LLC Losses valued as of 12/11/2026",
+        "printed": "Ridgeway Foods LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-11",
+      "place": {
+        "page": 1,
+        "line": "Named insured Ridgeway Foods LLC Losses valued as of 12/11/2026",
+        "printed": "12/11/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-01",
+      "place": {
+        "page": 1,
+        "line": "Producer Carrow Partners Experience from 12/01/2021",
+        "printed": "12/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-11-03",
+      "place": {
+        "page": 1,
+        "line": "GBM-23-07102 11/03/2023 11/06/2023 Closed 2 Forklift hit loading door 9,750 0 0 9,750",
+        "printed": "11/03/2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "GBM-23-07102 11/03/2023 11/06/2023 Closed 2 Forklift hit loading door 9,750 0 0 9,750",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "GBM-23-07102 11/03/2023 11/06/2023 Closed 2 Forklift hit loading door 9,750 0 0 9,750",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 9750,
+      "place": {
+        "page": 1,
+        "line": "GBM-23-07102 11/03/2023 11/06/2023 Closed 2 Forklift hit loading door 9,750 0 0 9,750",
+        "printed": "9,750"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "GBM-23-07102: A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024."
+        ],
+        "printed": "A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Ridgeway Foods LLC",
+      "place": {
+        "line": "Insured: Ridgeway Foods LLC",
+        "printed": "Ridgeway Foods LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-15",
+      "place": {
+        "line": "Effective: 3/15/2027",
+        "printed": "3/15/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 27900,
+      "place": {
+        "line": "Current insurer: Great Basin Mutual, expiring premium $27,900",
+        "printed": "$27,900"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $27,000",
+      "place": {
+        "line": "Target premium: about $27,000",
+        "printed": "about $27,000"
+      }
+    }
+  ]
+}

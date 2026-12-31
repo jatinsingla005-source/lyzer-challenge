@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-15-pinecrest@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-08T13:31:00-05:00",
+  "subject": "Pinecrest Outfitters, Bemidji",
+  "text": "Dear team,\n\nEnclosed is an outdoor store and warehouse in northern Minnesota.\n\nThe insured is Pinecrest Outfitters LLC. Cover should start on March 1, 2027.\n\nRegards,\nRosa Delgado\nStillwater Risk Services",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

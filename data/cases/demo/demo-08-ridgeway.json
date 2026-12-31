@@ -1,0 +1,153 @@
+{
+  "id": "demo-08-ridgeway",
+  "set": "demo",
+  "type": "duplicate",
+  "layout": "E",
+  "title": "Ridgeway Foods",
+  "receivedAt": "2026-12-29T11:52:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Ridgeway Foods LLC",
+    "owner": "Amelia Stroud",
+    "operations": "Wholesaler of packaged dry foods",
+    "annualSales": 17300000
+  },
+  "coverStart": "2027-03-15",
+  "locations": [
+    {
+      "address": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "state": "MO",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2005,
+      "lastUpdateYear": 2021,
+      "floorArea": 40500,
+      "use": "Food warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 4940000,
+      "contentsValue": 3150000
+    },
+    {
+      "address": "611 Distillery Row, Peoria, IL 61605",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1996,
+      "lastUpdateYear": 2013,
+      "floorArea": 27700,
+      "use": "Food warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 3325000,
+      "contentsValue": 1900000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-12-11",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2023-11-03",
+        "cause": "Forklift hit loading door",
+        "amount": 9750,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Ridgeway Foods LLC - 2 warehouses (MO, IL) - Property - Eff 3/15/2027",
+    "body": [
+      "Hi,",
+      "Please find a submission for Ridgeway Foods, a dry foods wholesaler with two warehouses.",
+      "We have just been appointed by the client. They want one policy for both buildings and better service on claims.",
+      "The application, schedule and loss run are attached."
+    ]
+  },
+  "earlier": {
+    "reference": "TCI-1019",
+    "insuredName": "Ridgeway Foods LLC",
+    "addresses": [
+      "9020 Gravois Bend Rd, St. Louis, MO 63123",
+      "611 Distillery Row, Peoria, IL 61605"
+    ],
+    "brokerFirm": "Orchard Risk",
+    "receivedOn": "2026-12-17"
+  },
+  "details": {
+    "phone": "(513) 555-0126",
+    "entity": "Limited liability company",
+    "started": 2003,
+    "employees": "88 full time, 12 part time",
+    "industry": "424410 Grocery wholesale",
+    "operations": "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks are leased. No cold storage and no cooking.",
+    "yes": {
+      "safety": "Forklift training, monthly rack checks and a pest control contract."
+    },
+    "policy": "GB 318840",
+    "premiums": [
+      27900,
+      26800,
+      25500,
+      24700,
+      23600
+    ],
+    "deductible": 10000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Locations: 2 (St. Louis, MO and Peoria, IL), owner occupied, all sprinklered",
+      "Current insurer: Great Basin Mutual, expiring premium $27,900",
+      "Target premium: about $27,000",
+      "Losses: one small claim in 2023, closed"
+    ],
+    "locations": [
+      {
+        "name": "St. Louis warehouse",
+        "county": "St. Louis",
+        "stories": 1,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 3,
+        "hydrant": "300 ft",
+        "fireStation": "1.8 miles",
+        "alarms": "Central station",
+        "exposures": "Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft.",
+        "comment": "Offices at the front"
+      },
+      {
+        "name": "Peoria warehouse",
+        "county": "Peoria",
+        "stories": 1,
+        "roof": "EPDM membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2013",
+        "protectionClass": 3,
+        "hydrant": "350 ft",
+        "fireStation": "2.2 miles",
+        "alarms": "Central station",
+        "exposures": "Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft."
+      }
+    ],
+    "claims": [
+      {
+        "number": "GBM-23-07102",
+        "reported": "2023-11-06",
+        "location": 2,
+        "expense": 0,
+        "description": "A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "K01"
+    ],
+    "missing": [],
+    "reason": "Orchard Risk sent the same business 12 days earlier. A person must decide which broker to deal with."
+  }
+}

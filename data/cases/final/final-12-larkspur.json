@@ -1,0 +1,91 @@
+{
+  "id": "final-12-larkspur",
+  "set": "final",
+  "type": "above_authority",
+  "layout": "C",
+  "title": "Larkspur Student Housing",
+  "receivedAt": "2026-12-03T10:47:00-05:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Larkspur Student Housing LLC",
+    "owner": "Vivian Cho",
+    "operations": "Owner of apartment buildings rented to students",
+    "annualSales": 8900000
+  },
+  "coverStart": "2027-03-01",
+  "locations": [
+    {
+      "address": "330 Hawkeye Ct, Iowa City, IA 52240",
+      "state": "IA",
+      "construction": "Fire resistive",
+      "yearBuilt": 2014,
+      "floorArea": 82000,
+      "use": "Apartments",
+      "sprinklers": "yes",
+      "buildingValue": 10250000,
+      "contentsValue": 410000
+    },
+    {
+      "address": "48 Badger Row, Madison, WI 53703",
+      "state": "WI",
+      "construction": "Fire resistive",
+      "yearBuilt": 2012,
+      "floorArea": 76000,
+      "use": "Apartments",
+      "sprinklers": "yes",
+      "buildingValue": 9500000,
+      "contentsValue": 380000
+    },
+    {
+      "address": "1009 Illini Green, Champaign, IL 61820",
+      "state": "IL",
+      "construction": "Fire resistive",
+      "yearBuilt": 2019,
+      "floorArea": 70000,
+      "use": "Apartments",
+      "sprinklers": "yes",
+      "buildingValue": 8750000,
+      "contentsValue": 350000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-11-25",
+    "from": "2021-11-25",
+    "claims": [
+      {
+        "date": "2023-02-04",
+        "cause": "Frozen pipe",
+        "claimant": "Vivian Cho",
+        "amount": 48900,
+        "status": "closed"
+      },
+      {
+        "date": "2025-09-13",
+        "cause": "Kitchen fire",
+        "claimant": "Vivian Cho",
+        "amount": 66300,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Larkspur Student Housing",
+    "body": [
+      "Dear underwriters,",
+      "Enclosed are three modern student apartment buildings, all close to campus."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $29.64m is above the $25m an underwriter can approve."
+  }
+}

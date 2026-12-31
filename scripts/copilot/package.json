@@ -1,0 +1,8 @@
+{
+  "name": "tarnfield-ledger-copilot-tests",
+  "description": "Only for running the accuracy tests through GitHub Copilot. Kept apart so it's never deployed.",
+  "private": true,
+  "dependencies": {
+    "@github/copilot-sdk": "1.0.34"
+  }
+}

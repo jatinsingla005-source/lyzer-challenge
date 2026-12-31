@@ -1,0 +1,54 @@
+{
+  "id": "practice-09-starfall",
+  "set": "practice",
+  "type": "outside_appetite",
+  "layout": "A",
+  "title": "Starfall Display Supply",
+  "receivedAt": "2026-11-02T09:58:00-05:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Starfall Display Supply LLC",
+    "owner": "Randall Voss",
+    "operations": "Imports and stores fireworks for public displays",
+    "annualSales": 5600000
+  },
+  "coverStart": "2027-01-10",
+  "locations": [
+    {
+      "address": "8400 County Road 12, Kokomo, IN 46901",
+      "state": "IN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2014,
+      "floorArea": 20000,
+      "use": "Storage magazine",
+      "sprinklers": "no",
+      "buildingValue": 2000000,
+      "contentsValue": 2400000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-10-20",
+    "from": "2021-10-20",
+    "claims": []
+  },
+  "email": {
+    "subject": "Starfall Display Supply",
+    "body": [
+      "Hello,",
+      "An unusual one. Starfall supplies town displays across the Midwest and has never had a claim."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A02"
+    ],
+    "missing": [],
+    "reason": "It stores fireworks, which Tarnfield doesn't cover."
+  }
+}

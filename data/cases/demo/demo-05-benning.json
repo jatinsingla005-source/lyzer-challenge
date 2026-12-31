@@ -1,0 +1,237 @@
+{
+  "id": "demo-05-benning",
+  "set": "demo",
+  "type": "above_authority",
+  "layout": "D",
+  "title": "Benning Hotels",
+  "receivedAt": "2026-12-29T08:47:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Benning Hotels Inc",
+    "owner": "Cordelia Benning",
+    "operations": "Owner and operator of five mid-priced hotels",
+    "annualSales": 19800000
+  },
+  "coverStart": "2027-04-01",
+  "locations": [
+    {
+      "address": "200 Riverfront Pl, Cincinnati, OH 45202",
+      "state": "OH",
+      "construction": "Fire resistive",
+      "yearBuilt": 2004,
+      "lastUpdateYear": 2022,
+      "floorArea": 43700,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 11800000,
+      "contentsValue": 2200000
+    },
+    {
+      "address": "915 Galt Terrace, Louisville, KY 40202",
+      "state": "KY",
+      "construction": "Fire resistive",
+      "yearBuilt": 2009,
+      "lastUpdateYear": 2023,
+      "floorArea": 43100,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 11300000,
+      "contentsValue": 2200000
+    },
+    {
+      "address": "48 Foundry Crossing, Pittsburgh, PA 15222",
+      "state": "PA",
+      "construction": "Fire resistive",
+      "yearBuilt": 1997,
+      "lastUpdateYear": 2017,
+      "floorArea": 41600,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 10400000,
+      "contentsValue": 2100000
+    },
+    {
+      "address": "1330 Speedway Ct, Indianapolis, IN 46222",
+      "state": "IN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2011,
+      "lastUpdateYear": 2024,
+      "floorArea": 38300,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 9700000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "77 Lyric Ave, Nashville, TN 37203",
+      "state": "TN",
+      "construction": "Fire resistive",
+      "yearBuilt": 2016,
+      "floorArea": 30200,
+      "use": "Hotel",
+      "sprinklers": "yes",
+      "buildingValue": 8700000,
+      "contentsValue": 1700000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-12-15",
+    "from": "2021-12-15",
+    "claims": [
+      {
+        "date": "2023-01-06",
+        "cause": "Frozen pipe, guest rooms flooded",
+        "amount": 92600,
+        "status": "closed"
+      },
+      {
+        "date": "2025-06-17",
+        "cause": "Kitchen fire",
+        "amount": 41300,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Benning Hotels Inc - 5 hotels, $62M TIV - Property - Eff 4/1/2027",
+    "body": [
+      "Good morning,",
+      "Attached is the Benning Hotels portfolio: five hotels in five states, all with full sprinklers.",
+      "The program renews in the spring, and we'd like Tarnfield to be one of the first to see it. Continental Lakes has cut the size of the hotel accounts it will write, so the client expects to move.",
+      "The application, statement of values and loss run are attached. Brand inspection reports are available for every hotel."
+    ]
+  },
+  "details": {
+    "phone": "(513) 555-0126",
+    "entity": "Corporation",
+    "started": 1994,
+    "employees": "286 full time, 90 part time",
+    "industry": "721110 Hotels",
+    "operations": "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with live music, casino, spa or water park, and no long-term residents.",
+    "yes": {
+      "safety": "Brand safety standards, quarterly fire drills, and an engineer on call at every hotel."
+    },
+    "policy": "CLI 50344",
+    "premiums": [
+      148500,
+      139200,
+      131000,
+      122400,
+      118900
+    ],
+    "deductible": 25000,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Locations: 5 owned hotels (OH, KY, PA, IN, TN), 448 rooms, fire resistive, all sprinklered",
+      "Current insurer: Continental Lakes Insurance, expiring premium $148,500",
+      "Target premium: about $150,000",
+      "Losses: two in five years, both closed"
+    ],
+    "locations": [
+      {
+        "name": "Cincinnati Riverfront",
+        "county": "Hamilton",
+        "stories": 5,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2022",
+        "protectionClass": 2,
+        "hydrant": "100 ft",
+        "fireStation": "0.6 miles",
+        "alarms": "Central station",
+        "exposures": "Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft.",
+        "comment": "96 rooms, restaurant"
+      },
+      {
+        "name": "Louisville Downtown",
+        "county": "Jefferson",
+        "stories": 5,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2023",
+        "protectionClass": 2,
+        "hydrant": "120 ft",
+        "fireStation": "0.8 miles",
+        "alarms": "Central station",
+        "exposures": "Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft.",
+        "comment": "94 rooms, restaurant"
+      },
+      {
+        "name": "Pittsburgh Strip District",
+        "county": "Allegheny",
+        "stories": 5,
+        "roof": "EPDM membrane",
+        "wiring": "2017",
+        "plumbing": "2017",
+        "heating": "2017",
+        "protectionClass": 3,
+        "hydrant": "90 ft",
+        "fireStation": "0.7 miles",
+        "alarms": "Central station",
+        "exposures": "Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft.",
+        "comment": "92 rooms"
+      },
+      {
+        "name": "Indianapolis Speedway",
+        "county": "Marion",
+        "stories": 4,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "200 ft",
+        "fireStation": "1.4 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft.",
+        "comment": "90 rooms"
+      },
+      {
+        "name": "Nashville Midtown",
+        "county": "Davidson",
+        "stories": 5,
+        "roof": "TPO membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "80 ft",
+        "fireStation": "0.5 miles",
+        "alarms": "Central station",
+        "exposures": "Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft.",
+        "comment": "76 rooms"
+      }
+    ],
+    "claims": [
+      {
+        "number": "CL-2023-11862",
+        "reported": "2023-01-06",
+        "location": 3,
+        "expense": 6900,
+        "description": "A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023."
+      },
+      {
+        "number": "CL-2025-20417",
+        "reported": "2025-06-17",
+        "location": 1,
+        "expense": 3200,
+        "description": "Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total of $62m is above the $25m an underwriter can approve. No single location is above $15m."
+  }
+}

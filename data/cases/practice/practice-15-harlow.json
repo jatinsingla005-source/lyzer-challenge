@@ -1,0 +1,71 @@
+{
+  "id": "practice-15-harlow",
+  "set": "practice",
+  "type": "duplicate",
+  "layout": "A",
+  "title": "Harlow and Finch Books",
+  "receivedAt": "2026-11-12T13:47:00-05:00",
+  "broker": {
+    "firm": "Westmere Insurance",
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "insured": {
+    "name": "Harlow & Finch Books LLC",
+    "owner": "Susannah Finch",
+    "operations": "Bookstore and book wholesaler",
+    "annualSales": 5900000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "810 Kirkwood Arcade, Bloomington, IN 47404",
+      "state": "IN",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1992,
+      "floorArea": 22000,
+      "use": "Store and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2200000,
+      "contentsValue": 1750000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-10-29",
+    "from": "2021-10-29",
+    "claims": [
+      {
+        "date": "2023-09-08",
+        "cause": "Water damage from upstairs unit",
+        "claimant": "Susannah Finch",
+        "amount": 16400,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Harlow & Finch Books",
+    "body": [
+      "Hello,",
+      "Please see the attached submission for an established bookstore in Bloomington."
+    ]
+  },
+  "earlier": {
+    "reference": "TCI-0874",
+    "insuredName": "Harlow and Finch Books, LLC",
+    "addresses": [
+      "810 Kirkwood Arcade, Bloomington, IN 47404"
+    ],
+    "brokerFirm": "Fairmount Commercial Brokers",
+    "receivedOn": "2026-10-02"
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "K01"
+    ],
+    "missing": [],
+    "reason": "Fairmount Commercial Brokers sent the same business 41 days earlier, written as \"Harlow and Finch Books\"."
+  }
+}

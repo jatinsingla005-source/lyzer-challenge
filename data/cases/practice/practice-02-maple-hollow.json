@@ -1,0 +1,67 @@
+{
+  "id": "practice-02-maple-hollow",
+  "set": "practice",
+  "type": "clean",
+  "layout": "B",
+  "title": "Maple Hollow Pet Supply",
+  "receivedAt": "2026-10-15T13:02:00-04:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Maple Hollow Pet Supply LLC",
+    "owner": "Terrence Boyle",
+    "operations": "Wholesaler of pet food and grooming products",
+    "annualSales": 10400000
+  },
+  "coverStart": "2026-12-15",
+  "locations": [
+    {
+      "address": "4705 Dogwood Commerce Dr, Grand Rapids, MI 49512",
+      "state": "MI",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2013,
+      "floorArea": 45000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 4725000,
+      "contentsValue": 2600000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-10-01",
+    "from": "2021-10-01",
+    "claims": [
+      {
+        "date": "2023-04-05",
+        "cause": "Hail damage to skylights",
+        "claimant": "Terrence Boyle",
+        "amount": 12900,
+        "status": "closed"
+      },
+      {
+        "date": "2025-08-11",
+        "cause": "Racking collapse",
+        "claimant": "Terrence Boyle",
+        "amount": 30250,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "New property submission: Maple Hollow",
+    "body": [
+      "Hi,",
+      "Please quote on Maple Hollow Pet Supply. One modern warehouse, fully protected."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "Two small claims are within the limits, and everything else passes."
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "id": "final-01-ardmore",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "8e23b4bcf93761d1eee1d14374b49abdafd4ca7ea77fd99aa911a832caa640e7",
+      "size": 11198
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "fd634254f35dfc39b76efdb25c6f4c075a8b38a07ccf68760dc55ce7335f2642",
+      "size": 7278
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "2d3130feff2557a9a871a4ea4fa21a6263091fb6c6572874ebbb31adff53badf",
+      "size": 5473
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-15",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 15 Jan 2027",
+        "printed": "15 Jan 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 10380000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 10,380,000",
+        "printed": "USD 10,380,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 26100,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 26,100",
+        "printed": "USD 26,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Trade counter and warehouse",
+      "place": {
+        "page": 1,
+        "line": "1 Trade counter and warehouse 1974 2014, new roof and wiring Masonry non-combustible 1960 Hocking Valley Rd, Lancaster, OH 43130",
+        "printed": "Trade counter and warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1974,
+      "place": {
+        "page": 1,
+        "line": "1 Trade counter and warehouse 1974 2014, new roof and wiring Masonry non-combustible 1960 Hocking Valley Rd, Lancaster, OH 43130",
+        "printed": "1974"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2014,
+      "place": {
+        "page": 1,
+        "line": "1 Trade counter and warehouse 1974 2014, new roof and wiring Masonry non-combustible 1960 Hocking Valley Rd, Lancaster, OH 43130",
+        "printed": "2014, new roof and wiring"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Trade counter and warehouse 1974 2014, new roof and wiring Masonry non-combustible 1960 Hocking Valley Rd, Lancaster, OH 43130",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1960 Hocking Valley Rd, Lancaster, OH 43130",
+      "place": {
+        "page": 1,
+        "line": "1 Trade counter and warehouse 1974 2014, new roof and wiring Masonry non-combustible 1960 Hocking Valley Rd, Lancaster, OH 43130",
+        "printed": "1960 Hocking Valley Rd, Lancaster, OH 43130"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2007 - Non-combustible steel 405 Wheeling Pike, Zanesville, OH 43701",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2007,
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2007 - Non-combustible steel 405 Wheeling Pike, Zanesville, OH 43701",
+        "printed": "2007"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2007 - Non-combustible steel 405 Wheeling Pike, Zanesville, OH 43701",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "405 Wheeling Pike, Zanesville, OH 43701",
+      "place": {
+        "page": 1,
+        "line": "2 Warehouse 2007 - Non-combustible steel 405 Wheeling Pike, Zanesville, OH 43701",
+        "printed": "405 Wheeling Pike, Zanesville, OH 43701"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Ardmore Plumbing Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Ardmore Plumbing Supply Inc",
+        "printed": "Ardmore Plumbing Supply Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Sells pipes, valves and bathroom fittings to the trade",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Sells pipes, valves and bathroom fittings to the trade",
+        "printed": "Sells pipes, valves and bathroom fittings to the trade"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 14900000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 14,900,000",
+        "printed": "USD 14,900,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Ardmore Plumbing Supply Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1960 Hocking Valley Rd, Lancaster, OH 43130",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "405 Wheeling Pike, Zanesville, OH 43701",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3780000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 2200000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2900000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1500000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1974,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2007,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 36000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 22000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Ardmore Plumbing Supply Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Ardmore Plumbing Supply Inc",
+        "printed": "Ardmore Plumbing Supply Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-05",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 5 Nov 2021",
+        "printed": "5 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-05",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 5 Nov 2026",
+        "printed": "5 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-04-02",
+      "place": {
+        "page": 1,
+        "line": "When 2 Apr 2024",
+        "printed": "2 Apr 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 26100,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 26,100",
+        "printed": "USD 26,100"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Ardmore Plumbing Supply Inc",
+      "place": {
+        "line": "The insured is Ardmore Plumbing Supply Inc. Cover should start on January 15, 2027.",
+        "printed": "Ardmore Plumbing Supply Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-15",
+      "place": {
+        "line": "The insured is Ardmore Plumbing Supply Inc. Cover should start on January 15, 2027.",
+        "printed": "January 15, 2027"
+      }
+    }
+  ]
+}

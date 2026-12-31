@@ -1,11 +1,11 @@
 {
-  "id": "338ebfdb-e4da-47b1-a7c0-9a800ccaa262",
+  "id": "9991b1d5-aa41-4535-af59-9404b6df5baa",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.worker_heartbeats": {
-      "name": "worker_heartbeats",
+    "public.service_heartbeats": {
+      "name": "service_heartbeats",
       "schema": "",
       "columns": {
         "service": {
@@ -14,8 +14,8 @@
           "primaryKey": true,
           "notNull": true
         },
-        "last_seen_at": {
-          "name": "last_seen_at",
+        "beat_at": {
+          "name": "beat_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,

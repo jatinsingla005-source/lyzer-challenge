@@ -1,0 +1,1132 @@
+{
+  "id": "demo-03-two-warehouses",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "08caa7fa8f2ba78af7026dfdd366aaedffc3dc4c4c54e87360142e2bc7d227b5",
+      "size": 39922
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "4093ab0153aadcca32437430d38bab12918b3d37e038925357ae80b92b0c4a19",
+      "size": 8551
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "1802c5345f7f67fd451c76d27747c7f16cdec95d1dbb9ae9f014cba063dcfa67",
+      "size": 8507
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Kestrel Lane Storage LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Kestrel Lane Storage LLC",
+        "printed": "Kestrel Lane Storage LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 2005,
+      "place": {
+        "page": 1,
+        "line": "Entity type Limited liability company In business since 2005",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "41 full time, 10 seasonal",
+      "place": {
+        "page": 1,
+        "line": "Owner Dominic Farrow Employees 41 full time, 10 seasonal",
+        "printed": "41 full time, 10 seasonal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 6800000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $6,800,000 Industry code 493110 General warehousing",
+        "printed": "$6,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Third-party warehousing of boxed household goods",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Third-party warehousing of boxed household goods",
+        "printed": "Third-party warehousing of boxed household goods"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Stores and ships boxed household goods for online retailers and two national brands. Goods arrive on pallets, are stored on racks up to 18 ft, and leave by truck. Forklifts are electric. No repacking of loose goods, no food, no lithium batteries in quantity and no tenants. Customers insure their own stock. Contents here means racking, forklifts, conveyors and packaging.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Stores and ships boxed household goods for online retailers and two national brands. Goods arrive on pallets, are stored on racks up to 18 ft, and",
+          "leave by truck. Forklifts are electric. No repacking of loose goods, no food, no lithium batteries in quantity and no tenants. Customers insure their",
+          "own stock. Contents here means racking, forklifts, conveyors and packaging."
+        ],
+        "printed": "Stores and ships boxed household goods for online retailers and two national brands. Goods arrive on pallets, are stored on racks up to 18 ft, and leave by truck. Forklifts are electric. No repacking of loose goods, no food, no lithium batteries in quantity and no tenants. Customers insure their own stock. Contents here means racking, forklifts, conveyors and packaging."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/01/2027 Total insured value $10,250,000",
+        "printed": "03/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 10250000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/01/2027 Total insured value $10,250,000",
+        "printed": "$10,250,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Forklift training and licences, weekly rack inspections, and a no smoking rule across both sites.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Forklift training and licences, weekly rack inspections, and a no smoking rule across both sites."
+        ],
+        "printed": "Forklift training and licences, weekly rack inspections, and a no smoking rule across both sites."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Harborline Insurance HLP 77120-26 $21,400",
+        "printed": "03/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Harborline Insurance HLP 77120-26 $21,400",
+        "printed": "03/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Harborline Insurance HLP 77120-26 $21,400",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 21400,
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Harborline Insurance HLP 77120-26 $21,400",
+        "printed": "$21,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Harborline Insurance HLP 77120-25 $20,300",
+        "printed": "03/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Harborline Insurance HLP 77120-25 $20,300",
+        "printed": "03/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Harborline Insurance HLP 77120-25 $20,300",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 20300,
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Harborline Insurance HLP 77120-25 $20,300",
+        "printed": "$20,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Harborline Insurance HLP 77120-24 $19,600",
+        "printed": "03/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Harborline Insurance HLP 77120-24 $19,600",
+        "printed": "03/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Harborline Insurance HLP 77120-24 $19,600",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 19600,
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Harborline Insurance HLP 77120-24 $19,600",
+        "printed": "$19,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Harborline Insurance HLP 77120-23 $18,500",
+        "printed": "03/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Harborline Insurance HLP 77120-23 $18,500",
+        "printed": "03/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Harborline Insurance HLP 77120-23 $18,500",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 18500,
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Harborline Insurance HLP 77120-23 $18,500",
+        "printed": "$18,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Harborline Insurance HLP 77120-22 $17,900",
+        "printed": "03/01/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Harborline Insurance HLP 77120-22 $17,900",
+        "printed": "03/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Harborline Insurance HLP 77120-22 $17,900",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 17900,
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Harborline Insurance HLP 77120-22 $17,900",
+        "printed": "$17,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+      "place": {
+        "page": 2,
+        "line": "Address 7411 Kestrel Ln, Fort Wayne, IN 46818",
+        "printed": "7411 Kestrel Ln, Fort Wayne, IN 46818"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Warehouse Interest Owner, 100% occupied",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2006",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2006,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2006",
+        "printed": "2006"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 33600,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 33,600 Sprinklered Yes",
+        "printed": "33,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 33,600 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4100000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,100,000 Contents limit $1,300,000",
+        "printed": "$4,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 1300000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,100,000 Contents limit $1,300,000",
+        "printed": "$1,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2020",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2020,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2020,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2020",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2020",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2020",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "300 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "300 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "2.1 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "2.1 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: truck yard, 120 ft. Right: warehouse, 90 ft. Front: road, 100 ft. Rear: field.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: truck yard, 120 ft. Right: warehouse, 90 ft. Front: road, 100 ft. Rear: field.",
+        "printed": "Left: truck yard, 120 ft. Right: warehouse, 90 ft. Front: road, 100 ft. Rear: field."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "2904 Sagamore Way, Indianapolis, IN 46241",
+      "place": {
+        "page": 2,
+        "line": "Address 2904 Sagamore Way, Indianapolis, IN 46241",
+        "printed": "2904 Sagamore Way, Indianapolis, IN 46241"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Warehouse Interest Owner, 100% occupied",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 2",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2012",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 25900,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 25,900 Sprinklered Yes",
+        "printed": "25,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 25,900 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 3000000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,000,000 Contents limit $1,250,000",
+        "printed": "$3,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 1250000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,000,000 Contents limit $1,250,000",
+        "printed": "$1,250,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced Original",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "200 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "200 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1.7 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "1.7 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: warehouse, 75 ft. Right: parking, 60 ft. Front: road, 85 ft. Rear: rail line, 130 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: warehouse, 75 ft. Right: parking, 60 ft. Front: road, 85 ft. Rear: rail line, 130 ft.",
+        "printed": "Left: warehouse, 75 ft. Right: parking, 60 ft. Front: road, 85 ft. Rear: rail line, 130 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Kestrel Lane Storage LLC",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "7411 Kestrel Ln, Fort Wayne, IN 46818",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "2904 Sagamore Way, Indianapolis, IN 46241",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IN",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "IN",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Warehouse",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Warehouse",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2006,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2020,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2020,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 33600,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 25900,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4100000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 3000000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1300000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1250000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Kestrel Lane Storage LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Kestrel Lane Storage LLC Valuation date 12/10/2026",
+        "printed": "Kestrel Lane Storage LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-10",
+      "place": {
+        "page": 1,
+        "line": "Named insured Kestrel Lane Storage LLC Valuation date 12/10/2026",
+        "printed": "12/10/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-01",
+      "place": {
+        "page": 1,
+        "line": "Producer Pike and Lowe Loss period from 12/01/2021",
+        "printed": "12/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 0 Open claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Kestrel Lane Storage LLC",
+      "place": {
+        "line": "Insured: Kestrel Lane Storage LLC",
+        "printed": "Kestrel Lane Storage LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "line": "Effective: 3/1/2027",
+        "printed": "3/1/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 21400,
+      "place": {
+        "line": "Current insurer: Harborline Insurance, expiring premium $21,400",
+        "printed": "$21,400"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "$20,000 to $21,000",
+      "place": {
+        "line": "Target premium: $20,000 to $21,000",
+        "printed": "$20,000 to $21,000"
+      }
+    }
+  ]
+}

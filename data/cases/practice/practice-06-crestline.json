@@ -1,0 +1,59 @@
+{
+  "id": "practice-06-crestline",
+  "set": "practice",
+  "type": "contradictory",
+  "layout": "B",
+  "title": "Crestline Garage Doors",
+  "receivedAt": "2026-10-26T09:09:00-04:00",
+  "broker": {
+    "firm": "Pike and Lowe",
+    "contact": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "insured": {
+    "name": "Crestline Garage Doors Inc",
+    "owner": "Walter Nystrom",
+    "operations": "Installs and repairs garage doors",
+    "annualSales": 6900000
+  },
+  "coverStart": "2027-01-01",
+  "locations": [
+    {
+      "address": "6120 Springdale Pike, Cincinnati, OH 45246",
+      "state": "OH",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2000,
+      "floorArea": 26000,
+      "use": "Workshop and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2470000,
+      "contentsValue": 1300000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-10-12",
+    "from": "2021-10-12",
+    "claims": []
+  },
+  "email": {
+    "subject": "Crestline Garage Doors, Cincinnati",
+    "body": [
+      "Hi,",
+      "Please see the attached for Crestline. They have been a client of ours for eight years."
+    ]
+  },
+  "changes": {
+    "claims": {
+      "insured.name": "Crestview Garage Doors Inc"
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X03"
+    ],
+    "missing": [],
+    "reason": "The application is for Crestline Garage Doors Inc, but the claims history is for Crestview Garage Doors Inc. It may be another company's history."
+  }
+}

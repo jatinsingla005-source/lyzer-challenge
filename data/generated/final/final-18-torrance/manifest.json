@@ -1,0 +1,1095 @@
+{
+  "id": "final-18-torrance",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "5779714fbd98e6d9371fb4d578dc9e670b2c60075072db62e380d4e8d24ff9a6",
+      "size": 39444
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "8be49aab335a7a07f48afdf85532d6df55249ada11c4d5ff01c460ce7c55f93e",
+      "size": 8549
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "7d3b7019e386bb29e5bcb19cbb79034f09685440365a86d2e9a019b7119602fc",
+      "size": 8633
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Torrance Valley Veterinary Group LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Torrance Valley Veterinary Group LLC",
+        "printed": "Torrance Valley Veterinary Group LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 2003,
+      "place": {
+        "page": 1,
+        "line": "Entity type Limited liability company In business since 2003",
+        "printed": "2003"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "51 full time, 18 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Dr. Felix Ibarra Employees 51 full time, 18 part time",
+        "printed": "51 full time, 18 part time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 7600000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $7,600,000 Industry code 541940 Veterinary services",
+        "printed": "$7,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Runs two animal hospitals",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Runs two animal hospitals",
+        "printed": "Runs two animal hospitals"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Runs two animal hospitals with surgery, X-ray and overnight care for cats, dogs and small animals. A nurse is on duty all night at both sites. Oxygen is kept in secured cylinders. There is no boarding, grooming or crematorium, and no large animals are treated on site.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Runs two animal hospitals with surgery, X-ray and overnight care for cats, dogs and small animals. A nurse is on duty all night at both sites.",
+          "Oxygen is kept in secured cylinders. There is no boarding, grooming or crematorium, and no large animals are treated on site."
+        ],
+        "printed": "Runs two animal hospitals with surgery, X-ray and overnight care for cats, dogs and small animals. A nurse is on duty all night at both sites. Oxygen is kept in secured cylinders. There is no boarding, grooming or crematorium, and no large animals are treated on site."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-18",
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/18/2027 Total insured value $6,615,000",
+        "printed": "02/18/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 6615000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/18/2027 Total insured value $6,615,000",
+        "printed": "$6,615,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "1% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "1% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program covering oxygen, sharps and evacuation, with drills twice a year.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program covering oxygen, sharps and evacuation, with drills twice a year."
+        ],
+        "printed": "Written program covering oxygen, sharps and evacuation, with drills twice a year."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Medical oxygen in 14 secured cylinders across both hospitals.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Medical oxygen in 14 secured cylinders across both hospitals."
+        ],
+        "printed": "Medical oxygen in 14 secured cylinders across both hospitals."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2026 - 02/18/2027 Continental Lakes Insurance CLI 33467-26 $14,900",
+        "printed": "02/18/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2026 - 02/18/2027 Continental Lakes Insurance CLI 33467-26 $14,900",
+        "printed": "02/18/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/18/2026 - 02/18/2027 Continental Lakes Insurance CLI 33467-26 $14,900",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 14900,
+      "place": {
+        "page": 1,
+        "line": "02/18/2026 - 02/18/2027 Continental Lakes Insurance CLI 33467-26 $14,900",
+        "printed": "$14,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2025 - 02/18/2026 Continental Lakes Insurance CLI 33467-25 $14,300",
+        "printed": "02/18/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2025 - 02/18/2026 Continental Lakes Insurance CLI 33467-25 $14,300",
+        "printed": "02/18/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/18/2025 - 02/18/2026 Continental Lakes Insurance CLI 33467-25 $14,300",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 14300,
+      "place": {
+        "page": 1,
+        "line": "02/18/2025 - 02/18/2026 Continental Lakes Insurance CLI 33467-25 $14,300",
+        "printed": "$14,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2024 - 02/18/2025 Continental Lakes Insurance CLI 33467-24 $13,800",
+        "printed": "02/18/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2024 - 02/18/2025 Continental Lakes Insurance CLI 33467-24 $13,800",
+        "printed": "02/18/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/18/2024 - 02/18/2025 Continental Lakes Insurance CLI 33467-24 $13,800",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 13800,
+      "place": {
+        "page": 1,
+        "line": "02/18/2024 - 02/18/2025 Continental Lakes Insurance CLI 33467-24 $13,800",
+        "printed": "$13,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2023 - 02/18/2024 Continental Lakes Insurance CLI 33467-23 $13,100",
+        "printed": "02/18/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2023 - 02/18/2024 Continental Lakes Insurance CLI 33467-23 $13,100",
+        "printed": "02/18/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/18/2023 - 02/18/2024 Continental Lakes Insurance CLI 33467-23 $13,100",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 13100,
+      "place": {
+        "page": 1,
+        "line": "02/18/2023 - 02/18/2024 Continental Lakes Insurance CLI 33467-23 $13,100",
+        "printed": "$13,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2022 - 02/18/2023 Continental Lakes Insurance CLI 33467-22 $12,700",
+        "printed": "02/18/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-18",
+      "place": {
+        "page": 1,
+        "line": "02/18/2022 - 02/18/2023 Continental Lakes Insurance CLI 33467-22 $12,700",
+        "printed": "02/18/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/18/2022 - 02/18/2023 Continental Lakes Insurance CLI 33467-22 $12,700",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 12700,
+      "place": {
+        "page": 1,
+        "line": "02/18/2022 - 02/18/2023 Continental Lakes Insurance CLI 33467-22 $12,700",
+        "printed": "$12,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "905 Clover Ridge Rd, Mansfield, OH 44903",
+      "place": {
+        "page": 2,
+        "line": "Address 905 Clover Ridge Rd, Mansfield, OH 44903",
+        "printed": "905 Clover Ridge Rd, Mansfield, OH 44903"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Animal hospital",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Animal hospital Interest Owner, 100% occupied",
+        "printed": "Animal hospital"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 2,
+        "line": "Construction Joisted masonry Protection class 4",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 4,
+      "place": {
+        "page": 2,
+        "line": "Construction Joisted masonry Protection class 4",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1996",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1996,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1996",
+        "printed": "1996"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 14500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 14,500 Sprinklered Yes",
+        "printed": "14,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 14,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 2465000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,465,000 Contents limit $1,100,000",
+        "printed": "$2,465,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 1100000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,465,000 Contents limit $1,100,000",
+        "printed": "$1,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Asphalt shingle",
+      "place": {
+        "page": 2,
+        "line": "Roof Asphalt shingle Roof replaced",
+        "printed": "Asphalt shingle"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "280 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 280 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "280 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "2.1 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 280 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "2.1 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 280 ft Fire station 2.1 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: homes, 90 ft. Right: parking, 65 ft. Front: road, 75 ft. Rear: field.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: homes, 90 ft. Right: parking, 65 ft. Front: road, 75 ft. Rear: field.",
+        "printed": "Left: homes, 90 ft. Right: parking, 65 ft. Front: road, 75 ft. Rear: field."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "2618 Quarry Bend Dr, Lancaster, OH 43130",
+      "place": {
+        "page": 2,
+        "line": "Address 2618 Quarry Bend Dr, Lancaster, OH 43130",
+        "printed": "2618 Quarry Bend Dr, Lancaster, OH 43130"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Animal hospital",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Animal hospital Interest Owner, 100% occupied",
+        "printed": "Animal hospital"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 4,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2015",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2015,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2015",
+        "printed": "2015"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 12000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 12,000 Sprinklered Yes",
+        "printed": "12,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 12,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 2100000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,100,000 Contents limit $950,000",
+        "printed": "$2,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 950000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,100,000 Contents limit $950,000",
+        "printed": "$950,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "160 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 160 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "160 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1.5 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 160 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "1.5 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 160 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: road, 60 ft. Right: day care, 85 ft. Front: parking, 100 ft. Rear: woods, 150 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: road, 60 ft. Right: day care, 85 ft. Front: parking, 100 ft. Rear: woods, 150 ft.",
+        "printed": "Left: road, 60 ft. Right: day care, 85 ft. Front: parking, 100 ft. Rear: woods, 150 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Torrance Valley Veterinary Group LLC",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "905 Clover Ridge Rd, Mansfield, OH 44903",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "2618 Quarry Bend Dr, Lancaster, OH 43130",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 14500,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 12000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1996,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2015,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Animal hospital",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Animal hospital",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 4,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 4,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2465000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 2100000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1100000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 950000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N9"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Torrance Valley Veterinary Group LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Torrance Valley Veterinary Group LLC Losses valued as of 12/01/2026",
+        "printed": "Torrance Valley Veterinary Group LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-01",
+      "place": {
+        "page": 1,
+        "line": "Named insured Torrance Valley Veterinary Group LLC Losses valued as of 12/01/2026",
+        "printed": "12/01/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-25",
+      "place": {
+        "page": 1,
+        "line": "Producer Orchard Risk Experience from 11/25/2021",
+        "printed": "11/25/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 0 Open claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Torrance Valley Veterinary Group LLC",
+      "place": {
+        "line": "Insured: Torrance Valley Veterinary Group LLC",
+        "printed": "Torrance Valley Veterinary Group LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-18",
+      "place": {
+        "line": "Effective: 2/18/2027",
+        "printed": "2/18/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 14900,
+      "place": {
+        "line": "Current insurer: Continental Lakes Insurance, expiring premium $14,900",
+        "printed": "$14,900"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "same as now, or a little less",
+      "place": {
+        "line": "Target premium: same as now, or a little less",
+        "printed": "same as now, or a little less"
+      }
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "id": "final-16-brackenridge",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "6c6ee82432f88530df3615320f86f33e1cb991f9922470687b9e12413c112516",
+      "size": 9832
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "e9cfc1ef63e6f7a9910771984a8ce2f6a5981ab1898be026b2cb29a5a45250e8",
+      "size": 7254
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "9ba1c5a9d06e55a41671c3271839bc6bfe300f7ed94015b9ab517196903e22fe",
+      "size": 5426
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-20",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 20 Feb 2027",
+        "printed": "20 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 4780000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 4,780,000",
+        "printed": "USD 4,780,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 79300,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 79,300",
+        "printed": "USD 79,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Cabinet workshop",
+      "place": {
+        "page": 1,
+        "line": "1 Cabinet workshop 1968 - Joisted masonry 390 Planer Mill Rd, Jasper, IN 47546",
+        "printed": "Cabinet workshop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1968,
+      "place": {
+        "page": 1,
+        "line": "1 Cabinet workshop 1968 - Joisted masonry 390 Planer Mill Rd, Jasper, IN 47546",
+        "printed": "1968"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 1,
+        "line": "1 Cabinet workshop 1968 - Joisted masonry 390 Planer Mill Rd, Jasper, IN 47546",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "390 Planer Mill Rd, Jasper, IN 47546",
+      "place": {
+        "page": 1,
+        "line": "1 Cabinet workshop 1968 - Joisted masonry 390 Planer Mill Rd, Jasper, IN 47546",
+        "printed": "390 Planer Mill Rd, Jasper, IN 47546"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Brackenridge Cabinetry Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Brackenridge Cabinetry Inc",
+        "printed": "Brackenridge Cabinetry Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes kitchen cabinets to order",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Makes kitchen cabinets to order",
+        "printed": "Makes kitchen cabinets to order"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 7500000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 7,500,000",
+        "printed": "USD 7,500,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Brackenridge Cabinetry Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "390 Planer Mill Rd, Jasper, IN 47546",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3230000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1550000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1968,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 34000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Brackenridge Cabinetry Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Brackenridge Cabinetry Inc",
+        "printed": "Brackenridge Cabinetry Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-02",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 2 Dec 2021",
+        "printed": "2 Dec 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-02",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 2 Dec 2026",
+        "printed": "2 Dec 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-08-15",
+      "place": {
+        "page": 1,
+        "line": "When 15 Aug 2023",
+        "printed": "15 Aug 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 79300,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 79,300",
+        "printed": "USD 79,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Brackenridge Cabinetry Inc",
+      "place": {
+        "line": "The insured is Brackenridge Cabinetry Inc. Cover should start on February 20, 2027.",
+        "printed": "Brackenridge Cabinetry Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-20",
+      "place": {
+        "line": "The insured is Brackenridge Cabinetry Inc. Cover should start on February 20, 2027.",
+        "printed": "February 20, 2027"
+      }
+    }
+  ],
+  "hidden": {
+    "document": "values",
+    "place": {
+      "sheet": "Site values",
+      "cell": "A16"
+    }
+  }
+}

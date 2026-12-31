@@ -1,0 +1,558 @@
+{
+  "id": "final-12-larkspur",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "123f33ef5dad6b1a127be96095cf6e5c3f97d49ab6145834d6bb3aeb5d9310c0",
+      "size": 12041
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "6c5c15ab19215a80133bc043334fd1dd05447a2adac3a8711e781120d95a60c2",
+      "size": 7344
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "692c90edc8b129687d483f00fa465bfe2b256fb5e1bafb3b3faa15705e74ea95",
+      "size": 7160
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 1 Mar 2027",
+        "printed": "1 Mar 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 29640000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 29,640,000",
+        "printed": "USD 29,640,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 115200,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 115,200",
+        "printed": "USD 115,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Apartments",
+      "place": {
+        "page": 1,
+        "line": "1 Apartments 2014 - Fire resistive 330 Hawkeye Ct, Iowa City, IA 52240",
+        "printed": "Apartments"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2014,
+      "place": {
+        "page": 1,
+        "line": "1 Apartments 2014 - Fire resistive 330 Hawkeye Ct, Iowa City, IA 52240",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "1 Apartments 2014 - Fire resistive 330 Hawkeye Ct, Iowa City, IA 52240",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "330 Hawkeye Ct, Iowa City, IA 52240",
+      "place": {
+        "page": 1,
+        "line": "1 Apartments 2014 - Fire resistive 330 Hawkeye Ct, Iowa City, IA 52240",
+        "printed": "330 Hawkeye Ct, Iowa City, IA 52240"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Apartments",
+      "place": {
+        "page": 1,
+        "line": "2 Apartments 2012 - Fire resistive 48 Badger Row, Madison, WI 53703",
+        "printed": "Apartments"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "page": 1,
+        "line": "2 Apartments 2012 - Fire resistive 48 Badger Row, Madison, WI 53703",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "2 Apartments 2012 - Fire resistive 48 Badger Row, Madison, WI 53703",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "48 Badger Row, Madison, WI 53703",
+      "place": {
+        "page": 1,
+        "line": "2 Apartments 2012 - Fire resistive 48 Badger Row, Madison, WI 53703",
+        "printed": "48 Badger Row, Madison, WI 53703"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Apartments",
+      "place": {
+        "page": 1,
+        "line": "3 Apartments 2019 - Fire resistive 1009 Illini Green, Champaign, IL 61820",
+        "printed": "Apartments"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 2019,
+      "place": {
+        "page": 1,
+        "line": "3 Apartments 2019 - Fire resistive 1009 Illini Green, Champaign, IL 61820",
+        "printed": "2019"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "page": 1,
+        "line": "3 Apartments 2019 - Fire resistive 1009 Illini Green, Champaign, IL 61820",
+        "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "1009 Illini Green, Champaign, IL 61820",
+      "place": {
+        "page": 1,
+        "line": "3 Apartments 2019 - Fire resistive 1009 Illini Green, Champaign, IL 61820",
+        "printed": "1009 Illini Green, Champaign, IL 61820"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Larkspur Student Housing LLC",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Larkspur Student Housing LLC",
+        "printed": "Larkspur Student Housing LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Owner of apartment buildings rented to students",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Owner of apartment buildings rented to students",
+        "printed": "Owner of apartment buildings rented to students"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 8900000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 8,900,000",
+        "printed": "USD 8,900,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Larkspur Student Housing LLC",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "330 Hawkeye Ct, Iowa City, IA 52240",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "48 Badger Row, Madison, WI 53703",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "1009 Illini Green, Champaign, IL 61820",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IA",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "WI",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 10250000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 9500000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 8750000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 410000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 380000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 350000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2014,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 2019,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 82000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 76000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 70000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "D11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Fire resistive",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "C13"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "D13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Larkspur Student Housing LLC",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Larkspur Student Housing LLC",
+        "printed": "Larkspur Student Housing LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-25",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 25 Nov 2021",
+        "printed": "25 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-25",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 25 Nov 2026",
+        "printed": "25 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-02-04",
+      "place": {
+        "page": 1,
+        "line": "When 4 Feb 2023",
+        "printed": "4 Feb 2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 48900,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 48,900",
+        "printed": "USD 48,900"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.date",
+      "value": "2025-09-13",
+      "place": {
+        "page": 1,
+        "line": "When 13 Sep 2025",
+        "printed": "13 Sep 2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.amount",
+      "value": 66300,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 66,300",
+        "printed": "USD 66,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Larkspur Student Housing LLC",
+      "place": {
+        "line": "The insured is Larkspur Student Housing LLC. Cover should start on March 1, 2027.",
+        "printed": "Larkspur Student Housing LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "line": "The insured is Larkspur Student Housing LLC. Cover should start on March 1, 2027.",
+        "printed": "March 1, 2027"
+      }
+    }
+  ]
+}

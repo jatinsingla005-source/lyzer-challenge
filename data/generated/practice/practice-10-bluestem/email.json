@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-10-bluestem@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-03T12:12:00-05:00",
+  "subject": "Bluestem Farm Stores - three stores",
+  "text": "Hi team,\n\nAttached is a growing farm supplies chain with three stores.\n\nThe insured is Bluestem Farm Stores Inc. Cover should start on January 15, 2027.\n\nWe would like to place all three together.\n\nRegards,\nPaula Renner\nWestmere Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

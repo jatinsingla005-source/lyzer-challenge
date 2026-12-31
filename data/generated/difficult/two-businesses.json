@@ -1,0 +1,15 @@
+{
+  "messageId": "<difficult-two-businesses@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T10:00:00-05:00",
+  "subject": "Two new submissions",
+  "text": "Good morning,\n\nTwo separate clients this time: Whitmore Stamping LLC and Corbel Glassworks Inc. Each application is attached.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "whitmore-application.pdf",
+    "corbel-application.pdf"
+  ]
+}

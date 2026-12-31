@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-01-ardmore@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-16T09:07:00-05:00",
+  "subject": "Ardmore Plumbing Supply for review",
+  "text": "Dear underwriters,\n\nWe are pleased to send you Ardmore Plumbing Supply, a trade supplier with two Ohio branches.\n\nThe insured is Ardmore Plumbing Supply Inc. Cover should start on January 15, 2027.\n\nThe older branch was fully refurbished some years ago.\n\nRegards,\nColin Baird\nFairmount Commercial Brokers",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

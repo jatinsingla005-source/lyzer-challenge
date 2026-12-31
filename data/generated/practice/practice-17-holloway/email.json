@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-17-holloway@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-16T09:20:00-06:00",
+  "subject": "Holloway Bicycle Works Inc - Property - Eff 1/15/2027",
+  "text": "Good morning,\n\nHolloway builds and ships bicycles from one site in Appleton. I've looked after them for eight years.\n\nInsured: Holloway Bicycle Works Inc\nEffective: 1/15/2027\nLocation: 1 in Appleton, owner occupied, fully sprinklered\nCurrent insurer: Prairie State Casualty, expiring premium $24,600\nTarget premium: $23,000 to $24,500\nLosses: one frozen pipe in 2023, closed\n\nThey'd like to see one more price before they renew. Nothing has gone wrong with their insurer.\n\nApplication, values and loss run are attached.\n\nThanks,\nNeil Castellan\nCarrow Partners\n(920) 555-0148",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "practice-08-old-mill",
+  "set": "practice",
+  "type": "contradictory",
+  "layout": "B",
+  "title": "Old Mill Antiques",
+  "receivedAt": "2026-10-29T14:50:00-04:00",
+  "broker": {
+    "firm": "Stillwater Risk Services",
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "insured": {
+    "name": "Old Mill Antiques LLC",
+    "owner": "Clifford Dane",
+    "operations": "Antiques market with rented stalls",
+    "annualSales": 2700000
+  },
+  "coverStart": "2026-12-28",
+  "locations": [
+    {
+      "address": "45 Millrace Rd, Franklin, TN 37064",
+      "state": "TN",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1994,
+      "floorArea": 27000,
+      "use": "Indoor market",
+      "sprinklers": "yes",
+      "buildingValue": 2835000,
+      "contentsValue": 900000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-10-10",
+    "from": "2021-10-10",
+    "claims": []
+  },
+  "email": {
+    "subject": "Old Mill Antiques - Franklin",
+    "body": [
+      "Hi there,",
+      "Attached is an indoor antiques market. Stallholders insure their own stock."
+    ]
+  },
+  "changes": {
+    "values": {
+      "locations.1.construction": "Frame"
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X04"
+    ],
+    "missing": [],
+    "reason": "The application says the building is joisted masonry, but the values schedule says frame. The building type changes the fire risk."
+  }
+}

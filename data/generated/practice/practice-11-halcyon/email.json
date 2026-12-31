@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-11-halcyon@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-04T10:44:00-05:00",
+  "subject": "Halcyon Senior Living, two homes",
+  "text": "Good morning,\n\nAttached is a well-run operator of two modern assisted-living homes.\n\nThe insured is Halcyon Senior Living Inc. Cover should start on February 1, 2027.\n\nRegards,\nNeil Castellan\nCarrow Partners",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-07-tamarack@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-27T11:36:00-04:00",
+  "subject": "Tamarack Printing Supply",
+  "text": "Hello team,\n\nNew business for you: a distributor in Green Bay. All three documents are attached.\n\nThe insured is Tamarack Printing Supply LLC. Cover should start on January 5, 2027.\n\nRegards,\nTom Averill\nHalden Brokerage",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

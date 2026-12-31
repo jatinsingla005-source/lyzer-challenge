@@ -1,0 +1,149 @@
+{
+  "id": "demo-04-orrin",
+  "set": "demo",
+  "type": "contradictory",
+  "layout": "E",
+  "title": "Orrin Cold Storage",
+  "receivedAt": "2026-12-28T15:03:00-05:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Orrin Cold Storage Inc",
+    "owner": "Lucille Orrin",
+    "operations": "Refrigerated warehousing for dairy and frozen food producers",
+    "annualSales": 11200000
+  },
+  "coverStart": "2027-02-10",
+  "locations": [
+    {
+      "address": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
+      "state": "WI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2003,
+      "lastUpdateYear": 2018,
+      "floorArea": 34200,
+      "use": "Refrigerated warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 8400000,
+      "contentsValue": 3100000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-12-04",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2024-02-11",
+        "cause": "Ammonia leak from refrigeration plant",
+        "amount": 310000,
+        "status": "closed",
+        "claimant": "Midtown Dairy Cooperative"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Orrin Cold Storage Inc - Property - Eff 2/10/2027 - New business",
+    "body": [
+      "Hi,",
+      "Here is a refrigerated warehouse in Milwaukee for your review.",
+      "The owner wants an insurer that understands cold storage. They serve dairy and frozen food customers and have a full-time refrigeration engineer on site.",
+      "The application, schedule and loss run are attached."
+    ]
+  },
+  "changes": {
+    "application": {
+      "application.claims.count": 0,
+      "application.claims.total": 0
+    }
+  },
+  "details": {
+    "phone": "(614) 555-0148",
+    "entity": "Corporation",
+    "started": 1996,
+    "employees": "58 full time",
+    "industry": "493120 Refrigerated warehousing",
+    "operations": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time.",
+    "yes": {
+      "safety": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature.",
+      "flammables": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation."
+    },
+    "policy": "CPP 0893",
+    "premiums": [
+      41200,
+      40100,
+      38800,
+      33900,
+      32700
+    ],
+    "deductible": 25000,
+    "windAndHail": "$25,000",
+    "email": [
+      "Location: 1 in Milwaukee, owner occupied, fully sprinklered",
+      "Current insurer: Prairie State Casualty, expiring premium $41,200",
+      "Target premium: at or below expiring",
+      "TIV: $11,500,000"
+    ],
+    "locations": [
+      {
+        "name": "Milwaukee cold store",
+        "county": "Milwaukee",
+        "stories": 1,
+        "roof": "EPDM membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2018",
+        "protectionClass": 2,
+        "hydrant": "150 ft",
+        "fireStation": "0.9 miles",
+        "alarms": "Central station",
+        "exposures": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+        "comment": "Insulated metal panels in all cold rooms"
+      }
+    ],
+    "claims": [
+      {
+        "number": "PSC-2402-00316",
+        "reported": "2024-02-11",
+        "location": 1,
+        "expense": 22400,
+        "description": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold. Closed 11/14/2024."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X02",
+      "J02"
+    ],
+    "missing": [],
+    "reason": "The application says there were no claims, but the claims history shows a closed $310,000 ammonia leak. That claim is also over the claims limit."
+  },
+  "reply": {
+    "minutesLater": 210,
+    "body": [
+      "Thank you for checking.",
+      "The claims history is correct. The client forgot the ammonia leak when they filled in the application. There was one claim, for $310,000, and it is closed.",
+      "They have since replaced the valve set and added leak detection."
+    ],
+    "answers": {
+      "application.claims.count": 1,
+      "application.claims.total": 310000
+    },
+    "expected": {
+      "outcome": "needs_judgment",
+      "failed": [
+        "J02"
+      ],
+      "missing": [],
+      "settled": [
+        "X02"
+      ],
+      "reason": "The claims now match, but the $310,000 ammonia leak is over the $250,000 limit."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-19-grayfield@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-18T10:05:00-06:00",
+  "subject": "Grayfield Cannery Inc - Rochelle, IL - Property - Eff 1/25/2027 - Quote by 1/8",
+  "text": "Hi there,\n\nGrayfield Cannery is a food processor in Rochelle that supplies three grocery chains.\n\nInsured: Grayfield Cannery Inc\nEffective: 1/25/2027\nAnswer needed by: 1/8/2027\nLocation: 1 in Rochelle, owner occupied, fully sprinklered\nCurrent insurer: Lakeside Casualty, expiring premium $61,200\nTarget premium: around $60,000 if the wind and hail deductible stays at 2%\nLosses: three in five years, all closed\n\nLakeside will renew, but wants a much larger wind and hail deductible after three claims. The client would rather move than accept 5%.\n\nApplication, statement of values and loss run attached. Happy to arrange a visit.\n\nThanks,\nHugh Marsden\nLinden Grove Insurance\n(815) 555-0126",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

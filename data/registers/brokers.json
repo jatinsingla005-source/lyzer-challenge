@@ -1,0 +1,56 @@
+[
+  {
+    "firm": "Westmere Insurance",
+    "authorised": true,
+    "contact": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  {
+    "firm": "Halden Brokerage",
+    "authorised": true,
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  {
+    "firm": "Pike and Lowe",
+    "authorised": true,
+    "contact": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  {
+    "firm": "Carrow Partners",
+    "authorised": true,
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  {
+    "firm": "Orchard Risk",
+    "authorised": true,
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  {
+    "firm": "Linden Grove Insurance",
+    "authorised": true,
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  {
+    "firm": "Stillwater Risk Services",
+    "authorised": true,
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  {
+    "firm": "Fairmount Commercial Brokers",
+    "authorised": true,
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  {
+    "firm": "Quickline Cover",
+    "authorised": false,
+    "contact": "Dean Sorrell",
+    "email": "dean.sorrell@quickline.example.com"
+  }
+]

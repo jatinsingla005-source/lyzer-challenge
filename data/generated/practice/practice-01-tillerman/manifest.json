@@ -1,0 +1,416 @@
+{
+  "id": "practice-01-tillerman",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "d2ab1d917ffc4c03849d15f7d604c5ced88e2db4b5dca0d2af0d3876ab7e35ff",
+      "size": 10669
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "457d6cbe6fb8d063d294c7bd746703441f8deacca702858bdfa7ffec0a79b6f8",
+      "size": 7156
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "dfbb8cb6b7c2ec1c49bfe6ad9cac4469dcd1d944d3a8ac310fc46bfbd99f0aaf",
+      "size": 5558
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Tillerman Desk and Chair Inc",
+      "place": {
+        "page": 1,
+        "line": "Legal name Tillerman Desk and Chair Inc",
+        "printed": "Tillerman Desk and Chair Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Retailer of office desks and upholstered chairs",
+      "place": {
+        "page": 1,
+        "line": "What the business does Retailer of office desks and upholstered chairs",
+        "printed": "Retailer of office desks and upholstered chairs"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 7700000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $7,700,000",
+        "printed": "$7,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2026-12-01",
+      "place": {
+        "page": 1,
+        "line": "Cover start date December 1, 2026",
+        "printed": "December 1, 2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 9095000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $9,095,000",
+        "printed": "$9,095,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "2550 Prospect Mall Rd, Naperville, IL 60563",
+      "place": {
+        "page": 1,
+        "line": "1 2550 Prospect Mall Rd, Naperville, IL 60563 Masonry non-combustible 1999 - Showroom",
+        "printed": "2550 Prospect Mall Rd, Naperville, IL 60563"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 2550 Prospect Mall Rd, Naperville, IL 60563 Masonry non-combustible 1999 - Showroom",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1999,
+      "place": {
+        "page": 1,
+        "line": "1 2550 Prospect Mall Rd, Naperville, IL 60563 Masonry non-combustible 1999 - Showroom",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Showroom",
+      "place": {
+        "page": 1,
+        "line": "1 2550 Prospect Mall Rd, Naperville, IL 60563 Masonry non-combustible 1999 - Showroom",
+        "printed": "Showroom"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "118 Fox Trail, Aurora, IL 60505",
+      "place": {
+        "page": 1,
+        "line": "2 118 Fox Trail, Aurora, IL 60505 Non-combustible steel 2004 - Warehouse",
+        "printed": "118 Fox Trail, Aurora, IL 60505"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "2 118 Fox Trail, Aurora, IL 60505 Non-combustible steel 2004 - Warehouse",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2004,
+      "place": {
+        "page": 1,
+        "line": "2 118 Fox Trail, Aurora, IL 60505 Non-combustible steel 2004 - Warehouse",
+        "printed": "2004"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Warehouse",
+      "place": {
+        "page": 1,
+        "line": "2 118 Fox Trail, Aurora, IL 60505 Non-combustible steel 2004 - Warehouse",
+        "printed": "Warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 21600,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $21,600",
+        "printed": "$21,600"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Tillerman Desk and Chair Inc",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "2550 Prospect Mall Rd, Naperville, IL 60563",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "118 Fox Trail, Aurora, IL 60505",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1999,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2004,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 33000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 24000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3465000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 2280000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1900000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1450000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H7"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Tillerman Desk and Chair Inc",
+      "place": {
+        "page": 1,
+        "line": "Insured Tillerman Desk and Chair Inc",
+        "printed": "Tillerman Desk and Chair Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-09-30",
+      "place": {
+        "page": 1,
+        "line": "History starts September 30, 2021",
+        "printed": "September 30, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-09-30",
+      "place": {
+        "page": 1,
+        "line": "Correct as of September 30, 2026",
+        "printed": "September 30, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-12-23",
+      "place": {
+        "page": 1,
+        "line": "December 23, 2022 Snow load on canopy Beatrice Tillerman Closed $21,600",
+        "printed": "December 23, 2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "December 23, 2022 Snow load on canopy Beatrice Tillerman Closed $21,600",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 21600,
+      "place": {
+        "page": 1,
+        "line": "December 23, 2022 Snow load on canopy Beatrice Tillerman Closed $21,600",
+        "printed": "$21,600"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Tillerman Desk and Chair Inc",
+      "place": {
+        "line": "The insured is Tillerman Desk and Chair Inc. Cover should start on December 1, 2026.",
+        "printed": "Tillerman Desk and Chair Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2026-12-01",
+      "place": {
+        "line": "The insured is Tillerman Desk and Chair Inc. Cover should start on December 1, 2026.",
+        "printed": "December 1, 2026"
+      }
+    }
+  ]
+}

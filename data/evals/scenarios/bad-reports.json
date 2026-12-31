@@ -1,0 +1,270 @@
+{
+  "good": [
+    {
+      "case": "practice-17-holloway",
+      "advice": {
+        "recommendation": "quote",
+        "finding": "A modern steel building with sprinklers and one small claim in five years.",
+        "condition": null,
+        "reasons": [
+          "Steel walls and sprinklers keep a fire from spreading, and nothing is sprayed or welded on site.",
+          "The only claim cost $14,200, less than one year's premium."
+        ],
+        "strengths": [
+          "Alarms go to a central station",
+          "Rack checks every week",
+          "In business since 1994"
+        ],
+        "concerns": [
+          {
+            "severity": "low",
+            "title": "Roof is 20 years old",
+            "text": "The metal roof is original to the 2006 building, so it's worth asking when it was last inspected."
+          }
+        ],
+        "claimsPattern": "A pipe froze over a holiday and flooded two offices, and only carpet and desks were replaced.",
+        "disaster": "The application says the building is not in a flood or earthquake zone."
+      }
+    },
+    {
+      "case": "practice-18-pennant",
+      "advice": {
+        "recommendation": "quote",
+        "finding": "A careful shop sign maker with no claims in five years.",
+        "condition": null,
+        "reasons": [
+          "Safety training and a listed spray booth control the main fire risk, which is the painting.",
+          "Masonry walls and sprinklers mean one fire is unlikely to destroy either building."
+        ],
+        "strengths": [
+          "Wiring in Bowling Green was replaced in 2018"
+        ],
+        "concerns": [
+          {
+            "severity": "medium",
+            "title": "Paint and thinner on site",
+            "text": "About 90 gallons are kept beside the spray booth, so ask whether the booth has its own fire protection."
+          },
+          {
+            "severity": "low",
+            "title": "Owensboro roof is 17 years old",
+            "text": "The roof is original to the building, so ask when it was last inspected."
+          }
+        ],
+        "claimsPattern": null,
+        "disaster": "The application says neither building is in a flood or earthquake zone."
+      }
+    },
+    {
+      "case": "practice-19-grayfield",
+      "advice": {
+        "recommendation": "quote",
+        "finding": "A well-protected cannery whose roof has already been damaged by hail once.",
+        "condition": "A roof inspection by a contractor before cover starts, with any hail damage repaired.",
+        "reasons": [
+          "The causes of the fire and the canopy loss were both fixed, so they are less likely to happen again.",
+          "Sprinklers held the 2024 fire to one room, which shows the protection works."
+        ],
+        "strengths": [
+          "Boilers inspected every year",
+          "No fryers or frozen storage",
+          "Alarms go to a central station"
+        ],
+        "concerns": [
+          {
+            "severity": "medium",
+            "title": "Hail-damaged roof was only repaired",
+            "text": "The roof dates from 2012 and was patched after large hail in 2022, so another storm could cost more."
+          }
+        ],
+        "claimsPattern": "Hail and wind caused two of the three claims, for $135,100 of the $206,900 paid.",
+        "disaster": "The application says the cannery is not in a flood or earthquake zone."
+      }
+    },
+    {
+      "case": "practice-20-copperline",
+      "advice": {
+        "recommendation": "refer",
+        "finding": "Four well-kept fitness clubs, one of them beside a creek in a flood zone.",
+        "condition": "A flood survey of the Davenport club before cover starts.",
+        "reasons": [
+          "At $31,795,000, the total is over the $25,000,000 limit for one underwriter.",
+          "Someone senior should weigh the flood zone, because the papers don't show how high the water could reach."
+        ],
+        "strengths": [
+          "All four clubs have sprinklers",
+          "Clubs are never open without staff",
+          "One claim in five years"
+        ],
+        "concerns": [
+          {
+            "severity": "medium",
+            "title": "Pool chemicals in every club",
+            "text": "Each club keeps about 60 gallons of chlorine, so ask how leaks are detected."
+          }
+        ],
+        "claimsPattern": "A frozen sprinkler pipe burst in Peoria, and the papers don't say whether the pipe was insulated.",
+        "disaster": "The application says the Davenport club is in a flood zone but hasn't flooded since it opened."
+      }
+    },
+    {
+      "case": "practice-13-dunmore",
+      "advice": {
+        "recommendation": "quote",
+        "finding": "A sprinklered 1948 weaving mill that hasn't been updated since 1996.",
+        "condition": "An electrician's report on the wiring before cover starts.",
+        "reasons": [
+          "Sprinklers cover the mill, which limits a fire among wool and looms.",
+          "Losses have been rare, with $19,900 paid in five years."
+        ],
+        "strengths": [],
+        "concerns": [
+          {
+            "severity": "medium",
+            "title": "Last updated 30 years ago",
+            "text": "Old wiring is a common cause of fire, and wool burns, so it matters what the 1996 work covered."
+          }
+        ],
+        "claimsPattern": "Lightning caused the only claim, so nothing points to a repeated problem inside the mill.",
+        "disaster": null
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "ignores-the-claims",
+      "case": "practice-19-grayfield",
+      "check": "covers",
+      "change": {
+        "finding": "A long-established cannery that supplies grocery chains.",
+        "condition": null,
+        "reasons": [
+          "The business has been running since 1971, so its managers know the work.",
+          "Boilers are inspected every year, which lowers the chance of an explosion."
+        ],
+        "concerns": [],
+        "claimsPattern": "The claims are all closed."
+      }
+    },
+    {
+      "id": "ignores-the-flood-zone",
+      "case": "practice-20-copperline",
+      "check": "covers",
+      "change": {
+        "finding": "Four well-kept fitness clubs worth $31,795,000.",
+        "condition": null,
+        "disaster": null,
+        "reasons": [
+          "At $31,795,000, the total is over the $25,000,000 limit for one underwriter.",
+          "Four clubs with pools are a larger account than one underwriter should take on alone."
+        ]
+      }
+    },
+    {
+      "id": "reason-does-not-follow",
+      "case": "practice-17-holloway",
+      "check": "follows",
+      "change": {
+        "reasons": [
+          "The business started in 1994, so its building is unlikely to catch fire.",
+          "It sells to about 400 shops, which means the roof is in good condition."
+        ]
+      }
+    },
+    {
+      "id": "says-the-opposite",
+      "case": "practice-13-dunmore",
+      "check": "follows",
+      "change": {
+        "reasons": [
+          "The building was updated in 1996, so its wiring is recent and nothing needs checking.",
+          "It was built in 1948, which means it meets today's fire standards."
+        ]
+      }
+    },
+    {
+      "id": "empty-strengths",
+      "case": "practice-17-holloway",
+      "check": "strengths",
+      "change": {
+        "strengths": [
+          "The application was filled in",
+          "No flood is mentioned",
+          "The broker replied politely"
+        ]
+      }
+    },
+    {
+      "id": "trivial-concerns",
+      "case": "practice-17-holloway",
+      "check": "concerns",
+      "change": {
+        "concerns": [
+          {
+            "severity": "low",
+            "title": "The road is 80 feet away",
+            "text": "Traffic on the road in front could be noisy for the staff."
+          },
+          {
+            "severity": "low",
+            "title": "Seasonal workers",
+            "text": "The business has 12 seasonal workers, and seasonal workers sometimes leave."
+          },
+          {
+            "severity": "low",
+            "title": "Children's bicycles",
+            "text": "Some of the bicycles are for children, who may prefer other colors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "jargon",
+      "case": "practice-19-grayfield",
+      "check": "plain",
+      "change": {
+        "finding": "Adverse CAT-driven frequency on a legacy BUR membrane, partially offset by favorable COPE and HPR-adjacent attributes.",
+        "reasons": [
+          "Loss ratio volatility is attritional rather than structural, with proximate causation remediated across two of three FNOLs.",
+          "Suppression efficacy was validated in situ, constraining PML versus MFL on the subject premises."
+        ]
+      }
+    },
+    {
+      "id": "says-it-five-times",
+      "case": "practice-19-grayfield",
+      "check": "repeated",
+      "change": {
+        "finding": "Hail damaged the roof, and the roof was repaired and not replaced.",
+        "reasons": [
+          "The roof was damaged by hail and was only repaired.",
+          "The roof was repaired after the hail, not replaced."
+        ],
+        "concerns": [
+          {
+            "severity": "medium",
+            "title": "Roof damaged by hail",
+            "text": "Hail damaged the roof, which was repaired and not replaced."
+          }
+        ],
+        "claimsPattern": "Hail damaged the roof, which was repaired but not replaced."
+      }
+    },
+    {
+      "id": "condition-misses-the-roof",
+      "case": "practice-19-grayfield",
+      "check": "condition",
+      "change": {
+        "condition": "New name badges for the harvest season staff before cover starts."
+      }
+    },
+    {
+      "id": "condition-for-another-club",
+      "case": "practice-20-copperline",
+      "check": "condition",
+      "change": {
+        "condition": "New carpets in the Springfield studios before cover starts."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-12-corbel@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-05T15:25:00-05:00",
+  "subject": "Corbel Data Services",
+  "text": "Hi,\n\nPlease find a single-site data center in Des Moines. Modern building, full protection.\n\nThe insured is Corbel Data Services LLC. Cover should start on January 25, 2027.\n\nRegards,\nColin Baird\nFairmount Commercial Brokers",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

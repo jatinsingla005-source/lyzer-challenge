@@ -1,43 +1,40 @@
-import { ruleKind, type RuleId, type RuleKind } from "./guide";
+import { categoryOf } from "./guide";
 import type { RuleResult } from "./rules";
 
-export const groups = ["likely_decline", "needs_referral", "needs_judgment", "strong_fit"] as const;
-export type Group = (typeof groups)[number];
+/** From least to most favourable. The first match wins. */
+export const GROUPS = ["likely_decline", "needs_referral", "needs_judgment", "strong_fit"] as const;
+export type Group = (typeof GROUPS)[number];
 
-export type Severity = "low" | "medium" | "high";
+export type NextStep = "compliance_hold" | "ask_broker" | "ready";
 
-export type Grouping = {
-  /** Null while the broker still has to answer something. */
-  group: Group | null;
-  /** The rules that a broker's answer would settle. */
-  gaps: RuleId[];
-  complianceHold: boolean;
-};
+export interface Assessment {
+  group: Group;
+  next: NextStep;
+  /** What to ask the broker about. */
+  questions: RuleResult[];
+}
 
 /**
- * Sorts a file by its rule results. The first match wins, and a concern can only
- * move a file to a less favourable group.
+ * Code decides the group. The Analyst can only make it less favourable, by raising a
+ * high-severity concern on a strong fit. A sanctions match that compliance has cleared
+ * stays visible as a failed check, but no longer holds the file.
  */
-export function groupFile(
-  results: readonly RuleResult[],
-  concerns: readonly { severity: Severity }[],
-): Grouping {
-  const failed = (...wanted: RuleKind[]) =>
-    results.some(({ ruleId, outcome }) => outcome === "fail" && wanted.includes(ruleKind(ruleId)));
-  const gaps = results
-    .filter(({ ruleId, outcome }) => {
-      const asksBroker = ["completeness", "contradiction"].includes(ruleKind(ruleId));
-      return outcome === "missing" || (outcome === "fail" && asksBroker);
-    })
-    .map(({ ruleId }) => ruleId);
+export function assess(results: readonly RuleResult[], { highConcern = false, matchCleared = false } = {}): Assessment {
+  const failed = new Set(results.filter(({ outcome }) => outcome === "fail").map(({ ruleId }) => categoryOf(ruleId)));
+  const group: Group = failed.has("appetite")
+    ? "likely_decline"
+    : failed.has("referral")
+      ? "needs_referral"
+      : failed.has("judgment") || failed.has("clearance") || highConcern
+        ? "needs_judgment"
+        : "strong_fit";
 
-  return { group: chooseGroup(), gaps, complianceHold: results.some((r) => r.ruleId === "K03" && r.outcome === "fail") };
-
-  function chooseGroup(): Group | null {
-    if (failed("appetite")) return "likely_decline";
-    if (gaps.length > 0) return null;
-    if (failed("referral")) return "needs_referral";
-    if (failed("judgment", "clearance") || concerns.some(({ severity }) => severity === "high")) return "needs_judgment";
-    return "strong_fit";
-  }
+  const questions = results.filter(({ ruleId, outcome }) => {
+    const category = categoryOf(ruleId);
+    return outcome !== "pass" && (category === "completeness" || category === "contradiction");
+  });
+  const sanctioned = !matchCleared && results.some(({ ruleId, outcome }) => ruleId === "K03" && outcome === "fail");
+  const undecided = questions.length > 0 || results.some(({ outcome }) => outcome === "missing");
+  const next = sanctioned ? "compliance_hold" : undecided && group !== "likely_decline" ? "ask_broker" : "ready";
+  return { group, next, questions };
 }

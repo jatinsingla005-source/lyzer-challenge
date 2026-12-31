@@ -1,0 +1,132 @@
+{
+  "id": "final-19-hollis",
+  "set": "final",
+  "type": "judgment",
+  "layout": "E",
+  "title": "Hollis Farm Equipment",
+  "receivedAt": "2026-12-16T08:40:00-06:00",
+  "answerBy": "2027-01-20",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Hollis Farm Equipment Inc",
+    "owner": "Bernard Hollis",
+    "operations": "Sells and repairs tractors and farm machines",
+    "annualSales": 26400000
+  },
+  "coverStart": "2027-02-22",
+  "locations": [
+    {
+      "address": "7400 County Seat Hwy, Mankato, MN 56001",
+      "state": "MN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 1992,
+      "lastUpdateYear": 2023,
+      "floorArea": 47500,
+      "use": "Dealership and workshop",
+      "sprinklers": "yes",
+      "buildingValue": 5937500,
+      "contentsValue": 6200000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-12-03",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2022-05-12",
+        "cause": "Hail damage to roof and machines",
+        "amount": 88300,
+        "status": "closed"
+      },
+      {
+        "date": "2025-02-20",
+        "cause": "Fire in repair workshop",
+        "amount": 214600,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Hollis Farm Equipment Inc / Mankato MN / effective 2/22/2027 / need by 1/20",
+    "body": [
+      "Hello,",
+      "This is a family farm machinery dealer in Mankato, in its third generation.",
+      "Great Basin has asked for a big increase after the workshop fire. The client has since changed how machines are drained before repair.",
+      "Application, property schedule and loss history are attached. Photos of the rebuilt bay are ready if you want them."
+    ]
+  },
+  "details": {
+    "phone": "(507) 555-0112",
+    "entity": "Corporation",
+    "started": 1949,
+    "employees": "58 full time",
+    "industry": "423820 Farm machinery dealers",
+    "operations": "Sells new and used tractors, combines and tillage machines, and repairs them in an eight-bay workshop. Some welding is done in one bay with a curtain and a fire watch. Fuel is drained outside before machines come in, a change made after the 2025 fire. Used machines stand in a fenced yard.",
+    "yes": {
+      "safety": "Written program, hot work permits, a one-hour fire watch after welding, and draining fuel outside since 2025.",
+      "flammables": "Diesel, oil and grease, about 1,500 gallons, in a separate tank room with a concrete curb."
+    },
+    "policy": "GBM 81290",
+    "premiums": [
+      72500,
+      58200,
+      54700,
+      52900,
+      47800
+    ],
+    "deductible": 25000,
+    "windAndHail": "2%, with a $50,000 minimum",
+    "email": [
+      "Location: 1 in Mankato, owner occupied, fully sprinklered",
+      "Current insurer: Great Basin Mutual, expiring premium $72,500",
+      "Target premium: about $65,000, open to a higher deductible",
+      "Losses: hail in 2022 and a workshop fire in 2025, both closed"
+    ],
+    "locations": [
+      {
+        "name": "Mankato dealership",
+        "county": "Blue Earth",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2023",
+        "protectionClass": 6,
+        "hydrant": "400 ft",
+        "fireStation": "3.8 miles",
+        "alarms": "Central station",
+        "exposures": "Left: fuel station, 160 ft. Right: field. Front: highway, 140 ft. Rear: machine yard, 50 ft.",
+        "comment": "Machines also stand outside"
+      }
+    ],
+    "claims": [
+      {
+        "number": "GB-22-37015",
+        "reported": "2022-05-12",
+        "location": 1,
+        "expense": 3900,
+        "description": "Hail marked the metal roof and 14 machines in the yard. The insurer paid for the roof covering in 2023. Closed 07/19/2023."
+      },
+      {
+        "number": "GB-25-08841",
+        "reported": "2025-02-20",
+        "location": 1,
+        "expense": 11800,
+        "description": "A combine caught fire during repair. Sprinklers held it to one bay. Two machines lost and the bay rebuilt. Closed 04/09/2026."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J02"
+    ],
+    "missing": [],
+    "reason": "Claims total $302,900 in five years, mostly from one workshop fire in 2025. The dealer has changed how machines are drained, and the roof covering is new."
+  }
+}

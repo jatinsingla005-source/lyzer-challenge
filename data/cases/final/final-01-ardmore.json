@@ -1,0 +1,74 @@
+{
+  "id": "final-01-ardmore",
+  "set": "final",
+  "type": "clean",
+  "layout": "C",
+  "title": "Ardmore Plumbing Supply",
+  "receivedAt": "2026-11-16T09:07:00-05:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Ardmore Plumbing Supply Inc",
+    "owner": "Kenneth Ardmore",
+    "operations": "Sells pipes, valves and bathroom fittings to the trade",
+    "annualSales": 14900000
+  },
+  "coverStart": "2027-01-15",
+  "locations": [
+    {
+      "address": "1960 Hocking Valley Rd, Lancaster, OH 43130",
+      "state": "OH",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1974,
+      "lastUpdateYear": 2014,
+      "lastUpdateWork": "New roof and wiring",
+      "floorArea": 36000,
+      "use": "Trade counter and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 3780000,
+      "contentsValue": 2900000
+    },
+    {
+      "address": "405 Wheeling Pike, Zanesville, OH 43701",
+      "state": "OH",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2007,
+      "floorArea": 22000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2200000,
+      "contentsValue": 1500000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-11-05",
+    "from": "2021-11-05",
+    "claims": [
+      {
+        "date": "2024-04-02",
+        "cause": "Storm damage to siding",
+        "claimant": "Kenneth Ardmore",
+        "amount": 26100,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Ardmore Plumbing Supply for review",
+    "body": [
+      "Dear underwriters,",
+      "We are pleased to send you Ardmore Plumbing Supply, a trade supplier with two Ohio branches.",
+      "The older branch was fully refurbished some years ago."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "One building is from 1974, but it had a new roof and wiring in 2014, which is within 20 years. Every rule passes."
+  }
+}

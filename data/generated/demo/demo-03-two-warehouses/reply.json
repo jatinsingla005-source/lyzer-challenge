@@ -1,0 +1,13 @@
+{
+  "messageId": "<demo-03-two-warehouses-reply@pikeandlowe.example.com>",
+  "inReplyTo": "<demo-03-two-warehouses-query@tarnfield.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T20:46:00.000Z",
+  "subject": "Re: Kestrel Lane Storage LLC - 2 warehouses, Indiana - Property - Eff 3/1/2027",
+  "text": "Good catch.\n\nThe application used last year's total. The schedule of values is right, so the correct total is $9,650,000.\n\nGrace Lowe\nPike and Lowe",
+  "attachments": []
+}

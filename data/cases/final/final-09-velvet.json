@@ -1,0 +1,62 @@
+{
+  "id": "final-09-velvet",
+  "set": "final",
+  "type": "outside_appetite",
+  "layout": "C",
+  "title": "Velvet Hour",
+  "receivedAt": "2026-11-30T10:36:00-05:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Velvet Hour Entertainment LLC",
+    "owner": "Damon Creed",
+    "operations": "Nightclub with a bar and dance floor",
+    "annualSales": 5200000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "512 Broad Ripple Ln, Indianapolis, IN 46220",
+      "state": "IN",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1998,
+      "floorArea": 17000,
+      "use": "Late-night venue",
+      "sprinklers": "yes",
+      "buildingValue": 2040000,
+      "contentsValue": 960000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-11-18",
+    "from": "2021-11-18",
+    "claims": [
+      {
+        "date": "2023-10-29",
+        "cause": "Broken windows",
+        "claimant": "Damon Creed",
+        "amount": 11700,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Velvet Hour, Indianapolis",
+    "body": [
+      "Dear team,",
+      "Enclosed is an entertainment venue in Indianapolis that has traded for over 20 years."
+    ]
+  },
+  "expected": {
+    "outcome": "likely_decline",
+    "failed": [
+      "A02"
+    ],
+    "missing": [],
+    "reason": "It is a nightclub, which Tarnfield doesn't cover."
+  }
+}

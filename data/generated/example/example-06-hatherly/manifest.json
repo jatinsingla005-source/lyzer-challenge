@@ -1,0 +1,274 @@
+{
+  "id": "example-06-hatherly",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "c6caae89070e47d336fcbec4a792d055f8d531f0df62cb85b0dde813defac808",
+      "size": 9514
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "15fdf81eea990775589a7a7f430e229e0ff4536552689207aea9007d0d0771c2",
+      "size": 7057
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "e44c2d1491da40d8d1d4e655582b0542fd5f09b8b9c1737f8aed264da7a64905",
+      "size": 3943
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Hatherly Packaging Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Hatherly Packaging Inc",
+        "printed": "Hatherly Packaging Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes cardboard boxes and inserts",
+      "place": {
+        "page": 1,
+        "line": "Nature of operations Makes cardboard boxes and inserts",
+        "printed": "Makes cardboard boxes and inserts"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 16900000,
+      "place": {
+        "page": 1,
+        "line": "Gross annual revenue $16,900,000",
+        "printed": "$16,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses reported 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Total paid and reserved $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "8800 Verona Mill Rd, Battle Creek, MI 49014",
+      "place": {
+        "page": 1,
+        "line": "Premises 1 8800 Verona Mill Rd, Battle Creek, MI 49014",
+        "printed": "8800 Verona Mill Rd, Battle Creek, MI 49014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Box factory",
+      "place": {
+        "page": 1,
+        "line": "Occupied as Box factory",
+        "printed": "Box factory"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "Construction class Masonry non-combustible",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1995,
+      "place": {
+        "page": 1,
+        "line": "Built in 1995",
+        "printed": "1995"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-08",
+      "place": {
+        "page": 1,
+        "line": "Proposed effective date 02/08/2027",
+        "printed": "02/08/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 10200000,
+      "place": {
+        "page": 1,
+        "line": "Total sum insured $10,200,000",
+        "printed": "$10,200,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Hatherly Packaging Inc",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MI",
+      "place": {
+        "sheet": "SOV",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "8800 Verona Mill Rd, Battle Creek, MI 49014",
+      "place": {
+        "sheet": "SOV",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 6800000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3400000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 66000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1995,
+      "place": {
+        "sheet": "SOV",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "no",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Hatherly Packaging Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Hatherly Packaging Inc",
+        "printed": "Hatherly Packaging Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-12",
+      "place": {
+        "page": 1,
+        "line": "Experience period from 11/12/2021",
+        "printed": "11/12/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-12",
+      "place": {
+        "page": 1,
+        "line": "Valuation date 11/12/2026",
+        "printed": "11/12/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Losses in period 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Hatherly Packaging Inc",
+      "place": {
+        "line": "The insured is Hatherly Packaging Inc. Cover should start on February 8, 2027.",
+        "printed": "Hatherly Packaging Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-08",
+      "place": {
+        "line": "The insured is Hatherly Packaging Inc. Cover should start on February 8, 2027.",
+        "printed": "February 8, 2027"
+      }
+    }
+  ]
+}

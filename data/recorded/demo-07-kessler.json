@@ -1,0 +1,930 @@
+{
+ "hash": "e80aa7f3083f50a868ff6a352a40c715c60756e7400bc467f5cf01f5dc734625",
+ "recordedAt": "2026-12-31T06:33:31.389Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-5",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "D1-P1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "D3-S1-D2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Kessler Machine Shop Inc",
+     "value": "Kessler Machine Shop Inc",
+     "source": "E1-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Ronald Kessler",
+     "value": "Ronald Kessler",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Precision machining of steel and aluminum parts",
+     "value": "Precision machining of steel and aluminum parts",
+     "source": "D1-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$14,000,000",
+     "value": "14000000",
+     "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.startedYear",
+     "printed": "1958",
+     "value": "1958",
+     "source": "D1-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.employees",
+     "printed": "67 full time",
+     "value": "67 full time",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Machines steel and aluminum parts for farm equipment and truck makers. 34 computer-controlled lathes and mills, two grinders and a small assembly area. No casting, forging, plating or heat treatment, and very little welding. Coolants are water-based. Magnesium and titanium are not machined. Two shifts, Monday to Friday, with a night watch.",
+     "value": "Machines steel and aluminum parts for farm equipment and truck makers. 34 computer-controlled lathes and mills, two grinders and a small assembly area. No casting, forging, plating or heat treatment, and very little welding. Coolants are water-based. Magnesium and titanium are not machined. Two shifts, Monday to Friday, with a night watch.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "02/05/2027",
+     "value": "2027-02-05",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/5/2027",
+     "value": "2027-02-05",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/5/2027",
+     "value": "2027-02-05",
+     "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "broker.answerBy",
+     "printed": "1/6/2027",
+     "value": "2027-01-06",
+     "source": "E1-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$10,000",
+     "value": "10000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "2% for each location",
+     "value": "2% for each location",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$52,300",
+     "value": "52300",
+     "source": "E1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "about $48,000, with a $25,000 deductible if that helps",
+     "value": "about $48,000, with a $25,000 deductible if that helps",
+     "source": "E1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Written program, monthly machine checks, and hot work permits.",
+     "value": "Written program, monthly machine checks, and hot work permits.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammablesDetail",
+     "printed": "Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets.",
+     "value": "Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets.",
+     "source": "D1-P1-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "02/05/2026",
+     "value": "2026-02-05",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "02/05/2027",
+     "value": "2027-02-05",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Lakeside Casualty",
+     "value": "Lakeside Casualty",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$52,300",
+     "value": "52300",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "02/05/2025",
+     "value": "2025-02-05",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "02/05/2026",
+     "value": "2026-02-05",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Lakeside Casualty",
+     "value": "Lakeside Casualty",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$41,800",
+     "value": "41800",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "02/05/2024",
+     "value": "2024-02-05",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "02/05/2025",
+     "value": "2025-02-05",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Lakeside Casualty",
+     "value": "Lakeside Casualty",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$36,700",
+     "value": "36700",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "02/05/2023",
+     "value": "2023-02-05",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "02/05/2024",
+     "value": "2024-02-05",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Lakeside Casualty",
+     "value": "Lakeside Casualty",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$35,100",
+     "value": "35100",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "02/05/2022",
+     "value": "2022-02-05",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "02/05/2023",
+     "value": "2023-02-05",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Lakeside Casualty",
+     "value": "Lakeside Casualty",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$33,600",
+     "value": "33600",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$9,800,000",
+     "value": "9800000",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P1-L41",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$146,500",
+     "value": "146500",
+     "source": "D1-P1-L41",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "12/08/2026",
+     "value": "2026-12-08",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "3",
+     "value": "3",
+     "source": "D2-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "07/19/2022",
+     "value": "2022-07-19",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "46,300",
+     "value": "46300",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Roof leak over stock room",
+     "value": "Roof leak over stock room",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "Heavy rain came through the roof over the stock room. Steel stock rusted. Roof patched. Closed 12/02/2022.",
+     "value": "Heavy rain came through the roof over the stock room. Steel stock rusted. Roof patched. Closed 12/02/2022.",
+     "source": "D2-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.date",
+     "printed": "03/08/2024",
+     "value": "2024-03-08",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.amount",
+     "printed": "61,800",
+     "value": "61800",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.cause",
+     "printed": "Roof leak over machines",
+     "value": "Roof leak over machines",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.description",
+     "printed": "Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024.",
+     "value": "Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024.",
+     "source": "D2-P1-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.date",
+     "printed": "10/02/2025",
+     "value": "2025-10-02",
+     "source": "D2-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.amount",
+     "printed": "38,400",
+     "value": "38400",
+     "source": "D2-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.cause",
+     "printed": "Electrical fire in control panel",
+     "value": "Electrical fire in control panel",
+     "source": "D2-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.3.description",
+     "printed": "Loose connection in a machine control panel overheated. Fire kept to the panel. Panel replaced. Closed 04/28/2026.",
+     "value": "Loose connection in a machine control panel overheated. Fire kept to the panel. Panel replaced. Closed 04/28/2026.",
+     "source": "D2-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "3390 Holland Works Rd, Saginaw, MI 48601",
+     "value": "3390 Holland Works Rd, Saginaw, MI 48601",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "MI",
+     "value": "MI",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Machine shop",
+     "value": "Machine shop",
+     "source": "D1-P2-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Joisted masonry",
+     "value": "Joisted masonry",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "1961",
+     "value": "1961",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "52,500",
+     "value": "52500",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "fully sprinklered",
+     "value": "yes",
+     "source": "E1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$6,900,000",
+     "value": "6900000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,900,000",
+     "value": "2900000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roof",
+     "printed": "Built-up on wood deck",
+     "value": "Built-up on wood deck",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.wiring",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
+     "printed": "1998",
+     "value": "1998",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "200 ft",
+     "value": "200 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "1.3 miles",
+     "value": "1.3 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft.",
+     "value": "Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft.",
+     "source": "D1-P2-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "address",
+       "at": "D"
+      },
+      {
+       "field": "state",
+       "at": "E"
+      },
+      {
+       "field": "use",
+       "at": "G"
+      },
+      {
+       "field": "construction",
+       "at": "I"
+      },
+      {
+       "field": "stories",
+       "at": "J"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "K"
+      },
+      {
+       "field": "roofYear",
+       "at": "L"
+      },
+      {
+       "field": "floorArea",
+       "at": "M"
+      },
+      {
+       "field": "sprinklers",
+       "at": "N"
+      },
+      {
+       "field": "protectionClass",
+       "at": "O"
+      },
+      {
+       "field": "buildingValue",
+       "at": "P"
+      },
+      {
+       "field": "contentsValue",
+       "at": "Q"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "7"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 8291,
+  "outputTokens": 8028
+ }
+}

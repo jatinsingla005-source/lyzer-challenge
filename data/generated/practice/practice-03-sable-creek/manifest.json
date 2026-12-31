@@ -1,0 +1,377 @@
+{
+  "id": "practice-03-sable-creek",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "f0f61b11be0ca0bf608af88600d57dd8bfd4d9fd0559ff1aeed7046534c052c6",
+      "size": 10723
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "fe203f9e8d08c830a62a11801e31a913615592e45bfe57966226efda2eee5c92",
+      "size": 7152
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "3f806ba8c0173dd97a51b2554155785c0d15f8c49967239645732e9b604af527",
+      "size": 3917
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Sable Creek Dental Lab Inc",
+      "place": {
+        "page": 1,
+        "line": "Legal name Sable Creek Dental Lab Inc",
+        "printed": "Sable Creek Dental Lab Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes crowns and dentures for dental practices",
+      "place": {
+        "page": 1,
+        "line": "What the business does Makes crowns and dentures for dental practices",
+        "printed": "Makes crowns and dentures for dental practices"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 5100000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $5,100,000",
+        "printed": "$5,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2026-12-10",
+      "place": {
+        "page": 1,
+        "line": "Cover start date December 10, 2026",
+        "printed": "December 10, 2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 5065000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $5,065,000",
+        "printed": "$5,065,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "77 Orchard Bluff Ct, Lexington, KY 40509",
+      "place": {
+        "page": 1,
+        "line": "1 77 Orchard Bluff Ct, Lexington, KY 40509 Masonry non-combustible 2005 - Laboratory",
+        "printed": "77 Orchard Bluff Ct, Lexington, KY 40509"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 77 Orchard Bluff Ct, Lexington, KY 40509 Masonry non-combustible 2005 - Laboratory",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "page": 1,
+        "line": "1 77 Orchard Bluff Ct, Lexington, KY 40509 Masonry non-combustible 2005 - Laboratory",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Laboratory",
+      "place": {
+        "page": 1,
+        "line": "1 77 Orchard Bluff Ct, Lexington, KY 40509 Masonry non-combustible 2005 - Laboratory",
+        "printed": "Laboratory"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "902 Tobacco Barn Rd, Frankfort, KY 40601",
+      "place": {
+        "page": 1,
+        "line": "2 902 Tobacco Barn Rd, Frankfort, KY 40601 Masonry non-combustible 1991 - Laboratory and office",
+        "printed": "902 Tobacco Barn Rd, Frankfort, KY 40601"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "2 902 Tobacco Barn Rd, Frankfort, KY 40601 Masonry non-combustible 1991 - Laboratory and office",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 1991,
+      "place": {
+        "page": 1,
+        "line": "2 902 Tobacco Barn Rd, Frankfort, KY 40601 Masonry non-combustible 1991 - Laboratory and office",
+        "printed": "1991"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Laboratory and office",
+      "place": {
+        "page": 1,
+        "line": "2 902 Tobacco Barn Rd, Frankfort, KY 40601 Masonry non-combustible 1991 - Laboratory and office",
+        "printed": "Laboratory and office"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Sable Creek Dental Lab Inc",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "77 Orchard Bluff Ct, Lexington, KY 40509",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "902 Tobacco Barn Rd, Frankfort, KY 40601",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "KY",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "KY",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 1991,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 16000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 11000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 1920000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 1155000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1350000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 640000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H7"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Sable Creek Dental Lab Inc",
+      "place": {
+        "page": 1,
+        "line": "Insured Sable Creek Dental Lab Inc",
+        "printed": "Sable Creek Dental Lab Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-05",
+      "place": {
+        "page": 1,
+        "line": "History starts October 5, 2021",
+        "printed": "October 5, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-10-05",
+      "place": {
+        "page": 1,
+        "line": "Correct as of October 5, 2026",
+        "printed": "October 5, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Sable Creek Dental Lab Inc",
+      "place": {
+        "line": "The insured is Sable Creek Dental Lab Inc. Cover should start on December 10, 2026.",
+        "printed": "Sable Creek Dental Lab Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2026-12-10",
+      "place": {
+        "line": "The insured is Sable Creek Dental Lab Inc. Cover should start on December 10, 2026.",
+        "printed": "December 10, 2026"
+      }
+    }
+  ]
+}

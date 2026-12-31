@@ -1,0 +1,61 @@
+{
+  "id": "example-01-marlowe",
+  "set": "example",
+  "type": "clean",
+  "layout": "A",
+  "title": "Marlowe Office Supply",
+  "receivedAt": "2026-11-09T09:20:00-05:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Marlowe Office Supply Inc",
+    "owner": "Judith Marlowe",
+    "operations": "Wholesaler of paper, printers and desk supplies",
+    "annualSales": 13600000
+  },
+  "coverStart": "2027-01-01",
+  "locations": [
+    {
+      "address": "1420 Conestoga Dr, Lancaster, PA 17601",
+      "state": "PA",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2002,
+      "floorArea": 37000,
+      "use": "Warehouse and office",
+      "sprinklers": "yes",
+      "buildingValue": 3885000,
+      "contentsValue": 2050000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-10-20",
+    "from": "2021-10-15",
+    "claims": [
+      {
+        "date": "2024-05-13",
+        "cause": "Theft of stock from van",
+        "claimant": "Judith Marlowe",
+        "amount": 7400,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Marlowe Office Supply",
+    "body": [
+      "Hello,",
+      "A straightforward one for you: an office supplies wholesaler in Lancaster.",
+      "Everything you usually ask for is attached."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "Nothing is missing, the documents agree, and the one small claim is well under the limit."
+  }
+}

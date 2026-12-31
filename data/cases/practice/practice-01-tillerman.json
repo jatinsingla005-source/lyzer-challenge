@@ -1,0 +1,72 @@
+{
+  "id": "practice-01-tillerman",
+  "set": "practice",
+  "type": "clean",
+  "layout": "A",
+  "title": "Tillerman Desk and Chair",
+  "receivedAt": "2026-10-13T09:41:00-04:00",
+  "broker": {
+    "firm": "Pike and Lowe",
+    "contact": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "insured": {
+    "name": "Tillerman Desk and Chair Inc",
+    "owner": "Beatrice Tillerman",
+    "operations": "Retailer of office desks and upholstered chairs",
+    "annualSales": 7700000
+  },
+  "coverStart": "2026-12-01",
+  "locations": [
+    {
+      "address": "2550 Prospect Mall Rd, Naperville, IL 60563",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1999,
+      "floorArea": 33000,
+      "use": "Showroom",
+      "sprinklers": "yes",
+      "buildingValue": 3465000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "118 Fox Trail, Aurora, IL 60505",
+      "state": "IL",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2004,
+      "floorArea": 24000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2280000,
+      "contentsValue": 1450000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-09-30",
+    "from": "2021-09-30",
+    "claims": [
+      {
+        "date": "2022-12-23",
+        "cause": "Snow load on canopy",
+        "claimant": "Beatrice Tillerman",
+        "amount": 21600,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Tillerman Desk and Chair",
+    "body": [
+      "Hello,",
+      "Attached is an office furniture retailer with a showroom and a warehouse.",
+      "They sell finished goods only and do no manufacturing."
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "It sells finished chairs and doesn't make them, so it isn't an excluded business. Every rule passes."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "final-06-kingsley",
+  "set": "final",
+  "type": "contradictory",
+  "layout": "C",
+  "title": "Kingsley Tile and Stone",
+  "receivedAt": "2026-11-23T09:44:00-05:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Kingsley Tile and Stone LLC",
+    "owner": "Yvonne Kingsley",
+    "operations": "Imports and sells floor tile and countertops",
+    "annualSales": 12100000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "2020 Marble Yard Rd, Knoxville, TN 37921",
+      "state": "TN",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2001,
+      "floorArea": 39000,
+      "use": "Showroom and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 3900000,
+      "contentsValue": 2850000
+    },
+    {
+      "address": "640 Quarry Gate, Chattanooga, TN 37407",
+      "state": "TN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2008,
+      "floorArea": 27000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2565000,
+      "contentsValue": 1700000
+    },
+    {
+      "address": "85 Slab Works Dr, Johnson City, TN 37604",
+      "state": "TN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2012,
+      "floorArea": 19000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 1805000,
+      "contentsValue": 1150000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-11-13",
+    "from": "2021-11-13",
+    "claims": []
+  },
+  "email": {
+    "subject": "Kingsley Tile and Stone - three Tennessee sites",
+    "body": [
+      "Dear underwriters,",
+      "Enclosed is a tile importer with a showroom and two warehouses."
+    ]
+  },
+  "changes": {
+    "application": {
+      "values.statedTotal": 13250000
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X01"
+    ],
+    "missing": [],
+    "reason": "The three locations add up to $13.97m, but the application says $13.25m."
+  }
+}

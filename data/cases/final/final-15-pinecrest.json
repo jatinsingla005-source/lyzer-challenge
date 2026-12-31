@@ -1,0 +1,71 @@
+{
+  "id": "final-15-pinecrest",
+  "set": "final",
+  "type": "duplicate",
+  "layout": "C",
+  "title": "Pinecrest Outfitters",
+  "receivedAt": "2026-12-08T13:31:00-05:00",
+  "broker": {
+    "firm": "Stillwater Risk Services",
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "insured": {
+    "name": "Pinecrest Outfitters LLC",
+    "owner": "Nathaniel Rowe",
+    "operations": "Sells camping, fishing and hunting gear",
+    "annualSales": 8400000
+  },
+  "coverStart": "2027-03-01",
+  "locations": [
+    {
+      "address": "1111 Boundary Trail, Bemidji, MN 56601",
+      "state": "MN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2009,
+      "floorArea": 35000,
+      "use": "Store and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 3500000,
+      "contentsValue": 2600000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-12-01",
+    "from": "2021-12-01",
+    "claims": [
+      {
+        "date": "2025-03-30",
+        "cause": "Theft of stock",
+        "claimant": "Nathaniel Rowe",
+        "amount": 22450,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Pinecrest Outfitters, Bemidji",
+    "body": [
+      "Dear team,",
+      "Enclosed is an outdoor store and warehouse in northern Minnesota."
+    ]
+  },
+  "earlier": {
+    "reference": "TCI-0902",
+    "insuredName": "Rowe Outdoor Group LLC",
+    "addresses": [
+      "1111 Boundary Trail, Bemidji, MN 56601"
+    ],
+    "brokerFirm": "Halden Brokerage",
+    "receivedOn": "2026-10-06"
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "K01"
+    ],
+    "missing": [],
+    "reason": "Halden Brokerage sent the same address 63 days earlier under the name \"Rowe Outdoor Group\". It looks like the same business."
+  }
+}

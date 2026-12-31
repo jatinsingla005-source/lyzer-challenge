@@ -1,0 +1,959 @@
+{
+  "id": "final-19-hollis",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "a87ff35c4a22aa394c7a602a003c009274aefd4ce4a2ce78ea8f9b1dbdd2804c",
+      "size": 35141
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "a67b07f300801443256a4fefa6d04fe6b23ef7ec2d1a23bdd502d5755ec170ad",
+      "size": 8435
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "f104858c58c292db85ce34c38b9a21eefa39ad6eaf7f3d21a71d8b6e665cf22b",
+      "size": 16139
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Hollis Farm Equipment Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Hollis Farm Equipment Inc",
+        "printed": "Hollis Farm Equipment Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1949,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1949",
+        "printed": "1949"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "58 full time",
+      "place": {
+        "page": 1,
+        "line": "Owner Bernard Hollis Employees 58 full time",
+        "printed": "58 full time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 26400000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $26,400,000 Industry code 423820 Farm machinery dealers",
+        "printed": "$26,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Sells and repairs tractors and farm machines",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Sells and repairs tractors and farm machines",
+        "printed": "Sells and repairs tractors and farm machines"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Sells new and used tractors, combines and tillage machines, and repairs them in an eight-bay workshop. Some welding is done in one bay with a curtain and a fire watch. Fuel is drained outside before machines come in, a change made after the 2025 fire. Used machines stand in a fenced yard.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Sells new and used tractors, combines and tillage machines, and repairs them in an eight-bay workshop. Some welding is done in one bay with a",
+          "curtain and a fire watch. Fuel is drained outside before machines come in, a change made after the 2025 fire. Used machines stand in a fenced",
+          "yard."
+        ],
+        "printed": "Sells new and used tractors, combines and tillage machines, and repairs them in an eight-bay workshop. Some welding is done in one bay with a curtain and a fire watch. Fuel is drained outside before machines come in, a change made after the 2025 fire. Used machines stand in a fenced yard."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-22",
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/22/2027 Total insured value $12,137,500",
+        "printed": "02/22/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 12137500,
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/22/2027 Total insured value $12,137,500",
+        "printed": "$12,137,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 25000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "$25,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2%, with a $50,000 minimum",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2%, with a $50,000 minimum Business income Not requested",
+        "printed": "2%, with a $50,000 minimum"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2%, with a $50,000 minimum Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program, hot work permits, a one-hour fire watch after welding, and draining fuel outside since 2025.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program, hot work permits, a one-hour fire watch after welding, and draining fuel outside since 2025."
+        ],
+        "printed": "Written program, hot work permits, a one-hour fire watch after welding, and draining fuel outside since 2025."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Diesel, oil and grease, about 1,500 gallons, in a separate tank room with a concrete curb.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Diesel, oil and grease, about 1,500 gallons, in a separate tank room with a concrete curb."
+        ],
+        "printed": "Diesel, oil and grease, about 1,500 gallons, in a separate tank room with a concrete curb."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2026 - 02/22/2027 Great Basin Mutual GBM 81290-26 $72,500",
+        "printed": "02/22/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2026 - 02/22/2027 Great Basin Mutual GBM 81290-26 $72,500",
+        "printed": "02/22/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "02/22/2026 - 02/22/2027 Great Basin Mutual GBM 81290-26 $72,500",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 72500,
+      "place": {
+        "page": 1,
+        "line": "02/22/2026 - 02/22/2027 Great Basin Mutual GBM 81290-26 $72,500",
+        "printed": "$72,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2025 - 02/22/2026 Great Basin Mutual GBM 81290-25 $58,200",
+        "printed": "02/22/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2025 - 02/22/2026 Great Basin Mutual GBM 81290-25 $58,200",
+        "printed": "02/22/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "02/22/2025 - 02/22/2026 Great Basin Mutual GBM 81290-25 $58,200",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 58200,
+      "place": {
+        "page": 1,
+        "line": "02/22/2025 - 02/22/2026 Great Basin Mutual GBM 81290-25 $58,200",
+        "printed": "$58,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2024 - 02/22/2025 Great Basin Mutual GBM 81290-24 $54,700",
+        "printed": "02/22/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2024 - 02/22/2025 Great Basin Mutual GBM 81290-24 $54,700",
+        "printed": "02/22/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "02/22/2024 - 02/22/2025 Great Basin Mutual GBM 81290-24 $54,700",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 54700,
+      "place": {
+        "page": 1,
+        "line": "02/22/2024 - 02/22/2025 Great Basin Mutual GBM 81290-24 $54,700",
+        "printed": "$54,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2023 - 02/22/2024 Great Basin Mutual GBM 81290-23 $52,900",
+        "printed": "02/22/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2023 - 02/22/2024 Great Basin Mutual GBM 81290-23 $52,900",
+        "printed": "02/22/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "02/22/2023 - 02/22/2024 Great Basin Mutual GBM 81290-23 $52,900",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 52900,
+      "place": {
+        "page": 1,
+        "line": "02/22/2023 - 02/22/2024 Great Basin Mutual GBM 81290-23 $52,900",
+        "printed": "$52,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2022 - 02/22/2023 Great Basin Mutual GBM 81290-22 $47,800",
+        "printed": "02/22/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-22",
+      "place": {
+        "page": 1,
+        "line": "02/22/2022 - 02/22/2023 Great Basin Mutual GBM 81290-22 $47,800",
+        "printed": "02/22/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "02/22/2022 - 02/22/2023 Great Basin Mutual GBM 81290-22 $47,800",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 47800,
+      "place": {
+        "page": 1,
+        "line": "02/22/2022 - 02/22/2023 Great Basin Mutual GBM 81290-22 $47,800",
+        "printed": "$47,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 2 Total of claims $302,900",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 302900,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 2 Total of claims $302,900",
+        "printed": "$302,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "7400 County Seat Hwy, Mankato, MN 56001",
+      "place": {
+        "page": 2,
+        "line": "Address 7400 County Seat Hwy, Mankato, MN 56001",
+        "printed": "7400 County Seat Hwy, Mankato, MN 56001"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Dealership and workshop",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Dealership and workshop Interest Owner, 100% occupied",
+        "printed": "Dealership and workshop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 6",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 6,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 6",
+        "printed": "6"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1992",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1992,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1992",
+        "printed": "1992"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 47500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 47,500 Sprinklered Yes",
+        "printed": "47,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 47,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 5937500,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,937,500 Contents limit $6,200,000",
+        "printed": "$5,937,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 6200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,937,500 Contents limit $6,200,000",
+        "printed": "$6,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2023",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2023,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2023,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2023",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "400 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 3.8 miles Alarms Central station",
+        "printed": "400 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "3.8 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 3.8 miles Alarms Central station",
+        "printed": "3.8 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 3.8 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: fuel station, 160 ft. Right: field. Front: highway, 140 ft. Rear: machine yard, 50 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: fuel station, 160 ft. Right: field. Front: highway, 140 ft. Rear: machine yard, 50 ft.",
+        "printed": "Left: fuel station, 160 ft. Right: field. Front: highway, 140 ft. Rear: machine yard, 50 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Hollis Farm Equipment Inc",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "7400 County Seat Hwy, Mankato, MN 56001",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MN",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 47500,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1992,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Dealership and workshop",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2023,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2023,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 6,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 5937500,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 6200000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Hollis Farm Equipment Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Hollis Farm Equipment Inc Losses valued as of 12/03/2026",
+        "printed": "Hollis Farm Equipment Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-03",
+      "place": {
+        "page": 1,
+        "line": "Named insured Hollis Farm Equipment Inc Losses valued as of 12/03/2026",
+        "printed": "12/03/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-01",
+      "place": {
+        "page": 1,
+        "line": "Producer Carrow Partners Experience from 12/01/2021",
+        "printed": "12/01/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-05-12",
+      "place": {
+        "page": 1,
+        "line": "GB-22-37015 05/12/2022 05/12/2022 Closed 1 Hail damage to roof and machines 84,400 3,900 0 88,300",
+        "printed": "05/12/2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "GB-22-37015 05/12/2022 05/12/2022 Closed 1 Hail damage to roof and machines 84,400 3,900 0 88,300",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "GB-22-37015 05/12/2022 05/12/2022 Closed 1 Hail damage to roof and machines 84,400 3,900 0 88,300",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 88300,
+      "place": {
+        "page": 1,
+        "line": "GB-22-37015 05/12/2022 05/12/2022 Closed 1 Hail damage to roof and machines 84,400 3,900 0 88,300",
+        "printed": "88,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Hail marked the metal roof and 14 machines in the yard. The insurer paid for the roof covering in 2023. Closed 07/19/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "GB-22-37015: Hail marked the metal roof and 14 machines in the yard. The insurer paid for the roof covering in 2023. Closed 07/19/2023."
+        ],
+        "printed": "Hail marked the metal roof and 14 machines in the yard. The insurer paid for the roof covering in 2023. Closed 07/19/2023."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.date",
+      "value": "2025-02-20",
+      "place": {
+        "page": 1,
+        "line": "GB-25-08841 02/20/2025 02/20/2025 Closed 1 Fire in repair workshop 202,800 11,800 0 214,600",
+        "printed": "02/20/2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "GB-25-08841 02/20/2025 02/20/2025 Closed 1 Fire in repair workshop 202,800 11,800 0 214,600",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "GB-25-08841 02/20/2025 02/20/2025 Closed 1 Fire in repair workshop 202,800 11,800 0 214,600",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.amount",
+      "value": 214600,
+      "place": {
+        "page": 1,
+        "line": "GB-25-08841 02/20/2025 02/20/2025 Closed 1 Fire in repair workshop 202,800 11,800 0 214,600",
+        "printed": "214,600"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.description",
+      "value": "A combine caught fire during repair. Sprinklers held it to one bay. Two machines lost and the bay rebuilt. Closed 04/09/2026.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "GB-25-08841: A combine caught fire during repair. Sprinklers held it to one bay. Two machines lost and the bay rebuilt. Closed 04/09/2026."
+        ],
+        "printed": "A combine caught fire during repair. Sprinklers held it to one bay. Two machines lost and the bay rebuilt. Closed 04/09/2026."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 2 Open claims 0",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Hollis Farm Equipment Inc",
+      "place": {
+        "line": "Insured: Hollis Farm Equipment Inc",
+        "printed": "Hollis Farm Equipment Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-22",
+      "place": {
+        "line": "Effective: 2/22/2027",
+        "printed": "2/22/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 72500,
+      "place": {
+        "line": "Current insurer: Great Basin Mutual, expiring premium $72,500",
+        "printed": "$72,500"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $65,000, open to a higher deductible",
+      "place": {
+        "line": "Target premium: about $65,000, open to a higher deductible",
+        "printed": "about $65,000, open to a higher deductible"
+      }
+    }
+  ]
+}

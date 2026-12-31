@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-08-old-mill@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-29T14:50:00-04:00",
+  "subject": "Old Mill Antiques - Franklin",
+  "text": "Hi there,\n\nAttached is an indoor antiques market. Stallholders insure their own stock.\n\nThe insured is Old Mill Antiques LLC. Cover should start on December 28, 2026.\n\nRegards,\nRosa Delgado\nStillwater Risk Services",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "final-08-fallow",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "b93027e2f6cdb4239461e22a2469c715bc74a90deda641a479e9f50e02883399",
+      "size": 9951
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "8e6b64ed06c5a7703a3aa39ff8cdacb60c1b09b39aafdb7142a930cd9538d06d",
+      "size": 7156
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "e5ee652482103bbad5f11a11e153773a1e72bdb40fc6b41c0447c494694dd285",
+      "size": 5426
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-10",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 10 Feb 2027",
+        "printed": "10 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 3950000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 3,950,000",
+        "printed": "USD 3,950,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 37000,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 37,000",
+        "printed": "USD 37,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Cider mill and tasting room",
+      "place": {
+        "page": 1,
+        "line": "1 Cider mill and tasting room 2011 - Masonry non-combustible 6200 Orchard Crest Rd, Traverse City, MI 49684",
+        "printed": "Cider mill and tasting room"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2011,
+      "place": {
+        "page": 1,
+        "line": "1 Cider mill and tasting room 2011 - Masonry non-combustible 6200 Orchard Crest Rd, Traverse City, MI 49684",
+        "printed": "2011"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 1,
+        "line": "1 Cider mill and tasting room 2011 - Masonry non-combustible 6200 Orchard Crest Rd, Traverse City, MI 49684",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "6200 Orchard Crest Rd, Traverse City, MI 49684",
+      "place": {
+        "page": 1,
+        "line": "1 Cider mill and tasting room 2011 - Masonry non-combustible 6200 Orchard Crest Rd, Traverse City, MI 49684",
+        "printed": "6200 Orchard Crest Rd, Traverse City, MI 49684"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Fallow Field Cider LLC",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Fallow Field Cider LLC",
+        "printed": "Fallow Field Cider LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Presses and bottles apple cider",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Presses and bottles apple cider",
+        "printed": "Presses and bottles apple cider"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 4300000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 4,300,000",
+        "printed": "USD 4,300,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Fallow Field Cider LLC",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "6200 Orchard Crest Rd, Traverse City, MI 49684",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MI",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2530000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1420000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2011,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 23000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Fallow Field Cider LLC",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Fallow Field Cider LLC",
+        "printed": "Fallow Field Cider LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-17",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 17 Nov 2021",
+        "printed": "17 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-17",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 17 Nov 2026",
+        "printed": "17 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2025-04-14",
+      "place": {
+        "page": 1,
+        "line": "When 14 Apr 2025",
+        "printed": "14 Apr 2025"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 87000,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 87,000",
+        "printed": "USD 87,000"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Fallow Field Cider LLC",
+      "place": {
+        "line": "The insured is Fallow Field Cider LLC. Cover should start on February 10, 2027.",
+        "printed": "Fallow Field Cider LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-10",
+      "place": {
+        "line": "The insured is Fallow Field Cider LLC. Cover should start on February 10, 2027.",
+        "printed": "February 10, 2027"
+      }
+    }
+  ]
+}

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AppShell } from "@/components/app-shell";
+import { EmptyState } from "@/components/ui/states";
 
 export const metadata: Metadata = { title: "Page not found" };
 
-export default function NotFoundPage() {
+export default function NotFound() {
   return (
-    <>
-      <h1 className="text-xl font-semibold">We can&apos;t find that page</h1>
-      <p className="mt-2 max-w-prose">The address may be mistyped, or the page may have moved.</p>
-      <Link href="/" className="mt-4 inline-flex min-h-10 items-center font-medium text-brand underline">
-        Go to the start page
-      </Link>
-    </>
+    <AppShell>
+      <EmptyState heading="h1" title="Page not found">
+        <p>The address may be wrong, or the page may have moved.</p>
+        <Link href="/" className="text-brand underline underline-offset-4">
+          Go to the home page
+        </Link>
+      </EmptyState>
+    </AppShell>
   );
 }

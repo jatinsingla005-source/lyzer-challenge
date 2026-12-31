@@ -1,0 +1,54 @@
+[
+ {
+  "hash": "0bac9ad4a2b2e1a19bdb97220da1f5c95798d161d130139446a98c92bae487a4",
+  "recordedAt": "2026-12-29T13:15:20.794Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01Sir2SX7gJZqHSB2hxCYZmi",
+     "name": "request_send_email",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "To confirm the claims record for Orrin Cold Storage.",
+      "subject": "Orrin Cold Storage Inc: claims record question",
+      "opening": "Thank you for sending over Orrin Cold Storage Inc. Could you please help us with the question below?",
+      "questions": [
+       {
+        "number": 1,
+        "text": "The application shows 0 claims and $0 in claims, but the claims history shows 1 claim totaling $310,000. Which is right? Please send us the correct claims record."
+       }
+      ],
+      "closing": "Thank you for your help, and we look forward to hearing from you."
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01Sir2SX7gJZqHSB2hxCYZmi",
+     "name": "request_send_email",
+     "input": {
+      "why": "To confirm the claims record for Orrin Cold Storage.",
+      "subject": "Orrin Cold Storage Inc: claims record question",
+      "opening": "Thank you for sending over Orrin Cold Storage Inc. Could you please help us with the question below?",
+      "questions": [
+       {
+        "number": 1,
+        "text": "The application shows 0 claims and $0 in claims, but the claims history shows 1 claim totaling $310,000. Which is right? Please send us the correct claims record."
+       }
+      ],
+      "closing": "Thank you for your help, and we look forward to hearing from you."
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 974,
+    "outputTokens": 289,
+    "cacheWriteTokens": 970,
+    "cacheReadTokens": 0
+   }
+  }
+ }
+]

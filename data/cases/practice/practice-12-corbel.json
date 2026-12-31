@@ -1,0 +1,54 @@
+{
+  "id": "practice-12-corbel",
+  "set": "practice",
+  "type": "above_authority",
+  "layout": "B",
+  "title": "Corbel Data Services",
+  "receivedAt": "2026-11-05T15:25:00-05:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Corbel Data Services LLC",
+    "owner": "Anthony Reyes",
+    "operations": "Runs servers for regional banks and hospitals",
+    "annualSales": 27500000
+  },
+  "coverStart": "2027-01-25",
+  "locations": [
+    {
+      "address": "2100 Signal Hill Dr, Des Moines, IA 50321",
+      "state": "IA",
+      "construction": "Fire resistive",
+      "yearBuilt": 2018,
+      "floorArea": 58000,
+      "use": "Data center",
+      "sprinklers": "yes",
+      "buildingValue": 9300000,
+      "contentsValue": 7500000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-10-30",
+    "from": "2021-10-30",
+    "claims": []
+  },
+  "email": {
+    "subject": "Corbel Data Services",
+    "body": [
+      "Hi,",
+      "Please find a single-site data center in Des Moines. Modern building, full protection."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R02"
+    ],
+    "missing": [],
+    "reason": "The one location is worth $16.8m, above the $15m limit for a single site. The total is under $25m."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "final-04-pemberton",
+  "set": "final",
+  "type": "missing",
+  "layout": "C",
+  "title": "Pemberton Freight Terminal",
+  "receivedAt": "2026-11-19T10:02:00-05:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Pemberton Freight Terminal LLC",
+    "owner": "Douglas Pemberton",
+    "operations": "Freight handling and short-term storage",
+    "annualSales": 15400000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "4400 Intermodal Way, Joliet, IL 60436",
+      "state": "IL",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2002,
+      "floorArea": 62000,
+      "use": "Freight terminal",
+      "sprinklers": "yes",
+      "buildingValue": 6200000,
+      "contentsValue": 1900000
+    },
+    {
+      "address": "150 Switchyard Rd, Gary, IN 46406",
+      "state": "IN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 1995,
+      "floorArea": 40000,
+      "use": "Freight terminal",
+      "sprinklers": "yes",
+      "buildingValue": 3800000,
+      "contentsValue": 1100000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-11-09",
+    "from": "2021-11-09",
+    "claims": [
+      {
+        "date": "2025-02-03",
+        "cause": "Truck hit loading dock",
+        "claimant": "Douglas Pemberton",
+        "amount": 35900,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Pemberton Freight Terminal, Joliet and Gary",
+    "body": [
+      "Dear team,",
+      "Enclosed are the details for a freight operator with terminals in Joliet and Gary."
+    ]
+  },
+  "leftOut": [
+    "locations.2.contentsValue"
+  ],
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [],
+    "missing": [
+      "C04",
+      "X01",
+      "A03",
+      "R01",
+      "R02"
+    ],
+    "reason": "The contents value for Gary is missing, so the total can't be checked."
+  }
+}

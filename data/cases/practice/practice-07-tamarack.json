@@ -1,0 +1,75 @@
+{
+  "id": "practice-07-tamarack",
+  "set": "practice",
+  "type": "contradictory",
+  "layout": "A",
+  "title": "Tamarack Printing Supply",
+  "receivedAt": "2026-10-27T11:36:00-04:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Tamarack Printing Supply LLC",
+    "owner": "Irene Sundqvist",
+    "operations": "Distributor of printing ink and paper",
+    "annualSales": 8800000
+  },
+  "coverStart": "2027-01-05",
+  "locations": [
+    {
+      "address": "1501 Superior Rail Rd, Green Bay, WI 54303",
+      "state": "WI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1998,
+      "floorArea": 30000,
+      "use": "Warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 2850000,
+      "contentsValue": 2150000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-10-14",
+    "from": "2021-10-14",
+    "claims": [
+      {
+        "date": "2023-06-18",
+        "cause": "Water damage from roof drain",
+        "claimant": "Irene Sundqvist",
+        "amount": 24700,
+        "status": "closed"
+      },
+      {
+        "date": "2024-12-09",
+        "cause": "Forklift battery fire",
+        "claimant": "Irene Sundqvist",
+        "amount": 37600,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Tamarack Printing Supply",
+    "body": [
+      "Hello team,",
+      "New business for you: a distributor in Green Bay. All three documents are attached."
+    ]
+  },
+  "changes": {
+    "application": {
+      "application.claims.count": 1,
+      "application.claims.total": 24700
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X02"
+    ],
+    "missing": [],
+    "reason": "The application lists one claim for $24,700, but the claims history shows two, for $62,300."
+  }
+}

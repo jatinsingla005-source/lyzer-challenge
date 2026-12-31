@@ -1,0 +1,16 @@
+{
+  "messageId": "<example-01-marlowe@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-09T09:20:00-05:00",
+  "subject": "Marlowe Office Supply",
+  "text": "Hello,\n\nA straightforward one for you: an office supplies wholesaler in Lancaster.\n\nThe insured is Marlowe Office Supply Inc. Cover should start on January 1, 2027.\n\nEverything you usually ask for is attached.\n\nRegards,\nHugh Marsden\nLinden Grove Insurance",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-05-benning@carrow.example.com>",
+  "from": {
+    "name": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-29T08:47:00-05:00",
+  "subject": "Benning Hotels Inc - 5 hotels, $62M TIV - Property - Eff 4/1/2027",
+  "text": "Good morning,\n\nAttached is the Benning Hotels portfolio: five hotels in five states, all with full sprinklers.\n\nInsured: Benning Hotels Inc\nEffective: 4/1/2027\nLocations: 5 owned hotels (OH, KY, PA, IN, TN), 448 rooms, fire resistive, all sprinklered\nCurrent insurer: Continental Lakes Insurance, expiring premium $148,500\nTarget premium: about $150,000\nLosses: two in five years, both closed\n\nThe program renews in the spring, and we'd like Tarnfield to be one of the first to see it. Continental Lakes has cut the size of the hotel accounts it will write, so the client expects to move.\n\nThe application, statement of values and loss run are attached. Brand inspection reports are available for every hotel.\n\nThanks,\nNeil Castellan\nCarrow Partners\n(513) 555-0126",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

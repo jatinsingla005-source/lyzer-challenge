@@ -1,0 +1,55 @@
+{
+  "id": "final-14-meadowlark",
+  "set": "final",
+  "type": "judgment",
+  "layout": "C",
+  "title": "Meadowlark Music",
+  "receivedAt": "2026-12-07T11:40:00-05:00",
+  "broker": {
+    "firm": "Northgate Placement Group",
+    "contact": "Lena Whitcombe",
+    "email": "lena.whitcombe@northgate.example.com"
+  },
+  "insured": {
+    "name": "Meadowlark Music Inc",
+    "owner": "Clara Jensen",
+    "operations": "Sells and rents pianos and band instruments",
+    "annualSales": 4900000
+  },
+  "coverStart": "2027-02-15",
+  "locations": [
+    {
+      "address": "2828 Walnut Grove Rd, Ames, IA 50010",
+      "state": "IA",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2000,
+      "floorArea": 20000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 2100000,
+      "contentsValue": 1700000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-11-30",
+    "from": "2021-11-30",
+    "claims": []
+  },
+  "email": {
+    "subject": "Meadowlark Music - introduction and submission",
+    "body": [
+      "Hello,",
+      "We have not worked with Tarnfield before and would like to introduce ourselves.",
+      "Enclosed is a music store in Ames that we think you will like."
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "K02"
+    ],
+    "missing": [],
+    "reason": "Northgate Placement Group isn't on Tarnfield's list of authorised brokers. The business itself passes every rule."
+  }
+}

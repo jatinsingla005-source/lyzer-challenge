@@ -1,0 +1,113 @@
+{
+  "id": "final-17-amberlin",
+  "set": "final",
+  "type": "clean",
+  "layout": "E",
+  "title": "Amberlin Stationery",
+  "receivedAt": "2026-12-14T09:50:00-05:00",
+  "broker": {
+    "firm": "Halden Brokerage",
+    "contact": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "insured": {
+    "name": "Amberlin Stationery Inc",
+    "owner": "Gwendolyn Ames",
+    "operations": "Designs greeting cards and ships them to gift stores",
+    "annualSales": 8900000
+  },
+  "coverStart": "2027-02-12",
+  "locations": [
+    {
+      "address": "1420 Presque Landing Rd, Erie, PA 16506",
+      "state": "PA",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2010,
+      "floorArea": 33000,
+      "use": "Warehouse and office",
+      "sprinklers": "yes",
+      "buildingValue": 4125000,
+      "contentsValue": 1900000
+    }
+  ],
+  "history": {
+    "insurer": "Harborline Insurance",
+    "valuedOn": "2026-11-25",
+    "from": "2021-11-20",
+    "claims": [
+      {
+        "date": "2022-11-18",
+        "cause": "Snow load damaged canopy",
+        "amount": 9700,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "New: Amberlin Stationery Inc, Erie PA, 2/12/2027",
+    "body": [
+      "Hi,",
+      "Amberlin is a greeting card company in Erie, with one building it owns.",
+      "Their agent retired and they have moved to us. They like their insurer but want us to check the market once.",
+      "I've attached the application, the property schedule and the loss history."
+    ]
+  },
+  "details": {
+    "phone": "(814) 555-0159",
+    "entity": "S corporation",
+    "started": 1987,
+    "employees": "29 full time, 5 part time",
+    "industry": "424120 Stationery wholesalers",
+    "operations": "Designs greeting cards and wrapping paper, has them printed by other companies, and ships them to about 1,100 gift stores. Nothing is printed on site. Stock is boxed paper on racks up to 12 ft, with sprinklers above. One shift, with longer hours in the fall.",
+    "yes": {
+      "safety": "Yearly fire drill, clear-aisle checks every Friday, and no smoking anywhere on site."
+    },
+    "policy": "HLP 70338",
+    "premiums": [
+      17400,
+      16900,
+      16200,
+      15800,
+      15500
+    ],
+    "deductible": 2500,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Location: 1 in Erie, owner occupied, fully sprinklered",
+      "Current insurer: Harborline Insurance, expiring premium $17,400",
+      "Target premium: anything below $17,000",
+      "Losses: one small snow claim in 2022, closed"
+    ],
+    "locations": [
+      {
+        "name": "Erie warehouse",
+        "county": "Erie",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 3,
+        "hydrant": "210 ft",
+        "fireStation": "1.2 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 80 ft. Right: dental office, 95 ft. Front: road, 70 ft. Rear: woods, 130 ft."
+      }
+    ],
+    "claims": [
+      {
+        "number": "HI-22-52204",
+        "reported": "2022-11-21",
+        "location": 1,
+        "expense": 600,
+        "description": "Heavy lake-effect snow bent the entrance canopy. Canopy replaced. Closed 02/27/2023."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "One modern, sprinklered building with one small claim."
+  }
+}

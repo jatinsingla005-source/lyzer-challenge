@@ -1,0 +1,314 @@
+{
+  "id": "final-13-oxbow",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "3baaf82498959c2895c21dc68b13b4aaf12e56acc218a25097a95af321be627c",
+      "size": 9897
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "1455503538aa23ae01c4ecdfe40450d276940e6d684ce7e37a3b6ef4057fd623",
+      "size": 7119
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "3ae5397d2090c14c24e258280c3c68785d594704e6bff09443055907cecf8b10",
+      "size": 5403
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-25",
+      "place": {
+        "page": 1,
+        "line": "1.1 When should the policy begin? 25 Feb 2027",
+        "printed": "25 Feb 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 9400000,
+      "place": {
+        "page": 1,
+        "line": "1.2 What is everything worth in total? USD 9,400,000",
+        "printed": "USD 9,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "2.1 How many losses in the last five years? 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 57500,
+      "place": {
+        "page": 1,
+        "line": "2.2 What did they cost altogether? USD 57,500",
+        "printed": "USD 57,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Tool shop",
+      "place": {
+        "page": 1,
+        "line": "1 Tool shop 1957 1989, roof replaced Joisted masonry 1250 Oxbow Foundry Rd, Rockford, IL 61109",
+        "printed": "Tool shop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 1957,
+      "place": {
+        "page": 1,
+        "line": "1 Tool shop 1957 1989, roof replaced Joisted masonry 1250 Oxbow Foundry Rd, Rockford, IL 61109",
+        "printed": "1957"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 1989,
+      "place": {
+        "page": 1,
+        "line": "1 Tool shop 1957 1989, roof replaced Joisted masonry 1250 Oxbow Foundry Rd, Rockford, IL 61109",
+        "printed": "1989, roof replaced"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "page": 1,
+        "line": "1 Tool shop 1957 1989, roof replaced Joisted masonry 1250 Oxbow Foundry Rd, Rockford, IL 61109",
+        "printed": "Joisted masonry"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1250 Oxbow Foundry Rd, Rockford, IL 61109",
+      "place": {
+        "page": 1,
+        "line": "1 Tool shop 1957 1989, roof replaced Joisted masonry 1250 Oxbow Foundry Rd, Rockford, IL 61109",
+        "printed": "1250 Oxbow Foundry Rd, Rockford, IL 61109"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Oxbow Tool and Die Inc",
+      "place": {
+        "page": 1,
+        "line": "4.1 What is your registered business name? Oxbow Tool and Die Inc",
+        "printed": "Oxbow Tool and Die Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes metal stamping dies for appliance makers",
+      "place": {
+        "page": 1,
+        "line": "4.3 What do you do? Makes metal stamping dies for appliance makers",
+        "printed": "Makes metal stamping dies for appliance makers"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 13300000,
+      "place": {
+        "page": 1,
+        "line": "4.4 What are your yearly sales? USD 13,300,000",
+        "printed": "USD 13,300,000"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Oxbow Tool and Die Inc",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1250 Oxbow Foundry Rd, Rockford, IL 61109",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B5"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IL",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 5800000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3600000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 1957,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 58000,
+      "place": {
+        "sheet": "Site values",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Joisted masonry",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B12"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "no",
+      "place": {
+        "sheet": "Site values",
+        "cell": "B13"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Oxbow Tool and Die Inc",
+      "place": {
+        "page": 1,
+        "line": "Policyholder Oxbow Tool and Die Inc",
+        "printed": "Oxbow Tool and Die Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-27",
+      "place": {
+        "page": 1,
+        "line": "Covering losses since 27 Nov 2021",
+        "printed": "27 Nov 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-27",
+      "place": {
+        "page": 1,
+        "line": "Figures checked on 27 Nov 2026",
+        "printed": "27 Nov 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Losses recorded 1",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-11-21",
+      "place": {
+        "page": 1,
+        "line": "When 21 Nov 2024",
+        "printed": "21 Nov 2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 57500,
+      "place": {
+        "page": 1,
+        "line": "Cost to date USD 57,500",
+        "printed": "USD 57,500"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "Position Settled",
+        "printed": "Settled"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Oxbow Tool and Die Inc",
+      "place": {
+        "line": "The insured is Oxbow Tool and Die Inc. Cover should start on February 25, 2027.",
+        "printed": "Oxbow Tool and Die Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-25",
+      "place": {
+        "line": "The insured is Oxbow Tool and Die Inc. Cover should start on February 25, 2027.",
+        "printed": "February 25, 2027"
+      }
+    }
+  ]
+}

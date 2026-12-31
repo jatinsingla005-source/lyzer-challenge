@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-06-crestline@pikeandlowe.example.com>",
+  "from": {
+    "name": "Grace Lowe",
+    "email": "grace.lowe@pikeandlowe.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-10-26T09:09:00-04:00",
+  "subject": "Crestline Garage Doors, Cincinnati",
+  "text": "Hi,\n\nPlease see the attached for Crestline. They have been a client of ours for eight years.\n\nThe insured is Crestline Garage Doors Inc. Cover should start on January 1, 2027.\n\nRegards,\nGrace Lowe\nPike and Lowe",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

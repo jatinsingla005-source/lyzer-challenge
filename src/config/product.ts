@@ -1,6 +1,5 @@
 export const product = {
-  name: "Tarnfield Ledger",
+  fullName: "Tarnfield Ledger",
   shortName: "Ledger",
   line: "Every decision, on the record.",
-  brokerEmailSender: "Tarnfield Submissions",
 } as const;

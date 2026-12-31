@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "business": [
+    { "key": "premium.target", "text": "Target premium", "ask": "The premium the client hopes to pay" },
+    { "key": "terms.deductible", "text": "Deductible", "ask": "The deductible the client wants" },
+    { "key": "risk.catastrophe", "text": "Flood or earthquake zone", "ask": "Whether any building is in a flood zone or an earthquake zone" }
+  ],
+  "policyYears": 5,
+  "perLocation": [
+    { "field": "roofYear", "text": "Roof year", "ask": "The year the roof was last replaced" },
+    { "field": "wiring", "text": "Wiring year", "ask": "The year the wiring was last replaced" },
+    { "field": "alarms", "text": "Alarms", "ask": "What fire and burglar alarms there are" }
+  ]
+}

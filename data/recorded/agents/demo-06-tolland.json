@@ -1,0 +1,340 @@
+[
+ {
+  "hash": "411242da8dc542421053f254b3f59a96252a6d34c10a06870e3c87efe41c728a",
+  "recordedAt": "2026-12-31T06:52:49.954Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01DaMz6DGMRbPocx8hAMPUby",
+     "name": "search_submission",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "See how the foam business and hazards are described",
+      "words": "foam"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_018jdbxzxbv7Jk55cvtgYKrG",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Read the broker's email",
+      "from": "E1-L1",
+      "count": 20
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_018Mdtkh5Bg4JWdUaiPMcLAs",
+     "name": "find_similar_cases",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Compare with past foam or furniture decisions"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01DaMz6DGMRbPocx8hAMPUby",
+     "name": "search_submission",
+     "input": {
+      "why": "See how the foam business and hazards are described",
+      "words": "foam"
+     }
+    },
+    {
+     "id": "toolu_018jdbxzxbv7Jk55cvtgYKrG",
+     "name": "read_lines",
+     "input": {
+      "why": "Read the broker's email",
+      "from": "E1-L1",
+      "count": 20
+     }
+    },
+    {
+     "id": "toolu_018Mdtkh5Bg4JWdUaiPMcLAs",
+     "name": "find_similar_cases",
+     "input": {
+      "why": "Compare with past foam or furniture decisions"
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 8665,
+    "outputTokens": 239,
+    "cacheWriteTokens": 8661,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "c66d345c691018ce9a7e8e7ffbe77bc25138fe140d45207a855825f5400045d3",
+  "recordedAt": "2026-12-31T06:52:52.173Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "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"
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01WrUmYabDX7UPc4y2tyibWh",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check what the disaster question on the application asks",
+      "from": "D1-P1-L27",
+      "count": 1
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01WrUmYabDX7UPc4y2tyibWh",
+     "name": "read_lines",
+     "input": {
+      "why": "Check what the disaster question on the application asks",
+      "from": "D1-P1-L27",
+      "count": 1
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 9979,
+    "outputTokens": 1116,
+    "cacheWriteTokens": 1316,
+    "cacheReadTokens": 8661
+   }
+  }
+ },
+ {
+  "hash": "93c4e1129702767057ba224496d8f279db2da72efeb26a7ff5e2c5a887a2c82c",
+  "recordedAt": "2026-12-31T06:53:00.229Z",
+  "turn": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"finding\":\"Foam furniture making puts this business outside what Tarnfield covers.\",\"recommendation\":\"decline\",\"condition\":null,\"reasons\":[{\"text\":\"The exclusion holds whatever the record: claim-free Quillfeather Bedding, a foam maker, was declined.\",\"sources\":[\"A02\",\"P15\"]},{\"text\":\"The foam hazard is real here: a hot-wire cutter has started one fire.\",\"sources\":[\"history.claims.1.description\",\"history.claims.1.amount\",\"A02\"]}],\"strengths\":[{\"text\":\"Sprinklers put out the 2024 fire\",\"sources\":[\"D2-P1-L13\"]},{\"text\":\"Separate sprinklered room for foam\",\"sources\":[\"D1-P1-L14\",\"D1-P1-L15\",\"insured.description\"]},{\"text\":\"Daily cleaning and hot work permits\",\"sources\":[\"risk.safetyDetail\",\"D1-P1-L24\"]}],\"concerns\":[{\"text\":\"Harborline is leaving furniture manufacturing and cover ends February 20, 2027, so the broker needs time to place it elsewhere.\",\"sources\":[\"risk.declinedDetail\",\"policies.1.end\",\"E1-L10\"],\"severity\":\"medium\",\"title\":\"Broker needs an early answer\"}],\"claimsPattern\":{\"text\":\"The claims history names no change made to stop foam dust catching fire.\",\"sources\":[\"D2-P1-L13\",\"history.claims.1.description\"]},\"disaster\":{\"text\":\"The application says no building is in a flood or earthquake zone.\",\"sources\":[\"D1-P1-L27\",\"risk.catastrophe\"]}}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 22294,
+    "outputTokens": 1084,
+    "cacheWriteTokens": 1168,
+    "cacheReadTokens": 21122
+   }
+  }
+ },
+ {
+  "hash": "b4e601ff17cdc4b84a8193fe61befe3fc5c3f6c3ab3893c2f29ffe1027c86388",
+  "recordedAt": "2026-12-31T06:53:07.915Z",
+  "turn": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_01UmGaePe9zN7eheR9e997kr",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check application wording behind the draft's claims",
+      "from": "D1-P1-L10",
+      "count": 36
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01K1gUgT58J3PTu9fqttTfTW",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check location details and any notes",
+      "from": "D1-P2-L1",
+      "count": 30
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01VtskVwLbFJxYs8j3WUgEpS",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check the fire claim and history notes",
+      "from": "D2-P1-L1",
+      "count": 30
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01G2YBu3cUT2RzRLS6tRf9Nh",
+     "name": "read_lines",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "why": "Check what the broker's email says",
+      "from": "E1-L1",
+      "count": 20
+     }
+    }
+   ],
+   "calls": [
+    {
+     "id": "toolu_01UmGaePe9zN7eheR9e997kr",
+     "name": "read_lines",
+     "input": {
+      "why": "Check application wording behind the draft's claims",
+      "from": "D1-P1-L10",
+      "count": 36
+     }
+    },
+    {
+     "id": "toolu_01K1gUgT58J3PTu9fqttTfTW",
+     "name": "read_lines",
+     "input": {
+      "why": "Check location details and any notes",
+      "from": "D1-P2-L1",
+      "count": 30
+     }
+    },
+    {
+     "id": "toolu_01VtskVwLbFJxYs8j3WUgEpS",
+     "name": "read_lines",
+     "input": {
+      "why": "Check the fire claim and history notes",
+      "from": "D2-P1-L1",
+      "count": 30
+     }
+    },
+    {
+     "id": "toolu_01G2YBu3cUT2RzRLS6tRf9Nh",
+     "name": "read_lines",
+     "input": {
+      "why": "Check what the broker's email says",
+      "from": "E1-L1",
+      "count": 20
+     }
+    }
+   ],
+   "usage": {
+    "inputTokens": 7617,
+    "outputTokens": 413,
+    "cacheWriteTokens": 7613,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "9bc57448f6f09edd0b2f2e77057429b2bb2824cec41ac1e8020985fca04ef805",
+  "recordedAt": "2026-12-31T06:53:11.568Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSyggKEAgkGAI4AUIIdGhpbmtpbmcSDMSF8GTRNNtN+FpnahoMlTN+mF8X6gjYU8hPIjAfAF7BMzf1bfkWe28XvjHzqyFjlW0BYhGURtT+9ctye0Z7wWeTBwaqo3SzmevsDKkq5wcm6K2BA1cuAIM3Crq8jQ+D9GbITtPqnh61oLh9Az8osTjwp1fS3ZD08U3hjeqiM87ZNtMnwTfYL28mfcLSk8z8L1MdyOL9honUEnoPZXH7nMEUc+3A2/cQxeSKxbQzvdYMXA4S4ldcuKxJ4qVpUnF8oYLOWREERDoWV9pdaM+ALxeZSAMtk3dN1qmJUyjDl34C5ibalSdivKrPU0YlqKB2Hk5/spBUTE/QW9ZUzqotLVqQxXEDytX7DopqrUf6prIhNk6Xn336eIeY7q5Jmoohz/y0OXawgRQclIAxbrzg7Xm5QCGUvgM2nNaviHoUz4qku8AYvx+REa1MmwERz4fCmpBrqsUFRnKl8GxZDTsUyVdXBXzQLpwiBvr+2cz5nXrAxLhciy44H2RgkMdBmjdB4VWuyFxOwWczleLeQgBA3TEnmqGgUodl2SFktSJEeCTduW/oYnfEigTa2JlyG/1Hrjyxs8UU2apLSs7Gcwlzorpu/u2iLhnjJy60lZUCjbqca3FnQs0v0pWhMRZiR1nrzR9uwLX/gND8nceYteHhU8KVQH8ylldwE+f5eWHKcOVJK0NxK1X+4g0UglOeTmxSNckoxN1iPRqT39BoFSJ+iL0hxjnzcBsqWIswrR4nmAkWwcM0r2vg89/8lkquqg/EakWldly4LQLK6z76AQMLOklSQ6jPXXeHfx3fcinWvBvR5ZkRwUL8HeLuf4RWQZyfB8M2dpPYIvgblVGzu6sHXsMCAyS7xY6lPDUEo4kHbzwCf8IFLH8IVBUvaKgWIjNaq1Uexi4pLYOMK+O2PBcwOm17+fIlzJyGDOqJinlEiyjbzlzhFHOab1/z1UwzXLuQ9IG01yEcTIBJs/gmY1PtT/w2vPEPIEkWUDVbtqDTZXTbfFcSamrXd6xsJttv+EpRRbOI1es7wrUiw1HUgUMn5JcBvar/BdQ7PjUHLLsJIjttwlYxtOQ3Lu9qygFdvYGqqPcLXk5WJ/iunHpzrT04AfbYpXQvHH5Etb2MznJ9GFi9ZVXU+nnHcprTfWSPO1SJj6VaZRHRmSiDnSafUE9P66GOXdTpbTDOsXuVEwcyZaMbjdOEempDSBuDSFfnfjIIAz4arLQ91wj6ukBW+7Fi/3BAxOUsk5lTepH1OKTgctspPpRn8Y7lSuOFqamckD4koo872xA8IgeMf4dQHhVCDRX/wMWEdszhlTDjJd1q8tgWByTuVbNTTVfe9joHy1HbihvRoyp+YTnzitH88wzQfMRpg4e/yETWdlx3lCspMRHIFVD1FBAS+ZtzFGubRBT3irmmtNEjJFfaGZdbCrgpADO5sIDte3oYAQ=="
+    },
+    {
+     "type": "text",
+     "text": "{\"verdicts\":[{\"claim\":\"Reason 1\",\"supported\":true,\"why\":\"Foam and upholstery manufacturing is excluded, and Quillfeather Bedding, a foam mattress maker with no claims, was declined on that ground.\"},{\"claim\":\"Reason 2\",\"supported\":true,\"why\":\"The claims history says a hot-wire cutter lit foam dust, and the resulting claim cost $27,900.\"},{\"claim\":\"Strength 1\",\"supported\":true,\"why\":\"The claims history says directly that sprinklers put out the August 2024 fire.\"},{\"claim\":\"Strength 2\",\"supported\":true,\"why\":\"The application says about four days of foam is kept in a separate room with its own sprinklers.\"},{\"claim\":\"Strength 3\",\"supported\":true,\"why\":\"The application's safety program answer lists daily cleaning of the cutting room and hot work permits.\"},{\"claim\":\"Concern 1\",\"supported\":true,\"why\":\"The application gives Harborline's exit from furniture manufacturing as the reason for non-renewal, and the current policy ends on February 20, 2027.\"},{\"claim\":\"Claims sentence\",\"supported\":true,\"why\":\"The history mentions only that one cutting line was replaced, and doesn't describe that as a step to prevent dust fires.\"},{\"claim\":\"Disaster sentence\",\"supported\":true,\"why\":\"The application answers No to whether any building is in a flood zone or an earthquake zone.\"}],\"missed\":[],\"agrees\":true,\"why\":\"The business makes foam cushions and upholstered seating, which Tarnfield excludes, so decline is the only recommendation the rules allow.\"}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 10972,
+    "outputTokens": 692,
+    "cacheWriteTokens": 3357,
+    "cacheReadTokens": 7613
+   }
+  }
+ },
+ {
+  "hash": "f2c9bd96e3994fde140d258768613420037c3bd0e62cf9f0e88caeaf95ddec81",
+  "recordedAt": "2026-12-31T06:53:17.447Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQS2gUKEAgkGAI4AUIIdGhpbmtpbmcSDBp2g18Mifn2mzExzBoMJfFeT0KkK0uLF8RNIjAsJjbIfGB24ZOaYoS+ypPBqoj12/1g+vcZ93pVRwI84qndkhyhjpg9DqBDY/FzuHsq9wR79XLDkjY78+U0Luy+dDzRfqQku9otORg0z8u64DuqBUVHRA1uHPYoRuGKk3drvduv7loOKBH/f84MRiecF5R8GXhVUcdD379a5qltLi4KCNfK5EBNQMW8tC7l+H8eobNahhT30BomRes4R3axaVzebM/wxUgnr//MYxp45C71IUvxPkHqacFP1E+1bOIjgP6s+grwL53CeLJjV7xo8hw7fnHTPN8IDYrC6TCs9sxW4PPKbZ7QXIqdHkngFzd3UTcmJ6LSsas8XSj3rPiemhwf7IXKOXZko2Wt8QyHSEkE+/ixX/CeAyJjQmA+x9XdX/GEI9qVRyeAfe466wjrrq5sOU4ICPbXGIZ3ZfUE27dMbq6MI9r4+VClGl/THeZqBW4CtVK98csRWM74qQMNR+ChGpvwBtTnuM0FOfqNdOM1XYoXnUejEUn2Qt4ej1VoVUhy9M1Ysp0bX2sIB0GcpwJH+vtYBmyDj+tWOsqnPF6q4P22ZRem99MylvJ8Zrt7JhoXDgI36ccgsSRu2uiWB164y1nxjNexSyU/WyMMFNaXMAsY7eRIhMJdelBRE9TY/+Wo5hwZPxWA625zJl5q5DcjwtPTQe1hF7CM97e3WF9YuAkphWsVZYfJ8XOjtXai4Kptyi1htMbheJhdex+rVZxFJz/UwOf735P1OTyqiB1xw47XT06RwhYzSKBND5p32VORRmt0eEhkCmGVADkIgqfTNZyTY39CiEB6HF9xgqRtWXyvMmqspkmTgNrwiKgGvbaoLgaLocd62ADF6eWC13Z6chg2E5vTfxrCItunhEdiG8HHhW6NdauvysHt0NM8w+v8SRE3MABoGAE="
+    },
+    {
+     "type": "text",
+     "text": "{\"found\":true,\"text\":\"There was one claim, for $27,900: a small fire in the cutting room on August 29, 2024, when a hot-wire cutter lit foam dust. The claims history says sprinklers put it out and one cutting line was replaced.\",\"sources\":[\"history.claims.count\",\"history.claims.1.amount\",\"history.claims.1.cause\",\"history.claims.1.date\",\"history.claims.1.description\",\"D2-P1-L13\"],\"brokerMayKnow\":false}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 7392,
+    "outputTokens": 201,
+    "cacheWriteTokens": 7388,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "2a805690e0e7b85601a39eb4ad035a3eafbfcee1e744074f33876a8be9c3b3af",
+  "recordedAt": "2026-12-31T06:53:19.383Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSiwYKEAgkGAI4AUIIdGhpbmtpbmcSDBuHikvbpBPw8ot90RoM3Du4CXU+FYeIt0ifIjBhBImOgGlHtTAK6bvKKq5a8/t0LBS1pC6g70jowgzpDawBv26X5lVTM3XOekWI3gMqqAUCwsXwpTnfYEkUOoUqgeRcWZiaBGfrwAhqFOIU3Xb3JCL0l2TcmwQQw2xng02tnXhWLIeroawyQunaeSfzsSseQffzzgG++Pdkh1LlQShj7s9+yNOFRGmUNviLyOhWDJglKwSClsQ8ygseS3SsosEYSWCrPB56cmz8uSM3NmOiytPZRrU4UaUHeYVn0kY3LuWEWHpGWPiIBDFwheqcgOzWyhRGBWpFlIzcvTWhq3o8yEobW8Zz/MQOD65cR37DKiA2LYISpMX0emCBdyiSM55keLJ/PKOoVYAPZ+saN55Y1thU1YV94G5XYJSu8/DiGPdhIl0J7pPoEWiCUqSxrmy8Df3bLp/KaprhFn4UcoSBj4hhAGJhjJmQjZ6KWFHM2Dcllac6Qy7smO18V9xCR2P/CTL97z29YG1j03Lr0nByBoJMIW8mtJ5f46jJLdriJwYLu6GuSCdCWogStCHAjhFDNz+V8Juk9ys9PDwfJwEALzsHxqhTZcmr3OMKFGRClsvWm70weo4OUvkHxEziAkutBPCPDwFNc31KTCmhtiX4v5B5TS2cQvJgPuxFcZIbpgiuBeWPeSwp+s3oJhQ/+2Ek7dYq4FVFkMQUWj90q8TjfUCMDwy6uORtaizYHG8th2qD2g/8vjU5ZGDXYsrdaVQ3+ZE0YV18Bli2tmrlnhGZFWo89mxxvfEQJal+ibayD6QCO9uMpHa51Oa1CE47uSWxhDXc1m0ESidZATKBTYE3U/Gi2yS7l+Jg6eqB4kRoqs7l/1JDVr+1iKZ/MwR9n+pLKoLkAOXzzOUuVLCJ4N40P5zjASliygjBkzaodD3ibIX+KIkBF8V6uk+5OFky2rdBT8DEIDGLafamff1z/OXBmeDiVhoFVQWDmVEz42FiU4HG0ocNfMGXuxgB"
+    },
+    {
+     "type": "text",
+     "text": "{\"found\":true,\"text\":\"The application lists parking 70 ft to the left, an RV parts plant 85 ft to the right, a road 75 ft in front and a field at the rear.\",\"sources\":[\"locations.1.exposures\",\"D1-P2-L11\"],\"brokerMayKnow\":false}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 7394,
+    "outputTokens": 167,
+    "cacheWriteTokens": 7390,
+    "cacheReadTokens": 0
+   }
+  }
+ },
+ {
+  "hash": "a1773f459ab95f955a6ecd66d26c22cbc2389dabae0f3ceacce85d95e4ba4b30",
+  "recordedAt": "2026-12-31T06:53:21.297Z",
+  "turn": {
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "CAQSlAcKEAgkGAI4AUIIdGhpbmtpbmcSDBjcV7kSmgkoJIH44hoMLiFT7z5RSNGSpTitIjDrtBAHZqBbUrNcfzoOGZ1hiLKr1u9dJhno1IDRXqWSS8rwcaefF0ORcZUynigURfUqsQZ7E0Uyw5N9zrklQMhfC9GAeMhLKLJMbnPFgAmyqu3lb/h1p5SNS8PZErR7uOBd+OUKmsg5yl1HGZpA3t1ier+uYdBUSVjmS++2DW1SxIoFms0VFQIKJ9TJ3R7hUj9c9AXe+XhLhn5dfqx6aFH+FnUw4s2LIeF/QZUBE/dtK5qz4f2zDx0joTm0d96Na15L9Lf1Q+zxJ4AuPICpgk4x+nRtMPliutxVsDdTL5bm0on+/ZWpEXgvBNyuTWN2AxksUns0rTZPaVQUg/SYi0ZH9PWaPTrki7iXXS1spIdux9WDrZZo44v33slyaYHA9nU2qr+2TWcZ9XNj4nk0h8/giruqQ6jqxLhsTUzAp7MLfIf4I1oODatwkVy3gKdIQWjRkCzkr5J+lgxeRk7EtiFIwPjiw85BSR02K8t6IseMh4L5RY+gwKRSFn9Hx4PAFuljcxPWPDM8VchWdHC7f8UaPX9EFelTcxmS677CdKSbBGdX1YPH77H7xQGsEZji0TN0d4PLcxI48x+IMCs5sPVFItzNUoBFhoJRLB20lOMwtD4n9O8u4Xc+hC1iz2Q6vt5wOORUsJT/aFFyfil4CSuuwy64lf01hGcIohKV/4YGiJcgGMlsv6FeSJSQpz8wLrnTnYgqZNYZBcxHMhvLXXsAAvjDafCkwta86780uhvM/hCd0Jly5Ytp4yCyJ7L4ipi11PK3Oni9/ej7twrDrVGZcFZ1tWIAQiScTEVsP/txHRDOU1cSsPCtjCajuQol7A9wnIzQA+YW8Vv7XVeQii58HyClou6DqWo6LfBmdeYxXlURwwCML38lApYN4cYcDRhj4/HdD8buhBPTc64siIlMfKB/KYPVlGniG28yDM4twOC3Q8aY5osvCNXh3S36Of6RckEYe3ytyP8YZoBkm6WhzLbHuG47lE/8BeEI0Inyee4eb5wQpXy/9jLYkfYEQ4H+Kuy8Ctptb2Xe8l5uuOTkIgTpxe6vmPWEY6r6OedAlCSOkJ3q2rh2OlSYu+FbN6yUhE/90s5QruG/uvukKRi6HSOqIbv5YqrgLJLxmWQd5c69xssu6E/P7aiOZFR6qa1zLDO/GAE="
+    },
+    {
+     "type": "text",
+     "text": "{\"found\":true,\"text\":\"The one similar case here, Quillfeather Bedding, a foam mattress maker, was declined on February 27, 2024, because foam manufacturing is excluded whatever the record. What happened afterwards isn't known. Unlike Tolland, which has one $27,900 claim, it had no claims.\",\"sources\":[\"P15\",\"A02\",\"history.claims.1.amount\",\"insured.name\"],\"brokerMayKnow\":false}"
+    }
+   ],
+   "calls": [],
+   "usage": {
+    "inputTokens": 7395,
+    "outputTokens": 245,
+    "cacheWriteTokens": 7391,
+    "cacheReadTokens": 0
+   }
+  }
+ }
+]

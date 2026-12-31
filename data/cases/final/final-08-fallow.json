@@ -1,0 +1,67 @@
+{
+  "id": "final-08-fallow",
+  "set": "final",
+  "type": "contradictory",
+  "layout": "C",
+  "title": "Fallow Field Cider",
+  "receivedAt": "2026-11-25T13:13:00-05:00",
+  "broker": {
+    "firm": "Stillwater Risk Services",
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "insured": {
+    "name": "Fallow Field Cider LLC",
+    "owner": "Imogen Hartley",
+    "operations": "Presses and bottles apple cider",
+    "annualSales": 4300000
+  },
+  "coverStart": "2027-02-10",
+  "locations": [
+    {
+      "address": "6200 Orchard Crest Rd, Traverse City, MI 49684",
+      "state": "MI",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2011,
+      "floorArea": 23000,
+      "use": "Cider mill and tasting room",
+      "sprinklers": "yes",
+      "buildingValue": 2530000,
+      "contentsValue": 1420000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-11-17",
+    "from": "2021-11-17",
+    "claims": [
+      {
+        "date": "2025-04-14",
+        "cause": "Bottling line fire",
+        "claimant": "Imogen Hartley",
+        "amount": 87000,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Fallow Field Cider",
+    "body": [
+      "Hello,",
+      "Enclosed is a craft cider maker with a mill and tasting room outside Traverse City."
+    ]
+  },
+  "changes": {
+    "application": {
+      "application.claims.total": 37000
+    }
+  },
+  "expected": {
+    "outcome": "needs_information",
+    "failed": [
+      "X02"
+    ],
+    "missing": [],
+    "reason": "Both documents show one claim, but the application says $37,000 and the claims history says $87,000."
+  }
+}

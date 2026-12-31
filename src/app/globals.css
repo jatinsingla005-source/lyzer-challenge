@@ -1,14 +1,25 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/dm-sans";
+
+/* DM Sans has no even-width figures, so numbers come from Inter and line up in columns. */
+@font-face {
+  font-family: "Inter Figures";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+30-39;
+}
 
 :root {
-  --canvas: #f6f8f7;
+  --canvas: #f6f8fb;
   --surface: #ffffff;
-  --ink: #16211c;
-  --ink-muted: #55625b;
-  --line: #dde3df;
-  --control-line: #7c8a82;
-  --brand: #0b4a33;
+  --ink: #1c1f24;
+  --ink-muted: #5a616b;
+  --line: #e6e9ee;
+  --control-line: #8b93a0;
+  --brand: #123f7a;
+  --brand-soft: #dceafb;
+  --chart-soft: #9dbfe8;
   --good: #1b6b3a;
   --good-soft: #e8f4ec;
   --warn: #8a4b00;
@@ -19,7 +30,7 @@
   --info-soft: #eaf1fa;
 }
 
-/* Tailwind's own palette, sizes, corners and shadows are removed, so only the plan's tokens exist. */
+/* Clearing the defaults means only the tokens in the build plan can be used. */
 @theme inline {
   --color-*: initial;
   --color-canvas: var(--canvas);
@@ -29,6 +40,8 @@
   --color-line: var(--line);
   --color-control-line: var(--control-line);
   --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-chart-soft: var(--chart-soft);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-warn: var(--warn);
@@ -39,32 +52,43 @@
   --color-info-soft: var(--info-soft);
 
   --font-*: initial;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Figures", "DM Sans Variable", system-ui, sans-serif;
 
   --text-*: initial;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.25rem;
   --text-base: 1rem;
   --text-base--line-height: 1.5rem;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl: 1.75rem;
-  --text-xl--line-height: 2.25rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
 
   --radius-*: initial;
-  --radius-control: 6px;
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-full: 9999px;
+
+  --default-transition-duration: 120ms;
 
   --shadow-*: initial;
-  --shadow-overlay: 0 8px 24px rgb(22 33 28 / 0.18);
-
-  --animate-*: initial;
+  --shadow-overlay: 0 8px 24px rgb(28 31 36 / 0.18);
 }
 
 @layer base {
   body {
-    background: var(--canvas);
+    background: linear-gradient(135deg, #e6f0fb, #f8fafc 45%, #fbf6f1) fixed;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Without this, a wide table widens the page instead of scrolling inside its own box. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
   :focus-visible {
@@ -72,16 +96,12 @@
     outline-offset: 2px;
   }
 
-  button:not(:disabled) {
-    cursor: pointer;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
-      transition: none !important;
       animation: none !important;
+      transition: none !important;
     }
   }
 }

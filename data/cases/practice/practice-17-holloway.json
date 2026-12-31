@@ -1,0 +1,113 @@
+{
+  "id": "practice-17-holloway",
+  "set": "practice",
+  "type": "clean",
+  "layout": "D",
+  "title": "Holloway Bicycle Works",
+  "receivedAt": "2026-11-16T09:20:00-06:00",
+  "broker": {
+    "firm": "Carrow Partners",
+    "contact": "Neil Castellan",
+    "email": "neil.castellan@carrow.example.com"
+  },
+  "insured": {
+    "name": "Holloway Bicycle Works Inc",
+    "owner": "Ingrid Holloway",
+    "operations": "Assembles bicycles and sells them to independent shops",
+    "annualSales": 11800000
+  },
+  "coverStart": "2027-01-15",
+  "locations": [
+    {
+      "address": "4120 Fox Prairie Dr, Appleton, WI 54914",
+      "state": "WI",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2006,
+      "floorArea": 42000,
+      "use": "Assembly and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 5460000,
+      "contentsValue": 2300000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-10-30",
+    "from": "2021-10-15",
+    "claims": [
+      {
+        "date": "2023-12-22",
+        "cause": "Burst pipe in office",
+        "amount": 14200,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Holloway Bicycle Works Inc - Property - Eff 1/15/2027",
+    "body": [
+      "Good morning,",
+      "Holloway builds and ships bicycles from one site in Appleton. I've looked after them for eight years.",
+      "They'd like to see one more price before they renew. Nothing has gone wrong with their insurer.",
+      "Application, values and loss run are attached."
+    ]
+  },
+  "details": {
+    "phone": "(920) 555-0148",
+    "entity": "Corporation",
+    "started": 1994,
+    "employees": "38 full time, 12 seasonal",
+    "industry": "336991 Bicycle assembly",
+    "operations": "Assembles touring and children's bicycles from parts made elsewhere, and ships them to about 400 independent shops. Frames arrive painted, so there is no spraying or welding on site. Boxed stock is kept on racks up to 14 ft high. One shift, Monday to Friday.",
+    "yes": {
+      "safety": "Forklift licences, weekly rack checks, and a fire drill every spring and fall."
+    },
+    "policy": "PSC 58120",
+    "premiums": [
+      24600,
+      23900,
+      22800,
+      21700,
+      21200
+    ],
+    "deductible": 5000,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Location: 1 in Appleton, owner occupied, fully sprinklered",
+      "Current insurer: Prairie State Casualty, expiring premium $24,600",
+      "Target premium: $23,000 to $24,500",
+      "Losses: one frozen pipe in 2023, closed"
+    ],
+    "locations": [
+      {
+        "name": "Appleton works",
+        "county": "Outagamie",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 3,
+        "hydrant": "180 ft",
+        "fireStation": "1.6 miles",
+        "alarms": "Central station",
+        "exposures": "Left: field. Right: print shop, 90 ft. Front: road, 80 ft. Rear: parking, 110 ft."
+      }
+    ],
+    "claims": [
+      {
+        "number": "PS-23-41877",
+        "reported": "2023-12-26",
+        "location": 1,
+        "expense": 900,
+        "description": "A pipe froze over the holiday and flooded two offices. Carpet and desks replaced. Closed 03/14/2024."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "One modern, sprinklered building with one small claim."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-20-bellwether@lindengrove.example.com>",
+  "from": {
+    "name": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-17T14:25:00-05:00",
+  "subject": "Bellwether Appliance Stores Inc - 4 stores - property eff 3/1/2027",
+  "text": "Hi all,\n\nBellwether sells home appliances from four stores in Tennessee, Kentucky, Indiana and Ohio.\n\nInsured: Bellwether Appliance Stores Inc\nEffective: 3/1/2027\nLocations: 4 stores in TN, KY, IN and OH, owner occupied\nCurrent insurer: Prairie State Casualty, expiring premium $104,300\nTarget premium: about $98,000\nLosses: two in five years, both closed\n\nPrairie State is raising prices across retail. The family would like a quote from someone who will look at each store.\n\nThe application, property schedule and loss history are attached.\n\nThanks,\nHugh Marsden\nLinden Grove Insurance\n(865) 555-0194",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

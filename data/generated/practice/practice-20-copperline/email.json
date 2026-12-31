@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-20-copperline@fairmount.example.com>",
+  "from": {
+    "name": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-19T15:10:00-06:00",
+  "subject": "Copperline Fitness Clubs LLC - 4 locations - Property - 2/1/2027",
+  "text": "Hi team,\n\nCopperline runs four fitness clubs in Missouri, Iowa and Illinois.\n\nInsured: Copperline Fitness Clubs LLC\nEffective: 2/1/2027\nLocations: 4 clubs in MO, IA and IL, owner occupied, all sprinklered\nCurrent insurer: Continental Lakes Insurance, expiring premium $96,800\nTarget premium: under $95,000\nLosses: one frozen pipe in 2024, closed\n\nThey are happy with Continental Lakes but want to test the price now that all four clubs are on one policy.\n\nThe application, schedule of values and loss run are attached.\n\nThanks,\nColin Baird\nFairmount Commercial Brokers\n(573) 555-0135",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

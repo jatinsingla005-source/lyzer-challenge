@@ -1,0 +1,822 @@
+{
+ "hash": "40b476861a35a2c1640f23871a65abd775bccba6f3b7c69b00153015ec071b92",
+ "recordedAt": "2026-12-31T06:33:05.068Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-5",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "D1-P1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.startedYear",
+     "printed": "1996",
+     "value": "1996",
+     "source": "D1-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Everett Tolland",
+     "value": "Everett Tolland",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.employees",
+     "printed": "73 full time",
+     "value": "73 full time",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$12,700,000",
+     "value": "12700000",
+     "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Makes foam cushions and upholstered seating for furniture stores",
+     "value": "Makes foam cushions and upholstered seating for furniture stores",
+     "source": "D1-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room with its own sprinklers. One shift, Monday to Friday.",
+     "value": "Makes foam cushions and upholstered seating for furniture stores in six states. Foam arrives in blocks and is cut on two hot-wire and band saw lines. Covers are sewn on site and fitted by hand with staples and water-based glue. Foam for about four days of work is kept in a separate room with its own sprinklers. One shift, Monday to Friday.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "02/20/2027",
+     "value": "2027-02-20",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$6,600,000",
+     "value": "6600000",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$10,000",
+     "value": "10000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "2% for each location",
+     "value": "2% for each location",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site.",
+     "value": "Daily cleaning of the cutting room, hot work permits, and a no smoking rule across the site.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammablesDetail",
+     "printed": "Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet.",
+     "value": "Water-based glue only. Small amounts of cleaning solvent, kept in a listed cabinet.",
+     "source": "D1-P1-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declinedDetail",
+     "printed": "The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing.",
+     "value": "The current insurer has given notice that it will not renew on 02/20/2027, because it is leaving furniture manufacturing.",
+     "source": "D1-P1-L29",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "02/20/2026",
+     "value": "2026-02-20",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "02/20/2027",
+     "value": "2027-02-20",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Harborline Insurance",
+     "value": "Harborline Insurance",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$29,800",
+     "value": "29800",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "02/20/2025",
+     "value": "2025-02-20",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "02/20/2026",
+     "value": "2026-02-20",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Harborline Insurance",
+     "value": "Harborline Insurance",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$28,100",
+     "value": "28100",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "02/20/2024",
+     "value": "2024-02-20",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "02/20/2025",
+     "value": "2025-02-20",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Harborline Insurance",
+     "value": "Harborline Insurance",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$24,600",
+     "value": "24600",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "02/20/2023",
+     "value": "2023-02-20",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "02/20/2024",
+     "value": "2024-02-20",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Harborline Insurance",
+     "value": "Harborline Insurance",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$23,900",
+     "value": "23900",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "02/20/2022",
+     "value": "2022-02-20",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "02/20/2023",
+     "value": "2023-02-20",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Harborline Insurance",
+     "value": "Harborline Insurance",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$22,700",
+     "value": "22700",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$27,900",
+     "value": "27900",
+     "source": "D1-P1-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "1845 Bristol Park Dr, Elkhart, IN 46514",
+     "value": "1845 Bristol Park Dr, Elkhart, IN 46514",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "IN",
+     "value": "IN",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Factory",
+     "value": "Factory",
+     "source": "D1-P2-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "1999",
+     "value": "1999",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "31,800",
+     "value": "31800",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,200,000",
+     "value": "4200000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$2,400,000",
+     "value": "2400000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roof",
+     "printed": "Built-up with gravel",
+     "value": "Built-up with gravel",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
+     "printed": "2015",
+     "value": "2015",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
+     "printed": "2015",
+     "value": "2015",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "250 ft",
+     "value": "250 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "1.9 miles",
+     "value": "1.9 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field.",
+     "value": "Left: parking, 70 ft. Right: RV parts plant, 85 ft. Front: road, 75 ft. Rear: field.",
+     "source": "D1-P2-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "11/20/2026",
+     "value": "2026-11-20",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "11/15/2021",
+     "value": "2021-11-15",
+     "source": "D2-P1-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "08/29/2024",
+     "value": "2024-08-29",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Small fire in cutting room",
+     "value": "Small fire in cutting room",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "27,900",
+     "value": "27900",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025.",
+     "value": "A hot-wire cutter lit foam dust. Sprinklers put the fire out. One cutting line replaced. Closed 02/11/2025.",
+     "source": "D2-P1-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "D3-S1-D2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/20/2027",
+     "value": "2027-02-20",
+     "source": "E1-L1",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Tolland Furniture Company",
+     "value": "Tolland Furniture Company",
+     "source": "E1-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/20/2027",
+     "value": "2027-02-20",
+     "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "fully sprinklered",
+     "value": "yes",
+     "source": "E1-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$29,800",
+     "value": "29800",
+     "source": "E1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "up to $33,000",
+     "value": "up to $33,000",
+     "source": "E1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "state",
+       "at": "C"
+      },
+      {
+       "field": "floorArea",
+       "at": "D"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "E"
+      },
+      {
+       "field": "stories",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "use",
+       "at": "I"
+      },
+      {
+       "field": "roofYear",
+       "at": "J"
+      },
+      {
+       "field": "sprinklers",
+       "at": "K"
+      },
+      {
+       "field": "protectionClass",
+       "at": "L"
+      },
+      {
+       "field": "buildingValue",
+       "at": "M"
+      },
+      {
+       "field": "contentsValue",
+       "at": "N"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "8"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 7863,
+  "outputTokens": 7118
+ }
+}

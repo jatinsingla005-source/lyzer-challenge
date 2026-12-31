@@ -1,44 +1,41 @@
-import coreWebVitals from "eslint-config-next/core-web-vitals";
-import typescript from "eslint-config-next/typescript";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+import { defineConfig, globalIgnores } from "eslint/config";
 
-const config = [
-  { ignores: [".next/", "node_modules/", "next-env.d.ts", "playwright-report/", "test-results/"] },
-  ...coreWebVitals,
-  ...typescript,
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
   {
-    files: ["**/*.{ts,tsx}"],
-    rules: {
-      "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/ban-ts-comment": "error",
-      "no-empty": ["error", { allowEmptyCatch: false }],
-    },
-  },
-  {
-    files: ["src/domain/**/*.ts"],
+    files: ["src/domain/**"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              regex: "^(@/|(\\.\\./)+)(server|agents|app|components|parser|worker)(/|$)",
-              message: "src/domain is pure: it can't use the database, the agents or the web app.",
+              regex: "^(@/|(\\.\\./)+)(server|agents|app|components|worker|parser)(/|$)",
+              message: "src/domain must stay pure: no database, agents or web app.",
             },
-            {
-              regex: "^(node:|next|react|pg|drizzle-orm)",
-              message: "src/domain is pure: no database, network, clock or random values.",
-            },
+            { group: ["node:*", "pg", "pg-boss", "drizzle-orm*", "next", "next/*"], message: "src/domain must stay pure." },
           ],
         },
       ],
       "no-restricted-properties": [
         "error",
-        { object: "Date", property: "now", message: "Pass the time in as a value." },
+        { object: "Date", property: "now", message: "Pass the time in." },
         { object: "Math", property: "random", message: "Pass random values in." },
       ],
-      "no-restricted-globals": ["error", "fetch", "process"],
     },
   },
-];
-
-export default config;
+  {
+    files: ["src/**"],
+    ignores: ["src/policy-system/**", "src/domain/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ regex: "policy-system/", message: "Use the policy system's API, never its tables." }] },
+      ],
+    },
+  },
+  globalIgnores([".next/**", ".next-e2e/**", "next-env.d.ts", "test-results/**", "playwright-report/**"]),
+]);

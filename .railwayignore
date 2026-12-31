@@ -1,0 +1,4 @@
+# Never upload secrets, even if .gitignore changes.
+.env
+.env.*
+!.env.example

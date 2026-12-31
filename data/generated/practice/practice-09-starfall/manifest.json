@@ -1,0 +1,274 @@
+{
+  "id": "practice-09-starfall",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "ae425d3aa5db55417b6534c0883c85297e6d54a46d66d9a241066d9d80af5a28",
+      "size": 9587
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "f50c76a2976766508cf3c50eac9615f0de3f4fd50f05df2781d35db1439cb69b",
+      "size": 7044
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "536888c6a6e2137b385e5429bcb07b81bd8d16c35a709e00169ffd20981cfb9e",
+      "size": 3948
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Starfall Display Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Legal name Starfall Display Supply LLC",
+        "printed": "Starfall Display Supply LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Imports and stores fireworks for public displays",
+      "place": {
+        "page": 1,
+        "line": "What the business does Imports and stores fireworks for public displays",
+        "printed": "Imports and stores fireworks for public displays"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 5600000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $5,600,000",
+        "printed": "$5,600,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-10",
+      "place": {
+        "page": 1,
+        "line": "Cover start date January 10, 2027",
+        "printed": "January 10, 2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 4400000,
+      "place": {
+        "page": 1,
+        "line": "Total insured value $4,400,000",
+        "printed": "$4,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "8400 County Road 12, Kokomo, IN 46901",
+      "place": {
+        "page": 1,
+        "line": "1 8400 County Road 12, Kokomo, IN 46901 Non-combustible steel 2014 - Storage magazine",
+        "printed": "8400 County Road 12, Kokomo, IN 46901"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 1,
+        "line": "1 8400 County Road 12, Kokomo, IN 46901 Non-combustible steel 2014 - Storage magazine",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2014,
+      "place": {
+        "page": 1,
+        "line": "1 8400 County Road 12, Kokomo, IN 46901 Non-combustible steel 2014 - Storage magazine",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Storage magazine",
+      "place": {
+        "page": 1,
+        "line": "1 8400 County Road 12, Kokomo, IN 46901 Non-combustible steel 2014 - Storage magazine",
+        "printed": "Storage magazine"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Total cost of claims $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Starfall Display Supply LLC",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "8400 County Road 12, Kokomo, IN 46901",
+      "place": {
+        "sheet": "Locations",
+        "cell": "A6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Locations",
+        "cell": "B6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Locations",
+        "cell": "C6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2014,
+      "place": {
+        "sheet": "Locations",
+        "cell": "D6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 20000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "E6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "no",
+      "place": {
+        "sheet": "Locations",
+        "cell": "F6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 2000000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "G6"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2400000,
+      "place": {
+        "sheet": "Locations",
+        "cell": "H6"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Starfall Display Supply LLC",
+      "place": {
+        "page": 1,
+        "line": "Insured Starfall Display Supply LLC",
+        "printed": "Starfall Display Supply LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-20",
+      "place": {
+        "page": 1,
+        "line": "History starts October 20, 2021",
+        "printed": "October 20, 2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-10-20",
+      "place": {
+        "page": 1,
+        "line": "Correct as of October 20, 2026",
+        "printed": "October 20, 2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Starfall Display Supply LLC",
+      "place": {
+        "line": "The insured is Starfall Display Supply LLC. Cover should start on January 10, 2027.",
+        "printed": "Starfall Display Supply LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-10",
+      "place": {
+        "line": "The insured is Starfall Display Supply LLC. Cover should start on January 10, 2027.",
+        "printed": "January 10, 2027"
+      }
+    }
+  ]
+}

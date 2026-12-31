@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-02-delmar@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T10:41:00-05:00",
+  "subject": "Delmar Print Works Inc - Property - Eff 2/1/2027 - Need by 1/5",
+  "text": "Hi team,\n\nNew property submission for a commercial printer with three buildings in Ohio.\n\nInsured: Delmar Print Works Inc\nEffective: 2/1/2027\nAnswer needed by: 1/5/2027\nLocations: 3 in Ohio (Columbus, Akron, Toledo), owner occupied, all sprinklered\nCurrent insurer: Prairie State Casualty, expiring premium $38,650, $5,000 deductible\nTarget premium: about $36,000, and they'd take a $10,000 deductible to get there\nLosses: one water claim in 2022, closed\n\nThey're looking because the premium has gone up 30% in four years, with one small loss. Prairie State has offered a renewal. The client's board meets the week of January 4, so the date matters.\n\nThe application, schedule and loss run are attached. If anything is missing, call me. It's faster than email.\n\nThanks,\nTom Averill\nHalden Brokerage\n(614) 555-0148",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

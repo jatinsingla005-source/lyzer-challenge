@@ -1,0 +1,961 @@
+{
+ "hash": "771dd04892c8dac77abd008eda28f3bc43bc02a433445108c3b3cef582a61fac",
+ "recordedAt": "2026-12-31T06:33:26.277Z",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "promptVersion": "reader-5",
+ "outputs": [
+  {
+   "readings": [
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D1-P1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "D3-S1-D2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Ridgeway Foods LLC",
+     "value": "Ridgeway Foods LLC",
+     "source": "E1-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.owner",
+     "printed": "Amelia Stroud",
+     "value": "Amelia Stroud",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.employees",
+     "printed": "88 full time, 12 part time",
+     "value": "88 full time, 12 part time",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.startedYear",
+     "printed": "2003",
+     "value": "2003",
+     "source": "D1-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.annualSales",
+     "printed": "$17,300,000",
+     "value": "17300000",
+     "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Wholesaler of packaged dry foods",
+     "value": "Wholesaler of packaged dry foods",
+     "source": "D1-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks are leased. No cold storage and no cooking.",
+     "value": "Buys packaged dry foods such as pasta, rice, cereal and canned goods, and sells them to about 340 independent grocers. Goods arrive and leave on pallets and are never opened or repacked. St. Louis is the main site with the offices. Peoria serves Illinois. Racks go up to 16 ft. Trucks are leased. No cold storage and no cooking.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "03/15/2027",
+     "value": "2027-03-15",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "3/15/2027",
+     "value": "2027-03-15",
+     "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "values.statedTotal",
+     "printed": "$13,315,000",
+     "value": "13315000",
+     "source": "D1-P1-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$10,000",
+     "value": "10000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "2% for each location",
+     "value": "2% for each location",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$27,900",
+     "value": "27900",
+     "source": "E1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "about $27,000",
+     "value": "about $27,000",
+     "source": "E1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Forklift training, monthly rack checks and a pest control contract.",
+     "value": "Forklift training, monthly rack checks and a pest control contract.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "03/15/2026",
+     "value": "2026-03-15",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "03/15/2027",
+     "value": "2027-03-15",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Great Basin Mutual",
+     "value": "Great Basin Mutual",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$27,900",
+     "value": "27900",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "03/15/2025",
+     "value": "2025-03-15",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "03/15/2026",
+     "value": "2026-03-15",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Great Basin Mutual",
+     "value": "Great Basin Mutual",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$26,800",
+     "value": "26800",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "03/15/2024",
+     "value": "2024-03-15",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "03/15/2025",
+     "value": "2025-03-15",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Great Basin Mutual",
+     "value": "Great Basin Mutual",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$25,500",
+     "value": "25500",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "03/15/2023",
+     "value": "2023-03-15",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "03/15/2024",
+     "value": "2024-03-15",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Great Basin Mutual",
+     "value": "Great Basin Mutual",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$24,700",
+     "value": "24700",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "03/15/2022",
+     "value": "2022-03-15",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "03/15/2023",
+     "value": "2023-03-15",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Great Basin Mutual",
+     "value": "Great Basin Mutual",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$23,600",
+     "value": "23600",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "application.claims.total",
+     "printed": "$9,750",
+     "value": "9750",
+     "source": "D1-P1-L40",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "12/11/2026",
+     "value": "2026-12-11",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "11/03/2023",
+     "value": "2023-11-03",
+     "source": "D2-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "9,750",
+     "value": "9750",
+     "source": "D2-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Forklift hit loading door",
+     "value": "Forklift hit loading door",
+     "source": "D2-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "2",
+     "value": "2",
+     "source": "D2-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024.",
+     "value": "A forklift backed into a loading door and bent its frame. Door replaced. Closed 01/30/2024.",
+     "source": "D2-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.address",
+     "printed": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+     "value": "9020 Gravois Bend Rd, St. Louis, MO 63123",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.state",
+     "printed": "MO",
+     "value": "MO",
+     "source": "D1-P2-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.use",
+     "printed": "Food warehouse",
+     "value": "Food warehouse",
+     "source": "D1-P2-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.construction",
+     "printed": "Non-combustible steel",
+     "value": "Non-combustible steel",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.yearBuilt",
+     "printed": "2005",
+     "value": "2005",
+     "source": "D1-P2-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.floorArea",
+     "printed": "40,500",
+     "value": "40500",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.buildingValue",
+     "printed": "$4,940,000",
+     "value": "4940000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.contentsValue",
+     "printed": "$3,150,000",
+     "value": "3150000",
+     "source": "D1-P2-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
+     "printed": "2021",
+     "value": "2021",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "300 ft",
+     "value": "300 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "1.8 miles",
+     "value": "1.8 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft.",
+     "value": "Left: truck yard, 100 ft. Right: warehouse, 80 ft. Front: road, 90 ft. Rear: creek, 200 ft.",
+     "source": "D1-P2-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.address",
+     "printed": "611 Distillery Row, Peoria, IL 61605",
+     "value": "611 Distillery Row, Peoria, IL 61605",
+     "source": "D1-P2-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.state",
+     "printed": "IL",
+     "value": "IL",
+     "source": "D1-P2-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.use",
+     "printed": "Food warehouse",
+     "value": "Food warehouse",
+     "source": "D1-P2-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.construction",
+     "printed": "Masonry non-combustible",
+     "value": "Masonry non-combustible",
+     "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L16",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.yearBuilt",
+     "printed": "1996",
+     "value": "1996",
+     "source": "D1-P2-L16",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.floorArea",
+     "printed": "27,700",
+     "value": "27700",
+     "source": "D1-P2-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.sprinklers",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P2-L17",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.buildingValue",
+     "printed": "$3,325,000",
+     "value": "3325000",
+     "source": "D1-P2-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.contentsValue",
+     "printed": "$1,900,000",
+     "value": "1900000",
+     "source": "D1-P2-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.roof",
+     "printed": "EPDM membrane",
+     "value": "EPDM membrane",
+     "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.roofYear",
+     "printed": "2013",
+     "value": "2013",
+     "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.heating",
+     "printed": "2013",
+     "value": "2013",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.hydrant",
+     "printed": "350 ft",
+     "value": "350 ft",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.fireStation",
+     "printed": "2.2 miles",
+     "value": "2.2 miles",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.exposures",
+     "printed": "Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft.",
+     "value": "Left: vacant lot. Right: print shop, 70 ft. Front: road, 60 ft. Rear: alley, 25 ft.",
+     "source": "D1-P2-L22",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "tables": [
+    {
+     "sheet": "D3-S1",
+     "layout": "rows",
+     "fields": [
+      {
+       "field": "address",
+       "at": "B"
+      },
+      {
+       "field": "state",
+       "at": "C"
+      },
+      {
+       "field": "floorArea",
+       "at": "D"
+      },
+      {
+       "field": "yearBuilt",
+       "at": "E"
+      },
+      {
+       "field": "stories",
+       "at": "F"
+      },
+      {
+       "field": "construction",
+       "at": "G"
+      },
+      {
+       "field": "use",
+       "at": "I"
+      },
+      {
+       "field": "roofYear",
+       "at": "J"
+      },
+      {
+       "field": "sprinklers",
+       "at": "K"
+      },
+      {
+       "field": "protectionClass",
+       "at": "L"
+      },
+      {
+       "field": "buildingValue",
+       "at": "M"
+      },
+      {
+       "field": "contentsValue",
+       "at": "N"
+      }
+     ],
+     "locations": [
+      {
+       "number": 1,
+       "at": "8"
+      },
+      {
+       "number": 2,
+       "at": "9"
+      }
+     ],
+     "unit": "one",
+     "unitSource": null
+    }
+   ],
+   "unclear": [],
+   "instructions": [],
+   "businesses": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 8295,
+  "outputTokens": 7913
+ }
+}

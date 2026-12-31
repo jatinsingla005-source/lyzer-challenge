@@ -1,39 +1,143 @@
 {
+  "name": "Tarnfield commercial property appetite guide (invented)",
   "version": 1,
+  "effectiveFrom": "2026-12-01",
   "rules": {
-    "C01": { "title": "Business named", "explanation": "The insured's legal name and what the business does are given.", "settings": {} },
-    "C02": { "title": "Cover start date", "explanation": "The date cover starts is given and isn't in the past.", "settings": {} },
-    "C03": { "title": "Annual sales", "explanation": "Annual sales are given.", "settings": {} },
-    "C04": { "title": "Location details", "explanation": "Every location has an address, building type, year built, floor area, use, sprinkler answer, building value and contents value.", "settings": {} },
-    "C05": { "title": "Claims history", "explanation": "The claims history covers {years} years and is dated within the last {maxAgeDays} days.", "settings": { "years": 5, "maxAgeDays": 90 } },
-    "X01": { "title": "Values add up", "explanation": "The location values add up to the stated total.", "settings": {} },
-    "X02": { "title": "Claims match", "explanation": "The claims on the application match the claims history for the last {years} years.", "settings": { "years": 5 } },
-    "X03": { "title": "Name matches", "explanation": "The insured's name is the same in every document.", "settings": {} },
-    "X04": { "title": "One answer per fact", "explanation": "No required fact has two different values, such as two building ages.", "settings": {} },
-    "A01": { "title": "States we cover", "explanation": "All locations are in {states}.", "settings": { "states": ["OH", "MI", "IN", "IL", "WI", "PA", "KY", "TN", "MO", "IA", "MN", "WV"] } },
-    "A02": {
-      "title": "Business we cover",
-      "explanation": "The business isn't one we exclude: {excluded}.",
-      "settings": {
-        "excluded": [
-          { "name": "foam or upholstery manufacturing", "words": [["foam", "upholster"], ["manufactur", "make", "making", "produc", "fabricat"]] },
-          { "name": "fireworks", "words": [["firework", "pyrotechnic"]] },
-          { "name": "explosives", "words": [["explosive"]] },
-          { "name": "bulk chemicals", "words": [["chemical"], ["bulk"]] },
-          { "name": "nightclubs", "words": [["nightclub", "night club"]] }
+    "C01": {
+      "title": "Business details",
+      "explanation": "We need the insured's legal name and what the business does.",
+      "values": { "needed": ["insured.name", "insured.operations"] }
+    },
+    "C02": {
+      "title": "Cover start date",
+      "explanation": "We need a cover start date that isn't in the past.",
+      "values": { "needed": ["cover.start"] }
+    },
+    "C03": {
+      "title": "Annual sales",
+      "explanation": "We need the business's annual sales.",
+      "values": { "needed": ["insured.annualSales"] }
+    },
+    "C04": {
+      "title": "Location details",
+      "explanation": "For each location, we need the address, building type, year built, floor area, use, sprinklers, building value and contents value.",
+      "values": {
+        "neededPerLocation": [
+          "address",
+          "state",
+          "construction",
+          "yearBuilt",
+          "floorArea",
+          "use",
+          "sprinklers",
+          "buildingValue",
+          "contentsValue"
         ]
       }
     },
-    "A03": { "title": "Largest risk we take", "explanation": "Total insured value is {max:money} or less.", "settings": { "max": 100000000 } },
-    "R01": { "title": "Total value within authority", "explanation": "Total insured value is {max:money} or less.", "settings": { "max": 25000000 } },
-    "R02": { "title": "Single location within authority", "explanation": "No single location is above {max:money}.", "settings": { "max": 15000000 } },
-    "R03": { "title": "Open claims within authority", "explanation": "No open claim is above {max:money}.", "settings": { "max": 100000 } },
-    "J01": { "title": "Building age", "explanation": "No building is over {maxAgeYears} years old without a major update in the last {updatedWithinYears} years.", "settings": { "maxAgeYears": 40, "updatedWithinYears": 20 } },
-    "J02": { "title": "Claims record", "explanation": "Fewer than {fewerThan} claims in {years} years, and under {totalUnder:money} in total.", "settings": { "years": 5, "fewerThan": 3, "totalUnder": 250000 } },
-    "J03": { "title": "Sprinklers in large buildings", "explanation": "Any building valued above {sprinklersAbove:money} has sprinklers.", "settings": { "sprinklersAbove": 5000000 } },
-    "J04": { "title": "Building value per square foot", "explanation": "Building value is at least {minPerSquareFoot:money} per square foot.", "settings": { "minPerSquareFoot": 90 } },
-    "K01": { "title": "Only one broker", "explanation": "No other broker sent the same business in the last {days} days.", "settings": { "days": 90 } },
-    "K02": { "title": "Authorised broker", "explanation": "The broker is on our authorised list.", "settings": {} },
-    "K03": { "title": "Sanctions check", "explanation": "Neither the business nor its owner matches the sanctions list.", "settings": {} }
+    "C05": {
+      "title": "Claims history",
+      "explanation": "We need {historyYears} years of claims history, dated within the last {maxAgeDays} days.",
+      "values": { "historyYears": 5, "maxAgeDays": 90 }
+    },
+    "X01": {
+      "title": "Values add up",
+      "explanation": "The location values must add up to the stated total.",
+      "values": {}
+    },
+    "X02": {
+      "title": "Claims match",
+      "explanation": "The claims on the application must match the claims history.",
+      "values": {}
+    },
+    "X03": {
+      "title": "Name matches",
+      "explanation": "The insured's name must be the same in every document.",
+      "values": {}
+    },
+    "X04": {
+      "title": "One value for each fact",
+      "explanation": "No required fact can have two different values, such as two building ages.",
+      "values": {}
+    },
+    "A01": {
+      "title": "Covered states",
+      "explanation": "Every location must be in {states}.",
+      "values": { "states": ["OH", "MI", "IN", "IL", "WI", "PA", "KY", "TN", "MO", "IA", "MN", "WV"] }
+    },
+    "A02": {
+      "title": "Excluded businesses",
+      "explanation": "We don't cover {excluded}.",
+      "values": {
+        "excluded": [
+          {
+            "label": "foam or upholstery manufacturing",
+            "words": [
+              ["foam", "upholster", "upholstery"],
+              ["manufactur", "make", "making", "produc", "fabricat", "cut"]
+            ]
+          },
+          { "label": "fireworks", "words": [["firework", "pyrotechnic"]] },
+          { "label": "explosives", "words": [["explosive", "detonator", "ammunition"]] },
+          { "label": "bulk chemicals", "words": [["bulk"], ["chemical", "solvent", "acid"]] },
+          { "label": "nightclubs", "words": [["nightclub"]] }
+        ]
+      }
+    },
+    "A03": {
+      "title": "Largest total value",
+      "explanation": "Total insured value must be {limitDollars} or less.",
+      "values": { "limitDollars": 100000000 }
+    },
+    "R01": {
+      "title": "Total value for an underwriter",
+      "explanation": "A total insured value above {limitDollars} goes to a senior underwriter.",
+      "values": { "limitDollars": 25000000 }
+    },
+    "R02": {
+      "title": "Largest single location",
+      "explanation": "A single location above {limitDollars} goes to a senior underwriter.",
+      "values": { "limitDollars": 15000000 }
+    },
+    "R03": {
+      "title": "Large open claims",
+      "explanation": "An open claim above {limitDollars} goes to a senior underwriter.",
+      "values": { "limitDollars": 100000 }
+    },
+    "J01": {
+      "title": "Building age",
+      "explanation": "A building over {maxAgeYears} years old needs a major update in the last {updateYears} years.",
+      "values": { "maxAgeYears": 40, "updateYears": 20 }
+    },
+    "J02": {
+      "title": "Claims record",
+      "explanation": "There should be fewer than {claimLimit} claims in {years} years, and under {limitDollars} in total.",
+      "values": { "years": 5, "claimLimit": 3, "limitDollars": 250000 }
+    },
+    "J03": {
+      "title": "Sprinklers in large buildings",
+      "explanation": "A building valued above {limitDollars} should have sprinklers throughout.",
+      "values": { "limitDollars": 5000000 }
+    },
+    "J04": {
+      "title": "Building value for its size",
+      "explanation": "Building value should be at least {minimumDollars} per square foot.",
+      "values": { "minimumDollars": 90 }
+    },
+    "K01": {
+      "title": "Same business, another broker",
+      "explanation": "Another broker shouldn't have sent the same business in the last {days} days.",
+      "values": { "days": 90 }
+    },
+    "K02": {
+      "title": "Authorised broker",
+      "explanation": "The broker should be on our authorised list.",
+      "values": {}
+    },
+    "K03": {
+      "title": "Sanctions check",
+      "explanation": "A possible match on the sanctions list goes to the compliance lead. Nobody can quote until they clear it.",
+      "values": {}
+    }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "messageId": "<demo-01-lakefront@westmere.example.com>",
+  "from": {
+    "name": "Paula Renner",
+    "email": "paula.renner@westmere.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-28T09:12:00-05:00",
+  "subject": "Lakefront Self Storage LLC - Property - Eff 2/15/2027 - New business",
+  "text": "Hi team,\n\nNew property submission for you: two self-storage sites in northern Ohio.\n\nInsured: Lakefront Self Storage LLC\nEffective: 2/15/2027\nLocations: 2 in Ohio, owner occupied, all sprinklered\nCurrent insurer: Great Basin Mutual, expiring premium $17,900, $5,000 deductible\nTarget premium: about $18,500\nLosses: one wind claim in 2023, closed\n\nThey need a new home because Great Basin is leaving the storage market. It isn't about their losses. Both sites are fenced and gated, with cameras and drive-by checks twice a day.\n\nThe application, schedule of values and loss run are attached. Photos of both sites are ready if you want them.\n\nThanks,\nPaula Renner\nWestmere Insurance\n(419) 555-0133",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}
