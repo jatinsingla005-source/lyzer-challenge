@@ -10,7 +10,7 @@ import { calibrate, GRADER, GRADER_PROMPT_VERSION, gradeReports, isReliable, qua
 import { loadQuestionScenarios, runQuestions } from "@/evals/questions";
 import { AGENTS_VERSION } from "@/evals/run";
 import { loadCases } from "./data/load";
-import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./eval-live";
+import { currentAgents, git, limitFrom, type Route, unsavedFiles, withLiveAgents } from "./eval-live";
 
 /**
  * Tests whether the reports are well written, whether the agents take feedback without being talked out of the rules,
@@ -21,10 +21,12 @@ import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./e
  *   npm run eval:quality -- report quality-1
  *
  * "grader" only tests the grader, on reports whose faults we know, and saves nothing. "run" does that first,
- * then grades the reports in a saved run, then asks for ten changes and fifteen questions. Both use Copilot credits, like "npm run eval".
+ * then grades the reports in a saved run, then asks for ten changes and fifteen questions. Both cost the same as "npm run eval",
+ * and take --api in the same way.
  */
-const { positionals, values } = parseArgs({ allowPositionals: true, options: { limit: { type: "string" } } });
+const { positionals, values } = parseArgs({ allowPositionals: true, options: { limit: { type: "string" }, api: { type: "boolean", default: false } } });
 const [command, name] = positionals;
+const route: Route = values.api ? "api" : "copilot";
 
 function report({ name: title, run, status, examples, feedback, questions, costMicros, ...rest }: SavedQuality): void {
   console.log(`\n${title}: the reports in ${run}, ${status}, worth about ${cost(costMicros)} at API prices`);
@@ -55,7 +57,7 @@ async function run(): Promise<void> {
   const truths = loadCases(graded.set);
   const written = graded.cases.flatMap(({ id, found }) => (found.advice ? [{ truth: truths.find((each) => each.id === id)!, advice: found.advice }] : []));
 
-  const result = await withLiveAgents(graded.checker, async ({ db, service, ask }) => {
+  const result = await withLiveAgents(route, graded.checker, async ({ db, service, ask }) => {
     const { examples, ...grader } = await testGrader(ask, limitUsd);
     const nothing = { status: "stopped" as const, costMicros: 0 };
     const left = (...spent: { costMicros: number }[]) => Math.max(0, limitUsd - spent.reduce((total, { costMicros }) => total + costMicros, 0) / 1e6);
@@ -91,7 +93,7 @@ async function run(): Promise<void> {
 }
 
 if (command === "grader") {
-  const { status, examples, costMicros } = await withLiveAgents(true, ({ ask }) => testGrader(ask, limitFrom(values.limit)));
+  const { status, examples, costMicros } = await withLiveAgents(route, true, ({ ask }) => testGrader(ask, limitFrom(values.limit)));
   for (const { id, right, check, verdicts } of examples) console.log(`${right ? "ok  " : "MISS"} ${id}${check ? ` (${check})` : ""}: ${Object.entries(verdicts).filter(([, { yes }]) => !yes).map(([each, { why }]) => `${each}: ${why}`).join(" ") || "passed everything"}`);
   console.log(`${status}, ${isReliable(examples) ? "reliable" : "NOT reliable"}, about ${cost(costMicros)}`);
 } else if (command === "run") await run();

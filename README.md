@@ -152,7 +152,7 @@ npm run eval -- report final-checker-on   # free: prints a saved run
 npm ci --prefix scripts/copilot           # needed once, before a new run
 ```
 
-New runs use Copilot credits, so each needs a limit. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
+New runs use Copilot credits, or the Claude API with `--api`, so each needs a limit. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
 
 ## The sample submissions
 

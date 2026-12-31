@@ -13,7 +13,7 @@ import { AGENTS_VERSION, type SavedRun, savedRunSchema } from "@/evals/run";
 import { RESERVE_USD, runCases } from "@/evals/runner";
 import { referenceData } from "@/server/workspaces/reference-data";
 import { loadCases } from "./data/load";
-import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./eval-live";
+import { currentAgents, git, limitFrom, type Route, unsavedFiles, withLiveAgents } from "./eval-live";
 
 /**
  * Sends test submissions through the real product and grades the results against known answers.
@@ -25,19 +25,20 @@ import { currentAgents, git, limitFrom, unsavedFiles, withLiveAgents } from "./e
  *   npm run eval -- report practice-1
  *   npm run eval -- review practice-1 --by "Name" [--missed practice-13-dunmore,practice-14-verity]
  *
- * Tests run through GitHub Copilot, with the sign-in on this computer. They never use the Claude account,
- * which is kept for the product itself. Install the connection first: npm ci --prefix scripts/copilot
+ * Tests run through GitHub Copilot, with the sign-in on this computer. Install the connection first:
+ * npm ci --prefix scripts/copilot. Add --api to use the Claude API instead, with the worker's own key.
  *
- * The first four use Copilot credits. The limit is worked out at Claude API prices, and never passed.
+ * The first four cost Copilot credits, or money with --api. The limit is worked out at Claude API prices, and never passed.
  * "try" runs one submission and saves nothing. A retry only runs submissions that ended without any answer.
  * The last two only read what was saved.
  */
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { limit: { type: "string" }, change: { type: "string" }, because: { type: "string" }, "no-checker": { type: "boolean", default: false }, by: { type: "string" }, missed: { type: "string" } },
+  options: { limit: { type: "string" }, change: { type: "string" }, because: { type: "string" }, "no-checker": { type: "boolean", default: false }, api: { type: "boolean", default: false }, by: { type: "string" }, missed: { type: "string" } },
 });
 const [command, name] = positionals;
 const saved = loadRuns();
+const route: Route = values.api ? "api" : "copilot";
 
 const save = (run: SavedRun) => {
   mkdirSync(EVALS, { recursive: true });
@@ -64,7 +65,7 @@ const find = () => {
 };
 
 const live = (cases: ReturnType<typeof evalCase>[], limitUsd: number, checkerEnabled: boolean) =>
-  withLiveAgents(checkerEnabled, ({ db, service }) =>
+  withLiveAgents(route, checkerEnabled, ({ db, service }) =>
     runCases(db, cases, service, {
       limitUsd,
       onCase: ({ id, grade, seconds, costMicros, problem }) =>
@@ -85,7 +86,7 @@ async function retry(): Promise<void> {
   if (!values.because) throw new Error('Say why the test was cut off, such as --because "The network went down".');
   const cutOff = find();
   const { agentsHash } = currentAgents();
-  const refusal = whyNotRetry(cutOff, agentsHash, unsavedFiles());
+  const refusal = whyNotRetry(cutOff, agentsHash, unsavedFiles(), route);
   if (refusal) throw new Error(refusal);
   const again = cutOff.cases.filter(({ problem }) => problem !== null).map(({ id }) => id);
   const result = await live(loadCases(cutOff.set).filter(({ id }) => again.includes(id)).map(evalCase), limitUsd, cutOff.checker);
@@ -113,7 +114,7 @@ async function run(set: SavedRun["set"]): Promise<void> {
     name: set === "practice" ? `practice-${practiceRounds(saved).length + 1}` : `final-${AGENTS_VERSION}-checker-${checker ? "on" : "off"}`,
     version: AGENTS_VERSION,
     set,
-    route: "copilot",
+    route,
     change: values.change,
     ...result,
     commit,

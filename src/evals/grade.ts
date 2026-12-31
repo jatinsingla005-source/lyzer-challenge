@@ -265,10 +265,10 @@ export function whyNot({ set, checker, agentsHash, unsaved, saved }: Planned): s
 }
 
 /** Why a run can't be retried. A submission that got an answer is never run again, however bad the answer was. */
-export function whyNotRetry(run: SavedRun, agentsHash: string, unsaved: readonly string[]): string | undefined {
+export function whyNotRetry(run: SavedRun, agentsHash: string, unsaved: readonly string[], route: SavedRun["route"]): string | undefined {
   if (unsaved.length) return `Commit your changes first, so the score belongs to one version: ${unsaved.join(", ")}`;
   if (run.agentsHash !== agentsHash) return "The agents changed after this run, so its submissions can't be mixed with new ones.";
-  if (run.route !== "copilot") return "This run used the Claude API, and tests now go through GitHub Copilot, so its results can't be mixed with new ones.";
+  if (run.route !== route) return "This run reached the models another way, so its results can't be mixed with new ones.";
   if (run.interrupted) return "This run has already been retried, and that's only done once.";
   return run.cases.some(({ problem }) => problem !== null) ? undefined : "Every submission in this run got an answer, so there's nothing to retry.";
 }

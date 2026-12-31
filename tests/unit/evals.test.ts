@@ -310,12 +310,14 @@ describe("retrying a run that was cut off", () => {
   });
 
   it("is done once, with the same agents, and never for a wrong answer", () => {
-    expect(whyNotRetry(run, "a", [])).toBeUndefined();
-    expect(whyNotRetry(run, "a", ["src/agents/analyst.ts"])).toContain("Commit your changes first");
-    expect(whyNotRetry(run, "b", [])).toContain("The agents changed");
-    expect(whyNotRetry({ ...run, route: "api" }, "a", [])).toContain("can't be mixed");
-    expect(whyNotRetry(withRetried(run, [second], "It slept", "2026-12-30T00:00:00Z"), "a", [])).toContain("already been retried");
-    expect(whyNotRetry({ ...run, ...round(wrong) }, "a", [])).toContain("nothing to retry");
+    expect(whyNotRetry(run, "a", [], "copilot")).toBeUndefined();
+    expect(whyNotRetry(run, "a", ["src/agents/analyst.ts"], "copilot")).toContain("Commit your changes first");
+    expect(whyNotRetry(run, "b", [], "copilot")).toContain("The agents changed");
+    expect(whyNotRetry({ ...run, route: "api" }, "a", [], "copilot")).toContain("can't be mixed");
+    expect(whyNotRetry(run, "a", [], "api")).toContain("can't be mixed");
+    expect(whyNotRetry({ ...run, route: "api" }, "a", [], "api")).toBeUndefined();
+    expect(whyNotRetry(withRetried(run, [second], "It slept", "2026-12-30T00:00:00Z"), "a", [], "copilot")).toContain("already been retried");
+    expect(whyNotRetry({ ...run, ...round(wrong) }, "a", [], "copilot")).toContain("nothing to retry");
   });
 
   it("isn't used up by another outage", () => {
