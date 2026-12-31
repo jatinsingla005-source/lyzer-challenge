@@ -149,6 +149,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
   const results = await currentResults(db, file);
   const rulebook = results.length ? await guideFor(db, file) : undefined;
   const timeZone = await timeZoneOf(db, workspaceId);
+  const asOf = (await writtenOn(db, workspaceId))(file);
   // Numbered the same way as when the Reader saw them, so a source always leads to the right message.
   const inOrder = (rows: { id: string; createdAt: Date }[], letter: string) =>
     new Map(
@@ -176,6 +177,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     access: await accessTo(db, file),
     people: assignedNames(file, nameOf),
     receivedAt: file.receivedAt.toISOString(),
+    asOf,
     deadline: file.deadline,
     urgent: isUrgent(file, new Date(), timeZone),
     insuredName: file.insuredName,
@@ -190,7 +192,7 @@ async function loadRecord(db: Queryable, person: Person, file: Submission): Prom
     problem: await problemOf(db, file),
     facts: allFacts,
     missing: missingDetails(allFacts, referenceData().reportDetails),
-    gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf: (await writtenOn(db, workspaceId))(file) }),
+    gaps: gapsIn({ facts: allFacts, rules: results, documents: documentViews, asOf }),
     rules: results.map((result) => ({
       ...result,
       title: rulebook!.rules[result.ruleId].title,

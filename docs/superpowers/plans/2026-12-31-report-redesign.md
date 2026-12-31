@@ -208,7 +208,7 @@ export function reviseFromFeedback(call: AgentCall, group: Group, current: Advic
 
 **Produces:** `reportOf(file: FullView, asOf: IsoDate): Report`, holding every section in the spec's table in order. Each row is `{ label, text, sources, flag: string | null }`. A flag appears only when a failed rule or a concern cites that row's facts.
 
-- [ ] Tests: Kessler's rows and flags, five locations by value, no claims, no premiums, prepared by hand, an old recommendation, three or more serious concerns all shown. Implement, commit.
+- [x] Tests: Kessler's rows and flags, five locations by value, no claims, no premiums, prepared by hand, an old recommendation, three or more serious concerns all shown. Implement, commit.
 
 ### Task 15: The report page
 

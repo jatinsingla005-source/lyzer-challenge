@@ -89,6 +89,8 @@ export interface FileRecord {
   access: FileAccess;
   people: AssignedPeople;
   receivedAt: string;
+  /** The day it arrived, where the team works. Ages and years are counted from here, so a finished report never changes. */
+  asOf: IsoDate;
   deadline: IsoDate;
   urgent: boolean;
   insuredName: string;
