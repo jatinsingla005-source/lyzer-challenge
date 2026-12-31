@@ -291,6 +291,7 @@ flowchart TB
 ### Repo structure
 ```text
 .
+├── ASSUMPTIONS.md             what we assumed, for Tarnfield to confirm
 ├── BUILD_PLAN.md
 ├── README.md
 ├── .github/
@@ -1402,7 +1403,7 @@ The old steps are our reading of the brief, so call them that. Correct them if D
 
 **Before you submit**
 - [ ] Live link and test account work in a private window
-- [ ] GitHub repo [`jatinsingla005-source/lyzer-challenge`](https://github.com/jatinsingla005-source/lyzer-challenge) is accessible to reviewers, with assumptions in the README
+- [ ] GitHub repo [`jatinsingla005-source/lyzer-challenge`](https://github.com/jatinsingla005-source/lyzer-challenge) is accessible to reviewers, with the assumptions in `ASSUMPTIONS.md`
 - [ ] Video is under 10:00 and under 500 MB, or shared as a link that opens without signing in
 - [ ] LinkedIn profile link is ready
 - [ ] API credit and hosting will last at least 14 days
@@ -1541,7 +1542,9 @@ Cut in this order, and list each cut in the README. **Cutting means removing it 
 
 ---
 
-## 14. Assumptions to list in the README
+## 14. Assumptions to list
+
+`ASSUMPTIONS.md` has the full list, and the README links to it. It must cover at least these:
 
 - Tarnfield Ledger is a working name for this project. It has no link to the crypto company Ledger, and hasn't had a trademark check.
 - All businesses, brokers, claims, rules and past decisions are invented.

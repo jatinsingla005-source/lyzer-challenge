@@ -2,9 +2,9 @@
 
 AI agents read a broker's papers and write the underwriting report. An assistant checks it and sends it on. An underwriter decides from one page, with the evidence for every fact one click away. A person makes every decision.
 
-All people, businesses and documents in this project are invented.
+The businesses, documents and people in this project are invented, except the client contact named in the brief.
 
-**Live:** <https://web-production-c86bc646.up.railway.app>. No account needed. [PROGRESS.md](PROGRESS.md) lists what was built, the test behind each part, and what is still open.
+**Live:** <https://web-production-c86bc646.up.railway.app>. No account needed. [PROGRESS.md](PROGRESS.md) lists what was built, the test behind each part, and what is still open. [ASSUMPTIONS.md](ASSUMPTIONS.md) lists what we assumed.
 
 ## Try it
 
@@ -230,18 +230,7 @@ It refuses a damaged backup or a database that already has data. It checks every
 
 ## Assumptions
 
-- Tarnfield Ledger is a working name for this project. It has no link to the crypto company Ledger, and hasn't had a trademark check.
-- All businesses, brokers, claims, rules and past decisions are invented. So are all the people except Dana Whitfield, the client contact named in the brief.
-- The appetite guide, authority limits and thresholds are ours, not Tarnfield's.
-- The brief says files are referred to "someone with higher authority". We call this person the senior underwriter.
-- The agents read digital PDFs, spreadsheets and text. Scans are prepared by hand.
-- Email, the policy system, the broker register and the sanctions list are stand-ins. No email leaves the product.
-- Underwriters may decline any file, but may quote only within their authority and when no appetite rule fails.
-- A possible sanctions match goes to the compliance lead.
-- A file is due on the date its broker asked for, or else three working days after it reached us. That date is kept in the data. The screens show when each submission reached us instead, and how long the reply took.
-- The samples reach you when you sign in, so they count as received today, although the emails themselves carry older dates.
-- Reminders are drafted for a person to send. Nothing is sent automatically.
-- The capacity range is a calculation, not a forecast. Time saved is an estimate, and hasn't been measured with real users.
+The data is invented, the samples arrive by themselves, and the insurance rules are ours, not Tarnfield's. [ASSUMPTIONS.md](ASSUMPTIONS.md) lists everything we assumed.
 
 ## Known limits
 

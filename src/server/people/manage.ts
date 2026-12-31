@@ -10,7 +10,6 @@ import { requirePermission } from "@/server/permission";
 import { Problem } from "@/server/problems";
 
 type User = typeof users.$inferSelect;
-export type AccessChange = typeof accessChanges.$inferSelect;
 
 const reason = z.string().trim().min(1, "Give a reason.").max(2_000);
 

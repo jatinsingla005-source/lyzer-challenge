@@ -42,7 +42,6 @@ export const pastDecisionSchema = z.strictObject({
   decidedOn: isoDate,
   whatHappenedNext: z.string().min(1),
 });
-export type PastDecision = z.infer<typeof pastDecisionSchema>;
 
 export interface Registers {
   brokers: readonly Broker[];

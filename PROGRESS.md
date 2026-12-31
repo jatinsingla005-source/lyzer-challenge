@@ -285,7 +285,7 @@ Not on the live site yet.
 
 ## The report becomes the product
 
-**Built. The final accuracy test hasn't been taken.** The [design](docs/superpowers/specs/2026-12-31-main-journey-redesign-design.md) was approved on 31 December 2026. Real model use cost $11.19 in total, out of the $13.10 that was allowed.
+**Built. The final accuracy test hasn't been taken.** The design was approved on 31 December 2026. Real model use cost $11.19 in total, out of the $13.10 that was allowed.
 
 | Change | Test |
 | --- | --- |
@@ -304,11 +304,13 @@ Not on the live site yet.
 - Six browser and database tests depended on stand-in answers, on timing or on files left by earlier tests. Their setup is fixed, and two expect what the real answers say.
 - An underwriter's question to the broker was hidden behind the draft about smaller details. One email now asks both.
 - When a model's reply was cut off or refused, our client library reported a broken format instead of the real reason. The right reason now shows.
+- Changing person in the moment a report was loading again sent the visitor Home instead of keeping the report open. Fixed, with a test that forces it.
 - The final review found two gaps, both fixed with a test that failed first. Feedback could make a serious concern look less serious, so the underwriter could quote without reading it. And a restored backup left a report that was being changed locked for good.
 
 ### Still open
 - **The final test hasn't been taken, and practice hasn't been run again since the last changes.** Practice round 3 found two causes behind its 12 mistakes: a claim's cause repeated as its description, and "X Company" not matching "X Company LLC". Both are fixed in code, with tests. Then the reports were made shorter. A new practice round, the final test and the rest of the quality tests cost about $9 to $10.
 - **Six requests for a change and fifteen questions weren't tried**, because the quality test reached its limit.
+- **Two small problems.** Feedback that is only a bare number is refused, even when the papers have that number. And a requested change that fails after its report has moved on stays "waiting" in the database, where nobody sees it.
 - Kessler's report has 297 words for the underwriter, within the limit of 300. The assistant's view has 315, because it also has the box for asking for a change.
 
 ### On the live site
