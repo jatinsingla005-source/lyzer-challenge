@@ -29,7 +29,7 @@ Tarnfield's real appetite guide wasn't available, so we wrote one. The numbers a
 | States covered | OH, MI, IN, IL, WI, PA, KY, TN, MO, IA, MN and WV |
 | Never covered | Foam or upholstery makers, fireworks, explosives, bulk chemicals, nightclubs |
 | Largest total value | $100 million |
-| An underwriter may quote up to | $25 million in total |
+| An underwriter's usual limit | $25 million in total |
 | Also goes to a senior underwriter | One location above $15 million, or an open claim above $100,000 |
 | Needs a closer look | A building over 40 years old with no major update in 20 years. Three or more claims, or $250,000 or more, in five years. A building above $5 million without sprinklers. A building valued below $90 a square foot |
 | Claims history needed | Five years, dated within the last 90 days |
@@ -41,7 +41,7 @@ We also chose which details are essential and which are small. A missing essenti
 
 - **Senior underwriter** is our name for the "someone with higher authority" in the brief.
 - **The assistant sees every report first**, and only an assistant sends one to an underwriter.
-- **An underwriter may decline anything**, but may quote only within their limit and when no appetite rule fails.
+- **An underwriter may quote or decline anything sent to them.** Above their usual limit or outside the appetite guide, the page says so first. Referring is their choice, for when they're unsure.
 - **A possible sanctions match goes to the compliance lead.** Nobody can quote until they clear it.
 - **One person per role is enough for the demo.** Real teams have more.
 

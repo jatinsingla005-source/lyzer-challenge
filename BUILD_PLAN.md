@@ -456,7 +456,7 @@ Access is decided on the **server** for every request. Hiding a button is not se
 | Ask the agents to change a report | Before sending it | No | No | No | No | No | No |
 | Ask a question about a report | Before sending it | While they can decide it | While they can decide it | No | No | No | No |
 | Send a file to an underwriter | **Yes** | No | No | No | No | No | No |
-| Quote | No | Within authority, and only if no appetite rule fails | Yes | No | No | No | **No** |
+| Quote | No | Yes. Above their usual limit or outside the appetite guide, the page says so first | Yes | No | No | No | **No** |
 | Decline | No | Yes | Yes | No | No | No | **No** |
 | Reopen a decided file, with a reason | No | Own decision, before the reply is sent | Yes | No | No | No | **No** |
 | Clear or confirm a sanctions match | No | No | No | **Yes** | No | No | **No** |
@@ -1379,7 +1379,7 @@ Read sections 9, 14 and 15 of BUILD_PLAN.md. Implement Phase 7 only. No new feat
 | 1:35 to 2:15 | **The same email, today** | The agents read, check and draft. The activity log shows what was allowed and what is held for a person |
 | 2:15 to 3:15 | **Maya, assistant** | One gap is waiting. She sends the drafted query, the broker replies, and she sends the finished file |
 | 3:15 to 5:10 | **Daniel, underwriter** | Kessler Machine Shop: the finding, two concerns, the checker's disagreement and similar past cases. He decides with one click and sends the reply |
-| 5:10 to 5:45 | **Ellen, senior underwriter** | Benning Hotels reaches her because it is above Daniel's authority |
+| 5:10 to 5:45 | **Ellen, senior underwriter** | Benning Hotels reaches her because Daniel chose to refer it |
 | 5:45 to 6:25 | **Thomas, compliance lead** | He opens Daniel's decision and sees every step, then exports it |
 | 6:25 to 7:10 | **Dana and Victoria** | Dana drafts a lower referral limit and sees which files would change. Victoria approves it |
 | 7:10 to 8:05 | **How the agents learned** | The training rounds, then the final test, including failures |
@@ -1554,7 +1554,7 @@ Cut in this order, and list each cut in the README. **Cutting means removing it 
 - All people are invented except Dana Whitfield, the client contact named in the brief.
 - The agents read digital PDFs and spreadsheets. Scans are prepared by hand.
 - The policy system, broker register and sanctions list are stand-ins. Email is real when sent to a workspace's address.
-- Underwriters may decline any file, but may quote only within their authority and when no appetite rule fails.
+- Underwriters may quote or decline any file sent to them. Their limit is a prompt, not a block, and referring is their choice.
 - A possible sanctions match goes to the compliance lead.
 - Reminders are drafted for a person to send. Nothing is sent automatically.
 - Staff cost, win rate and profit per policy in the ROI are estimates, shown as a range.
@@ -1614,7 +1614,7 @@ Every situation we know of, and what the product does. **R1** must work in Relea
 | --- | --- | --- | --- |
 | S31 | The underwriter needs more | Back to the assistant with a note and a drafted email | R1 |
 | S32 | The underwriter disagrees with the agent | They decide, and the difference is recorded with the reason | R1 |
-| S33 | Quoting above their authority or against an appetite rule | Blocked, with "Refer" offered | R1 |
+| S33 | Quoting above their authority or against an appetite rule | Allowed, after the page says it is above their limit or outside the guide. "Refer" is offered beside it | R1 |
 | S34 | The quote has conditions | Recorded, and included in the email | R1 |
 | S35 | Two people act at once | The first is saved, and the second sees what changed | R1 |
 | S36 | A double click | Counted once | R1 |

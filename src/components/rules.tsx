@@ -17,7 +17,7 @@ type Preview = Awaited<ReturnType<typeof previewRules>>;
 
 const CATEGORIES: { category: RuleCategory; title: string; about: string }[] = [
   { category: "appetite", title: "What we cover", about: "Outside these, the answer is likely a decline." },
-  { category: "referral", title: "What goes to a senior underwriter", about: "An underwriter can't quote these." },
+  { category: "referral", title: "When to think about referring", about: "An underwriter can still quote these." },
   { category: "judgment", title: "What needs a closer look", about: "These don't stop a quote. An underwriter weighs them up." },
   { category: "clearance", title: "Checks on the business and the broker", about: "Done before anyone quotes." },
   { category: "completeness", title: "What we need from the broker", about: "Without these, the assistant asks the broker." },

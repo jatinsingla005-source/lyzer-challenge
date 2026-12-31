@@ -6,7 +6,7 @@ import type { Gap } from "./gaps";
 import type { MissingDetail } from "./missing-details";
 import type { Group } from "./grouping";
 import type { Person } from "./people";
-import { type Action, can, FILE_ACTIONS, type FileAccess, visibilityOf } from "./permissions";
+import { type Action, can, FILE_ACTIONS, type FileAccess, quoteNotice, visibilityOf } from "./permissions";
 import type { RuleResult } from "./rules";
 import type { SimilarCase } from "./similar-cases";
 import { STATUS_NAMES, type Status } from "./statuses";
@@ -177,8 +177,8 @@ export type FullView = Omit<StatusView, "level" | "insuredName"> &
     replyNotSent: boolean;
     /** The agents are working on a change. The version shown stays until they finish. */
     updating: boolean;
-    /** Why this underwriter can't quote, when they can't. */
-    whyNoQuote: string | null;
+    /** What this underwriter should know before quoting. */
+    quoteNotice: string | null;
   };
 
 export type FileView = StatusView | FullView;
@@ -246,8 +246,6 @@ export function viewFor(person: Person, record: FileRecord): FileView | null {
   }
 
   const { activity } = record;
-  const deciding = base.actions.includes("decline");
-  const quote = can(person, "quote", access);
   const details: Omit<FileRecord, "access" | "activity"> & Partial<Pick<FileRecord, "access" | "activity">> = { ...record };
   delete details.access;
   delete details.activity;
@@ -263,7 +261,7 @@ export function viewFor(person: Person, record: FileRecord): FileView | null {
     ),
     replyNotSent: access.status === "decided" && !access.replySent,
     updating: access.updating,
-    whyNoQuote: deciding && quote.allowed === false ? quote.message : null,
+    quoteNotice: base.actions.includes("quote") ? quoteNotice(person, access) : null,
   };
 }
 

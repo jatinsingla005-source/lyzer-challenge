@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGENTS, leastBusy, type Person } from "@/domain/people";
-import { ACTIONS, can, type FileAccess } from "@/domain/permissions";
+import { ACTIONS, can, quoteNotice, type FileAccess } from "@/domain/permissions";
 import { STATUSES } from "@/domain/statuses";
 
 const file: FileAccess = {
@@ -45,4 +45,29 @@ it("gives a file to the person with the fewest, and to the first of two with the
   const [ann, ben, cat] = [{ openFiles: 3 }, { openFiles: 1 }, { openFiles: 1 }];
   expect(leastBusy([ann, ben, cat])).toBe(ben);
   expect(leastBusy([])).toBeUndefined();
+});
+
+describe("quoting", () => {
+  const daniel = { ...person("daniel", "underwriter"), authorityLimit: 25_000_000 };
+  const sent = { ...file, status: "with_underwriter", sent: true, totalValue: 10_000_000, failedRules: [] } as const;
+
+  it.each([
+    ["within the limit", {}, null],
+    ["above the limit", { totalValue: 62_000_000, failedRules: ["R01"] }, "The total insured value of $62m is above your usual limit of $25m. You can still quote it."],
+    ["without a total", { totalValue: null }, "The total insured value isn't known. You can still quote it."],
+    ["when a referral rule failed", { failedRules: ["R02"] }, "The guide suggests referring this. You can still quote it."],
+    ["outside the appetite guide", { failedRules: ["A01"] }, "This is outside the appetite guide. You can still quote it."],
+  ] satisfies [string, Partial<FileAccess>, string | null][])("is open to the underwriter %s", (_, access, notice) => {
+    expect(can(daniel, "quote", { ...sent, ...access })).toEqual({ allowed: true });
+    expect(quoteNotice(daniel, { ...sent, ...access })).toBe(notice);
+  });
+
+  it("waits for compliance, and for a senior underwriter once the file is referred", () => {
+    expect(can(daniel, "quote", { ...sent, status: "compliance_hold" }).allowed).toBe(false);
+    expect(can(daniel, "quote", { ...sent, status: "with_senior", referredBy: "daniel" }).allowed).toBe(false);
+  });
+
+  it("says nothing extra to a senior underwriter", () => {
+    expect(quoteNotice(person("ellen", "senior_underwriter"), { ...sent, failedRules: ["A01"] })).toBeNull();
+  });
 });

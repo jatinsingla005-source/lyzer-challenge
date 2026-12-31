@@ -18,7 +18,7 @@ The two main roles also have their own links: `/assistant` and `/underwriter`.
 | --- | --- |
 | Maya Brooks, Assistant | Open **Delmar Print Works**. Send the drafted questions, choose "Simulate broker reply", then send the report to an underwriter. On **Kessler**, ask a question about the report, or ask the agents to change something, before you send it |
 | Daniel Reyes, Underwriter | Open **Kessler** from Home. Click any row to see where it is printed or how it was calculated, then quote, refer or decline. Or ask for more information, and carry on as Maya |
-| Ellen Park, Senior underwriter | Decide a file Daniel referred, such as **Benning**, which is above Daniel's authority |
+| Ellen Park, Senior underwriter | Decide a file Daniel chose to refer, such as **Benning**, which is above Daniel's usual limit |
 | Thomas Reed, Compliance lead | Open Records and export the full history of any file. No sample is on hold, so the Holds page says how to make one |
 | Dana Whitfield, Head of Underwriting Operations | Draft a rule change and see which files it would affect. Read how the agents scored under Results, then Accuracy |
 | Victoria Lane, Chief Underwriting Officer | Approve the rule change Dana drafted. Nobody can approve their own |
@@ -110,7 +110,7 @@ Our own code, not an agent, runs the rules and picks the group. No tool can reco
 | | Sees | Can |
 | --- | --- | --- |
 | Assistant | Files being prepared, and the status after a referral | Correct facts, question brokers, ask the agents to change a report, send it to an underwriter |
-| Underwriter | Files sent to them, and their own referrals | Decline anything. Quote up to $25 million when no appetite rule fails. Refer the rest |
+| Underwriter | Files sent to them, and their own referrals | Quote, decline or refer anything sent to them. Above $25 million or outside the guide, the page says so first |
 | Senior underwriter | Everything sent to an underwriter | Decide referrals and reopen decisions already sent |
 | Compliance lead | Every file and its record, but not the original documents | Clear or confirm a possible sanctions match, and export records |
 | Head of Underwriting Operations | The status of every file | Reassign files. Change rules and access, with a second person's approval |

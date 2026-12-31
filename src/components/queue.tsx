@@ -27,7 +27,7 @@ export const ListPage = ({ title, action, children }: { title: string; action?: 
 
 const WHY: Record<Group, string> = {
   likely_decline: "Outside what we cover",
-  needs_referral: "Above an underwriter's authority",
+  needs_referral: "Above an underwriter's usual limit",
   needs_judgment: "Something needs a closer look",
   strong_fit: "Nothing found against it",
 };

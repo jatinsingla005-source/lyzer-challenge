@@ -143,8 +143,8 @@ const CAN_DO: [row: string, roles: Role[], setUp: SetUp, tooLateFor?: Role][] = 
   ["send a file to an underwriter", [ASSISTANT], async (w) => click(await ready(w), "send_to_underwriter")],
   ["quote", [UNDERWRITER, SENIOR], async (w) => click(await sent(w), "quote", { reason })],
   [
-    "quote above the underwriter's authority",
-    [SENIOR],
+    "quote above the underwriter's usual limit",
+    [UNDERWRITER, SENIOR],
     async (w) =>
       click(
         await sent(w, factsWith({ "locations.1.buildingValue": 14_000_000, "locations.2.buildingValue": 14_000_000, "values.statedTotal": 30_000_000 })),

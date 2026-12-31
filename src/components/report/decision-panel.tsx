@@ -128,7 +128,7 @@ export function Decide({ file, signedBy }: { file: FullView; signedBy: string })
     <DecisionForm
       file={{ id: file.id, version: file.version }}
       actions={file.actions}
-      whyNoQuote={file.whyNoQuote}
+      quoteNotice={file.quoteNotice}
       unread={unread.map(({ id }) => id)}
       condition={recommendation?.recommendation === "quote" ? (recommendation.condition?.text ?? "") : ""}
       referral={draftReferred({ contact: file.brokerContact, insured: file.insuredName, signedBy })}

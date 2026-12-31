@@ -21,7 +21,7 @@ export const RULE_FIELDS: readonly { title: string; fields: readonly RuleField[]
     ],
   },
   {
-    title: "What goes to a senior underwriter",
+    title: "When to think about referring",
     fields: [
       field("R01", "limitDollars", "Total insured value above", "dollars"),
       field("R02", "limitDollars", "A single location above", "dollars"),

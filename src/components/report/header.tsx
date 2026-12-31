@@ -9,7 +9,7 @@ import { Badge } from "../ui/badge";
 /** Used when a person prepared it, so no agent wrote a headline. */
 const HEADLINES = {
   likely_decline: "This is outside what we cover.",
-  needs_referral: "This is above an underwriter's authority, so a senior underwriter should decide.",
+  needs_referral: "This is above an underwriter's usual limit. Quote or decline it, or refer it if you're unsure.",
   needs_judgment: "We cover this kind of business, but part of it needs your judgment.",
   strong_fit: "Every check passed.",
 } as const;

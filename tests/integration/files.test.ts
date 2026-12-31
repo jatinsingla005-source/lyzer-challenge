@@ -375,14 +375,19 @@ describe("deciding", () => {
     expect(await readFile(db, people.underwriter, file.id)).toMatchObject({ replyNotSent: false });
   });
 
-  it("S33 blocks a quote above authority or outside appetite, and a referral leads to a decision", async () => {
+  it("S33 lets an underwriter quote above their limit or outside appetite, says so first, and a referral leads to a decision", async () => {
     const outside = await newWorkspace(db);
     await sentFile(db, outside.people.assistant, outside.file, factsWith({ "locations.1.state": "TX" }));
-    await expect(act(db, outside.people.underwriter, "quote", outside.file, { reason: "Please" })).rejects.toMatchObject({ why: "appetite" });
+    expect(await readFile(db, outside.people.underwriter, outside.file.id)).toMatchObject({ quoteNotice: "This is outside the appetite guide. You can still quote it." });
+    expect(await act(db, outside.people.underwriter, "quote", outside.file, { reason: "Worth it" })).toMatchObject({ status: "decided" });
+
+    const large = await newWorkspace(db);
+    await sentFile(db, large.people.assistant, large.file, above);
+    expect(await readFile(db, large.people.underwriter, large.file.id)).toMatchObject({ quoteNotice: expect.stringMatching(/above your usual limit of \$25m\. You can still quote it\.$/) });
+    expect(await act(db, large.people.underwriter, "quote", large.file, { reason: "I know this business" })).toMatchObject({ status: "decided" });
 
     const { file, people } = await newWorkspace(db);
     await sentFile(db, people.assistant, file, above);
-    await expect(act(db, people.underwriter, "quote", file, { reason: "Please" })).rejects.toMatchObject({ why: "authority" });
     const referred = await act(db, people.underwriter, "refer", file, { reason: "Above my limit", email: letter });
     expect(referred).toMatchObject({ status: "with_senior", seniorId: people.senior_underwriter.id, referredBy: people.underwriter.id });
     expect((await emailsOf(file)).at(-1)).toMatchObject({ kind: "referred", status: "sent" });

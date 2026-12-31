@@ -75,7 +75,7 @@ export const isAssigned = (person: Person, { assigned }: FileAccess) =>
 export type Refusal = {
   allowed: false;
   /** "hidden" must look the same as a file that doesn't exist. */
-  why: "hidden" | "role" | "status" | "authority" | "appetite" | "not_yours";
+  why: "hidden" | "role" | "status" | "not_yours";
   message: string;
 };
 /** "hold" means an agent asked, and a person has to approve it. */
@@ -103,24 +103,20 @@ function decidable(person: Person, file: FileAccess): Permission {
     : YES;
 }
 
-function quotable(person: Person, file: FileAccess): Permission {
-  const decision = decidable(person, file);
-  if (decision.allowed !== true) return decision;
+/** What an underwriter should know before quoting. It never stops them: the decision is theirs. */
+export function quoteNotice(person: Person, file: FileAccess): string | null {
+  if (person.role !== "underwriter") return null;
   const failed = new Set(file.failedRules.map(categoryOf));
-  if (person.role === "underwriter") {
-    if (failed.has("appetite")) return refuse("appetite", "This is outside the appetite guide. You can decline it or refer it.");
-    if (failed.has("referral")) return refuse("authority", "This is above your authority. Refer it to a senior underwriter.");
-  }
-  if (person.authorityLimit !== null) {
-    if (file.totalValue === null) return refuse("authority", "The total insured value isn't known, so this can't be quoted.");
-    if (file.totalValue > person.authorityLimit) {
-      return refuse(
-        "authority",
-        `The total insured value of ${formatDollars(file.totalValue)} is above your limit of ${formatDollars(person.authorityLimit)}.`,
-      );
-    }
-  }
-  return YES;
+  const concern = failed.has("appetite")
+    ? "This is outside the appetite guide."
+    : file.totalValue === null
+      ? "The total insured value isn't known."
+      : person.authorityLimit !== null && file.totalValue > person.authorityLimit
+        ? `The total insured value of ${formatDollars(file.totalValue)} is above your usual limit of ${formatDollars(person.authorityLimit)}.`
+        : failed.has("referral")
+          ? "The guide suggests referring this."
+          : null;
+  return concern && `${concern} You can still quote it.`;
 }
 
 function reopenable(person: Person, file: FileAccess): Permission {
@@ -174,7 +170,7 @@ const RULES = {
   /** A question about the report. The answer changes nothing. */
   ask: { roles: ["assistant", "underwriter", "senior_underwriter"], needsFullView: true, check: askable },
   send_to_underwriter: { roles: ["assistant"], statuses: ["ready_to_send"], check: notUpdating },
-  quote: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: quotable },
+  quote: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },
   decline: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },
   acknowledge_concern: { roles: ["underwriter", "senior_underwriter"], statuses: DECIDING, check: decidable },
   reopen: { roles: ["underwriter", "senior_underwriter"], statuses: ["decided"], check: reopenable },

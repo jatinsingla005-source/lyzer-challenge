@@ -20,15 +20,15 @@ type Choice = (typeof CHOICES)[number]["value"];
 export function DecisionForm({
   file,
   actions,
-  whyNoQuote,
+  quoteNotice,
   unread,
   condition,
   referral,
 }: {
   file: FileRef;
   actions: readonly Action[];
-  /** Shown under the buttons when this person can't quote. */
-  whyNoQuote: string | null;
+  /** Shown under the buttons when a quote goes past the usual limits. */
+  quoteNotice: string | null;
   /** Serious concerns that still have to be acknowledged. The first one gets the focus. */
   unread: readonly string[];
   /** The condition of the quote the agent recommends. It goes with a quote unless the person changes it. */
@@ -40,8 +40,7 @@ export function DecisionForm({
   const [conditions, setConditions] = useState(condition);
   const [tell, setTell] = useState(false);
   const [letter, setLetter] = useState(referral);
-  const canQuote = actions.includes("quote");
-  const extra = canQuote ? "Add a note or condition" : "Add a note";
+  const extra = "Add a note or condition";
   const reason = note.trim() ? { reason: note } : {};
 
   function decide(choice: Choice) {
@@ -59,12 +58,11 @@ export function DecisionForm({
   return (
     <section aria-label="Your decision" className="grid gap-2">
       <div className="grid auto-cols-fr grid-flow-col gap-2">
-        {CHOICES.filter(({ value }) => value === "quote" || actions.includes(value)).map(({ value, label, variant }) => (
+        {CHOICES.filter(({ value }) => actions.includes(value)).map(({ value, label, variant }) => (
           <Button
             key={value}
             variant={variant}
-            aria-describedby={value === "quote" && whyNoQuote ? "why-no-quote" : undefined}
-            disabled={!actions.includes(value)}
+            aria-describedby={value === "quote" && quoteNotice ? "quote-notice" : undefined}
             pendingLabel={running === value ? "Saving" : undefined}
             onClick={() => decide(value)}
           >
@@ -72,9 +70,9 @@ export function DecisionForm({
           </Button>
         ))}
       </div>
-      {whyNoQuote && (
-        <p id="why-no-quote" className="text-sm text-ink-muted">
-          {whyNoQuote}
+      {quoteNotice && (
+        <p id="quote-notice" className="text-sm text-ink-muted">
+          {quoteNotice}
         </p>
       )}
       <Problem>{problem}</Problem>
@@ -93,9 +91,7 @@ export function DecisionForm({
       >
         <div className="grid gap-4">
           <Textarea label="Note" rows={3} hint="For our record. The broker doesn't see it." value={note} onChange={(event) => setNote(event.target.value)} />
-          {canQuote && (
-            <Textarea label="Conditions of a quote" rows={3} hint="These go into the broker's email." value={conditions} onChange={(event) => setConditions(event.target.value)} />
-          )}
+          <Textarea label="Conditions of a quote" rows={3} hint="These go into the broker's email." value={conditions} onChange={(event) => setConditions(event.target.value)} />
           {actions.includes("refer") && (
             <label className="flex min-h-6 items-center gap-3 text-sm">
               <input type="checkbox" className="size-4 accent-brand" checked={tell} onChange={(event) => setTell(event.target.checked)} />

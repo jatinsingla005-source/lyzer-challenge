@@ -61,7 +61,8 @@ test("each role's main work can be done with the keyboard alone", async ({ page 
   await press(page, page.getByRole("link", { name: LARGE }));
   await expect(heading(page)).toHaveText(LARGE);
   await expect(page.getByRole("region", { name: "Recommendation" }).getByRole("paragraph").first()).toHaveText("Refer");
-  await expect(button(page, "Quote")).toBeDisabled();
+  await expect(button(page, "Quote")).toBeEnabled();
+  await expect(button(page, "Quote")).toHaveAccessibleDescription(/You can still quote it\.$/);
   await press(page, button(page, "Refer"));
   await expect(button(page, "Refer")).toHaveCount(0);
 
