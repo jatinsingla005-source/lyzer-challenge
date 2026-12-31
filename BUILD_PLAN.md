@@ -293,6 +293,7 @@ flowchart TB
 .
 ├── ASSUMPTIONS.md             what we assumed, for Tarnfield to confirm
 ├── BUILD_PLAN.md
+├── EVALS.md                   how the agents were tested, and the scores
 ├── README.md
 ├── .github/
 │   ├── copilot-instructions.md

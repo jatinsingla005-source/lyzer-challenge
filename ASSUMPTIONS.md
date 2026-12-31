@@ -72,4 +72,4 @@ Flood and earthquake risk is what the papers say. We don't look it up.
 
 ## What the accuracy scores rest on
 
-We wrote both the test papers and the right answers, so real submissions will be messier. The current agents have had a practice round, but not the final test. The README has [the scores](README.md#how-accurate-it-is) and [the known limits](README.md#known-limits).
+We wrote both the test papers and the right answers, so real submissions will be messier. The current agents have had a practice round, but not the final test. [EVALS.md](EVALS.md) has the scores, and the README has [the known limits](README.md#known-limits).

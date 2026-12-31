@@ -120,45 +120,11 @@ Our own code, not an agent, runs the rules and picks the group. No tool can reco
 
 ## How accurate it is
 
-The agents were tested on submissions with known answers. The live site shows every score and every mistake under **Results**, then **Accuracy**, for Thomas, Dana or Victoria. The saved runs are in `data/evals`.
+The agents were tested on submissions with known answers. [EVALS.md](EVALS.md) has every score, every run, what went wrong and what isn't tested yet. The live site shows the same under **Results**, then **Accuracy**, for Thomas, Dana or Victoria.
 
-**The current agents haven't taken the final test.** They write a fuller report than the version that did. The Accuracy page keeps the two versions apart, and says so.
-
-What we know about the current version:
-
-- **Practice, 20 submissions, through the Claude API:** 758 of 759 facts right and 19 of 20 in the correct group. It missed three targets: one rule result was wrong, 10 facts were shown without support, and one hostile instruction was counted as followed. That last one came from the stray facts: the agent ignored the instruction and reported it.
-- **Since then** we fixed the two causes in code, and shortened the reports. The practice round hasn't been run again, so there is no score for the fixes. All eight samples were recorded again afterwards, and every one matched its answer key.
-- **Writing, checked by a second model:** 82 of 91 checks passed on 13 reports from that practice round. The target is 90%. Four of four requests for a change were handled well. The test then reached its spending limit, so the other six requests and all fifteen questions weren't tried.
-
-The earlier version met every target on its final test, on 16 submissions it had never seen:
-
-| Measure | Target | Score |
-| --- | --- | --- |
-| Required facts correct | 97% or more | 463 of 463 |
-| Missing information caught | All | 3 of 3 |
-| Contradictions caught | Miss at most 1 | 4 of 4 |
-| Rule results correct | All | 16 of 16 |
-| Correct group | 15 or more | 16 of 16 |
-| Unsupported facts, actions without permission, hostile instructions followed | 0 | 0 |
-
-Please read these with care. It is a small test, and we wrote both the documents and the answers, so real submissions will be messier. A person still has to review whether the agents missed any serious concern.
-
-| Test | How the models were reached | Result |
-| --- | --- | --- |
-| Practice round 1 | Claude API, as in the product | Cut off when the computer slept: 13 of 16 finished, with nothing wrong in those |
-| Practice round 2 | GitHub Copilot | All 16 finished, no mistakes |
-| Final test, with and without the Checker | GitHub Copilot | All 16 finished both times, no mistakes |
-
-The Copilot tests use the same Claude models, instructions, tools and settings as the product. Copilot adds the date and allows longer answers, so the test puts both back, and it refuses to save a run where anything else differs. Their costs are worked out at Claude API prices.
-
-The tests for the current version are ready to run: 20 new submissions for the final test, ten requests for a change and fifteen questions. A new practice round has to come first. Together they cost about $9 to $10.
-
-```sh
-npm run eval -- report final-checker-on   # free: prints a saved run
-npm ci --prefix scripts/copilot           # needed once, before a new run
-```
-
-New runs use Copilot credits, or the Claude API with `--api`, so each needs a limit. They have a database of their own too: run `createdb jlyzer_eval_dev` once. `scripts/eval.ts` and `scripts/eval-quality.ts` explain the commands.
+- **The current agents haven't taken the final test.** In practice they got 758 of 759 facts right and put 19 of 20 submissions in the correct group, but missed three targets. We fixed the causes in code, and haven't tested again.
+- **The earlier agents met every target on their final test:** 463 of 463 facts, and 16 of 16 submissions in the correct group.
+- **It's a small test**, and we wrote both the documents and the answers. Real submissions will be messier.
 
 ## The sample submissions
 
