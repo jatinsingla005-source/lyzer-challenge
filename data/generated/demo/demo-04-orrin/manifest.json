@@ -33,6 +33,26 @@
     },
     {
       "document": "application",
+      "key": "insured.startedYear",
+      "value": 1996,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1996",
+        "printed": "1996"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "58 full time",
+      "place": {
+        "page": 1,
+        "line": "Owner Lucille Orrin Employees 58 full time",
+        "printed": "58 full time"
+      }
+    },
+    {
+      "document": "application",
       "key": "insured.annualSales",
       "value": 11200000,
       "place": {
@@ -53,6 +73,20 @@
     },
     {
       "document": "application",
+      "key": "insured.description",
+      "value": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine",
+          "trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the",
+          "rooms. Staff are on site day and night, and a refrigeration engineer is employed full time."
+        ],
+        "printed": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time."
+      }
+    },
+    {
+      "document": "application",
       "key": "cover.start",
       "value": "2027-02-10",
       "place": {
@@ -69,6 +103,330 @@
         "page": 1,
         "line": "Effective date 02/10/2027 Total insured value $11,500,000",
         "printed": "$11,500,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 25000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "$25,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "$25,000",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail $25,000 Business income Not requested",
+        "printed": "$25,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail $25,000 Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature."
+        ],
+        "printed": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation."
+        ],
+        "printed": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2026 - 02/10/2027 Prairie State Casualty CPP 0893-26 $41,200",
+        "printed": "02/10/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2026 - 02/10/2027 Prairie State Casualty CPP 0893-26 $41,200",
+        "printed": "02/10/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/10/2026 - 02/10/2027 Prairie State Casualty CPP 0893-26 $41,200",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 41200,
+      "place": {
+        "page": 1,
+        "line": "02/10/2026 - 02/10/2027 Prairie State Casualty CPP 0893-26 $41,200",
+        "printed": "$41,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2025 - 02/10/2026 Prairie State Casualty CPP 0893-25 $40,100",
+        "printed": "02/10/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2025 - 02/10/2026 Prairie State Casualty CPP 0893-25 $40,100",
+        "printed": "02/10/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/10/2025 - 02/10/2026 Prairie State Casualty CPP 0893-25 $40,100",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 40100,
+      "place": {
+        "page": 1,
+        "line": "02/10/2025 - 02/10/2026 Prairie State Casualty CPP 0893-25 $40,100",
+        "printed": "$40,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2024 - 02/10/2025 Prairie State Casualty CPP 0893-24 $38,800",
+        "printed": "02/10/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2024 - 02/10/2025 Prairie State Casualty CPP 0893-24 $38,800",
+        "printed": "02/10/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/10/2024 - 02/10/2025 Prairie State Casualty CPP 0893-24 $38,800",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 38800,
+      "place": {
+        "page": 1,
+        "line": "02/10/2024 - 02/10/2025 Prairie State Casualty CPP 0893-24 $38,800",
+        "printed": "$38,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2023 - 02/10/2024 Prairie State Casualty CPP 0893-23 $33,900",
+        "printed": "02/10/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2023 - 02/10/2024 Prairie State Casualty CPP 0893-23 $33,900",
+        "printed": "02/10/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/10/2023 - 02/10/2024 Prairie State Casualty CPP 0893-23 $33,900",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 33900,
+      "place": {
+        "page": 1,
+        "line": "02/10/2023 - 02/10/2024 Prairie State Casualty CPP 0893-23 $33,900",
+        "printed": "$33,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2022 - 02/10/2023 Prairie State Casualty CPP 0893-22 $32,700",
+        "printed": "02/10/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-10",
+      "place": {
+        "page": 1,
+        "line": "02/10/2022 - 02/10/2023 Prairie State Casualty CPP 0893-22 $32,700",
+        "printed": "02/10/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/10/2022 - 02/10/2023 Prairie State Casualty CPP 0893-22 $32,700",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 32700,
+      "place": {
+        "page": 1,
+        "line": "02/10/2022 - 02/10/2023 Prairie State Casualty CPP 0893-22 $32,700",
+        "printed": "$32,700"
       }
     },
     {
@@ -123,6 +481,26 @@
     },
     {
       "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2003",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.yearBuilt",
       "value": 2003,
       "place": {
@@ -173,12 +551,102 @@
     },
     {
       "document": "application",
+      "key": "locations.1.roof",
+      "value": "EPDM membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2018",
+        "printed": "EPDM membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2018,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.lastUpdateYear",
       "value": 2018,
       "place": {
         "page": 2,
         "line": "Roof EPDM membrane Roof replaced 2018",
         "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2018",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2018",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2018",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "150 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "150 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "0.9 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "0.9 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+        "printed": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft."
       }
     },
     {
@@ -228,6 +696,15 @@
     },
     {
       "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.1.construction",
       "value": "Masonry non-combustible",
       "place": {
@@ -255,11 +732,29 @@
     },
     {
       "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2018,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.1.sprinklers",
       "value": "yes",
       "place": {
         "sheet": "Schedule",
         "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
       }
     },
     {
@@ -332,12 +827,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "PSC-2402-00316 02/11/2024 02/11/2024 Closed 1 Ammonia leak from refrigeration plant 287,600 22,400 0 310,000",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.1.amount",
       "value": 310000,
       "place": {
         "page": 1,
         "line": "PSC-2402-00316 02/11/2024 02/11/2024 Closed 1 Ammonia leak from refrigeration plant 287,600 22,400 0 310,000",
         "printed": "310,000"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold. Closed 11/14/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "PSC-2402-00316: Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold. Closed 11/14/2024."
+        ],
+        "printed": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold. Closed 11/14/2024."
       }
     },
     {
@@ -366,6 +883,24 @@
       "place": {
         "line": "Effective: 2/10/2027",
         "printed": "2/10/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 41200,
+      "place": {
+        "line": "Current insurer: Prairie State Casualty, expiring premium $41,200",
+        "printed": "$41,200"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "at or below expiring",
+      "place": {
+        "line": "Target premium: at or below expiring",
+        "printed": "at or below expiring"
       }
     }
   ]

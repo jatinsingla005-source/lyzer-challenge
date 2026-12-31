@@ -4,6 +4,8 @@ import type { FactValue } from "../../../src/domain/facts";
 /** Where a fact is printed. `line` is the whole printed line, `printed` the value within it. */
 export type Place =
   | { page: number; line: string; printed: string }
+  /** A description that runs over several lines. */
+  | { page: number; lines: string[]; printed: string }
   | { line: string; printed: string }
   | { sheet: string; cell: string };
 

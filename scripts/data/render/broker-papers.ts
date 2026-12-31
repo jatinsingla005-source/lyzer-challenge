@@ -1,6 +1,5 @@
 import ExcelJS from "exceljs";
-import { type CaseTruth, QUESTIONS } from "../../../src/domain/case-truth";
-import { yearOf } from "../../../src/domain/dates";
+import { type CaseTruth, policyTerms, QUESTIONS, REPORTED_QUESTIONS } from "../../../src/domain/case-truth";
 import type { FactValue } from "../../../src/domain/facts";
 import { made, type Rendered, steady } from "./documents";
 import { type Pack, type PackLayoutId, PACKS } from "./packs";
@@ -27,13 +26,6 @@ const showFrom = (ledger: Ledger, print: (value: FactValue) => string = String) 
   return value === undefined ? undefined : { text: print(value), fact: key };
 };
 
-/** The policy terms from the start of the loss history to the one running now, oldest first. */
-function termsOf({ coverStart, history }: CaseTruth): { start: string; end: string }[] {
-  const at = (years: number) => `${yearOf(coverStart) - years}${coverStart.slice(4)}`;
-  const terms: { start: string; end: string }[] = [];
-  for (let years = 1; years === 1 || at(years - 1) > history.from; years += 1) terms.unshift({ start: at(years), end: at(years - 1) });
-  return terms;
-}
 const policyNumber = (prefix: string, start: string) => `${prefix}-${start.slice(2, 4)}`;
 
 export async function packApplication(truth: CaseTruth): Promise<Rendered> {
@@ -52,35 +44,44 @@ export async function packApplication(truth: CaseTruth): Promise<Rendered> {
 
   paper.bar("Applicant");
   paper.row([["Named insured", show("insured.name")]], 1);
-  paper.row([["Entity type", plain(details.entity)], ["In business since", plain(details.started)]]);
-  paper.row([["Owner", plain(insured.owner)], ["Employees", plain(details.employees)]]);
+  paper.row([["Entity type", plain(details.entity)], ["In business since", show("insured.startedYear")]]);
+  paper.row([["Owner", plain(insured.owner)], ["Employees", show("insured.employees")]]);
   paper.row([["Annual sales", amount("insured.annualSales")], ["Industry code", plain(details.industry)]]);
   paper.row([["Nature of business", show("insured.operations")]], 1);
 
   paper.bar("Description of operations");
-  paper.text(details.operations);
+  const description = ledger.value("insured.description");
+  if (description !== undefined) paper.text(String(description), { fact: "insured.description" });
 
   paper.bar("Coverage requested");
   paper.row([["Effective date", day("cover.start")], ["Total insured value", amount("values.statedTotal")]]);
-  paper.row([["Valuation", plain("Replacement cost")], ["Causes of loss", plain("Special form")]]);
-  paper.row([["Coinsurance", plain("90%")], ["Deductible", plain(money(details.deductible))]]);
-  paper.row([["Wind and hail", plain(details.windAndHail)], ["Business income", plain("Not requested")]]);
+  paper.row([["Valuation", show("terms.valuation")], ["Causes of loss", show("terms.causesOfLoss")]]);
+  paper.row([["Coinsurance", show("terms.coinsurance")], ["Deductible", amount("terms.deductible")]]);
+  paper.row([["Wind and hail", show("terms.windAndHail")], ["Business income", show("terms.businessIncome")]]);
 
   paper.bar("General information");
   Object.entries(QUESTIONS).forEach(([key, question], index) => {
     const answer = details.yes[key as keyof typeof QUESTIONS];
-    paper.row([[`${index + 1}. ${question}`, plain(answer ? "Yes" : "No")]], 1, 330);
-    if (answer) paper.text(`Explanation: ${answer}`);
+    const reported = REPORTED_QUESTIONS.some((each) => each === key);
+    paper.row([[`${index + 1}. ${question}`, reported ? showFrom(ledger, (value) => (value === "yes" ? "Yes" : "No"))(`risk.${key}`) : plain(answer ? "Yes" : "No")]], 1, 330);
+    if (answer) paper.text(answer, { label: "Explanation: ", ...(reported ? { fact: `risk.${key}Detail` } : {}) });
   });
 
   paper.bar("Prior insurance", 90);
-  const terms = termsOf(truth).toReversed().slice(0, details.premiums.length);
+  const terms = policyTerms(truth).slice(0, details.premiums.length);
+  const policy = (row: number, field: string) => `policies.${row + 1}.${field}`;
   paper.table(
     [
-      { label: "Policy term", cell: (row) => plain(`${date(terms[row]!.start)} - ${date(terms[row]!.end)}`) },
-      { label: "Insurer", cell: () => plain(history.insurer) },
+      {
+        label: "Policy term",
+        cell: (row) => {
+          const [start, end] = [date(terms[row]!.start), date(terms[row]!.end)];
+          return { text: `${start} - ${end}`, also: [{ fact: policy(row, "start"), printed: start }, { fact: policy(row, "end"), printed: end }] };
+        },
+      },
+      { label: "Insurer", cell: (row) => show(policy(row, "insurer")) ?? plain("-") },
       { label: "Policy number", cell: (row) => plain(policyNumber(details.policy, terms[row]!.start)) },
-      { label: "Premium", right: true, cell: (row) => plain(money(details.premiums[row]!)) },
+      { label: "Premium", right: true, cell: (row) => amount(policy(row, "premium")) ?? plain("-") },
     ],
     terms.length,
   );
@@ -102,19 +103,20 @@ export async function packApplication(truth: CaseTruth): Promise<Rendered> {
   }
 
   locations.forEach((_, index) => {
-    const more = details.locations[index]!;
     const key = (field: string) => `locations.${index + 1}.${field}`;
+    const roofYear = show(key("roofYear"));
+    const updated = ledger.value(key("lastUpdateYear"));
     paper.bar(`Location ${index + 1}, building 1`, 150);
     paper.row([["Address", show(key("address"))]], 1);
     paper.row([["Occupied as", show(key("use"))], ["Interest", plain("Owner, 100% occupied")]]);
-    paper.row([["Construction", show(key("construction"))], ["Protection class", plain(more.protectionClass)]]);
-    paper.row([["Stories", plain(more.stories)], ["Year built", show(key("yearBuilt"))]]);
+    paper.row([["Construction", show(key("construction"))], ["Protection class", show(key("protectionClass"))]]);
+    paper.row([["Stories", show(key("stories"))], ["Year built", show(key("yearBuilt"))]]);
     paper.row([["Area (sq ft)", showFrom(ledger, (value) => number(Number(value)))(key("floorArea"))], ["Sprinklered", showFrom(ledger, (value) => ({ yes: "Yes", partial: "Partial", no: "No" })[String(value)]!)(key("sprinklers"))]]);
     paper.row([["Building limit", amount(key("buildingValue"))], ["Contents limit", amount(key("contentsValue"))]]);
-    paper.row([["Roof", plain(more.roof)], ["Roof replaced", show(key("lastUpdateYear")) ?? plain("Original")]]);
-    paper.row([["Wiring", plain(more.wiring)], ["Plumbing", plain(more.plumbing)], ["Heating", plain(more.heating)]], 3);
-    paper.row([["Hydrant", plain(more.hydrant)], ["Fire station", plain(more.fireStation)], ["Alarms", plain(more.alarms)]], 3);
-    paper.row([["Exposures", plain(more.exposures)]], 1);
+    paper.row([["Roof", show(key("roof"))], ["Roof replaced", roofYear && { ...roofYear, ...(updated === undefined ? {} : { also: [{ fact: key("lastUpdateYear"), printed: String(updated) }] }) }]]);
+    paper.row([["Wiring", show(key("wiring"))], ["Plumbing", show(key("plumbing"))], ["Heating", show(key("heating"))]], 3);
+    paper.row([["Hydrant", show(key("hydrant"))], ["Fire station", show(key("fireStation"))], ["Alarms", show(key("alarms"))]], 3);
+    paper.row([["Exposures", show(key("exposures"))]], 1);
   });
 
   paper.space(8);
@@ -135,7 +137,7 @@ export async function packClaims(truth: CaseTruth): Promise<Rendered> {
   paper.row([["Named insured", show("insured.name")], [valuedOn, day("history.valuedOn")]]);
   paper.row([["Producer", plain(truth.broker.firm)], [from, day("history.from")]]);
 
-  for (const { start, end } of termsOf(truth)) {
+  for (const { start, end } of policyTerms(truth).toReversed()) {
     paper.bar(`Policy ${policyNumber(details.policy, start)}    Term ${date(start)} - ${date(end)}    Property`, 70);
     const inTerm = claims.flatMap((claim, index) => (claim.date >= start && claim.date < end ? [index] : []));
     if (!inTerm.length) paper.text(none);
@@ -151,7 +153,7 @@ export async function packClaims(truth: CaseTruth): Promise<Rendered> {
           { label: columns.date, cell: (row) => day(key(row, "date")) ?? plain("-") },
           { label: columns.reported, cell: (row) => plain(date(more(row).reported)) },
           { label: columns.status, cell: (row) => showFrom(ledger, (value) => (value === "open" ? "Open" : "Closed"))(key(row, "status")) ?? plain("-") },
-          { label: columns.location, cell: (row) => plain(more(row).location) },
+          { label: columns.location, cell: (row) => show(key(row, "location")) ?? plain("-") },
           { label: columns.cause, cell: (row) => plain(claim(row).cause) },
           { label: columns.paid, right: true, cell: (row) => plain(isOpen(row) ? 0 : number(rest(row))) },
           { label: columns.expense, right: true, cell: (row) => plain(number(more(row).expense)) },
@@ -161,7 +163,8 @@ export async function packClaims(truth: CaseTruth): Promise<Rendered> {
         inTerm.length,
       );
       inTerm.forEach((_, row) => {
-        paper.text(`${more(row).number}: ${more(row).description}`);
+        const description = ledger.value(key(row, "description"));
+        if (description !== undefined) paper.text(String(description), { fact: key(row, "description"), label: `${more(row).number}: ` });
         if (claim(row).claimant) paper.text(`Claimant: ${claim(row).claimant}`);
       });
     }
@@ -218,12 +221,15 @@ export async function packValues(truth: CaseTruth): Promise<Rendered> {
       if (graded !== undefined) {
         cell.value = field === "sprinklers" ? wording.sprinklers[graded as "yes" | "partial" | "no"] : graded;
         ledger.record(key, { sheet: wording.sheet, cell: cell.address });
+        // The roof column says both when the roof was replaced and when the building was last updated.
+        const roofYear = `locations.${index + 1}.roofYear`;
+        if (field === "lastUpdateYear" && ledger.value(roofYear) !== undefined) ledger.record(roofYear, { sheet: wording.sheet, cell: cell.address });
       } else if (field === "number") cell.value = index + 1;
       else if (field === "building") cell.value = 1;
       else if (field === "iso") cell.value = ISO_CLASS[location.construction]!;
       else if (field === "total" && total(index) !== undefined) cell.value = { formula: `${building}+${contents}`, result: total(index)! };
       else if (field === "perFoot") cell.value = { formula: `ROUND(${building}/${area},0)`, result: Math.round(location.buildingValue / location.floorArea) };
-      else if (field === "name" || field === "county" || field === "stories" || field === "protectionClass" || field === "comment") cell.value = more[field] ?? null;
+      else if (field === "name" || field === "county" || field === "comment") cell.value = more[field] ?? null;
       if (MONEY_COLUMNS.includes(field)) cell.numFmt = '"$"#,##0';
       if (field === "floorArea") cell.numFmt = "#,##0";
     });

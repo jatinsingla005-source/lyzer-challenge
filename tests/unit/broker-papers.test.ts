@@ -40,9 +40,15 @@ function perfectReading({ id }: CaseTruth, email: { subject: string; text: strin
   const cells = facts.flatMap(({ key, place }) => ("cell" in place && key.startsWith("locations.") ? [{ key, cell: place.cell }] : []));
   const part = (key: string, index: number) => key.split(".")[index]!;
   return {
-    readings: facts.flatMap(({ document, key, value, place }) => {
+    readings: facts.flatMap(({ document, key, value, place }): ReaderOutput["readings"] => {
       if ("cell" in place && key.startsWith("locations.")) return [];
       const lines = document === "email" ? messageLines(email) : papers.get(id)![document];
+      if ("lines" in place) {
+        const at = lines.findIndex((line, index) => line.page === place.page && place.lines.every((each, offset) => lines[index + offset]?.text === each));
+        if (at < 0) throw new Error(`${id}: ${key} isn't where the answer key says.`);
+        const cite = (line: ParsedLine) => `D${DOCUMENTS.indexOf(document as "application") + 1}-${line.line}`;
+        return [{ key, printed: place.printed, value: String(value), source: cite(lines[at]!), through: cite(lines[at + place.lines.length - 1]!), unit: "one" as const, unitSource: null }];
+      }
       const found = lines.find((line) => ("cell" in place ? line.line === `S1-${place.cell}` : line.text === place.line && (!("page" in place) || line.page === place.page)));
       if (!found) throw new Error(`${id}: ${key} isn't where the answer key says.`);
       const source = `${document === "email" ? "E1" : `D${DOCUMENTS.indexOf(document) + 1}`}-${found.line}`;
@@ -140,6 +146,52 @@ describe.each(demo.map((truth) => [truth.id, truth] as const))("the papers for %
   });
 });
 
+describe("the answer key of full papers", () => {
+  const kessler = demo.find(({ id }) => id === "demo-07-kessler")!;
+  const valueOf = (key: string) => expectedFacts(kessler).find((fact) => fact.key === key)?.values.map(({ value }) => value);
+
+  it.each([
+    ["insured.startedYear", 1958],
+    ["insured.employees", "67 full time"],
+    ["insured.description", kessler.details!.operations],
+    ["risk.catastrophe", "no"],
+    ["risk.flammables", "yes"],
+    ["risk.flammablesDetail", "Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets."],
+    ["terms.deductible", 10_000],
+    ["terms.businessIncome", "Not requested"],
+    ["premium.expiring", 52_300],
+    ["premium.target", "about $48,000, with a $25,000 deductible if that helps"],
+    ["policies.1.start", "2026-02-05"],
+    ["policies.1.end", "2027-02-05"],
+    ["policies.1.premium", 52_300],
+    ["policies.5.premium", 33_600],
+    ["locations.1.roof", "Built-up on wood deck"],
+    ["locations.1.roofYear", 1998],
+    ["locations.1.plumbing", "Original"],
+    ["locations.1.protectionClass", 3],
+    ["history.claims.2.location", 1],
+    ["history.claims.2.description", "Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024."],
+  ])("gives %s", (key, value) => expect(valueOf(key)).toEqual([value]));
+
+  it("has no explanation for a question answered no, and no sixth policy", () => {
+    expect(valueOf("risk.catastropheDetail")).toBeUndefined();
+    expect(valueOf("policies.6.start")).toBeUndefined();
+  });
+
+  it("says Original for a roof that was never replaced", () => {
+    const original = demo.flatMap(({ locations, details }) => (details ? locations : [])).filter(({ lastUpdateYear }) => !lastUpdateYear);
+    expect(original.length).toBeGreaterThan(0);
+    const values = demo.flatMap((truth) => expectedFacts(truth).filter(({ key }) => key.endsWith(".roofYear")).flatMap(({ values: all }) => all.map(({ value }) => value)));
+    expect(values.filter((value) => value === "Original")).toHaveLength(original.length);
+  });
+
+  it("leaves out a detail that a case says is missing", () => {
+    const without = { ...kessler, leftOut: ["terms.deductible", "locations.1.roofYear"] };
+    expect(expectedFacts(without).map(({ key }) => key)).not.toContain("terms.deductible");
+    expect(expectedFacts(without).map(({ key }) => key)).not.toContain("locations.1.roofYear");
+  });
+});
+
 it("still hides Delmar's gap in every paper", () => {
   const delmar = demo.find(({ id }) => id === "demo-02-delmar")!;
   const everything = [...Object.values(papers.get(delmar.id)!).flat().map(({ text }) => text), emailOf(delmar.id)].join("\n");
@@ -160,6 +212,19 @@ describe("the check made while recording real answers", () => {
   it("says nothing when the answers match, before and after the broker's reply", () => {
     expect(differences(orrin, found(orrin.expected), false)).toEqual([]);
     expect(differences(orrin, found(orrin.reply!.expected), true)).toEqual([]);
+  });
+
+  it("accepts a description that leaves off a few words, but not one that leaves out most of it", () => {
+    const say = (value: string) => found(orrin.expected, { facts: expectedFacts(orrin).map((fact) => (fact.key === "insured.description" ? { ...fact, values: [{ value, sources: [] }] } : fact)) });
+    const whole = orrin.details!.operations;
+    expect(differences(orrin, say(whole.slice(0, -20).toUpperCase()), false)).toEqual([]);
+    expect(differences(orrin, say(whole.slice(0, 30)), false)).not.toEqual([]);
+    expect(differences(orrin, say(`${whole.slice(0, -20)} and rockets`), false)).not.toEqual([]);
+  });
+
+  it("names a wrong roof year", () => {
+    const facts = expectedFacts(orrin).map((fact) => (fact.key === "locations.1.roofYear" ? { ...fact, values: [{ value: 1901, sources: [] }] } : fact));
+    expect(differences(orrin, found(orrin.expected, { facts }), false).join("\n")).toMatch(/locations\.1\.roofYear: expected .*, found 1901/);
   });
 
   it("names a wrong fact, a failed rule and a wrong result", () => {

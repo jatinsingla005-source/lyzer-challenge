@@ -33,6 +33,26 @@
     },
     {
       "document": "application",
+      "key": "insured.startedYear",
+      "value": 1994,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1994",
+        "printed": "1994"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "286 full time, 90 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Cordelia Benning Employees 286 full time, 90 part time",
+        "printed": "286 full time, 90 part time"
+      }
+    },
+    {
+      "document": "application",
       "key": "insured.annualSales",
       "value": 19800000,
       "place": {
@@ -53,6 +73,20 @@
     },
     {
       "document": "application",
+      "key": "insured.description",
+      "value": "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with live music, casino, spa or water park, and no long-term residents.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and",
+          "Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with",
+          "live music, casino, spa or water park, and no long-term residents."
+        ],
+        "printed": "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with live music, casino, spa or water park, and no long-term residents."
+      }
+    },
+    {
+      "document": "application",
       "key": "cover.start",
       "value": "2027-04-01",
       "place": {
@@ -69,6 +103,318 @@
         "page": 1,
         "line": "Effective date 04/01/2027 Total insured value $62,000,000",
         "printed": "$62,000,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 25000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "$25,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "1% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "1% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Brand safety standards, quarterly fire drills, and an engineer on call at every hotel.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Brand safety standards, quarterly fire drills, and an engineer on call at every hotel."
+        ],
+        "printed": "Brand safety standards, quarterly fire drills, and an engineer on call at every hotel."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2026 - 04/01/2027 Continental Lakes Insurance CLI 50344-26 $148,500",
+        "printed": "04/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2026 - 04/01/2027 Continental Lakes Insurance CLI 50344-26 $148,500",
+        "printed": "04/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "04/01/2026 - 04/01/2027 Continental Lakes Insurance CLI 50344-26 $148,500",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 148500,
+      "place": {
+        "page": 1,
+        "line": "04/01/2026 - 04/01/2027 Continental Lakes Insurance CLI 50344-26 $148,500",
+        "printed": "$148,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2025 - 04/01/2026 Continental Lakes Insurance CLI 50344-25 $139,200",
+        "printed": "04/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2025 - 04/01/2026 Continental Lakes Insurance CLI 50344-25 $139,200",
+        "printed": "04/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "04/01/2025 - 04/01/2026 Continental Lakes Insurance CLI 50344-25 $139,200",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 139200,
+      "place": {
+        "page": 1,
+        "line": "04/01/2025 - 04/01/2026 Continental Lakes Insurance CLI 50344-25 $139,200",
+        "printed": "$139,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2024 - 04/01/2025 Continental Lakes Insurance CLI 50344-24 $131,000",
+        "printed": "04/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2024 - 04/01/2025 Continental Lakes Insurance CLI 50344-24 $131,000",
+        "printed": "04/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "04/01/2024 - 04/01/2025 Continental Lakes Insurance CLI 50344-24 $131,000",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 131000,
+      "place": {
+        "page": 1,
+        "line": "04/01/2024 - 04/01/2025 Continental Lakes Insurance CLI 50344-24 $131,000",
+        "printed": "$131,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2023 - 04/01/2024 Continental Lakes Insurance CLI 50344-23 $122,400",
+        "printed": "04/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2023 - 04/01/2024 Continental Lakes Insurance CLI 50344-23 $122,400",
+        "printed": "04/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "04/01/2023 - 04/01/2024 Continental Lakes Insurance CLI 50344-23 $122,400",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 122400,
+      "place": {
+        "page": 1,
+        "line": "04/01/2023 - 04/01/2024 Continental Lakes Insurance CLI 50344-23 $122,400",
+        "printed": "$122,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2022 - 04/01/2023 Continental Lakes Insurance CLI 50344-22 $118,900",
+        "printed": "04/01/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-04-01",
+      "place": {
+        "page": 1,
+        "line": "04/01/2022 - 04/01/2023 Continental Lakes Insurance CLI 50344-22 $118,900",
+        "printed": "04/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "04/01/2022 - 04/01/2023 Continental Lakes Insurance CLI 50344-22 $118,900",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 118900,
+      "place": {
+        "page": 1,
+        "line": "04/01/2022 - 04/01/2023 Continental Lakes Insurance CLI 50344-22 $118,900",
+        "printed": "$118,900"
       }
     },
     {
@@ -123,6 +469,26 @@
     },
     {
       "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 5,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 2004",
+        "printed": "5"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.yearBuilt",
       "value": 2004,
       "place": {
@@ -173,12 +539,102 @@
     },
     {
       "document": "application",
+      "key": "locations.1.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2022",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2022,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2022",
+        "printed": "2022"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.lastUpdateYear",
       "value": 2022,
       "place": {
         "page": 2,
         "line": "Roof TPO membrane Roof replaced 2022",
         "printed": "2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2022",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2022",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2022",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2022",
+        "printed": "2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "100 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 100 ft Fire station 0.6 miles Alarms Central station",
+        "printed": "100 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "0.6 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 100 ft Fire station 0.6 miles Alarms Central station",
+        "printed": "0.6 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 100 ft Fire station 0.6 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft.",
+        "printed": "Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft."
       }
     },
     {
@@ -209,6 +665,26 @@
         "page": 2,
         "line": "Construction Fire resistive Protection class 2",
         "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 5,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 2009",
+        "printed": "5"
       }
     },
     {
@@ -263,12 +739,102 @@
     },
     {
       "document": "application",
+      "key": "locations.2.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2023",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": 2023,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.2.lastUpdateYear",
       "value": 2023,
       "place": {
         "page": 2,
         "line": "Roof TPO membrane Roof replaced 2023",
         "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "2023",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2023",
+        "printed": "2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "120 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 120 ft Fire station 0.8 miles Alarms Central station",
+        "printed": "120 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "0.8 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 120 ft Fire station 0.8 miles Alarms Central station",
+        "printed": "0.8 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 120 ft Fire station 0.8 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft.",
+        "printed": "Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft."
       }
     },
     {
@@ -299,6 +865,26 @@
         "page": 2,
         "line": "Construction Fire resistive Protection class 3",
         "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.stories",
+      "value": 5,
+      "place": {
+        "page": 2,
+        "line": "Stories 5 Year built 1997",
+        "printed": "5"
       }
     },
     {
@@ -353,12 +939,102 @@
     },
     {
       "document": "application",
+      "key": "locations.3.roof",
+      "value": "EPDM membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2017",
+        "printed": "EPDM membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roofYear",
+      "value": 2017,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.3.lastUpdateYear",
       "value": 2017,
       "place": {
         "page": 2,
         "line": "Roof EPDM membrane Roof replaced 2017",
         "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.wiring",
+      "value": "2017",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing 2017 Heating 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.plumbing",
+      "value": "2017",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing 2017 Heating 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.heating",
+      "value": "2017",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing 2017 Heating 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.hydrant",
+      "value": "90 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 90 ft Fire station 0.7 miles Alarms Central station",
+        "printed": "90 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.fireStation",
+      "value": "0.7 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 90 ft Fire station 0.7 miles Alarms Central station",
+        "printed": "0.7 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 90 ft Fire station 0.7 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.exposures",
+      "value": "Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft.",
+        "printed": "Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft."
       }
     },
     {
@@ -389,6 +1065,26 @@
         "page": 2,
         "line": "Construction Fire resistive Protection class 2",
         "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.stories",
+      "value": 4,
+      "place": {
+        "page": 2,
+        "line": "Stories 4 Year built 2011",
+        "printed": "4"
       }
     },
     {
@@ -443,12 +1139,102 @@
     },
     {
       "document": "application",
+      "key": "locations.4.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2024",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.roofYear",
+      "value": 2024,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2024",
+        "printed": "2024"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.4.lastUpdateYear",
       "value": 2024,
       "place": {
         "page": 2,
         "line": "Roof TPO membrane Roof replaced 2024",
         "printed": "2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.hydrant",
+      "value": "200 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "200 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.fireStation",
+      "value": "1.4 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "1.4 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.exposures",
+      "value": "Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft.",
+        "printed": "Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft."
       }
     },
     {
@@ -479,6 +1265,26 @@
         "page": 3,
         "line": "Construction Fire resistive Protection class 2",
         "printed": "Fire resistive"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 3,
+        "line": "Construction Fire resistive Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.stories",
+      "value": 5,
+      "place": {
+        "page": 3,
+        "line": "Stories 5 Year built 2016",
+        "printed": "5"
       }
     },
     {
@@ -529,6 +1335,96 @@
         "page": 3,
         "line": "Building limit $8,700,000 Contents limit $1,700,000",
         "printed": "$1,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 3,
+        "line": "Roof TPO membrane Roof replaced Original",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 3,
+        "line": "Roof TPO membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.wiring",
+      "value": "Original",
+      "place": {
+        "page": 3,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 3,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.heating",
+      "value": "Original",
+      "place": {
+        "page": 3,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.hydrant",
+      "value": "80 ft",
+      "place": {
+        "page": 3,
+        "line": "Hydrant 80 ft Fire station 0.5 miles Alarms Central station",
+        "printed": "80 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.fireStation",
+      "value": "0.5 miles",
+      "place": {
+        "page": 3,
+        "line": "Hydrant 80 ft Fire station 0.5 miles Alarms Central station",
+        "printed": "0.5 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 3,
+        "line": "Hydrant 80 ft Fire station 0.5 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.5.exposures",
+      "value": "Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft.",
+      "place": {
+        "page": 3,
+        "line": "Exposures Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft.",
+        "printed": "Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft."
       }
     },
     {
@@ -722,6 +1618,51 @@
     },
     {
       "document": "values",
+      "key": "locations.1.stories",
+      "value": 5,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 5,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.stories",
+      "value": 5,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.stories",
+      "value": 4,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.stories",
+      "value": 5,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J11"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.1.yearBuilt",
       "value": 2004,
       "place": {
@@ -776,7 +1717,25 @@
     },
     {
       "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2022,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.2.lastUpdateYear",
+      "value": 2023,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.roofYear",
       "value": 2023,
       "place": {
         "sheet": "SOV",
@@ -794,7 +1753,25 @@
     },
     {
       "document": "values",
+      "key": "locations.3.roofYear",
+      "value": 2017,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.4.lastUpdateYear",
+      "value": 2024,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.roofYear",
       "value": 2024,
       "place": {
         "sheet": "SOV",
@@ -889,6 +1866,51 @@
       "place": {
         "sheet": "SOV",
         "cell": "N11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.5.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O11"
       }
     },
     {
@@ -1033,12 +2055,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 3,
+      "place": {
+        "page": 1,
+        "line": "CL-2023-11862 01/06/2023 01/06/2023 Closed 3 Frozen pipe, guest rooms flooded 85,700 6,900 0 92,600",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.1.amount",
       "value": 92600,
       "place": {
         "page": 1,
         "line": "CL-2023-11862 01/06/2023 01/06/2023 Closed 3 Frozen pipe, guest rooms flooded 85,700 6,900 0 92,600",
         "printed": "92,600"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "CL-2023-11862: A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023."
+        ],
+        "printed": "A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023."
       }
     },
     {
@@ -1063,12 +2107,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.2.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "CL-2025-20417 06/17/2025 06/17/2025 Closed 1 Kitchen fire 38,100 3,200 0 41,300",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.2.amount",
       "value": 41300,
       "place": {
         "page": 1,
         "line": "CL-2025-20417 06/17/2025 06/17/2025 Closed 1 Kitchen fire 38,100 3,200 0 41,300",
         "printed": "41,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.description",
+      "value": "Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "CL-2025-20417: Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025."
+        ],
+        "printed": "Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025."
       }
     },
     {
@@ -1097,6 +2163,24 @@
       "place": {
         "line": "Effective: 4/1/2027",
         "printed": "4/1/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 148500,
+      "place": {
+        "line": "Current insurer: Continental Lakes Insurance, expiring premium $148,500",
+        "printed": "$148,500"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $150,000",
+      "place": {
+        "line": "Target premium: about $150,000",
+        "printed": "about $150,000"
       }
     }
   ]

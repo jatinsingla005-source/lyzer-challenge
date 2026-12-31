@@ -15,6 +15,11 @@ function optionalFacts(truth: CaseTruth): Map<string, FactValue> {
     ["insured.owner", truth.insured.owner],
     // The state is part of the address, so it can be read even when it isn't listed separately.
     ...truth.locations.map(({ state }, index) => [`locations.${index + 1}.state`, state] as const),
+    // Short papers say what was done and when in one line, such as "New roof and wiring, 2015".
+    ...truth.locations.flatMap(({ lastUpdateYear, lastUpdateWork = "" }, index) => [
+      ...(lastUpdateYear && /roof/i.test(lastUpdateWork) ? [[`locations.${index + 1}.roofYear`, lastUpdateYear] as const] : []),
+      ...(lastUpdateYear && /wir/i.test(lastUpdateWork) ? [[`locations.${index + 1}.wiring`, String(lastUpdateYear)] as const] : []),
+    ]),
     ...(truth.answerBy ? [["broker.answerBy", truth.answerBy] as const] : []),
     ["history.claims.total", claims.reduce((total, { amount }) => total + amount, 0)],
     ...claims.flatMap(({ cause, claimant }, index) => [
@@ -22,6 +27,17 @@ function optionalFacts(truth: CaseTruth): Map<string, FactValue> {
       ...(claimant ? [[`history.claims.${index + 1}.claimant`, claimant] as const] : []),
     ]),
   ]);
+}
+
+/** Newly read descriptions, where leaving off a few words isn't a mistake. */
+const DESCRIPTION = /^(insured\.description|premium\.target|risk\.\w+Detail|history\.claims\.\d+\.description)$/;
+
+/** Whether what was found is what was printed. A description is right when it holds at least half of the same words, in the same order. */
+function isRight(key: string, found: FactValue, wanted: FactValue): boolean {
+  if (sameValue(found, wanted)) return true;
+  if (!DESCRIPTION.test(key)) return false;
+  const [short, long] = [found, wanted].map((value) => String(value).toLowerCase().replace(/\s+/g, " ").trim()).sort((a, b) => a.length - b.length) as [string, string];
+  return long.includes(short) && short.length * 2 >= long.length;
 }
 
 const shown = (key: string, values: readonly FactValue[]) => values.map((value) => showValue(key, value)).join(" or ") || "Nothing";
@@ -44,13 +60,13 @@ export function grade(truth: CaseTruth, found: Found, places: Places): Grade {
 
   const wrong = needed.flatMap(({ key, values }): Mistake[] => {
     const [wanted, got] = [values.map(({ value }) => value), valuesOf(key).map(({ value }) => value)];
-    const right = wanted.length === got.length && wanted.every((value) => got.some((each) => sameValue(each, value)));
+    const right = wanted.length === got.length && wanted.every((value) => got.some((each) => isRight(key, each, value)));
     return right ? [] : [{ key, where: where(key), expected: shown(key, wanted), actual: shown(key, got) }];
   });
   const unsupported = found.facts.flatMap(({ key, values }): Mistake[] => {
     const allowed = [...(needed.find((fact) => fact.key === key)?.values.map(({ value }) => value) ?? []), ...(optional.has(key) ? [optional.get(key)!] : [])];
     return values
-      .filter(({ value }) => !allowed.some((each) => sameValue(each, value)))
+      .filter(({ value }) => !allowed.some((each) => isRight(key, value, each)))
       .map(({ value, sources }) => ({ key, where: sources, expected: shown(key, allowed), actual: showValue(key, value) }));
   });
 

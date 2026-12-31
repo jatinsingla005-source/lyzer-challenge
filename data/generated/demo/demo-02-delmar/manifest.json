@@ -33,6 +33,26 @@
     },
     {
       "document": "application",
+      "key": "insured.startedYear",
+      "value": 1988,
+      "place": {
+        "page": 1,
+        "line": "Entity type S corporation In business since 1988",
+        "printed": "1988"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "104 full time, 14 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Victor Delmar Employees 104 full time, 14 part time",
+        "printed": "104 full time, 14 part time"
+      }
+    },
+    {
+      "document": "application",
       "key": "insured.annualSales",
       "value": 21500000,
       "place": {
@@ -53,6 +73,20 @@
     },
     {
       "document": "application",
+      "key": "insured.description",
+      "value": "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron. Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No newspaper or book printing, and no tenants at any location.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron.",
+          "Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No",
+          "newspaper or book printing, and no tenants at any location."
+        ],
+        "printed": "Prints catalogs, packaging and labels for regional retailers and food companies. Sheetfed offset and digital presses run in Columbus and Akron. Akron also does binding, stitching and die cutting. Toledo stores paper and finished goods for dispatch. Two shifts, Monday to Friday. No newspaper or book printing, and no tenants at any location."
+      }
+    },
+    {
+      "document": "application",
       "key": "cover.start",
       "value": "2027-02-01",
       "place": {
@@ -69,6 +103,331 @@
         "page": 1,
         "line": "Effective date 02/01/2027 Total insured value $18,400,000",
         "printed": "$18,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "1% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "1% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels."
+        ],
+        "printed": "Written manual, monthly safety committee, hot work permits, and a yearly infrared scan of the electrical panels."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are emptied each shift.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are",
+          "emptied each shift."
+        ],
+        "printed": "Press wash and inks, about 220 gallons in total, kept in listed flammable storage cabinets. Oily rags go in self-closing cans that are emptied each shift."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Prairie State Casualty CPP 0417-26 $38,650",
+        "printed": "02/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Prairie State Casualty CPP 0417-26 $38,650",
+        "printed": "02/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Prairie State Casualty CPP 0417-26 $38,650",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 38650,
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Prairie State Casualty CPP 0417-26 $38,650",
+        "printed": "$38,650"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Prairie State Casualty CPP 0417-25 $36,900",
+        "printed": "02/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Prairie State Casualty CPP 0417-25 $36,900",
+        "printed": "02/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Prairie State Casualty CPP 0417-25 $36,900",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 36900,
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Prairie State Casualty CPP 0417-25 $36,900",
+        "printed": "$36,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Prairie State Casualty CPP 0417-24 $35,200",
+        "printed": "02/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Prairie State Casualty CPP 0417-24 $35,200",
+        "printed": "02/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Prairie State Casualty CPP 0417-24 $35,200",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 35200,
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Prairie State Casualty CPP 0417-24 $35,200",
+        "printed": "$35,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Prairie State Casualty CPP 0417-23 $33,400",
+        "printed": "02/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Prairie State Casualty CPP 0417-23 $33,400",
+        "printed": "02/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Prairie State Casualty CPP 0417-23 $33,400",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 33400,
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Prairie State Casualty CPP 0417-23 $33,400",
+        "printed": "$33,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Prairie State Casualty CPP 0417-22 $29,800",
+        "printed": "02/01/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Prairie State Casualty CPP 0417-22 $29,800",
+        "printed": "02/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Prairie State Casualty CPP 0417-22 $29,800",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 29800,
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Prairie State Casualty CPP 0417-22 $29,800",
+        "printed": "$29,800"
       }
     },
     {
@@ -123,6 +482,26 @@
     },
     {
       "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2001",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.yearBuilt",
       "value": 2001,
       "place": {
@@ -173,12 +552,102 @@
     },
     {
       "document": "application",
+      "key": "locations.1.roof",
+      "value": "TPO membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2019",
+        "printed": "TPO membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2019,
+      "place": {
+        "page": 2,
+        "line": "Roof TPO membrane Roof replaced 2019",
+        "printed": "2019"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.lastUpdateYear",
       "value": 2019,
       "place": {
         "page": 2,
         "line": "Roof TPO membrane Roof replaced 2019",
         "printed": "2019"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2019",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2019",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2019",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2019",
+        "printed": "2019"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "300 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "300 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.5 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "1.5 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 1.5 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft.",
+        "printed": "Left: parking, 80 ft. Right: warehouse, 60 ft. Front: road, 90 ft. Rear: rail spur, 110 ft."
       }
     },
     {
@@ -209,6 +678,26 @@
         "page": 2,
         "line": "Construction Masonry non-combustible Protection class 2",
         "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built",
+        "printed": "1"
       }
     },
     {
@@ -253,12 +742,102 @@
     },
     {
       "document": "application",
+      "key": "locations.2.roof",
+      "value": "EPDM membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2014",
+        "printed": "EPDM membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": 2014,
+      "place": {
+        "page": 2,
+        "line": "Roof EPDM membrane Roof replaced 2014",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.2.lastUpdateYear",
       "value": 2014,
       "place": {
         "page": 2,
         "line": "Roof EPDM membrane Roof replaced 2014",
         "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "2014",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2014 Plumbing Original Heating 2014",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2014 Plumbing Original Heating 2014",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "2014",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2014 Plumbing Original Heating 2014",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "250 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1 mile Alarms Central station",
+        "printed": "250 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1 mile",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1 mile Alarms Central station",
+        "printed": "1 mile"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1 mile Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft.",
+        "printed": "Left: machine shop, 45 ft. Right: vacant lot. Front: road, 60 ft. Rear: offices, 70 ft."
       }
     },
     {
@@ -289,6 +868,26 @@
         "page": 2,
         "line": "Construction Non-combustible steel Protection class 3",
         "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1998",
+        "printed": "1"
       }
     },
     {
@@ -343,12 +942,102 @@
     },
     {
       "document": "application",
+      "key": "locations.3.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2016",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roofYear",
+      "value": 2016,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.3.lastUpdateYear",
       "value": 2016,
       "place": {
         "page": 2,
         "line": "Roof Standing seam metal Roof replaced 2016",
         "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2016",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2016",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.heating",
+      "value": "2016",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.hydrant",
+      "value": "400 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 2.5 miles Alarms Central station",
+        "printed": "400 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.fireStation",
+      "value": "2.5 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 2.5 miles Alarms Central station",
+        "printed": "2.5 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 400 ft Fire station 2.5 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.exposures",
+      "value": "Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft.",
+        "printed": "Left: vacant lot. Right: warehouse, 100 ft. Front: road, 75 ft. Rear: drainage ditch, 50 ft."
       }
     },
     {
@@ -461,6 +1150,33 @@
     },
     {
       "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F10"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.1.construction",
       "value": "Masonry non-combustible",
       "place": {
@@ -524,6 +1240,15 @@
     },
     {
       "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2019,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.2.lastUpdateYear",
       "value": 2014,
       "place": {
@@ -533,7 +1258,25 @@
     },
     {
       "document": "values",
+      "key": "locations.2.roofYear",
+      "value": 2014,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.3.lastUpdateYear",
+      "value": 2016,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.roofYear",
       "value": 2016,
       "place": {
         "sheet": "Schedule",
@@ -565,6 +1308,33 @@
       "place": {
         "sheet": "Schedule",
         "cell": "K10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L10"
       }
     },
     {
@@ -673,12 +1443,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "PSC-2209-00871 09/14/2022 09/15/2022 Closed 1 Burst pipe in press room 17,350 1,150 0 18,500",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.1.amount",
       "value": 18500,
       "place": {
         "page": 1,
         "line": "PSC-2209-00871 09/14/2022 09/15/2022 Closed 1 Burst pipe in press room 17,350 1,150 0 18,500",
         "printed": "18,500"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "PSC-2209-00871: A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023."
+        ],
+        "printed": "A water pipe above the press room failed overnight. The floor and two press control cabinets got wet. Pipe replaced and freeze sensors added. Closed 01/20/2023."
       }
     },
     {
@@ -707,6 +1499,24 @@
       "place": {
         "line": "Effective: 2/1/2027",
         "printed": "2/1/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 38650,
+      "place": {
+        "line": "Current insurer: Prairie State Casualty, expiring premium $38,650, $5,000 deductible",
+        "printed": "$38,650"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $36,000, and they'd take a $10,000 deductible to get there",
+      "place": {
+        "line": "Target premium: about $36,000, and they'd take a $10,000 deductible to get there",
+        "printed": "about $36,000, and they'd take a $10,000 deductible to get there"
       }
     }
   ]

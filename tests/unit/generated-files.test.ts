@@ -58,6 +58,13 @@ describe.each(cases.map((truth) => [truth.id, truth] as const))("the files for %
         expect(seen, `${key} in ${place.cell}`).toBe(meant);
         continue;
       }
+      if ("lines" in place) {
+        const page = pages.get(document)![place.page - 1]!;
+        const at = page.indexOf(place.lines[0]!);
+        expect(page.slice(at, at + place.lines.length), key).toEqual(place.lines);
+        expect(place.lines.join(" "), key).toContain(place.printed);
+        continue;
+      }
       if ("page" in place) expect(pages.get(document)![place.page - 1], key).toContain(place.line);
       else expect(email.text, key).toContain(place.line);
       expect(place.line).toContain(place.printed);

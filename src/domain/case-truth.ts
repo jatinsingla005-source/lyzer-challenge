@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { isoDate } from "./dates";
-import { CLAIM_STATUSES, type Fact, type FactValue, sameValue, SPRINKLERS } from "./facts";
+import { type IsoDate, isoDate, yearOf } from "./dates";
+import { CLAIM_STATUSES, type Fact, type FactValue, ORIGINAL, sameValue, SPRINKLERS } from "./facts";
 import { GROUPS } from "./grouping";
 import { RULE_IDS } from "./guide";
 import { recentSubmissionSchema } from "./registers";
@@ -63,7 +63,7 @@ export const QUESTIONS = {
 } as const;
 type Question = keyof typeof QUESTIONS;
 
-/** What real broker papers say beyond the facts the product reads. None of it is graded. */
+/** What full broker papers say beyond the facts a rule needs. A report needs most of it, so it's graded too. */
 const detailsSchema = z.strictObject({
   phone: text,
   entity: text,
@@ -181,6 +181,69 @@ const locationFacts = (truth: CaseTruth, fields: readonly (keyof CaseLocation)[]
     }),
   );
 
+/** The terms every full application asks for. */
+const USUAL_TERMS = { valuation: "Replacement cost", causesOfLoss: "Special form", coinsurance: "90%", businessIncome: "Not requested" } as const;
+/** The risk questions whose answers a report shows. */
+export const REPORTED_QUESTIONS = ["safety", "flammables", "catastrophe", "declined"] as const satisfies readonly Question[];
+const HOME_FIELDS = ["stories", "roof", "wiring", "plumbing", "heating", "protectionClass", "hydrant", "fireStation", "alarms", "exposures"] as const;
+
+/** The policy terms from the start of the claims history to the one running now, newest first. */
+export function policyTerms({ coverStart, history }: Pick<CaseTruth, "coverStart" | "history">): { start: IsoDate; end: IsoDate }[] {
+  const at = (years: number) => `${yearOf(coverStart) - years}${coverStart.slice(4)}`;
+  const terms: { start: IsoDate; end: IsoDate }[] = [];
+  for (let years = 1; years === 1 || at(years - 1) > history.from; years += 1) terms.push({ start: at(years), end: at(years - 1) });
+  return terms;
+}
+
+/** What full papers say that short ones don't. */
+function detailFacts(truth: CaseTruth): Record<CaseDocument, [string, FactValue][]> {
+  const { details, history } = truth;
+  if (!details) return { application: [], values: [], claims: [], email: [] };
+  const perLocation = (facts: (index: number) => [string, FactValue | undefined][]) =>
+    truth.locations.flatMap((_, index) =>
+      facts(index).flatMap(([field, value]): [string, FactValue][] => (value === undefined ? [] : [[`locations.${index + 1}.${field}`, value]])),
+    );
+  const target = details.email.flatMap((line) => /^Target premium: (.+)$/.exec(line)?.[1] ?? [])[0];
+  const expiring = details.email.flatMap((line) => /expiring premium \$([\d,]+)/.exec(line)?.[1] ?? [])[0];
+  return {
+    application: [
+      ["insured.startedYear", details.started],
+      ["insured.employees", details.employees],
+      ["insured.description", details.operations],
+      ...REPORTED_QUESTIONS.flatMap((question): [string, FactValue][] => {
+        const answer = details.yes[question];
+        return answer ? [[`risk.${question}`, "yes"], [`risk.${question}Detail`, answer]] : [[`risk.${question}`, "no"]];
+      }),
+      ["terms.deductible", details.deductible],
+      ["terms.windAndHail", details.windAndHail],
+      ...Object.entries(USUAL_TERMS).map(([field, value]): [string, FactValue] => [`terms.${field}`, value]),
+      ...policyTerms(truth).slice(0, details.premiums.length).flatMap(({ start, end }, index): [string, FactValue][] => [
+        [`policies.${index + 1}.start`, start],
+        [`policies.${index + 1}.end`, end],
+        [`policies.${index + 1}.insurer`, history.insurer],
+        [`policies.${index + 1}.premium`, details.premiums[index]!],
+      ]),
+      ...perLocation((index) => [
+        ...HOME_FIELDS.map((field): [string, FactValue] => [field, details.locations[index]![field]]),
+        ["roofYear", truth.locations[index]!.lastUpdateYear ?? ORIGINAL],
+      ]),
+    ],
+    values: perLocation((index) => [
+      ["stories", details.locations[index]!.stories],
+      ["protectionClass", details.locations[index]!.protectionClass],
+      ["roofYear", truth.locations[index]!.lastUpdateYear],
+    ]),
+    claims: details.claims.flatMap(({ location, description }, index): [string, FactValue][] => [
+      [`history.claims.${index + 1}.location`, location],
+      [`history.claims.${index + 1}.description`, description],
+    ]),
+    email: [
+      ...(expiring ? [["premium.expiring", Number(expiring.replaceAll(",", ""))] as [string, FactValue]] : []),
+      ...(target ? [["premium.target", target] as [string, FactValue]] : []),
+    ],
+  };
+}
+
 /** What each document says when nothing is wrong with it. */
 function correctFacts(truth: CaseTruth): Record<CaseDocument, [string, FactValue][]> {
   const { claims, from, valuedOn } = truth.history;
@@ -219,7 +282,7 @@ function correctFacts(truth: CaseTruth): Record<CaseDocument, [string, FactValue
  */
 export function shownFacts(truth: CaseTruth, document: CaseDocument): Map<string, FactValue> {
   if (document !== "email" && truth.notSent.includes(document)) return new Map();
-  const shown = new Map(correctFacts(truth)[document]);
+  const shown = new Map([...correctFacts(truth)[document], ...detailFacts(truth)[document]]);
   const change = (key: string, value: FactValue | null) => {
     if (!shown.has(key)) throw new Error(`${truth.id}: the ${document} doesn't show ${key}, so it can't be changed.`);
     if (value === null) shown.delete(key);

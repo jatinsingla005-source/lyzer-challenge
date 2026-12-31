@@ -33,6 +33,26 @@
     },
     {
       "document": "application",
+      "key": "insured.startedYear",
+      "value": 1958,
+      "place": {
+        "page": 1,
+        "line": "Entity type S corporation In business since 1958",
+        "printed": "1958"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "67 full time",
+      "place": {
+        "page": 1,
+        "line": "Owner Ronald Kessler Employees 67 full time",
+        "printed": "67 full time"
+      }
+    },
+    {
+      "document": "application",
       "key": "insured.annualSales",
       "value": 14000000,
       "place": {
@@ -53,6 +73,20 @@
     },
     {
       "document": "application",
+      "key": "insured.description",
+      "value": "Machines steel and aluminum parts for farm equipment and truck makers. 34 computer-controlled lathes and mills, two grinders and a small assembly area. No casting, forging, plating or heat treatment, and very little welding. Coolants are water-based. Magnesium and titanium are not machined. Two shifts, Monday to Friday, with a night watch.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Machines steel and aluminum parts for farm equipment and truck makers. 34 computer-controlled lathes and mills, two grinders and a small",
+          "assembly area. No casting, forging, plating or heat treatment, and very little welding. Coolants are water-based. Magnesium and titanium are not",
+          "machined. Two shifts, Monday to Friday, with a night watch."
+        ],
+        "printed": "Machines steel and aluminum parts for farm equipment and truck makers. 34 computer-controlled lathes and mills, two grinders and a small assembly area. No casting, forging, plating or heat treatment, and very little welding. Coolants are water-based. Magnesium and titanium are not machined. Two shifts, Monday to Friday, with a night watch."
+      }
+    },
+    {
+      "document": "application",
       "key": "cover.start",
       "value": "2027-02-05",
       "place": {
@@ -69,6 +103,330 @@
         "page": 1,
         "line": "Effective date 02/05/2027 Total insured value $9,800,000",
         "printed": "$9,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program, monthly machine checks, and hot work permits.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program, monthly machine checks, and hot work permits."
+        ],
+        "printed": "Written program, monthly machine checks, and hot work permits."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets."
+        ],
+        "printed": "Cutting oil and hydraulic oil, about 600 gallons, in drums on spill pallets."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2026 - 02/05/2027 Lakeside Casualty LSC 30972-26 $52,300",
+        "printed": "02/05/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2026 - 02/05/2027 Lakeside Casualty LSC 30972-26 $52,300",
+        "printed": "02/05/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/05/2026 - 02/05/2027 Lakeside Casualty LSC 30972-26 $52,300",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 52300,
+      "place": {
+        "page": 1,
+        "line": "02/05/2026 - 02/05/2027 Lakeside Casualty LSC 30972-26 $52,300",
+        "printed": "$52,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2025 - 02/05/2026 Lakeside Casualty LSC 30972-25 $41,800",
+        "printed": "02/05/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2025 - 02/05/2026 Lakeside Casualty LSC 30972-25 $41,800",
+        "printed": "02/05/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/05/2025 - 02/05/2026 Lakeside Casualty LSC 30972-25 $41,800",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 41800,
+      "place": {
+        "page": 1,
+        "line": "02/05/2025 - 02/05/2026 Lakeside Casualty LSC 30972-25 $41,800",
+        "printed": "$41,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2024 - 02/05/2025 Lakeside Casualty LSC 30972-24 $36,700",
+        "printed": "02/05/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2024 - 02/05/2025 Lakeside Casualty LSC 30972-24 $36,700",
+        "printed": "02/05/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/05/2024 - 02/05/2025 Lakeside Casualty LSC 30972-24 $36,700",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 36700,
+      "place": {
+        "page": 1,
+        "line": "02/05/2024 - 02/05/2025 Lakeside Casualty LSC 30972-24 $36,700",
+        "printed": "$36,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2023 - 02/05/2024 Lakeside Casualty LSC 30972-23 $35,100",
+        "printed": "02/05/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2023 - 02/05/2024 Lakeside Casualty LSC 30972-23 $35,100",
+        "printed": "02/05/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/05/2023 - 02/05/2024 Lakeside Casualty LSC 30972-23 $35,100",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 35100,
+      "place": {
+        "page": 1,
+        "line": "02/05/2023 - 02/05/2024 Lakeside Casualty LSC 30972-23 $35,100",
+        "printed": "$35,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2022 - 02/05/2023 Lakeside Casualty LSC 30972-22 $33,600",
+        "printed": "02/05/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-05",
+      "place": {
+        "page": 1,
+        "line": "02/05/2022 - 02/05/2023 Lakeside Casualty LSC 30972-22 $33,600",
+        "printed": "02/05/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Lakeside Casualty",
+      "place": {
+        "page": 1,
+        "line": "02/05/2022 - 02/05/2023 Lakeside Casualty LSC 30972-22 $33,600",
+        "printed": "Lakeside Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 33600,
+      "place": {
+        "page": 1,
+        "line": "02/05/2022 - 02/05/2023 Lakeside Casualty LSC 30972-22 $33,600",
+        "printed": "$33,600"
       }
     },
     {
@@ -123,6 +481,26 @@
     },
     {
       "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Joisted masonry Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1961",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.yearBuilt",
       "value": 1961,
       "place": {
@@ -173,12 +551,102 @@
     },
     {
       "document": "application",
+      "key": "locations.1.roof",
+      "value": "Built-up on wood deck",
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up on wood deck Roof replaced 1998",
+        "printed": "Built-up on wood deck"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 1998,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up on wood deck Roof replaced 1998",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
       "key": "locations.1.lastUpdateYear",
       "value": 1998,
       "place": {
         "page": 2,
         "line": "Roof Built-up on wood deck Roof replaced 1998",
         "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "1998",
+      "place": {
+        "page": 2,
+        "line": "Wiring 1998 Plumbing Original Heating 1998",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 1998 Plumbing Original Heating 1998",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "1998",
+      "place": {
+        "page": 2,
+        "line": "Wiring 1998 Plumbing Original Heating 1998",
+        "printed": "1998"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "200 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "200 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.3 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "1.3 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft.",
+        "printed": "Left: parking, 60 ft. Right: tool supplier, 50 ft. Front: road, 65 ft. Rear: rail line, 120 ft."
       }
     },
     {
@@ -228,6 +696,15 @@
     },
     {
       "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
       "key": "locations.1.yearBuilt",
       "value": 1961,
       "place": {
@@ -238,6 +715,15 @@
     {
       "document": "values",
       "key": "locations.1.lastUpdateYear",
+      "value": 1998,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
       "value": 1998,
       "place": {
         "sheet": "SOV",
@@ -260,6 +746,15 @@
       "place": {
         "sheet": "SOV",
         "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
       }
     },
     {
@@ -332,12 +827,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-22-007713 07/19/2022 07/20/2022 Closed 1 Roof leak over stock room 44,200 2,100 0 46,300",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.1.amount",
       "value": 46300,
       "place": {
         "page": 1,
         "line": "LK-22-007713 07/19/2022 07/20/2022 Closed 1 Roof leak over stock room 44,200 2,100 0 46,300",
         "printed": "46,300"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Heavy rain came through the roof over the stock room. Steel stock rusted. Roof patched. Closed 12/02/2022.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-22-007713: Heavy rain came through the roof over the stock room. Steel stock rusted. Roof patched. Closed 12/02/2022."
+        ],
+        "printed": "Heavy rain came through the roof over the stock room. Steel stock rusted. Roof patched. Closed 12/02/2022."
       }
     },
     {
@@ -362,12 +879,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.2.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-24-002208 03/08/2024 03/08/2024 Closed 1 Roof leak over machines 58,200 3,600 0 61,800",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.2.amount",
       "value": 61800,
       "place": {
         "page": 1,
         "line": "LK-24-002208 03/08/2024 03/08/2024 Closed 1 Roof leak over machines 58,200 3,600 0 61,800",
         "printed": "61,800"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.description",
+      "value": "Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-24-002208: Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024."
+        ],
+        "printed": "Melting snow came through the roof over the machining area. Two lathes repaired. Roof patched again. Closed 09/17/2024."
       }
     },
     {
@@ -392,12 +931,34 @@
     },
     {
       "document": "claims",
+      "key": "history.claims.3.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "LK-25-009340 10/02/2025 10/02/2025 Closed 1 Electrical fire in control panel 35,500 2,900 0 38,400",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
       "key": "history.claims.3.amount",
       "value": 38400,
       "place": {
         "page": 1,
         "line": "LK-25-009340 10/02/2025 10/02/2025 Closed 1 Electrical fire in control panel 35,500 2,900 0 38,400",
         "printed": "38,400"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.3.description",
+      "value": "Loose connection in a machine control panel overheated. Fire kept to the panel. Panel replaced. Closed 04/28/2026.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "LK-25-009340: Loose connection in a machine control panel overheated. Fire kept to the panel. Panel replaced. Closed 04/28/2026."
+        ],
+        "printed": "Loose connection in a machine control panel overheated. Fire kept to the panel. Panel replaced. Closed 04/28/2026."
       }
     },
     {
@@ -426,6 +987,24 @@
       "place": {
         "line": "Effective: 2/5/2027",
         "printed": "2/5/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 52300,
+      "place": {
+        "line": "Current insurer: Lakeside Casualty, expiring premium $52,300",
+        "printed": "$52,300"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $48,000, with a $25,000 deductible if that helps",
+      "place": {
+        "line": "Target premium: about $48,000, with a $25,000 deductible if that helps",
+        "printed": "about $48,000, with a $25,000 deductible if that helps"
       }
     }
   ]

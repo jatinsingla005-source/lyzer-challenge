@@ -74,8 +74,8 @@
 - `correctFacts` adds the new facts for layouts D and E, for each document that prints them. The renderer prints them through `show(...)`, so the manifest records where each one is.
 - `premium.target` is the text after "Target premium: " in `details.email`. `premium.expiring` is the amount after "expiring premium ".
 - In grading, a fact in someone's own words is right when either text contains the other, ignoring case and spacing. Everything else must match exactly.
-- [ ] Tests: a perfect reading of all eight samples gives exactly the answer key; one wrong roof year is caught; checksums of every PDF and XLSX match the ones in git.
-- [ ] Implement, run `npm run data:generate` (check the name in `package.json`), confirm `git status` shows only manifests, commit.
+- [x] Tests: a perfect reading of all eight samples gives exactly the answer key; one wrong roof year is caught; checksums of every PDF and XLSX match the ones in git.
+- [x] Implement, run `npm run data:generate` (check the name in `package.json`), confirm `git status` shows only manifests, commit.
 
 ### Task 4: Calculations
 

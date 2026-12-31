@@ -14,7 +14,7 @@ const manifestSchema = z.object({
       document: z.string(),
       key: z.string(),
       value: z.union([z.string(), z.number()]),
-      place: z.object({ page: z.int().optional(), line: z.string().optional(), sheet: z.string().optional(), cell: z.string().optional() }),
+      place: z.object({ page: z.int().optional(), line: z.string().optional(), lines: z.array(z.string()).optional(), sheet: z.string().optional(), cell: z.string().optional() }),
     }),
   ),
 });
@@ -32,7 +32,7 @@ export function evalCase(truth: CaseTruth): EvalCase {
   const fileName = (document: string) => manifest.files.find((file) => file.document === document)?.name ?? "The email";
   const places = new Map<string, string[]>();
   for (const { document, key, value, place } of manifest.facts) {
-    const where = place.cell ? `${place.sheet}, cell ${place.cell}: ${showValue(key, value)}` : `${place.line ?? ""}`;
+    const where = place.cell ? `${place.sheet}, cell ${place.cell}: ${showValue(key, value)}` : `${place.line ?? place.lines?.join(" ") ?? ""}`;
     places.set(key, [...(places.get(key) ?? []), `${fileName(document)}${place.page ? `, page ${place.page}` : ""}: ${where}`]);
   }
   return { truth, email: savedEmail(folder), places };

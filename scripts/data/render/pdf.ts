@@ -18,6 +18,8 @@ export interface Style {
 export interface Cell {
   text: string;
   fact?: string;
+  /** Other facts in the same piece of text, such as both dates in "02/05/2026 - 02/05/2027". */
+  also?: { fact: string; printed: string }[];
 }
 export interface Column {
   label: string;
@@ -88,16 +90,17 @@ export class Paper {
     this.y += 13;
   }
 
-  /** Text that runs over several lines. No fact is graded here, because a fact needs one line. */
-  text(text: string) {
+  /** Text that can run over several lines. With a fact, the whole text after the label is its value. */
+  text(text: string, { fact, label = "" }: { fact?: string; label?: string } = {}) {
     const size = 8;
     let line = "";
+    const printed: { page: number; line: string }[] = [];
     const flush = () => {
       this.room(12);
-      this.write([{ text: line, x: MARGIN }], { font: this.style.font, size, colour: "#1f2937" });
+      printed.push(this.write([{ text: line, x: MARGIN }], { font: this.style.font, size, colour: "#1f2937" }));
       this.y += 11;
     };
-    for (const word of text.split(" ")) {
+    for (const word of `${label}${text}`.split(" ")) {
       const longer = line ? `${line} ${word}` : word;
       if (this.measure(longer, this.style.font, size) <= this.width) line = longer;
       else {
@@ -106,6 +109,10 @@ export class Paper {
       }
     }
     flush();
+    if (!fact) return;
+    const { page } = printed[0]!;
+    if (printed.some((each) => each.page !== page)) throw new Error(`${fact} runs over two pages, so nobody could cite it.`);
+    this.ledger.record(fact, { page, lines: printed.map((each) => each.line), printed: text });
   }
 
   space(height: number) {
@@ -199,8 +206,9 @@ export class Paper {
   }
 
   private note(cell: Cell, { page, line }: { page: number; line: string }) {
-    const place: Place = { page, line, printed: cell.text };
-    if (cell.fact) this.ledger.record(cell.fact, place);
+    const at = (printed: string): Place => ({ page, line, printed });
+    if (cell.fact) this.ledger.record(cell.fact, at(cell.text));
+    for (const { fact, printed } of cell.also ?? []) this.ledger.record(fact, at(printed));
   }
 
   private room(needed: number) {

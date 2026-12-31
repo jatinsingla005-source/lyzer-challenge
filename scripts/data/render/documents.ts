@@ -236,6 +236,12 @@ function fullEmail(truth: CaseTruth, { phone, email }: NonNullable<CaseTruth["de
     ...(truth.answerBy ? [`Answer needed by: ${shortDate(truth.answerBy)}`] : []),
     ...email,
   ];
+  for (const [key, print] of [["premium.expiring", (value: FactValue) => `$${value.toLocaleString("en-US")}`], ["premium.target", String]] as const) {
+    const value = ledger.value(key);
+    if (value === undefined) continue;
+    const printed = print(value);
+    ledger.record(key, { line: email.find((line) => line.includes(key === "premium.target" ? `Target premium: ${printed}` : `expiring premium ${printed}`))!, printed });
+  }
   const text = [greeting, opening, list.join("\n"), ...rest, `Thanks,\n${contact}\n${firm}\n${phone}`].join("\n\n");
   return {
     email: { messageId: `<${truth.id}@${from.split("@")[1]}>`, from: { name: contact, email: from }, to: INBOX, date: truth.receivedAt, subject: truth.email.subject, text, attachments },

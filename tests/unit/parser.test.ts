@@ -34,7 +34,10 @@ describe("reading files into numbered lines", () => {
       expect(new Set(lines.map(({ line }) => line)).size).toBe(lines.length);
       for (const { place, key } of facts.filter((fact) => fact.document === document)) {
         if ("cell" in place) expect(textAt(lines, `S1-${place.cell}`), key).toBeTruthy();
-        else if ("page" in place) expect(lines.filter(({ page }) => page === place.page).map(({ text }) => text), key).toContain(place.line);
+        else if ("lines" in place) {
+          const texts = lines.filter(({ page }) => page === place.page).map(({ text }) => text);
+          expect(texts.slice(texts.indexOf(place.lines[0]!), texts.indexOf(place.lines[0]!) + place.lines.length), key).toEqual(place.lines);
+        } else if ("page" in place) expect(lines.filter(({ page }) => page === place.page).map(({ text }) => text), key).toContain(place.line);
       }
     }
   });
