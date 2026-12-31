@@ -90,8 +90,8 @@ export function worstCaseLoss(book: FactBook): (Calculated & { locations: number
 export function roofAge(book: FactBook, location: number, asOf: IsoDate): Calculated | null
 ```
 
-- [ ] Tests, using the eight answer keys: ratios are 17, 11, 0, 166, 20, 22, 73 and 8 percent in sample order; one missing premium gives `null`; no policies gives `[]`; a claim on a policy's start date counts in that policy and one on its end date in the next; two locations at one address are added together; a missing building value gives `null`.
-- [ ] Implement, run the test, commit.
+- [x] Tests, using the eight answer keys: ratios are 17, 11, 0, 166, 20, 22, 73 and 8 percent in sample order; one missing premium gives `null`; no policies gives `[]`; a claim on a policy's start date counts in that policy and one on its end date in the next; two locations at one address are added together; a missing building value gives `null`.
+- [x] Implement, run the test, commit.
 
 ### Task 5: Missing details
 
@@ -104,8 +104,8 @@ export function missingDetails(facts: readonly Fact[], list: ReportDetails): Mis
 
 - The list: `premium.target`, `terms.deductible`, `policies` (five years of premiums), `risk.catastrophe`, and for each location `roofYear`, `wiring`, `alarms`. "Original" in a location's papers counts as an answer for the roof year.
 - Several locations missing the same thing make one line, such as "Roof year for Akron and Toledo".
-- [ ] Tests: a complete sample gives `[]`; each item missing gives one plain sentence; three locations are grouped; a disputed fact isn't missing.
-- [ ] Implement, run the test, commit.
+- [x] Tests: a complete sample gives `[]`; each item missing gives one plain sentence; three locations are grouped; a disputed fact isn't missing.
+- [x] Implement, run the test, commit.
 
 ### Task 6: Eight new test submissions
 

@@ -38,7 +38,7 @@ const PHRASES: Record<string, string> = {
   contentsValue: "the contents value",
 };
 
-const listed = (items: string[]) =>
+export const listed = (items: readonly string[]) =>
   items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -57,7 +57,8 @@ function whoSays(fact: Fact, documents: readonly QuerySource[]): string {
   return versions.length > 1 ? `${versions.slice(0, -1).join(", ")}, but ${versions.at(-1)}` : versions[0]!;
 }
 
-const placeName = (book: FactBook, location: number) => String(book.observed(`locations.${location}.address`)[0] ?? `location ${location}`);
+/** The address, so the broker knows which building we mean. */
+export const placeName = (book: FactBook, location: number) => String(book.observed(`locations.${location}.address`)[0] ?? `location ${location}`);
 
 /** One item for each thing we need, grouped so the broker can answer everything in one go. */
 export function questionsFor({ facts, questions, documents, historyYears, asOf }: QueryInput): string[] {

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { CASE_SETS, type CaseTruth, caseTruthSchema } from "../../src/domain/case-truth";
 import { guideSchema } from "../../src/domain/guide";
+import { reportDetailsSchema } from "../../src/domain/missing-details";
 import { brokerSchema, pastDecisionSchema, sanctionsEntrySchema } from "../../src/domain/registers";
 
 export const DATA = join(import.meta.dirname, "../../data");
@@ -21,6 +22,7 @@ export const loadCases = (...sets: CaseSet[]): CaseTruth[] =>
   );
 
 export const loadGuide = () => read(guideSchema, "guide", "appetite-v1.json");
+export const loadReportDetails = () => read(reportDetailsSchema, "guide", "report-details-v1.json");
 export const loadBrokers = () => read(z.array(brokerSchema), "registers", "brokers.json");
 export const loadSanctions = () => read(z.array(sanctionsEntrySchema), "registers", "sanctions.json");
 export const loadPastDecisions = () => read(z.array(pastDecisionSchema), "registers", "past-decisions.json");

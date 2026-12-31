@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { guideSchema } from "@/domain/guide";
+import { reportDetailsSchema } from "@/domain/missing-details";
 import { brokerSchema, pastDecisionSchema, recentSubmissionSchema, sanctionsEntrySchema } from "@/domain/registers";
 
 const read = (...file: string[]) => readFileSync(path.join(process.cwd(), "data", ...file), "utf8");
@@ -9,6 +10,7 @@ const readJson = <T>(schema: z.ZodType<T>, ...file: string[]): T => schema.parse
 
 const load = () => ({
   guide: readJson(guideSchema, "guide", "appetite-v1.json"),
+  reportDetails: readJson(reportDetailsSchema, "guide", "report-details-v1.json"),
   guidance: read("guidance", "guidance-v1.txt").trim(),
   brokers: readJson(z.array(brokerSchema), "registers", "brokers.json"),
   sanctions: readJson(z.array(sanctionsEntrySchema), "registers", "sanctions.json"),
