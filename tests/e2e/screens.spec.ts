@@ -60,6 +60,7 @@ test("each role's main work can be done with the keyboard alone", async ({ page 
   await switchTo(page, "underwriter");
   await press(page, page.getByRole("link", { name: LARGE }));
   await expect(heading(page)).toHaveText(LARGE);
+  await expect(page.getByRole("region", { name: "Recommendation" }).getByRole("paragraph").first()).toHaveText("Refer");
   await expect(button(page, "Quote")).toBeDisabled();
   await press(page, button(page, "Refer"));
   await expect(button(page, "Refer")).toHaveCount(0);

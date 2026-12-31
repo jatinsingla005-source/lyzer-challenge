@@ -2,7 +2,6 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 import { handoverOf } from "@/domain/handover";
 import { draftReferred } from "@/domain/letters";
-import { ROLE_NAMES } from "@/domain/people";
 import type { FullView, Recommendation } from "@/domain/views";
 import type { AuditLine } from "@/server/files/read";
 import { Decided } from "../file/decided";
@@ -17,7 +16,7 @@ import { SecondCheck } from "./second-check";
 
 const RECOMMENDED = {
   quote: { text: "Quote", color: "text-good" },
-  refer: { text: `Refer to a ${ROLE_NAMES.senior_underwriter.toLowerCase()}`, color: "text-warn" },
+  refer: { text: "Refer", color: "text-warn" },
   decline: { text: "Decline", color: "text-bad" },
 } as const;
 
