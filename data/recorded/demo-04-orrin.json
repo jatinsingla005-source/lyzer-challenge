@@ -1,9 +1,9 @@
 {
- "hash": "45f52f616c2be3cd6e7657baa922643336e41913c4b350343203ad5c84c52e0a",
- "recordedAt": "2026-12-30T23:50:49.680Z",
+ "hash": "5b101da27cb6b24f5bdc8ef626cce884afa529faea34c832c6368d7e77cc7b89",
+ "recordedAt": "2026-12-31T07:15:57.554Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
- "promptVersion": "reader-2",
+ "promptVersion": "reader-5",
  "outputs": [
   {
    "readings": [
@@ -12,30 +12,16 @@
      "printed": "Orrin Cold Storage Inc",
      "value": "Orrin Cold Storage Inc",
      "source": "D1-P1-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.name",
-     "printed": "Orrin Cold Storage Inc",
-     "value": "Orrin Cold Storage Inc",
-     "source": "D2-P1-L2",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Orrin Cold Storage Inc",
-     "value": "Orrin Cold Storage Inc",
-     "source": "D3-S1-D2",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "insured.name",
-     "printed": "Orrin Cold Storage Inc",
-     "value": "Orrin Cold Storage Inc",
-     "source": "E1-L4",
+     "key": "insured.startedYear",
+     "printed": "1996",
+     "value": "1996",
+     "source": "D1-P1-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -44,14 +30,16 @@
      "printed": "Lucille Orrin",
      "value": "Lucille Orrin",
      "source": "D1-P1-L9",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "insured.operations",
-     "printed": "Refrigerated warehousing for dairy and frozen food producers",
-     "value": "Refrigerated warehousing for dairy and frozen food producers",
-     "source": "D1-P1-L11",
+     "key": "insured.employees",
+     "printed": "58 full time",
+     "value": "58 full time",
+     "source": "D1-P1-L9",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -60,6 +48,25 @@
      "printed": "$11,200,000",
      "value": "11200000",
      "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.operations",
+     "printed": "Refrigerated warehousing for dairy and frozen food producers",
+     "value": "Refrigerated warehousing for dairy and frozen food producers",
+     "source": "D1-P1-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time.",
+     "value": "Runs one refrigerated warehouse for dairy and frozen food producers. Four freezer rooms and two cooler rooms, with a loading dock for nine trucks. Customers own the stock and insure it. A central ammonia plant in its own machine room does the cooling. Insulated metal panels line the rooms. Staff are on site day and night, and a refrigeration engineer is employed full time.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
      "unit": "one",
      "unitSource": null
     },
@@ -68,22 +75,7 @@
      "printed": "02/10/2027",
      "value": "2027-02-10",
      "source": "D1-P1-L17",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "cover.start",
-     "printed": "2/10/2027",
-     "value": "2027-02-10",
-     "source": "E1-L1",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "cover.start",
-     "printed": "2/10/2027",
-     "value": "2027-02-10",
-     "source": "E1-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -92,14 +84,295 @@
      "printed": "$11,500,000",
      "value": "11500000",
      "source": "D1-P1-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "values.statedTotal",
-     "printed": "$11,500,000",
-     "value": "11500000",
-     "source": "E1-L9",
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$25,000",
+     "value": "25000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "$25,000",
+     "value": "25000",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature.",
+     "value": "Written ammonia safety program, yearly drills with the fire department, and alarms on room temperature.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammablesDetail",
+     "printed": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation.",
+     "value": "Ammonia for refrigeration, about 6,200 lb, in a separate machine room with its own ventilation.",
+     "source": "D1-P1-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L28",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "02/10/2026",
+     "value": "2026-02-10",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "02/10/2027",
+     "value": "2027-02-10",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$41,200",
+     "value": "41200",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "02/10/2025",
+     "value": "2025-02-10",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "02/10/2026",
+     "value": "2026-02-10",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$40,100",
+     "value": "40100",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "02/10/2024",
+     "value": "2024-02-10",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "02/10/2025",
+     "value": "2025-02-10",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$38,800",
+     "value": "38800",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "02/10/2023",
+     "value": "2023-02-10",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "02/10/2024",
+     "value": "2024-02-10",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$33,900",
+     "value": "33900",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "02/10/2022",
+     "value": "2022-02-10",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "02/10/2023",
+     "value": "2023-02-10",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Prairie State Casualty",
+     "value": "Prairie State Casualty",
+     "source": "D1-P1-L39",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$32,700",
+     "value": "32700",
+     "source": "D1-P1-L39",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -108,6 +381,7 @@
      "printed": "0",
      "value": "0",
      "source": "D1-P1-L41",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -116,78 +390,7 @@
      "printed": "$0",
      "value": "0",
      "source": "D1-P1-L41",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.valuedOn",
-     "printed": "12/04/2026",
-     "value": "2026-12-04",
-     "source": "D2-P1-L2",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.from",
-     "printed": "12/01/2021",
-     "value": "2021-12-01",
-     "source": "D2-P1-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.count",
-     "printed": "1",
-     "value": "1",
-     "source": "D2-P1-L20",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.date",
-     "printed": "02/11/2024",
-     "value": "2024-02-11",
-     "source": "D2-P1-L12",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.amount",
-     "printed": "310,000",
-     "value": "310000",
-     "source": "D2-P1-L12",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.status",
-     "printed": "Closed",
-     "value": "closed",
-     "source": "D2-P1-L12",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.status",
-     "printed": "Closed",
-     "value": "closed",
-     "source": "D2-P1-L13",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.cause",
-     "printed": "Ammonia leak from refrigeration plant",
-     "value": "Ammonia leak from refrigeration plant",
-     "source": "D2-P1-L12",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "history.claims.1.claimant",
-     "printed": "Claimant 1",
-     "value": "Claimant 1",
-     "source": "D2-P1-L14",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -196,6 +399,7 @@
      "printed": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
      "value": "5600 Kinnick Yard Rd, Milwaukee, WI 53207",
      "source": "D1-P2-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -204,6 +408,7 @@
      "printed": "WI",
      "value": "WI",
      "source": "D1-P2-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -212,14 +417,7 @@
      "printed": "Refrigerated warehouse",
      "value": "Refrigerated warehouse",
      "source": "D1-P2-L3",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.use",
-     "printed": "refrigerated warehouse",
-     "value": "refrigerated warehouse",
-     "source": "E1-L3",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -228,6 +426,25 @@
      "printed": "Masonry non-combustible",
      "value": "Masonry non-combustible",
      "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "1",
+     "value": "1",
+     "source": "D1-P2-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -236,6 +453,7 @@
      "printed": "2003",
      "value": "2003",
      "source": "D1-P2-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -244,6 +462,7 @@
      "printed": "34,200",
      "value": "34200",
      "source": "D1-P2-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -252,14 +471,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P2-L6",
-     "unit": "one",
-     "unitSource": null
-    },
-    {
-     "key": "locations.1.sprinklers",
-     "printed": "fully sprinklered",
-     "value": "yes",
-     "source": "E1-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -268,6 +480,7 @@
      "printed": "$8,400,000",
      "value": "8400000",
      "source": "D1-P2-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -276,22 +489,241 @@
      "printed": "$3,100,000",
      "value": "3100000",
      "source": "D1-P2-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.1.lastUpdateYear",
+     "key": "locations.1.roof",
+     "printed": "EPDM membrane",
+     "value": "EPDM membrane",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
      "printed": "2018",
      "value": "2018",
      "source": "D1-P2-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.1.lastUpdateYear",
+     "key": "locations.1.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
      "printed": "2018",
      "value": "2018",
      "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "150 ft",
+     "value": "150 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "0.9 miles",
+     "value": "0.9 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+     "value": "Left: truck yard, 100 ft. Right: brewery warehouse, 80 ft. Front: road, 90 ft. Rear: rail yard, 160 ft.",
+     "source": "D1-P2-L11",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.valuedOn",
+     "printed": "12/04/2026",
+     "value": "2026-12-04",
+     "source": "D2-P1-L2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.from",
+     "printed": "12/01/2021",
+     "value": "2021-12-01",
+     "source": "D2-P1-L3",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.date",
+     "printed": "02/11/2024",
+     "value": "2024-02-11",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.status",
+     "printed": "Closed",
+     "value": "closed",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.cause",
+     "printed": "Ammonia leak from refrigeration plant",
+     "value": "Ammonia leak from refrigeration plant",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.amount",
+     "printed": "310,000",
+     "value": "310000",
+     "source": "D2-P1-L12",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold.",
+     "value": "Ammonia escaped from a failed valve in the refrigeration plant. A customer's dairy stock could not be sold.",
+     "source": "D2-P1-L13",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.claimant",
+     "printed": "Claimant 1",
+     "value": "Claimant 1",
+     "source": "D2-P1-L14",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.count",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "D3-S1-D2",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.name",
+     "printed": "Orrin Cold Storage Inc",
+     "value": "Orrin Cold Storage Inc",
+     "source": "E1-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "cover.start",
+     "printed": "2/10/2027",
+     "value": "2027-02-10",
+     "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.sprinklers",
+     "printed": "fully sprinklered",
+     "value": "yes",
+     "source": "E1-L6",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$41,200",
+     "value": "41200",
+     "source": "E1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "at or below expiring",
+     "value": "at or below expiring",
+     "source": "E1-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     }
@@ -318,6 +750,10 @@
        "at": "E"
       },
       {
+       "field": "stories",
+       "at": "F"
+      },
+      {
        "field": "construction",
        "at": "G"
       },
@@ -326,12 +762,16 @@
        "at": "I"
       },
       {
-       "field": "lastUpdateYear",
+       "field": "roofYear",
        "at": "J"
       },
       {
        "field": "sprinklers",
        "at": "K"
+      },
+      {
+       "field": "protectionClass",
+       "at": "L"
       },
       {
        "field": "buildingValue",
@@ -358,7 +798,7 @@
   }
  ],
  "usage": {
-  "inputTokens": 7024,
-  "outputTokens": 3479
+  "inputTokens": 7840,
+  "outputTokens": 7069
  }
 }

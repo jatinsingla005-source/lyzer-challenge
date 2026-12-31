@@ -1,9 +1,9 @@
 {
- "hash": "36abbb3309f11aff801085aacb1f5c2c4c6a627a2b50bad00153f850419c5de1",
- "recordedAt": "2026-12-30T23:53:01.172Z",
+ "hash": "754fea57c7b7408e75eb599f8b85e559101f3297562aa59b342938508b56a399",
+ "recordedAt": "2026-12-31T07:10:14.387Z",
  "model": "claude-sonnet-5-6",
  "effort": "low",
- "promptVersion": "reader-2",
+ "promptVersion": "reader-5",
  "outputs": [
   {
    "readings": [
@@ -12,6 +12,7 @@
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
      "source": "D1-P1-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -20,6 +21,7 @@
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
      "source": "D2-P1-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -28,6 +30,7 @@
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
      "source": "D3-S1-D2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -36,6 +39,7 @@
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
      "source": "E1-L1",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -44,6 +48,7 @@
      "printed": "Benning Hotels Inc",
      "value": "Benning Hotels Inc",
      "source": "E1-L4",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -52,6 +57,7 @@
      "printed": "Cordelia Benning",
      "value": "Cordelia Benning",
      "source": "D1-P1-L9",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -60,6 +66,7 @@
      "printed": "Owner and operator of five mid-priced hotels",
      "value": "Owner and operator of five mid-priced hotels",
      "source": "D1-P1-L11",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -68,6 +75,34 @@
      "printed": "$19,800,000",
      "value": "19800000",
      "source": "D1-P1-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.startedYear",
+     "printed": "1994",
+     "value": "1994",
+     "source": "D1-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.employees",
+     "printed": "286 full time, 90 part time",
+     "value": "286 full time, 90 part time",
+     "source": "D1-P1-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "insured.description",
+     "printed": "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with live music, casino, spa or water park, and no long-term residents.",
+     "value": "Owns and runs five mid-priced hotels with 448 rooms in total. Each hotel has a breakfast room and a small meeting space. Cincinnati and Louisville also have a full restaurant, with hoods and fire suppression serviced twice a year. Guests stay about two nights on average. No bar with live music, casino, spa or water park, and no long-term residents.",
+     "source": "D1-P1-L13",
+     "through": "D1-P1-L15",
      "unit": "one",
      "unitSource": null
     },
@@ -76,6 +111,7 @@
      "printed": "04/01/2027",
      "value": "2027-04-01",
      "source": "D1-P1-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -84,6 +120,7 @@
      "printed": "4/1/2027",
      "value": "2027-04-01",
      "source": "E1-L1",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -92,6 +129,304 @@
      "printed": "4/1/2027",
      "value": "2027-04-01",
      "source": "E1-L5",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.deductible",
+     "printed": "$25,000",
+     "value": "25000",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.windAndHail",
+     "printed": "1% for each location",
+     "value": "1% for each location",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.valuation",
+     "printed": "Replacement cost",
+     "value": "Replacement cost",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.causesOfLoss",
+     "printed": "Special form",
+     "value": "Special form",
+     "source": "D1-P1-L18",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.coinsurance",
+     "printed": "90%",
+     "value": "90%",
+     "source": "D1-P1-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "terms.businessIncome",
+     "printed": "Not requested",
+     "value": "Not requested",
+     "source": "D1-P1-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.expiring",
+     "printed": "$148,500",
+     "value": "148500",
+     "source": "E1-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "premium.target",
+     "printed": "about $150,000",
+     "value": "about $150,000",
+     "source": "E1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safety",
+     "printed": "Yes",
+     "value": "yes",
+     "source": "D1-P1-L23",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.safetyDetail",
+     "printed": "Brand safety standards, quarterly fire drills, and an engineer on call at every hotel.",
+     "value": "Brand safety standards, quarterly fire drills, and an engineer on call at every hotel.",
+     "source": "D1-P1-L24",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.flammables",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L25",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.catastrophe",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "risk.declined",
+     "printed": "No",
+     "value": "no",
+     "source": "D1-P1-L27",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.start",
+     "printed": "04/01/2026",
+     "value": "2026-04-01",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.end",
+     "printed": "04/01/2027",
+     "value": "2027-04-01",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.insurer",
+     "printed": "Continental Lakes Insurance",
+     "value": "Continental Lakes Insurance",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.1.premium",
+     "printed": "$148,500",
+     "value": "148500",
+     "source": "D1-P1-L34",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.start",
+     "printed": "04/01/2025",
+     "value": "2025-04-01",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.end",
+     "printed": "04/01/2026",
+     "value": "2026-04-01",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.insurer",
+     "printed": "Continental Lakes Insurance",
+     "value": "Continental Lakes Insurance",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.2.premium",
+     "printed": "$139,200",
+     "value": "139200",
+     "source": "D1-P1-L35",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.start",
+     "printed": "04/01/2024",
+     "value": "2024-04-01",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.end",
+     "printed": "04/01/2025",
+     "value": "2025-04-01",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.insurer",
+     "printed": "Continental Lakes Insurance",
+     "value": "Continental Lakes Insurance",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.3.premium",
+     "printed": "$131,000",
+     "value": "131000",
+     "source": "D1-P1-L36",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.start",
+     "printed": "04/01/2023",
+     "value": "2023-04-01",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.end",
+     "printed": "04/01/2024",
+     "value": "2024-04-01",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.insurer",
+     "printed": "Continental Lakes Insurance",
+     "value": "Continental Lakes Insurance",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.4.premium",
+     "printed": "$122,400",
+     "value": "122400",
+     "source": "D1-P1-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.start",
+     "printed": "04/01/2022",
+     "value": "2022-04-01",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.end",
+     "printed": "04/01/2023",
+     "value": "2023-04-01",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.insurer",
+     "printed": "Continental Lakes Insurance",
+     "value": "Continental Lakes Insurance",
+     "source": "D1-P1-L38",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "policies.5.premium",
+     "printed": "$118,900",
+     "value": "118900",
+     "source": "D1-P1-L38",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -100,6 +435,7 @@
      "printed": "$62,000,000",
      "value": "62000000",
      "source": "D1-P1-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -108,6 +444,7 @@
      "printed": "2",
      "value": "2",
      "source": "D1-P1-L40",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -116,6 +453,7 @@
      "printed": "$133,900",
      "value": "133900",
      "source": "D1-P1-L40",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -124,6 +462,7 @@
      "printed": "12/15/2026",
      "value": "2026-12-15",
      "source": "D2-P1-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -132,6 +471,7 @@
      "printed": "12/15/2021",
      "value": "2021-12-15",
      "source": "D2-P1-L3",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -140,6 +480,7 @@
      "printed": "2",
      "value": "2",
      "source": "D2-P1-L21",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -148,6 +489,7 @@
      "printed": "01/06/2023",
      "value": "2023-01-06",
      "source": "D2-P1-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -156,6 +498,7 @@
      "printed": "92,600",
      "value": "92600",
      "source": "D2-P1-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -164,6 +507,7 @@
      "printed": "Closed",
      "value": "closed",
      "source": "D2-P1-L8",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -172,6 +516,25 @@
      "printed": "Frozen pipe, guest rooms flooded",
      "value": "Frozen pipe, guest rooms flooded",
      "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.location",
+     "printed": "3",
+     "value": "3",
+     "source": "D2-P1-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.1.description",
+     "printed": "A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023.",
+     "value": "A sprinkler pipe froze in an outside wall during a cold snap. Nine guest rooms on two floors were flooded. Wall insulated and heat tape fitted. Closed 08/22/2023.",
+     "source": "D2-P1-L9",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -180,6 +543,7 @@
      "printed": "06/17/2025",
      "value": "2025-06-17",
      "source": "D2-P1-L16",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -188,6 +552,7 @@
      "printed": "41,300",
      "value": "41300",
      "source": "D2-P1-L16",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -196,6 +561,7 @@
      "printed": "Closed",
      "value": "closed",
      "source": "D2-P1-L16",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -204,6 +570,25 @@
      "printed": "Kitchen fire",
      "value": "Kitchen fire",
      "source": "D2-P1-L16",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.location",
+     "printed": "1",
+     "value": "1",
+     "source": "D2-P1-L16",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "history.claims.2.description",
+     "printed": "Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025.",
+     "value": "Grease fire on the kitchen line. The hood system put it out. Kitchen closed for six days. Closed 12/09/2025.",
+     "source": "D2-P1-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -212,6 +597,7 @@
      "printed": "200 Riverfront Pl, Cincinnati, OH 45202",
      "value": "200 Riverfront Pl, Cincinnati, OH 45202",
      "source": "D1-P2-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -220,6 +606,7 @@
      "printed": "OH",
      "value": "OH",
      "source": "D1-P2-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -228,6 +615,7 @@
      "printed": "Hotel",
      "value": "Hotel",
      "source": "D1-P2-L3",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -236,6 +624,25 @@
      "printed": "Fire resistive",
      "value": "Fire resistive",
      "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.stories",
+     "printed": "5",
+     "value": "5",
+     "source": "D1-P2-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -244,6 +651,7 @@
      "printed": "2004",
      "value": "2004",
      "source": "D1-P2-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -252,6 +660,7 @@
      "printed": "43,700",
      "value": "43700",
      "source": "D1-P2-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -260,6 +669,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P2-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -268,6 +678,7 @@
      "printed": "$11,800,000",
      "value": "11800000",
      "source": "D1-P2-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -276,14 +687,88 @@
      "printed": "$2,200,000",
      "value": "2200000",
      "source": "D1-P2-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.1.lastUpdateYear",
+     "key": "locations.1.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.roofYear",
      "printed": "2022",
      "value": "2022",
      "source": "D1-P2-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.heating",
+     "printed": "2022",
+     "value": "2022",
+     "source": "D1-P2-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.hydrant",
+     "printed": "100 ft",
+     "value": "100 ft",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.fireStation",
+     "printed": "0.6 miles",
+     "value": "0.6 miles",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.1.exposures",
+     "printed": "Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft.",
+     "value": "Left: offices, 40 ft. Right: parking garage, 30 ft. Front: road, 50 ft. Rear: river walk, 90 ft.",
+     "source": "D1-P2-L11",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -292,6 +777,7 @@
      "printed": "915 Galt Terrace, Louisville, KY 40202",
      "value": "915 Galt Terrace, Louisville, KY 40202",
      "source": "D1-P2-L13",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -300,6 +786,7 @@
      "printed": "KY",
      "value": "KY",
      "source": "D1-P2-L13",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -308,6 +795,7 @@
      "printed": "Hotel",
      "value": "Hotel",
      "source": "D1-P2-L14",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -316,6 +804,25 @@
      "printed": "Fire resistive",
      "value": "Fire resistive",
      "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L15",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.stories",
+     "printed": "5",
+     "value": "5",
+     "source": "D1-P2-L16",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -324,6 +831,7 @@
      "printed": "2009",
      "value": "2009",
      "source": "D1-P2-L16",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -332,6 +840,7 @@
      "printed": "43,100",
      "value": "43100",
      "source": "D1-P2-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -340,6 +849,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P2-L17",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -348,6 +858,7 @@
      "printed": "$11,300,000",
      "value": "11300000",
      "source": "D1-P2-L18",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -356,14 +867,88 @@
      "printed": "$2,200,000",
      "value": "2200000",
      "source": "D1-P2-L18",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.2.lastUpdateYear",
+     "key": "locations.2.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.roofYear",
      "printed": "2023",
      "value": "2023",
      "source": "D1-P2-L19",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.heating",
+     "printed": "2023",
+     "value": "2023",
+     "source": "D1-P2-L20",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.hydrant",
+     "printed": "120 ft",
+     "value": "120 ft",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.fireStation",
+     "printed": "0.8 miles",
+     "value": "0.8 miles",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L21",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.2.exposures",
+     "printed": "Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft.",
+     "value": "Left: offices, 35 ft. Right: road, 45 ft. Front: road, 50 ft. Rear: parking, 60 ft.",
+     "source": "D1-P2-L22",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -372,6 +957,7 @@
      "printed": "48 Foundry Crossing, Pittsburgh, PA 15222",
      "value": "48 Foundry Crossing, Pittsburgh, PA 15222",
      "source": "D1-P2-L24",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -380,6 +966,7 @@
      "printed": "PA",
      "value": "PA",
      "source": "D1-P2-L24",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -388,6 +975,7 @@
      "printed": "Hotel",
      "value": "Hotel",
      "source": "D1-P2-L25",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -396,6 +984,25 @@
      "printed": "Fire resistive",
      "value": "Fire resistive",
      "source": "D1-P2-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.protectionClass",
+     "printed": "3",
+     "value": "3",
+     "source": "D1-P2-L26",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.stories",
+     "printed": "5",
+     "value": "5",
+     "source": "D1-P2-L27",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -404,6 +1011,7 @@
      "printed": "1997",
      "value": "1997",
      "source": "D1-P2-L27",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -412,6 +1020,7 @@
      "printed": "41,600",
      "value": "41600",
      "source": "D1-P2-L28",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -420,6 +1029,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P2-L28",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -428,6 +1038,7 @@
      "printed": "$10,400,000",
      "value": "10400000",
      "source": "D1-P2-L29",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -436,14 +1047,88 @@
      "printed": "$2,100,000",
      "value": "2100000",
      "source": "D1-P2-L29",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.3.lastUpdateYear",
+     "key": "locations.3.roof",
+     "printed": "EPDM membrane",
+     "value": "EPDM membrane",
+     "source": "D1-P2-L30",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.roofYear",
      "printed": "2017",
      "value": "2017",
      "source": "D1-P2-L30",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.wiring",
+     "printed": "2017",
+     "value": "2017",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.plumbing",
+     "printed": "2017",
+     "value": "2017",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.heating",
+     "printed": "2017",
+     "value": "2017",
+     "source": "D1-P2-L31",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.hydrant",
+     "printed": "90 ft",
+     "value": "90 ft",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.fireStation",
+     "printed": "0.7 miles",
+     "value": "0.7 miles",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L32",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.3.exposures",
+     "printed": "Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft.",
+     "value": "Left: shops, 25 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: loft building, 30 ft.",
+     "source": "D1-P2-L33",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -452,6 +1137,7 @@
      "printed": "1330 Speedway Ct, Indianapolis, IN 46222",
      "value": "1330 Speedway Ct, Indianapolis, IN 46222",
      "source": "D1-P2-L35",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -460,6 +1146,7 @@
      "printed": "IN",
      "value": "IN",
      "source": "D1-P2-L35",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -468,6 +1155,7 @@
      "printed": "Hotel",
      "value": "Hotel",
      "source": "D1-P2-L36",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -476,6 +1164,25 @@
      "printed": "Fire resistive",
      "value": "Fire resistive",
      "source": "D1-P2-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P2-L37",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.stories",
+     "printed": "4",
+     "value": "4",
+     "source": "D1-P2-L38",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -484,6 +1191,7 @@
      "printed": "2011",
      "value": "2011",
      "source": "D1-P2-L38",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -492,6 +1200,7 @@
      "printed": "38,300",
      "value": "38300",
      "source": "D1-P2-L39",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -500,6 +1209,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P2-L39",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -508,6 +1218,7 @@
      "printed": "$9,700,000",
      "value": "9700000",
      "source": "D1-P2-L40",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -516,14 +1227,88 @@
      "printed": "$1,900,000",
      "value": "1900000",
      "source": "D1-P2-L40",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
     {
-     "key": "locations.4.lastUpdateYear",
+     "key": "locations.4.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P2-L41",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.roofYear",
      "printed": "2024",
      "value": "2024",
      "source": "D1-P2-L41",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.heating",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P2-L42",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.hydrant",
+     "printed": "200 ft",
+     "value": "200 ft",
+     "source": "D1-P2-L43",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.fireStation",
+     "printed": "1.4 miles",
+     "value": "1.4 miles",
+     "source": "D1-P2-L43",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P2-L43",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.4.exposures",
+     "printed": "Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft.",
+     "value": "Left: parking, 90 ft. Right: restaurant, 70 ft. Front: road, 80 ft. Rear: hotel, 110 ft.",
+     "source": "D1-P2-L44",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -532,6 +1317,7 @@
      "printed": "77 Lyric Ave, Nashville, TN 37203",
      "value": "77 Lyric Ave, Nashville, TN 37203",
      "source": "D1-P3-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -540,6 +1326,7 @@
      "printed": "TN",
      "value": "TN",
      "source": "D1-P3-L2",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -548,6 +1335,7 @@
      "printed": "Hotel",
      "value": "Hotel",
      "source": "D1-P3-L3",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -556,6 +1344,25 @@
      "printed": "Fire resistive",
      "value": "Fire resistive",
      "source": "D1-P3-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.protectionClass",
+     "printed": "2",
+     "value": "2",
+     "source": "D1-P3-L4",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.stories",
+     "printed": "5",
+     "value": "5",
+     "source": "D1-P3-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -564,6 +1371,7 @@
      "printed": "2016",
      "value": "2016",
      "source": "D1-P3-L5",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -572,6 +1380,7 @@
      "printed": "30,200",
      "value": "30200",
      "source": "D1-P3-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -580,6 +1389,7 @@
      "printed": "Yes",
      "value": "yes",
      "source": "D1-P3-L6",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -588,6 +1398,7 @@
      "printed": "$8,700,000",
      "value": "8700000",
      "source": "D1-P3-L7",
+     "through": null,
      "unit": "one",
      "unitSource": null
     },
@@ -596,6 +1407,88 @@
      "printed": "$1,700,000",
      "value": "1700000",
      "source": "D1-P3-L7",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.roof",
+     "printed": "TPO membrane",
+     "value": "TPO membrane",
+     "source": "D1-P3-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.roofYear",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P3-L8",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.wiring",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P3-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.plumbing",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P3-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.heating",
+     "printed": "Original",
+     "value": "Original",
+     "source": "D1-P3-L9",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.hydrant",
+     "printed": "80 ft",
+     "value": "80 ft",
+     "source": "D1-P3-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.fireStation",
+     "printed": "0.5 miles",
+     "value": "0.5 miles",
+     "source": "D1-P3-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.alarms",
+     "printed": "Central station",
+     "value": "Central station",
+     "source": "D1-P3-L10",
+     "through": null,
+     "unit": "one",
+     "unitSource": null
+    },
+    {
+     "key": "locations.5.exposures",
+     "printed": "Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft.",
+     "value": "Left: medical offices, 35 ft. Right: road, 40 ft. Front: road, 45 ft. Rear: parking, 55 ft.",
+     "source": "D1-P3-L11",
+     "through": null,
      "unit": "one",
      "unitSource": null
     }
@@ -622,11 +1515,15 @@
        "at": "I"
       },
       {
+       "field": "stories",
+       "at": "J"
+      },
+      {
        "field": "yearBuilt",
        "at": "K"
       },
       {
-       "field": "lastUpdateYear",
+       "field": "roofYear",
        "at": "L"
       },
       {
@@ -636,6 +1533,10 @@
       {
        "field": "sprinklers",
        "at": "N"
+      },
+      {
+       "field": "protectionClass",
+       "at": "O"
       },
       {
        "field": "buildingValue",
@@ -678,7 +1579,7 @@
   }
  ],
  "usage": {
-  "inputTokens": 9587,
-  "outputTokens": 6138
+  "inputTokens": 10403,
+  "outputTokens": 12739
  }
 }
