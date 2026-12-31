@@ -164,6 +164,27 @@ describe("checking what the model says", () => {
   });
 });
 
+describe("a claim that only names its cause", () => {
+  const material = materialFrom({ emails: [said("$12,900 04/05/2023 Closed Hail damage to skylights\nThree skylights cracked and were replaced.")] });
+  const claim = async (...readings: ReturnType<typeof reading>[]) => (await read(material, { readings }).result).facts.map(({ key, values }) => [key, values[0]!.value]);
+  const full = "Hail damage to skylights";
+
+  it.each([["in full", full], ["cut short", "Hail"]])("gets no description of its own when the cause was read %s", async (_how, cause) => {
+    const facts = await claim(reading("history.claims.1.cause", cause, cause, "E1-L2"), reading("history.claims.1.description", full, full, "E1-L2"));
+    expect(facts).toEqual([["history.claims.1.cause", full]]);
+  });
+
+  it("keeps what the insurer wrote about it somewhere else", async () => {
+    const more = "Three skylights cracked and were replaced.";
+    const facts = await claim(reading("history.claims.1.cause", full, full, "E1-L2"), reading("history.claims.1.description", more, more, "E1-L3"));
+    expect(facts).toEqual([["history.claims.1.cause", full], ["history.claims.1.description", more]]);
+  });
+
+  it("keeps a description when no cause was read", async () => {
+    expect(await claim(reading("history.claims.1.description", full, full, "E1-L2"))).toEqual([["history.claims.1.description", full]]);
+  });
+});
+
 describe("a description that runs over several lines", () => {
   const lines = ["Machines and assembles steel parts for", "farm equipment makers. Two shifts,", "with welding in a separate bay.", "Annual sales are $7,200,000."];
   const page = (number: number, from: string[]) => ({ number, name: `${number}.pdf`, notes: [], lines: from.map((text, index) => ({ line: `P1-L${index + 1}`, text, page: 1 })) });

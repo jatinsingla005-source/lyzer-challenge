@@ -282,4 +282,8 @@ it.each([
   ["Benning & Sons Co.", "Benning and Sons Company", true],
   ["O'Hara Foods", "OHara Foods", true],
   ["Limited", "Ltd", false],
+  ["Harbor Lamp Company", "Harbor Lamp Company LLC", true],
+  ["Harbor Lamp Company LLC", "Harbor Lamp", true],
+  ["Harbor Lamp LLC", "Harbor Lamp Inc", false],
+  ["Harbor Lamp Company LLC", "Harbor Lamp Company Inc", false],
 ])("compares the names %s and %s", (a, b, same) => expect(sameBusinessName(a, b)).toBe(same));

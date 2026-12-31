@@ -3,7 +3,7 @@ import type { Fact } from "@/domain/facts";
 import { AgentProblem, type Ask, type Effort, type Usage } from "../llm";
 import { type Material, prepareMaterial, type SourceMessage } from "./material";
 import { READER_INSTRUCTIONS, READER_PROMPT_VERSION, type ReaderOutput, readerSchema } from "./prompt";
-import { type Answer, type Rejected, toFacts, verify, withLastUpdates } from "./verify";
+import { type Answer, type Rejected, toFacts, verify, withLastUpdates, withoutRepeatedCauses } from "./verify";
 
 /** About 100,000 tokens. Longer than this and one run would cost too much and miss things. */
 const MAX_CHARACTERS = 400_000;
@@ -94,7 +94,7 @@ export async function readSubmission(material: Material, ask: Ask, settings: Rea
     businesses: businesses.length > 1 ? businesses.map(unmask) : [],
     rejected,
   };
-  return { ...toFacts(withLastUpdates(readings), prepared.answers), findings, usage };
+  return { ...toFacts(withLastUpdates(withoutRepeatedCauses(readings)), prepared.answers), findings, usage };
 }
 
 export type { Answer, Material, ReaderOutput, Rejected };

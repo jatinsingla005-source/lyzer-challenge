@@ -33,10 +33,11 @@ function splitName(name: string) {
 /** The business name without punctuation, capitals or a legal ending such as "LLC". */
 export const businessKey = (name: string) => splitName(name).core;
 
-/** Leaving out "LLC" isn't a contradiction. Two different endings are, because they're different companies. */
+/** Leaving out "LLC", or the "LLC" of "Company LLC", isn't a contradiction. Two different endings are, because they're different companies. */
 export function sameBusinessName(a: string, b: string): boolean {
   const [first, second] = [splitName(a), splitName(b)];
-  return first.core === second.core && (!first.form || !second.form || first.form === second.form);
+  const [short, long] = [first.form, second.form].sort((one, other) => one.length - other.length) as [string, string];
+  return first.core === second.core && (!short || long === short || long.startsWith(`${short} `));
 }
 
 /** True when every word of a listed name appears in the other name. */
