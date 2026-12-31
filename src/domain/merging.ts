@@ -14,7 +14,8 @@ export const sameReading = (key: string, a: FactValue, b: FactValue) =>
   (key === "insured.name" && sameBusinessName(String(a), String(b)));
 
 /** Written in someone's own words, so two versions of it aren't a disagreement. The first one is kept. */
-export const IN_OWN_WORDS = "insured.operations";
+export const inOwnWords = (key: string) =>
+  /^(insured\.(operations|description)|premium\.target|risk\.\w+Detail|history\.claims\.\d+\.description)$/.test(key);
 
 export interface SavedFact {
   key: string;
@@ -45,7 +46,7 @@ export function mergeFacts(
 
     const given = [...fact.values, ...(fact.accepted ? [fact.accepted] : [])];
     const seen = [...earlier.values, chosen];
-    const isNew = ({ value }: ObservedValue) => fact.key !== IN_OWN_WORDS && !seen.some((each) => sameReading(fact.key, each.value, value));
+    const isNew = ({ value }: ObservedValue) => !inOwnWords(fact.key) && !seen.some((each) => sameReading(fact.key, each.value, value));
     if (!given.some(isNew)) {
       return { ...plain, accepted: chosen, status: earlier.status, correctedBy: earlier.correctedBy, reason: earlier.reason };
     }

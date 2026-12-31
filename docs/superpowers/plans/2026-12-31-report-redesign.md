@@ -55,8 +55,8 @@
 - `IN_OWN_WORDS` becomes a function `inOwnWords(key: string): boolean`, true for `insured.operations`, `insured.description`, `premium.target`, `risk.*Detail` and `history.claims.N.description`.
 - `placeOf` gains the groups `terms` and `policy`. `factSections` shows them after the locations.
 
-- [ ] Tests: each key accepted, `policies.1.colour` refused, `risk.flammables` refuses "maybe", years refuse 1500, labels are plain words, sections stay in reading order.
-- [ ] Implement, run `npx vitest run tests/unit/facts.test.ts tests/unit/screens.test.ts`, commit.
+- [x] Tests: each key accepted, `policies.1.colour` refused, `risk.flammables` refuses "maybe", years refuse 1500, labels are plain words, sections stay in reading order.
+- [x] Implement, run `npx vitest run tests/unit/facts.test.ts tests/unit/screens.test.ts`, commit.
 
 ### Task 2: Reading facts that run over several lines
 

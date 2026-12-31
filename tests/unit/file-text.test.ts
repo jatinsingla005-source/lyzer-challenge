@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { factSections } from "@/domain/fact-list";
 import { openFacts, type Fact } from "@/domain/facts";
 import { gapsIn } from "@/domain/gaps";
+import { factLabel, showValue } from "@/domain/labels";
 import { draftDecision } from "@/domain/letters";
 import { mergeFacts, type SavedFact } from "@/domain/merging";
+import { questionsFor } from "@/domain/query";
 import { describeEvent } from "@/domain/record";
 import { runRules } from "@/domain/rules";
 import { context, factsWith } from "../support/facts";
@@ -69,4 +71,36 @@ it("puts the reason beside an event in the record", () => {
   expect(describeEvent("decision.recorded", { decision: "decline" }).title).toBe("Declined it");
   expect(describeEvent("decision.recorded", { decision: "quote" }).title).toBe("Decided to quote");
   expect(describeEvent("file.closed", { reason: "Withdrawn" })).toEqual({ title: "Closed the file", note: "Withdrawn" });
+});
+
+describe("the new report facts on the page", () => {
+  it("come in reading order: the business, its locations, the terms, past policies, then claims", () => {
+    const facts = factsWith({
+      "history.claims.1.description": "A pipe burst.", "policies.2.start": "2025-02-05", "policies.1.premium": 52_300, "policies.1.start": "2026-02-05",
+      "terms.deductible": 10_000, "premium.target": "about $48,000", "risk.flammables": "yes", "insured.startedYear": 1958,
+    });
+    const sections = factSections(facts);
+    expect(sections.map(({ title }) => title)).toEqual([
+      "The business", "Location 1", "Location 2", "Terms wanted", "Past policy 1", "Past policy 2", "Claims summary", "Claim 1",
+    ]);
+    expect(sections.find(({ title }) => title === "Past policy 1")!.lines.map(({ label, value }) => `${label}: ${value}`)).toEqual(["Starts: February 5, 2026", "Premium: $52,300"]);
+    expect(sections.find(({ title }) => title === "Terms wanted")!.lines.map(({ label, value }) => `${label}: ${value}`)).toEqual(["Target premium: about $48,000", "Deductible: $10,000"]);
+  });
+
+  it.each([
+    ["risk.catastrophe", "no", "Flood or earthquake zone", "No"],
+    ["insured.startedYear", 1958, "In business since", "1958"],
+    ["policies.2.premium", 41_800, "Premium, policy 2", "$41,800"],
+    ["locations.1.roofYear", "Original", "Roof replaced, location 1", "Original"],
+    ["history.claims.1.location", 2, "Location, claim 1", "2"],
+  ])("%s is called and shown in plain words", (key, value, label, shown) => {
+    expect(factLabel(key)).toBe(label);
+    expect(showValue(key, value)).toBe(shown);
+  });
+});
+
+it("still asks for all of a location's details in one line when every one is missing", () => {
+  const missing = factsWith().filter(({ key }) => !key.startsWith("locations.2.")).concat({ key: "locations.2.alarms", values: [{ value: "Local bell", sources: ["D1-P2-L9"] }] });
+  const items = questionsFor({ facts: missing, questions: runRules(missing, context), documents: [], historyYears: 5, asOf: "2026-12-28" });
+  expect(items.find((item) => item.includes("location 2"))).toMatch(/^All the details for location 2: the address, the state, .* and the contents value\.$/);
 });

@@ -81,7 +81,7 @@ export function questionsFor({ facts, questions, documents, historyYears, asOf }
     problems("C04").filter((key) => !known(key)),
     (key) => Number(key.split(".")[1]),
   );
-  const needed = LOCATION_FIELDS.filter((field) => field !== "lastUpdateYear").length;
+  const needed = LOCATION_FIELDS.filter((field) => PHRASES[field]).length;
   if (book.locations.length === 0 && gaps.size) {
     items.push(
       `A list of locations and values. For each location we need ${listed(LOCATION_FIELDS.flatMap((field) => PHRASES[field] ?? []))}.`,

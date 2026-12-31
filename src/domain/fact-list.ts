@@ -1,6 +1,6 @@
 import { type Fact, type FactValue, openFacts, sameValue } from "./facts";
 import { townOf } from "./gaps";
-import { BUSINESS_KEYS, LOCATION_FIELDS, placeOf, showValue } from "./labels";
+import { BUSINESS_KEYS, CLAIM_FIELDS, type FactPlace, LOCATION_FIELDS, placeOf, POLICY_FIELDS, showValue } from "./labels";
 
 export interface FactLine {
   key: string;
@@ -43,14 +43,15 @@ function lineFor(fact: Fact): FactLine {
   };
 }
 
-const CLAIM_FIELDS = ["date", "amount", "status", "cause", "claimant"];
+/** The order people read them in. */
+const GROUPS: FactPlace["group"][] = ["business", "location", "terms", "policy", "claims_summary", "claim"];
+const FIELDS: Partial<Record<FactPlace["group"], string[]>> = { location: LOCATION_FIELDS, policy: POLICY_FIELDS, claim: CLAIM_FIELDS };
 const order = (key: string) => {
   const field = key.split(".").at(-1)!;
-  const { group } = placeOf(key);
-  return group === "location" ? LOCATION_FIELDS.indexOf(field) : group === "claim" ? CLAIM_FIELDS.indexOf(field) : BUSINESS_KEYS.indexOf(key);
+  return FIELDS[placeOf(key).group]?.indexOf(field) ?? BUSINESS_KEYS.indexOf(key);
 };
 
-/** Every fact in the order people read them: the business, each location, then the claims. */
+/** Every fact in the order people read them: the business, each location, the terms, past policies, then the claims. */
 export function factSections(facts: readonly Fact[]): FactSection[] {
   const book = openFacts(facts);
   const sections = new Map<string, FactSection & { rank: number }>();
@@ -59,8 +60,8 @@ export function factSections(facts: readonly Fact[]): FactSection[] {
     const id = `${group}-${number}`;
     if (!sections.has(id)) {
       const town = group === "location" ? townOf(book, number) : undefined;
-      const title = { business: "The business", location: `Location ${number}${town ? `, ${town}` : ""}`, claims_summary: "Claims summary", claim: `Claim ${number}` }[group];
-      sections.set(id, { title, lines: [], rank: ["business", "location", "claims_summary", "claim"].indexOf(group) * 1_000 + number });
+      const title = { business: "The business", location: `Location ${number}${town ? `, ${town}` : ""}`, terms: "Terms wanted", policy: `Past policy ${number}`, claims_summary: "Claims summary", claim: `Claim ${number}` }[group];
+      sections.set(id, { title, lines: [], rank: GROUPS.indexOf(group) * 1_000 + number });
     }
     sections.get(id)!.lines.push(lineFor(fact));
   }

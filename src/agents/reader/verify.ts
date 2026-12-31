@@ -1,5 +1,5 @@
 import { CLAIM_STATUSES, type Fact, type FactValue, isFactKey, isNumericKey, type ObservedValue, readFactValue, sameValue, SPRINKLERS } from "@/domain/facts";
-import { IN_OWN_WORDS, sameReading } from "@/domain/merging";
+import { inOwnWords, sameReading } from "@/domain/merging";
 import type { Prepared } from "./material";
 import type { ReaderOutput } from "./prompt";
 
@@ -182,7 +182,7 @@ export function toFacts(readings: readonly Reading[], answers: ReadonlySet<strin
   const facts = new Map<string, Fact>();
   const add = (values: ObservedValue[], { key, value, source }: Reading) => {
     const seen = values.find((each) => sameReading(key, each.value, value));
-    if (!seen && values.length && key === IN_OWN_WORDS) return;
+    if (!seen && values.length && inOwnWords(key)) return;
     if (!seen) values.push({ value, sources: [source] });
     else if (!seen.sources.includes(source)) seen.sources.push(source);
   };
