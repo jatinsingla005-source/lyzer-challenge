@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { z } from "zod";
 import type { Ask } from "@/agents/llm";
 import { loadRecorded, readerSettings } from "@/worker/reader";
 import type { ReaderOutput } from "@/agents/reader";
@@ -11,6 +12,15 @@ export const TEST_SETTINGS = { model: "claude-sonnet-5-6", effort: "low" } as co
 /** What the real model said about a demo file. */
 export const recordedReplies = (sample: Sample) =>
   (JSON.parse(readFileSync(path.join(process.cwd(), "data", "recorded", `${sample}.json`), "utf8")) as RecordedReading).outputs as ReaderOutput[];
+
+/** The saved answers to a sample's suggested questions, in the order they're suggested. */
+export function savedAnswers(sample: Sample): string[] {
+  const saved = z.array(z.object({ turn: z.object({ content: z.array(z.looseObject({ type: z.string(), text: z.string().optional() })) }) }));
+  return saved
+    .parse(JSON.parse(readFileSync(path.join(process.cwd(), "data", "recorded", "agents", `${sample}.json`), "utf8")))
+    .flatMap(({ turn }) => turn.content.flatMap(({ text }) => (text ? [z.looseObject({ found: z.boolean().optional(), text: z.string().optional() }).parse(JSON.parse(text))] : [])))
+    .flatMap(({ found, text }) => (found && text ? [text] : []));
+}
 
 /** A model that gives these replies in order, and remembers everything it was sent. */
 export function scripted(...replies: (Partial<ReaderOutput> | Error)[]) {

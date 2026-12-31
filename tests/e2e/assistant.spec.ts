@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { become, button, expect, expectAccessible, more, openFile, PATIENTLY, tab, test, yourPart } from "../support/browser";
+import { savedAnswers } from "../support/reader";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 
@@ -57,7 +58,7 @@ test("the assistant asks a suggested question before sending, and can put one to
   await expect(suggested).toHaveCount(3);
   const first = (await suggested.first().textContent())!;
   await suggested.first().click();
-  await expect(ask.getByText("This is what the business does.")).toBeVisible(PATIENTLY);
+  await expect(ask.getByText(savedAnswers("demo-07-kessler")[0]!)).toBeVisible(PATIENTLY);
   // It isn't offered again once it's been answered.
   await expect(button(ask, first)).toHaveCount(0);
   await ask.getByLabel("Your question").fill("When was the roof last inspected?");

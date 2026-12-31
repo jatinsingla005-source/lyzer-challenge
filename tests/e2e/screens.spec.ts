@@ -273,7 +273,11 @@ test("a very long name and a very large value don't break the layout", async ({ 
   await openFile(page, LARGE, "Ready to send");
   await page.goto("/reports");
   await listLoaded(page);
-  // The page is drawn on the server, so the long text is put into the row that's already there.
+  // The page is drawn on the server, so the long text is put into the row that's already there. React has to have taken the row over first, or it reports text it didn't expect.
+  await page.waitForFunction((name) => {
+    const link = [...document.querySelectorAll("td a")].find(({ textContent }) => textContent === name);
+    return link !== undefined && Object.keys(link).some((key) => key.startsWith("__reactProps"));
+  }, LARGE);
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 800 });
     const over = await page.evaluate(

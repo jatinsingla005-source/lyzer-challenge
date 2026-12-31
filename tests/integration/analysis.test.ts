@@ -224,7 +224,7 @@ it("saves every part of a report, and still opens one made before those parts ex
   const strengths = [part("Has sprinklers in the whole building.", "locations.1.sprinklers")];
   await run(file, withTurns(scriptedAgents({ analyst: [(request) => ({ ...adviceFor(briefOf(request)), condition, strengths })] }).turn));
   const open = async () => (await readFile(db, people.assistant, file.id)) as FullView;
-  expect((await open()).recommendation).toMatchObject({ condition, strengths, claimsPattern: { sources: ["history.claims.1.amount"] }, disaster: null });
+  expect((await open()).recommendation).toMatchObject({ condition, strengths, claimsPattern: { sources: ["history.claims.1.amount"] }, disaster: { sources: ["risk.catastrophe"] } });
   const [event] = (await readAudit(db, people.compliance_lead, file.id, "export_audit")).filter((each) => each.event === "recommendation.written");
   const note = describeEvent(event!.event, event!.details as never).note!;
   expect(note).toContain("Condition: Replace the roof before cover starts.");

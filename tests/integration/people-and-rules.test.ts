@@ -224,6 +224,8 @@ describe("the worker", () => {
 
     // A minute without a sign of life, without the wait.
     await db.execute(sql`update pgboss.job set heartbeat_on = heartbeat_on - interval '2 minutes' where name = ${PREPARE_FILE} and state = 'active'`);
+    // The queue looks for dead workers once a minute, and an earlier test may have just made it look.
+    await db.execute(sql`update pgboss.queue set monitor_claim_on = null, monitor_on = null where name = ${PREPARE_FILE}`);
     const upkeep = createWorkerQueue(test.url);
     await upkeep.start();
     await upkeep.supervise(PREPARE_FILE);
