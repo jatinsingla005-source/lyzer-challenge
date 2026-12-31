@@ -7,10 +7,12 @@ const ABBREVIATIONS: Record<string, string> = {
 };
 const addressKey = (address: string) => words(address).map((word) => ABBREVIATIONS[word] ?? word).join(" ");
 
+export const sameAddress = (a: string, b: string) => addressKey(a) === addressKey(b);
+
 /** Whether two readings of the same fact mean the same thing, however they're written. */
 export const sameReading = (key: string, a: FactValue, b: FactValue) =>
   sameValue(a, b) ||
-  (key.endsWith(".address") && addressKey(String(a)) === addressKey(String(b))) ||
+  (key.endsWith(".address") && sameAddress(String(a), String(b))) ||
   (key === "insured.name" && sameBusinessName(String(a), String(b)));
 
 /** Written in someone's own words, so two versions of it aren't a disagreement. The first one is kept. */
