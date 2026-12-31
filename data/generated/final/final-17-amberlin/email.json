@@ -1,0 +1,16 @@
+{
+  "messageId": "<final-17-amberlin@halden.example.com>",
+  "from": {
+    "name": "Tom Averill",
+    "email": "tom.averill@halden.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-12-14T09:50:00-05:00",
+  "subject": "New: Amberlin Stationery Inc, Erie PA, 2/12/2027",
+  "text": "Hi,\n\nAmberlin is a greeting card company in Erie, with one building it owns.\n\nInsured: Amberlin Stationery Inc\nEffective: 2/12/2027\nLocation: 1 in Erie, owner occupied, fully sprinklered\nCurrent insurer: Harborline Insurance, expiring premium $17,400\nTarget premium: anything below $17,000\nLosses: one small snow claim in 2022, closed\n\nTheir agent retired and they have moved to us. They like their insurer but want us to check the market once.\n\nI've attached the application, the property schedule and the loss history.\n\nThanks,\nTom Averill\nHalden Brokerage\n(814) 555-0159",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

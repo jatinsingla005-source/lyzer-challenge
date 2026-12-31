@@ -1,0 +1,1814 @@
+{
+  "id": "practice-20-copperline",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "a0d0f0321e581bd6eacf3ce830eb5461716c37334721d4953bf78d0a1b37fc8a",
+      "size": 56931
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "94a5ecc48f55b60b1efda5db62dac9da9aa19dcc292d77ea87eace635e7971eb",
+      "size": 8891
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "01d1f8679354f82a80e5c747618386fe2a0f3afac4da6ae681c0249dee55616c",
+      "size": 12318
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Copperline Fitness Clubs LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Copperline Fitness Clubs LLC",
+        "printed": "Copperline Fitness Clubs LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 2005,
+      "place": {
+        "page": 1,
+        "line": "Entity type Limited liability company In business since 2005",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "62 full time, 148 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Desmond Achterberg Employees 62 full time, 148 part time",
+        "printed": "62 full time, 148 part time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 19300000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $19,300,000 Industry code 713940 Fitness centers",
+        "printed": "$19,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Runs four fitness clubs with pools",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Runs four fitness clubs with pools",
+        "printed": "Runs four fitness clubs with pools"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Runs four membership fitness clubs with weights, studios, pools and small cafes that serve cold food only. Pool chemicals are kept in separate, ventilated rooms and handled by trained staff. Clubs open from 5 am to 10 pm and are never open without staff. There are no overnight guests and no alcohol.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Runs four membership fitness clubs with weights, studios, pools and small cafes that serve cold food only. Pool chemicals are kept in separate,",
+          "ventilated rooms and handled by trained staff. Clubs open from 5 am to 10 pm and are never open without staff. There are no overnight guests",
+          "and no alcohol."
+        ],
+        "printed": "Runs four membership fitness clubs with weights, studios, pools and small cafes that serve cold food only. Pool chemicals are kept in separate, ventilated rooms and handled by trained staff. Clubs open from 5 am to 10 pm and are never open without staff. There are no overnight guests and no alcohol."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/01/2027 Total insured value $31,795,000",
+        "printed": "02/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 31795000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/01/2027 Total insured value $31,795,000",
+        "printed": "$31,795,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 25000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $25,000",
+        "printed": "$25,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program with daily pool checks, staff first aid training and a yearly alarm test.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program with daily pool checks, staff first aid training and a yearly alarm test."
+        ],
+        "printed": "Written program with daily pool checks, staff first aid training and a yearly alarm test."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Pool chlorine, about 60 gallons for each club, in ventilated rooms.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Pool chlorine, about 60 gallons for each club, in ventilated rooms."
+        ],
+        "printed": "Pool chlorine, about 60 gallons for each club, in ventilated rooms."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastropheDetail",
+      "value": "The Davenport club is near Duck Creek and in a flood zone. It has not flooded since it opened.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: The Davenport club is near Duck Creek and in a flood zone. It has not flooded since it opened."
+        ],
+        "printed": "The Davenport club is near Duck Creek and in a flood zone. It has not flooded since it opened."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Continental Lakes Insurance CLI 20958-26 $96,800",
+        "printed": "02/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Continental Lakes Insurance CLI 20958-26 $96,800",
+        "printed": "02/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Continental Lakes Insurance CLI 20958-26 $96,800",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 96800,
+      "place": {
+        "page": 1,
+        "line": "02/01/2026 - 02/01/2027 Continental Lakes Insurance CLI 20958-26 $96,800",
+        "printed": "$96,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Continental Lakes Insurance CLI 20958-25 $93,500",
+        "printed": "02/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Continental Lakes Insurance CLI 20958-25 $93,500",
+        "printed": "02/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Continental Lakes Insurance CLI 20958-25 $93,500",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 93500,
+      "place": {
+        "page": 1,
+        "line": "02/01/2025 - 02/01/2026 Continental Lakes Insurance CLI 20958-25 $93,500",
+        "printed": "$93,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Continental Lakes Insurance CLI 20958-24 $88,200",
+        "printed": "02/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Continental Lakes Insurance CLI 20958-24 $88,200",
+        "printed": "02/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Continental Lakes Insurance CLI 20958-24 $88,200",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 88200,
+      "place": {
+        "page": 1,
+        "line": "02/01/2024 - 02/01/2025 Continental Lakes Insurance CLI 20958-24 $88,200",
+        "printed": "$88,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Continental Lakes Insurance CLI 20958-23 $84,900",
+        "printed": "02/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Continental Lakes Insurance CLI 20958-23 $84,900",
+        "printed": "02/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Continental Lakes Insurance CLI 20958-23 $84,900",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 84900,
+      "place": {
+        "page": 1,
+        "line": "02/01/2023 - 02/01/2024 Continental Lakes Insurance CLI 20958-23 $84,900",
+        "printed": "$84,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Continental Lakes Insurance CLI 20958-22 $71,300",
+        "printed": "02/01/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-01",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Continental Lakes Insurance CLI 20958-22 $71,300",
+        "printed": "02/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Continental Lakes Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Continental Lakes Insurance CLI 20958-22 $71,300",
+        "printed": "Continental Lakes Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 71300,
+      "place": {
+        "page": 1,
+        "line": "02/01/2022 - 02/01/2023 Continental Lakes Insurance CLI 20958-22 $71,300",
+        "printed": "$71,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $52,600",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 52600,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $52,600",
+        "printed": "$52,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "3300 Battlefield Mall Dr, Springfield, MO 65807",
+      "place": {
+        "page": 2,
+        "line": "Address 3300 Battlefield Mall Dr, Springfield, MO 65807",
+        "printed": "3300 Battlefield Mall Dr, Springfield, MO 65807"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Fitness club",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Fitness club Interest Owner, 100% occupied",
+        "printed": "Fitness club"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Stories 2 Year built 2011",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2011,
+      "place": {
+        "page": 2,
+        "line": "Stories 2 Year built 2011",
+        "printed": "2011"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 48000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 48,000 Sprinklered Yes",
+        "printed": "48,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 48,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 7920000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,920,000 Contents limit $1,300,000",
+        "printed": "$7,920,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 1300000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,920,000 Contents limit $1,300,000",
+        "printed": "$1,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "150 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "150 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "0.9 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "0.9 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 150 ft Fire station 0.9 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 120 ft. Right: restaurant, 80 ft. Front: road, 150 ft. Rear: stores, 95 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 120 ft. Right: restaurant, 80 ft. Front: road, 150 ft. Rear: stores, 95 ft.",
+        "printed": "Left: parking, 120 ft. Right: restaurant, 80 ft. Front: road, 150 ft. Rear: stores, 95 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "710 Hearthstone Pkwy, Columbia, MO 65203",
+      "place": {
+        "page": 2,
+        "line": "Address 710 Hearthstone Pkwy, Columbia, MO 65203",
+        "printed": "710 Hearthstone Pkwy, Columbia, MO 65203"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Fitness club",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Fitness club Interest Owner, 100% occupied",
+        "printed": "Fitness club"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Stories 2 Year built 2014",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2014,
+      "place": {
+        "page": 2,
+        "line": "Stories 2 Year built 2014",
+        "printed": "2014"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 45000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 45,000 Sprinklered Yes",
+        "printed": "45,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 45,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 7650000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,650,000 Contents limit $1,250,000",
+        "printed": "$7,650,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 1250000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,650,000 Contents limit $1,250,000",
+        "printed": "$1,250,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "200 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.1 miles Alarms Central station",
+        "printed": "200 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1.1 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.1 miles Alarms Central station",
+        "printed": "1.1 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 200 ft Fire station 1.1 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: bank, 100 ft. Right: parking, 90 ft. Front: road, 110 ft. Rear: homes, 140 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: bank, 100 ft. Right: parking, 90 ft. Front: road, 110 ft. Rear: homes, 140 ft.",
+        "printed": "Left: bank, 100 ft. Right: parking, 90 ft. Front: road, 110 ft. Rear: homes, 140 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "1955 Duck Creek Plz, Davenport, IA 52807",
+      "place": {
+        "page": 2,
+        "line": "Address 1955 Duck Creek Plz, Davenport, IA 52807",
+        "printed": "1955 Duck Creek Plz, Davenport, IA 52807"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Fitness club",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Fitness club Interest Owner, 100% occupied",
+        "printed": "Fitness club"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2008",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 2008,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2008",
+        "printed": "2008"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.floorArea",
+      "value": 41000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 41,000 Sprinklered Yes",
+        "printed": "41,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 41,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.buildingValue",
+      "value": 6150000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $6,150,000 Contents limit $1,100,000",
+        "printed": "$6,150,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.contentsValue",
+      "value": 1100000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $6,150,000 Contents limit $1,100,000",
+        "printed": "$1,100,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2021",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roofYear",
+      "value": 2021,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2021",
+        "printed": "2021"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2021,
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced 2021",
+        "printed": "2021"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2021",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2021",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.heating",
+      "value": "2021",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating 2021",
+        "printed": "2021"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.hydrant",
+      "value": "260 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 260 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "260 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.fireStation",
+      "value": "1.7 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 260 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "1.7 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 260 ft Fire station 1.7 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.exposures",
+      "value": "Left: hardware store, 70 ft. Right: road, 85 ft. Front: parking, 200 ft. Rear: creek, 90 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: hardware store, 70 ft. Right: road, 85 ft. Front: parking, 200 ft. Rear: creek, 90 ft.",
+        "printed": "Left: hardware store, 70 ft. Right: road, 85 ft. Front: parking, 200 ft. Rear: creek, 90 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.address",
+      "value": "88 Veterans Loop, Peoria, IL 61614",
+      "place": {
+        "page": 2,
+        "line": "Address 88 Veterans Loop, Peoria, IL 61614",
+        "printed": "88 Veterans Loop, Peoria, IL 61614"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.use",
+      "value": "Fitness club",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Fitness club Interest Owner, 100% occupied",
+        "printed": "Fitness club"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1997",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.yearBuilt",
+      "value": 1997,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1997",
+        "printed": "1997"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.floorArea",
+      "value": 36500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 36,500 Sprinklered Yes",
+        "printed": "36,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 36,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.buildingValue",
+      "value": 5475000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,475,000 Contents limit $950,000",
+        "printed": "$5,475,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.contentsValue",
+      "value": 950000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,475,000 Contents limit $950,000",
+        "printed": "$950,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.roof",
+      "value": "Built-up with gravel",
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2017",
+        "printed": "Built-up with gravel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.roofYear",
+      "value": 2017,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2017,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.wiring",
+      "value": "2017",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing Original Heating 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing Original Heating 2017",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.heating",
+      "value": "2017",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2017 Plumbing Original Heating 2017",
+        "printed": "2017"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.hydrant",
+      "value": "190 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 190 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "190 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.fireStation",
+      "value": "1.4 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 190 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "1.4 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 190 ft Fire station 1.4 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.exposures",
+      "value": "Left: parking, 110 ft. Right: offices, 75 ft. Front: road, 95 ft. Rear: parking, 60 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 110 ft. Right: offices, 75 ft. Front: road, 95 ft. Rear: parking, 60 ft.",
+        "printed": "Left: parking, 110 ft. Right: offices, 75 ft. Front: road, 95 ft. Rear: parking, 60 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Copperline Fitness Clubs LLC",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "3300 Battlefield Mall Dr, Springfield, MO 65807",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "710 Hearthstone Pkwy, Columbia, MO 65203",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "1955 Duck Creek Plz, Davenport, IA 52807",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.address",
+      "value": "88 Veterans Loop, Peoria, IL 61614",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "MO",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "MO",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "IA",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.state",
+      "value": "IL",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Fitness club",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Fitness club",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.use",
+      "value": "Fitness club",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.use",
+      "value": "Fitness club",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2011,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2014,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 2008,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.yearBuilt",
+      "value": 1997,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.lastUpdateYear",
+      "value": 2021,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.roofYear",
+      "value": 2021,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2017,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.roofYear",
+      "value": 2017,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 48000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 45000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 41000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.floorArea",
+      "value": 36500,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 7920000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 7650000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 6150000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.buildingValue",
+      "value": 5475000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1300000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 1250000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 1100000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.contentsValue",
+      "value": 950000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q10"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Copperline Fitness Clubs LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Copperline Fitness Clubs LLC Valuation date 11/06/2026",
+        "printed": "Copperline Fitness Clubs LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-06",
+      "place": {
+        "page": 1,
+        "line": "Named insured Copperline Fitness Clubs LLC Valuation date 11/06/2026",
+        "printed": "11/06/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-28",
+      "place": {
+        "page": 1,
+        "line": "Producer Fairmount Commercial Brokers Loss period from 10/28/2021",
+        "printed": "10/28/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2024-01-16",
+      "place": {
+        "page": 1,
+        "line": "CL-24-006618 01/16/2024 01/16/2024 Closed 4 Frozen sprinkler pipe 49,900 2,700 0 52,600",
+        "printed": "01/16/2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "CL-24-006618 01/16/2024 01/16/2024 Closed 4 Frozen sprinkler pipe 49,900 2,700 0 52,600",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 4,
+      "place": {
+        "page": 1,
+        "line": "CL-24-006618 01/16/2024 01/16/2024 Closed 4 Frozen sprinkler pipe 49,900 2,700 0 52,600",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 52600,
+      "place": {
+        "page": 1,
+        "line": "CL-24-006618 01/16/2024 01/16/2024 Closed 4 Frozen sprinkler pipe 49,900 2,700 0 52,600",
+        "printed": "52,600"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A sprinkler pipe froze above the changing rooms and burst. Ceilings and lockers replaced. Closed 08/30/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "CL-24-006618: A sprinkler pipe froze above the changing rooms and burst. Ceilings and lockers replaced. Closed 08/30/2024."
+        ],
+        "printed": "A sprinkler pipe froze above the changing rooms and burst. Ceilings and lockers replaced. Closed 08/30/2024."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Copperline Fitness Clubs LLC",
+      "place": {
+        "line": "Insured: Copperline Fitness Clubs LLC",
+        "printed": "Copperline Fitness Clubs LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-01",
+      "place": {
+        "line": "Effective: 2/1/2027",
+        "printed": "2/1/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 96800,
+      "place": {
+        "line": "Current insurer: Continental Lakes Insurance, expiring premium $96,800",
+        "printed": "$96,800"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "under $95,000",
+      "place": {
+        "line": "Target premium: under $95,000",
+        "printed": "under $95,000"
+      }
+    }
+  ]
+}

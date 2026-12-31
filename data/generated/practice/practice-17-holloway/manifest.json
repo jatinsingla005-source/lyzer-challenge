@@ -1,0 +1,866 @@
+{
+  "id": "practice-17-holloway",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "a55e0d219a842ed51eda0241fa950996786f5f8e2535cc3116b85dcd7cde9809",
+      "size": 33820
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "b68ead8f673f9a71124a554fefddee29bcb07c165e491c16b12d87cd8933bd6c",
+      "size": 8414
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "3903dee743a0a31b3a8b97793393b5def44702b3399633cbd2ae15889fbfac14",
+      "size": 12276
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Holloway Bicycle Works Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Holloway Bicycle Works Inc",
+        "printed": "Holloway Bicycle Works Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1994,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1994",
+        "printed": "1994"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "38 full time, 12 seasonal",
+      "place": {
+        "page": 1,
+        "line": "Owner Ingrid Holloway Employees 38 full time, 12 seasonal",
+        "printed": "38 full time, 12 seasonal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 11800000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $11,800,000 Industry code 336991 Bicycle assembly",
+        "printed": "$11,800,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Assembles bicycles and sells them to independent shops",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Assembles bicycles and sells them to independent shops",
+        "printed": "Assembles bicycles and sells them to independent shops"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Assembles touring and children's bicycles from parts made elsewhere, and ships them to about 400 independent shops. Frames arrive painted, so there is no spraying or welding on site. Boxed stock is kept on racks up to 14 ft high. One shift, Monday to Friday.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Assembles touring and children's bicycles from parts made elsewhere, and ships them to about 400 independent shops. Frames arrive painted,",
+          "so there is no spraying or welding on site. Boxed stock is kept on racks up to 14 ft high. One shift, Monday to Friday."
+        ],
+        "printed": "Assembles touring and children's bicycles from parts made elsewhere, and ships them to about 400 independent shops. Frames arrive painted, so there is no spraying or welding on site. Boxed stock is kept on racks up to 14 ft high. One shift, Monday to Friday."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-15",
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/15/2027 Total insured value $7,760,000",
+        "printed": "01/15/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 7760000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/15/2027 Total insured value $7,760,000",
+        "printed": "$7,760,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $5,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 5000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $5,000",
+        "printed": "$5,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "1% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "1% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Forklift licences, weekly rack checks, and a fire drill every spring and fall.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Forklift licences, weekly rack checks, and a fire drill every spring and fall."
+        ],
+        "printed": "Forklift licences, weekly rack checks, and a fire drill every spring and fall."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2026 - 01/15/2027 Prairie State Casualty PSC 58120-26 $24,600",
+        "printed": "01/15/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2026 - 01/15/2027 Prairie State Casualty PSC 58120-26 $24,600",
+        "printed": "01/15/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/15/2026 - 01/15/2027 Prairie State Casualty PSC 58120-26 $24,600",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 24600,
+      "place": {
+        "page": 1,
+        "line": "01/15/2026 - 01/15/2027 Prairie State Casualty PSC 58120-26 $24,600",
+        "printed": "$24,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2025 - 01/15/2026 Prairie State Casualty PSC 58120-25 $23,900",
+        "printed": "01/15/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2025 - 01/15/2026 Prairie State Casualty PSC 58120-25 $23,900",
+        "printed": "01/15/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/15/2025 - 01/15/2026 Prairie State Casualty PSC 58120-25 $23,900",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 23900,
+      "place": {
+        "page": 1,
+        "line": "01/15/2025 - 01/15/2026 Prairie State Casualty PSC 58120-25 $23,900",
+        "printed": "$23,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2024 - 01/15/2025 Prairie State Casualty PSC 58120-24 $22,800",
+        "printed": "01/15/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2024 - 01/15/2025 Prairie State Casualty PSC 58120-24 $22,800",
+        "printed": "01/15/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/15/2024 - 01/15/2025 Prairie State Casualty PSC 58120-24 $22,800",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 22800,
+      "place": {
+        "page": 1,
+        "line": "01/15/2024 - 01/15/2025 Prairie State Casualty PSC 58120-24 $22,800",
+        "printed": "$22,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2023 - 01/15/2024 Prairie State Casualty PSC 58120-23 $21,700",
+        "printed": "01/15/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2023 - 01/15/2024 Prairie State Casualty PSC 58120-23 $21,700",
+        "printed": "01/15/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/15/2023 - 01/15/2024 Prairie State Casualty PSC 58120-23 $21,700",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 21700,
+      "place": {
+        "page": 1,
+        "line": "01/15/2023 - 01/15/2024 Prairie State Casualty PSC 58120-23 $21,700",
+        "printed": "$21,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2022 - 01/15/2023 Prairie State Casualty PSC 58120-22 $21,200",
+        "printed": "01/15/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-01-15",
+      "place": {
+        "page": 1,
+        "line": "01/15/2022 - 01/15/2023 Prairie State Casualty PSC 58120-22 $21,200",
+        "printed": "01/15/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "01/15/2022 - 01/15/2023 Prairie State Casualty PSC 58120-22 $21,200",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 21200,
+      "place": {
+        "page": 1,
+        "line": "01/15/2022 - 01/15/2023 Prairie State Casualty PSC 58120-22 $21,200",
+        "printed": "$21,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $14,200",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 14200,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $14,200",
+        "printed": "$14,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "4120 Fox Prairie Dr, Appleton, WI 54914",
+      "place": {
+        "page": 2,
+        "line": "Address 4120 Fox Prairie Dr, Appleton, WI 54914",
+        "printed": "4120 Fox Prairie Dr, Appleton, WI 54914"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Assembly and warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Assembly and warehouse Interest Owner, 100% occupied",
+        "printed": "Assembly and warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2006",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2006,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2006",
+        "printed": "2006"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 42000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 42,000 Sprinklered Yes",
+        "printed": "42,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 42,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 5460000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,460,000 Contents limit $2,300,000",
+        "printed": "$5,460,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 2300000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,460,000 Contents limit $2,300,000",
+        "printed": "$2,300,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced Original",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "180 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 180 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "180 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.6 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 180 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "1.6 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 180 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: field. Right: print shop, 90 ft. Front: road, 80 ft. Rear: parking, 110 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: field. Right: print shop, 90 ft. Front: road, 80 ft. Rear: parking, 110 ft.",
+        "printed": "Left: field. Right: print shop, 90 ft. Front: road, 80 ft. Rear: parking, 110 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Holloway Bicycle Works Inc",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "4120 Fox Prairie Dr, Appleton, WI 54914",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "WI",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Assembly and warehouse",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2006,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 42000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 5460000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 2300000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q7"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Holloway Bicycle Works Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Holloway Bicycle Works Inc Valuation date 10/30/2026",
+        "printed": "Holloway Bicycle Works Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-10-30",
+      "place": {
+        "page": 1,
+        "line": "Named insured Holloway Bicycle Works Inc Valuation date 10/30/2026",
+        "printed": "10/30/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-15",
+      "place": {
+        "page": 1,
+        "line": "Producer Carrow Partners Loss period from 10/15/2021",
+        "printed": "10/15/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-12-22",
+      "place": {
+        "page": 1,
+        "line": "PS-23-41877 12/22/2023 12/26/2023 Closed 1 Burst pipe in office 13,300 900 0 14,200",
+        "printed": "12/22/2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "PS-23-41877 12/22/2023 12/26/2023 Closed 1 Burst pipe in office 13,300 900 0 14,200",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "PS-23-41877 12/22/2023 12/26/2023 Closed 1 Burst pipe in office 13,300 900 0 14,200",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 14200,
+      "place": {
+        "page": 1,
+        "line": "PS-23-41877 12/22/2023 12/26/2023 Closed 1 Burst pipe in office 13,300 900 0 14,200",
+        "printed": "14,200"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "A pipe froze over the holiday and flooded two offices. Carpet and desks replaced. Closed 03/14/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "PS-23-41877: A pipe froze over the holiday and flooded two offices. Carpet and desks replaced. Closed 03/14/2024."
+        ],
+        "printed": "A pipe froze over the holiday and flooded two offices. Carpet and desks replaced. Closed 03/14/2024."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Holloway Bicycle Works Inc",
+      "place": {
+        "line": "Insured: Holloway Bicycle Works Inc",
+        "printed": "Holloway Bicycle Works Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-15",
+      "place": {
+        "line": "Effective: 1/15/2027",
+        "printed": "1/15/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 24600,
+      "place": {
+        "line": "Current insurer: Prairie State Casualty, expiring premium $24,600",
+        "printed": "$24,600"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "$23,000 to $24,500",
+      "place": {
+        "line": "Target premium: $23,000 to $24,500",
+        "printed": "$23,000 to $24,500"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1853 @@
+{
+  "id": "final-20-bellwether",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "f6595658c9ea06c2e6c9913ebe1b758bf238e51d11ea57c4232cf4c423e80ae8",
+      "size": 57198
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "a92b2e5572f218a268d340af6238042a55da45114a0e283d4ce9a974e951884f",
+      "size": 8912
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "74b743323a37db7973daa9fc71ed40ac4949a4cfdc5409935475596db35b112d",
+      "size": 16109
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Bellwether Appliance Stores Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Bellwether Appliance Stores Inc",
+        "printed": "Bellwether Appliance Stores Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1978,
+      "place": {
+        "page": 1,
+        "line": "Entity type Corporation In business since 1978",
+        "printed": "1978"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "96 full time, 31 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Colette Farnham Employees 96 full time, 31 part time",
+        "printed": "96 full time, 31 part time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 38700000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $38,700,000 Industry code 449210 Appliance stores",
+        "printed": "$38,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Sells home appliances from four stores",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Sells home appliances from four stores",
+        "printed": "Sells home appliances from four stores"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Sells and delivers refrigerators, ovens and washing machines from four stores, with small stock rooms behind each one. Repairs are done in customers' homes, not in the stores. Knoxville also holds spare stock for the others. No gas is stored, and nothing is sold online to other states.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Sells and delivers refrigerators, ovens and washing machines from four stores, with small stock rooms behind each one. Repairs are done in",
+          "customers' homes, not in the stores. Knoxville also holds spare stock for the others. No gas is stored, and nothing is sold online to other states."
+        ],
+        "printed": "Sells and delivers refrigerators, ovens and washing machines from four stores, with small stock rooms behind each one. Repairs are done in customers' homes, not in the stores. Knoxville also holds spare stock for the others. No gas is stored, and nothing is sold online to other states."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/01/2027 Total insured value $32,145,000",
+        "printed": "03/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 32145000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 03/01/2027 Total insured value $32,145,000",
+        "printed": "$32,145,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 10000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $10,000",
+        "printed": "$10,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Lifting and forklift training, monthly checks of stock rooms, and a storm plan for Evansville.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Lifting and forklift training, monthly checks of stock rooms, and a storm plan for Evansville."
+        ],
+        "printed": "Lifting and forklift training, monthly checks of stock rooms, and a storm plan for Evansville."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastropheDetail",
+      "value": "Evansville is in a flood zone, behind a levee. New Madrid earthquake area for the same store.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Evansville is in a flood zone, behind a levee. New Madrid earthquake area for the same store."
+        ],
+        "printed": "Evansville is in a flood zone, behind a levee. New Madrid earthquake area for the same store."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Prairie State Casualty PSC 90417-26 $104,300",
+        "printed": "03/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Prairie State Casualty PSC 90417-26 $104,300",
+        "printed": "03/01/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Prairie State Casualty PSC 90417-26 $104,300",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 104300,
+      "place": {
+        "page": 1,
+        "line": "03/01/2026 - 03/01/2027 Prairie State Casualty PSC 90417-26 $104,300",
+        "printed": "$104,300"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Prairie State Casualty PSC 90417-25 $97,800",
+        "printed": "03/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Prairie State Casualty PSC 90417-25 $97,800",
+        "printed": "03/01/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Prairie State Casualty PSC 90417-25 $97,800",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 97800,
+      "place": {
+        "page": 1,
+        "line": "03/01/2025 - 03/01/2026 Prairie State Casualty PSC 90417-25 $97,800",
+        "printed": "$97,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Prairie State Casualty PSC 90417-24 $92,600",
+        "printed": "03/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Prairie State Casualty PSC 90417-24 $92,600",
+        "printed": "03/01/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Prairie State Casualty PSC 90417-24 $92,600",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 92600,
+      "place": {
+        "page": 1,
+        "line": "03/01/2024 - 03/01/2025 Prairie State Casualty PSC 90417-24 $92,600",
+        "printed": "$92,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Prairie State Casualty PSC 90417-23 $86,100",
+        "printed": "03/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Prairie State Casualty PSC 90417-23 $86,100",
+        "printed": "03/01/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Prairie State Casualty PSC 90417-23 $86,100",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 86100,
+      "place": {
+        "page": 1,
+        "line": "03/01/2023 - 03/01/2024 Prairie State Casualty PSC 90417-23 $86,100",
+        "printed": "$86,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Prairie State Casualty PSC 90417-22 $82,400",
+        "printed": "03/01/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-03-01",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Prairie State Casualty PSC 90417-22 $82,400",
+        "printed": "03/01/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Prairie State Casualty",
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Prairie State Casualty PSC 90417-22 $82,400",
+        "printed": "Prairie State Casualty"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 82400,
+      "place": {
+        "page": 1,
+        "line": "03/01/2022 - 03/01/2023 Prairie State Casualty PSC 90417-22 $82,400",
+        "printed": "$82,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 2 Total of claims $73,400",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 73400,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 2 Total of claims $73,400",
+        "printed": "$73,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "5100 Cumberland Gate Pike, Knoxville, TN 37912",
+      "place": {
+        "page": 2,
+        "line": "Address 5100 Cumberland Gate Pike, Knoxville, TN 37912",
+        "printed": "5100 Cumberland Gate Pike, Knoxville, TN 37912"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Store and warehouse",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Store and warehouse Interest Owner, 100% occupied",
+        "printed": "Store and warehouse"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2005",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2005",
+        "printed": "2005"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 52000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 52,000 Sprinklered Yes",
+        "printed": "52,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 52,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 7280000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,280,000 Contents limit $3,900,000",
+        "printed": "$7,280,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 3900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $7,280,000 Contents limit $3,900,000",
+        "printed": "$3,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2020",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2020,
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2020,
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "2020",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2020 Plumbing Original Heating 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2020 Plumbing Original Heating 2020",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2020",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2020 Plumbing Original Heating 2020",
+        "printed": "2020"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "140 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 140 ft Fire station 1.0 miles Alarms Central station",
+        "printed": "140 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.0 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 140 ft Fire station 1.0 miles Alarms Central station",
+        "printed": "1.0 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 140 ft Fire station 1.0 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 130 ft. Right: car wash, 70 ft. Front: road, 160 ft. Rear: hillside, 45 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 130 ft. Right: car wash, 70 ft. Front: road, 160 ft. Rear: hillside, 45 ft.",
+        "printed": "Left: parking, 130 ft. Right: car wash, 70 ft. Front: road, 160 ft. Rear: hillside, 45 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "1212 Bluegrass Commons Way, Lexington, KY 40509",
+      "place": {
+        "page": 2,
+        "line": "Address 1212 Bluegrass Commons Way, Lexington, KY 40509",
+        "printed": "1212 Bluegrass Commons Way, Lexington, KY 40509"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Store",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Store Interest Owner, 100% occupied",
+        "printed": "Store"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 2",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2012",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2012",
+        "printed": "2012"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 38000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 38,000 Sprinklered Yes",
+        "printed": "38,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 38,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 5510000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,510,000 Contents limit $2,700,000",
+        "printed": "$5,510,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 2700000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $5,510,000 Contents limit $2,700,000",
+        "printed": "$2,700,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "170 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 170 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "170 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1.3 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 170 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "1.3 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 170 ft Fire station 1.3 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: pharmacy, 75 ft. Right: parking, 100 ft. Front: road, 120 ft. Rear: stores, 60 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: pharmacy, 75 ft. Right: parking, 100 ft. Front: road, 120 ft. Rear: stores, 60 ft.",
+        "printed": "Left: pharmacy, 75 ft. Right: parking, 100 ft. Front: road, 120 ft. Rear: stores, 60 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.address",
+      "value": "3909 River Bottom Rd, Evansville, IN 47715",
+      "place": {
+        "page": 2,
+        "line": "Address 3909 River Bottom Rd, Evansville, IN 47715",
+        "printed": "3909 River Bottom Rd, Evansville, IN 47715"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.use",
+      "value": "Store",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Store Interest Owner, 100% occupied",
+        "printed": "Store"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "Non-combustible steel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Non-combustible steel Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2003",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.yearBuilt",
+      "value": 2003,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2003",
+        "printed": "2003"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.floorArea",
+      "value": 34500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 34,500 Sprinklered Partial",
+        "printed": "34,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.sprinklers",
+      "value": "partial",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 34,500 Sprinklered Partial",
+        "printed": "Partial"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.buildingValue",
+      "value": 4140000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,140,000 Contents limit $2,500,000",
+        "printed": "$4,140,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.contentsValue",
+      "value": 2500000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,140,000 Contents limit $2,500,000",
+        "printed": "$2,500,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roof",
+      "value": "Standing seam metal",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced Original",
+        "printed": "Standing seam metal"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Standing seam metal Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.hydrant",
+      "value": "320 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 320 ft Fire station 2.0 miles Alarms Local bell",
+        "printed": "320 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.fireStation",
+      "value": "2.0 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 320 ft Fire station 2.0 miles Alarms Local bell",
+        "printed": "2.0 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.alarms",
+      "value": "Local bell",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 320 ft Fire station 2.0 miles Alarms Local bell",
+        "printed": "Local bell"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.3.exposures",
+      "value": "Left: road, 90 ft. Right: field. Front: parking, 150 ft. Rear: levee, 600 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: road, 90 ft. Right: field. Front: parking, 150 ft. Rear: levee, 600 ft.",
+        "printed": "Left: road, 90 ft. Right: field. Front: parking, 150 ft. Rear: levee, 600 ft."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.address",
+      "value": "640 Tinsmith Ave, Dayton, OH 45424",
+      "place": {
+        "page": 2,
+        "line": "Address 640 Tinsmith Ave, Dayton, OH 45424",
+        "printed": "640 Tinsmith Ave, Dayton, OH 45424"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.use",
+      "value": "Store",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Store Interest Owner, 100% occupied",
+        "printed": "Store"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1999",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.yearBuilt",
+      "value": 1999,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 1999",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.floorArea",
+      "value": 29000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 29,000 Sprinklered Yes",
+        "printed": "29,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 29,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.buildingValue",
+      "value": 3915000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,915,000 Contents limit $2,200,000",
+        "printed": "$3,915,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.contentsValue",
+      "value": 2200000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,915,000 Contents limit $2,200,000",
+        "printed": "$2,200,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.roof",
+      "value": "Built-up with gravel",
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2016",
+        "printed": "Built-up with gravel"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.roofYear",
+      "value": 2016,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2016,
+      "place": {
+        "page": 2,
+        "line": "Roof Built-up with gravel Roof replaced 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.wiring",
+      "value": "2016",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2016 Plumbing Original Heating 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2016 Plumbing Original Heating 2016",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.heating",
+      "value": "2016",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2016 Plumbing Original Heating 2016",
+        "printed": "2016"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.hydrant",
+      "value": "230 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 230 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "230 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.fireStation",
+      "value": "1.6 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 230 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "1.6 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 230 ft Fire station 1.6 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.4.exposures",
+      "value": "Left: tile store, 65 ft. Right: parking, 85 ft. Front: road, 105 ft. Rear: homes, 120 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: tile store, 65 ft. Right: parking, 85 ft. Front: road, 105 ft. Rear: homes, 120 ft.",
+        "printed": "Left: tile store, 65 ft. Right: parking, 85 ft. Front: road, 105 ft. Rear: homes, 120 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Bellwether Appliance Stores Inc",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "5100 Cumberland Gate Pike, Knoxville, TN 37912",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "1212 Bluegrass Commons Way, Lexington, KY 40509",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.address",
+      "value": "3909 River Bottom Rd, Evansville, IN 47715",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.address",
+      "value": "640 Tinsmith Ave, Dayton, OH 45424",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "TN",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "KY",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.state",
+      "value": "IN",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.state",
+      "value": "OH",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 52000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 38000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.floorArea",
+      "value": 34500,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.floorArea",
+      "value": 29000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2005,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2012,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.yearBuilt",
+      "value": 2003,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.yearBuilt",
+      "value": 1999,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.construction",
+      "value": "Non-combustible steel",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Store and warehouse",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Store",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.use",
+      "value": "Store",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.use",
+      "value": "Store",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2020,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2020,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.lastUpdateYear",
+      "value": 2016,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.roofYear",
+      "value": 2016,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "J11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.sprinklers",
+      "value": "partial",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 2,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 7280000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 5510000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.buildingValue",
+      "value": 4140000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.buildingValue",
+      "value": 3915000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M11"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 3900000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 2700000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N9"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.3.contentsValue",
+      "value": 2500000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N10"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.4.contentsValue",
+      "value": 2200000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N11"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Bellwether Appliance Stores Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Bellwether Appliance Stores Inc Losses valued as of 12/04/2026",
+        "printed": "Bellwether Appliance Stores Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-12-04",
+      "place": {
+        "page": 1,
+        "line": "Named insured Bellwether Appliance Stores Inc Losses valued as of 12/04/2026",
+        "printed": "12/04/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-12-02",
+      "place": {
+        "page": 1,
+        "line": "Producer Linden Grove Insurance Experience from 12/02/2021",
+        "printed": "12/02/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2023-04-01",
+      "place": {
+        "page": 1,
+        "line": "PS-23-15560 04/01/2023 04/03/2023 Closed 3 Storm water in stock room 58,200 3,300 0 61,500",
+        "printed": "04/01/2023"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "PS-23-15560 04/01/2023 04/03/2023 Closed 3 Storm water in stock room 58,200 3,300 0 61,500",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 3,
+      "place": {
+        "page": 1,
+        "line": "PS-23-15560 04/01/2023 04/03/2023 Closed 3 Storm water in stock room 58,200 3,300 0 61,500",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 61500,
+      "place": {
+        "page": 1,
+        "line": "PS-23-15560 04/01/2023 04/03/2023 Closed 3 Storm water in stock room 58,200 3,300 0 61,500",
+        "printed": "61,500"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Storm drains backed up and put 5 inches of water in the stock room. Appliances replaced. Stock is now on platforms. Closed 11/08/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "PS-23-15560: Storm drains backed up and put 5 inches of water in the stock room. Appliances replaced. Stock is now on platforms. Closed 11/08/2023."
+        ],
+        "printed": "Storm drains backed up and put 5 inches of water in the stock room. Appliances replaced. Stock is now on platforms. Closed 11/08/2023."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.date",
+      "value": "2024-06-26",
+      "place": {
+        "page": 1,
+        "line": "PS-24-29903 06/26/2024 06/27/2024 Closed 4 Wind damage to roof sign 11,200 700 0 11,900",
+        "printed": "06/26/2024"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "PS-24-29903 06/26/2024 06/27/2024 Closed 4 Wind damage to roof sign 11,200 700 0 11,900",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.location",
+      "value": 4,
+      "place": {
+        "page": 1,
+        "line": "PS-24-29903 06/26/2024 06/27/2024 Closed 4 Wind damage to roof sign 11,200 700 0 11,900",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.amount",
+      "value": 11900,
+      "place": {
+        "page": 1,
+        "line": "PS-24-29903 06/26/2024 06/27/2024 Closed 4 Wind damage to roof sign 11,200 700 0 11,900",
+        "printed": "11,900"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.2.description",
+      "value": "Wind pulled the roof sign loose. Sign and flashing replaced. Closed 10/15/2024.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "PS-24-29903: Wind pulled the roof sign loose. Sign and flashing replaced. Closed 10/15/2024."
+        ],
+        "printed": "Wind pulled the roof sign loose. Sign and flashing replaced. Closed 10/15/2024."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 2,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 2 Open claims 0",
+        "printed": "2"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Bellwether Appliance Stores Inc",
+      "place": {
+        "line": "Insured: Bellwether Appliance Stores Inc",
+        "printed": "Bellwether Appliance Stores Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-03-01",
+      "place": {
+        "line": "Effective: 3/1/2027",
+        "printed": "3/1/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 104300,
+      "place": {
+        "line": "Current insurer: Prairie State Casualty, expiring premium $104,300",
+        "printed": "$104,300"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "about $98,000",
+      "place": {
+        "line": "Target premium: about $98,000",
+        "printed": "about $98,000"
+      }
+    }
+  ]
+}

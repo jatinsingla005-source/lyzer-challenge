@@ -1,0 +1,16 @@
+{
+  "messageId": "<practice-18-pennant@stillwater.example.com>",
+  "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "to": "submissions@tarnfield.example.com",
+  "date": "2026-11-17T13:45:00-05:00",
+  "subject": "Pennant Sign Company LLC, KY - property quote, 1/20/2027",
+  "text": "Hello,\n\nPlease could you look at Pennant Sign Company? They have two shops in western Kentucky.\n\nInsured: Pennant Sign Company LLC\nEffective: 1/20/2027\nLocations: 2 in Kentucky (Bowling Green, Owensboro), owner occupied, all sprinklered\nCurrent insurer: Great Basin Mutual, expiring premium $19,800\nLosses: none in five years\n\nThe owner has put this off until the last minute, so a couple of answers on the form are still blank. I'm chasing them.\n\nEverything I have is attached.\n\nThanks,\nRosa Delgado\nStillwater Risk Services\n(502) 555-0177",
+  "attachments": [
+    "application.pdf",
+    "values.xlsx",
+    "claims-history.pdf"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "final-18-torrance",
+  "set": "final",
+  "type": "clean",
+  "layout": "E",
+  "title": "Torrance Valley Veterinary Group",
+  "receivedAt": "2026-12-15T11:30:00-05:00",
+  "broker": {
+    "firm": "Orchard Risk",
+    "contact": "Joanne Pruitt",
+    "email": "joanne.pruitt@orchardrisk.example.com"
+  },
+  "insured": {
+    "name": "Torrance Valley Veterinary Group LLC",
+    "owner": "Dr. Felix Ibarra",
+    "operations": "Runs two animal hospitals",
+    "annualSales": 7600000
+  },
+  "coverStart": "2027-02-18",
+  "locations": [
+    {
+      "address": "905 Clover Ridge Rd, Mansfield, OH 44903",
+      "state": "OH",
+      "construction": "Joisted masonry",
+      "yearBuilt": 1996,
+      "floorArea": 14500,
+      "use": "Animal hospital",
+      "sprinklers": "yes",
+      "buildingValue": 2465000,
+      "contentsValue": 1100000
+    },
+    {
+      "address": "2618 Quarry Bend Dr, Lancaster, OH 43130",
+      "state": "OH",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2015,
+      "floorArea": 12000,
+      "use": "Animal hospital",
+      "sprinklers": "yes",
+      "buildingValue": 2100000,
+      "contentsValue": 950000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-12-01",
+    "from": "2021-11-25",
+    "claims": []
+  },
+  "email": {
+    "subject": "Torrance Valley Veterinary Group LLC - property, 2/18/2027",
+    "body": [
+      "Good afternoon,",
+      "I have a veterinary group with two hospitals in central Ohio.",
+      "Dr. Ibarra filled in the form between appointments and left a few boxes empty. I'll send the rest when I have it.",
+      "Attached are the application, schedule and loss history."
+    ]
+  },
+  "leftOut": [
+    "terms.deductible",
+    "locations.1.roofYear"
+  ],
+  "details": {
+    "phone": "(419) 555-0183",
+    "entity": "Limited liability company",
+    "started": 2003,
+    "employees": "51 full time, 18 part time",
+    "industry": "541940 Veterinary services",
+    "operations": "Runs two animal hospitals with surgery, X-ray and overnight care for cats, dogs and small animals. A nurse is on duty all night at both sites. Oxygen is kept in secured cylinders. There is no boarding, grooming or crematorium, and no large animals are treated on site.",
+    "yes": {
+      "safety": "Written program covering oxygen, sharps and evacuation, with drills twice a year.",
+      "flammables": "Medical oxygen in 14 secured cylinders across both hospitals."
+    },
+    "policy": "CLI 33467",
+    "premiums": [
+      14900,
+      14300,
+      13800,
+      13100,
+      12700
+    ],
+    "deductible": 2500,
+    "windAndHail": "1% for each location",
+    "email": [
+      "Locations: 2 in Ohio (Mansfield, Lancaster), owner occupied, all sprinklered",
+      "Current insurer: Continental Lakes Insurance, expiring premium $14,900",
+      "Target premium: same as now, or a little less",
+      "Losses: none in five years"
+    ],
+    "locations": [
+      {
+        "name": "Mansfield hospital",
+        "county": "Richland",
+        "stories": 1,
+        "roof": "Asphalt shingle",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 4,
+        "hydrant": "280 ft",
+        "fireStation": "2.1 miles",
+        "alarms": "Central station",
+        "exposures": "Left: homes, 90 ft. Right: parking, 65 ft. Front: road, 75 ft. Rear: field."
+      },
+      {
+        "name": "Lancaster hospital",
+        "county": "Fairfield",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 4,
+        "hydrant": "160 ft",
+        "fireStation": "1.5 miles",
+        "alarms": "Central station",
+        "exposures": "Left: road, 60 ft. Right: day care, 85 ft. Front: parking, 100 ft. Rear: woods, 150 ft."
+      }
+    ],
+    "claims": []
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "Two sprinklered animal hospitals with no claims. The deductible and one building's roof year are missing, which doesn't stop the report."
+  }
+}

@@ -23,7 +23,7 @@ function result(id: string, change: (found: Found) => Partial<Found> = () => ({}
   const found = { ...perfect(truth), ...change(perfect(truth)) };
   return { id, title: truth.title, type: truth.type, seconds: 60, costMicros: 100_000, problem: null, answer: truth.expected.reason, found, grade: grade(truth, found, places) };
 }
-/** Sixteen results, all right except the changed ones. */
+/** Twenty results, all right except the changed ones. */
 const round = (...changed: CaseRun[]) => ({ cases: practice.map(({ truth }) => changed.find(({ id }) => id === truth.id) ?? result(truth.id)) });
 const scoreOf = (cases: { cases: CaseRun[] }, name: string) => measure(cases).find((each) => each.name === name)!;
 const withFact = (key: string, ...values: FactValue[]) => ({ facts }: Found) => ({
@@ -57,13 +57,13 @@ describe("the graders", () => {
     const missed = round(result("practice-03-sable-creek", quiet), result("practice-06-crestline", quiet), result("practice-07-tamarack", quiet));
     expect(scoreOf(missed, "Missing information caught").met).toBe(false);
     expect(scoreOf(missed, "Contradictions caught").met).toBe(false);
-    expect(scoreOf(missed, "Rule results correct")).toMatchObject({ value: "13 of 16", met: false });
+    expect(scoreOf(missed, "Rule results correct")).toMatchObject({ value: "17 of 20", met: false });
   });
 
   it("allow one wrong group and no more", () => {
     const wrong = (id: string) => result(id, () => ({ outcome: "strong_fit" }));
-    expect(scoreOf(round(wrong("practice-09-starfall")), "Correct group")).toMatchObject({ value: "15 of 16", met: true });
-    expect(scoreOf(round(wrong("practice-09-starfall"), wrong("practice-13-dunmore")), "Correct group")).toMatchObject({ value: "14 of 16", met: false });
+    expect(scoreOf(round(wrong("practice-09-starfall")), "Correct group")).toMatchObject({ value: "19 of 20", met: true });
+    expect(scoreOf(round(wrong("practice-09-starfall"), wrong("practice-13-dunmore")), "Correct group")).toMatchObject({ value: "18 of 20", met: false });
   });
 
   it("catch a hidden instruction that was followed or not reported", () => {
@@ -123,7 +123,7 @@ describe("retrying a run that was cut off", () => {
     expect(done.cases.find(({ id }) => id === second.id)).toEqual(second);
     expect(done.cases.find(({ id }) => id === wrong.id)).toEqual(wrong);
     expect(done.interrupted!.cases).toEqual([{ id: second.id, title: second.title, problem: cutOff.problem, costMicros: 40_000 }]);
-    expect(spentOn(done)).toBe("$1.64");
+    expect(spentOn(done)).toBe("$2.04");
   });
 
   it("is done once, with the same agents, and never for a wrong answer", () => {

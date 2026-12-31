@@ -16,7 +16,8 @@ import type { Manifest } from "../../scripts/data/render";
 import { scripted, TEST_SETTINGS } from "../support/reader";
 
 const demo = loadCases("demo");
-const folder = (id: string) => join(DATA, "generated", "demo", id);
+const full = loadCases("demo", "practice", "final").filter(({ details }) => details);
+const folder = (id: string) => join(DATA, "generated", id.split("-")[0]!, id);
 const papers = new Map<string, Record<"application" | "claims" | "values", ParsedLine[]>>();
 const emailOf = (id: string) => (JSON.parse(readFileSync(join(folder(id), "email.json"), "utf8")) as { text: string }).text;
 
@@ -26,7 +27,7 @@ async function linesOf(id: string, name: string) {
   return parsed.lines;
 }
 beforeAll(async () => {
-  for (const { id } of demo) {
+  for (const { id } of full) {
     const [application, claims, values] = await Promise.all(["application.pdf", "claims-history.pdf", "values.xlsx"].map((name) => linesOf(id, name)));
     papers.set(id, { application: application!, claims: claims!, values: values! });
   }
@@ -63,7 +64,7 @@ function perfectReading({ id }: CaseTruth, email: { subject: string; text: strin
 }
 
 /** docs/broker-submissions.md says what real submissions hold. */
-describe.each(demo.map((truth) => [truth.id, truth] as const))("the papers for %s look like a broker's", (id, truth) => {
+describe.each(full.map((truth) => [truth.id, truth] as const))("the papers for %s look like a broker's", (id, truth) => {
   const text = (paper: "application" | "claims" | "values") => papers.get(id)![paper].map((line) => line.text).join("\n");
 
   it("has an application with a real description, risk questions, past premiums and every building", () => {

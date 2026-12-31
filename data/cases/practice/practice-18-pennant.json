@@ -1,0 +1,127 @@
+{
+  "id": "practice-18-pennant",
+  "set": "practice",
+  "type": "clean",
+  "layout": "D",
+  "title": "Pennant Sign Company",
+  "receivedAt": "2026-11-17T13:45:00-05:00",
+  "broker": {
+    "firm": "Stillwater Risk Services",
+    "contact": "Rosa Delgado",
+    "email": "rosa.delgado@stillwater.example.com"
+  },
+  "insured": {
+    "name": "Pennant Sign Company LLC",
+    "owner": "Curtis Embry",
+    "operations": "Makes and installs shop signs",
+    "annualSales": 6400000
+  },
+  "coverStart": "2027-01-20",
+  "locations": [
+    {
+      "address": "815 Tobacco Barn Rd, Bowling Green, KY 42101",
+      "state": "KY",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2001,
+      "lastUpdateYear": 2018,
+      "floorArea": 24500,
+      "use": "Workshop",
+      "sprinklers": "yes",
+      "buildingValue": 3185000,
+      "contentsValue": 1450000
+    },
+    {
+      "address": "2207 Paddock Mill Ln, Owensboro, KY 42301",
+      "state": "KY",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2009,
+      "floorArea": 16000,
+      "use": "Workshop and store",
+      "sprinklers": "yes",
+      "buildingValue": 2160000,
+      "contentsValue": 880000
+    }
+  ],
+  "history": {
+    "insurer": "Great Basin Mutual",
+    "valuedOn": "2026-11-02",
+    "from": "2021-10-20",
+    "claims": []
+  },
+  "email": {
+    "subject": "Pennant Sign Company LLC, KY - property quote, 1/20/2027",
+    "body": [
+      "Hello,",
+      "Please could you look at Pennant Sign Company? They have two shops in western Kentucky.",
+      "The owner has put this off until the last minute, so a couple of answers on the form are still blank. I'm chasing them.",
+      "Everything I have is attached."
+    ]
+  },
+  "leftOut": [
+    "locations.2.alarms"
+  ],
+  "details": {
+    "phone": "(502) 555-0177",
+    "entity": "Limited liability company",
+    "started": 1999,
+    "employees": "44 full time",
+    "industry": "339950 Sign makers",
+    "operations": "Designs, cuts and assembles shop signs in aluminum and acrylic, then installs them across western Kentucky. Letters are cut by two routers and a laser with dust collection. Painting is done in one listed spray booth in Bowling Green. The Owensboro shop only assembles and sells.",
+    "yes": {
+      "safety": "Written program covering the spray booth, ladders and cranes, with training twice a year.",
+      "flammables": "Paint and thinner, about 90 gallons, in a listed cabinet beside the spray booth."
+    },
+    "policy": "GBM 77014",
+    "premiums": [
+      19800,
+      19100,
+      18500,
+      17600,
+      17200
+    ],
+    "deductible": 5000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Locations: 2 in Kentucky (Bowling Green, Owensboro), owner occupied, all sprinklered",
+      "Current insurer: Great Basin Mutual, expiring premium $19,800",
+      "Losses: none in five years"
+    ],
+    "locations": [
+      {
+        "name": "Bowling Green shop",
+        "county": "Warren",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "2018",
+        "plumbing": "Original",
+        "heating": "2018",
+        "protectionClass": 4,
+        "hydrant": "300 ft",
+        "fireStation": "2.2 miles",
+        "alarms": "Central station",
+        "exposures": "Left: tire dealer, 75 ft. Right: parking, 60 ft. Front: road, 70 ft. Rear: field."
+      },
+      {
+        "name": "Owensboro shop",
+        "county": "Daviess",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 4,
+        "hydrant": "250 ft",
+        "fireStation": "1.9 miles",
+        "alarms": "Central station",
+        "exposures": "Left: road, 65 ft. Right: farm supply, 80 ft. Front: parking, 90 ft. Rear: creek, 200 ft."
+      }
+    ],
+    "claims": []
+  },
+  "expected": {
+    "outcome": "strong_fit",
+    "failed": [],
+    "missing": [],
+    "reason": "Two modern, sprinklered buildings with no claims. The target premium and one building's alarms are missing, which doesn't stop the report."
+  }
+}

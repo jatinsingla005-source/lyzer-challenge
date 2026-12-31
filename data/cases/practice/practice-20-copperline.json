@@ -1,0 +1,195 @@
+{
+  "id": "practice-20-copperline",
+  "set": "practice",
+  "type": "above_authority",
+  "layout": "D",
+  "title": "Copperline Fitness Clubs",
+  "receivedAt": "2026-11-19T15:10:00-06:00",
+  "broker": {
+    "firm": "Fairmount Commercial Brokers",
+    "contact": "Colin Baird",
+    "email": "colin.baird@fairmount.example.com"
+  },
+  "insured": {
+    "name": "Copperline Fitness Clubs LLC",
+    "owner": "Desmond Achterberg",
+    "operations": "Runs four fitness clubs with pools",
+    "annualSales": 19300000
+  },
+  "coverStart": "2027-02-01",
+  "locations": [
+    {
+      "address": "3300 Battlefield Mall Dr, Springfield, MO 65807",
+      "state": "MO",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2011,
+      "floorArea": 48000,
+      "use": "Fitness club",
+      "sprinklers": "yes",
+      "buildingValue": 7920000,
+      "contentsValue": 1300000
+    },
+    {
+      "address": "710 Hearthstone Pkwy, Columbia, MO 65203",
+      "state": "MO",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2014,
+      "floorArea": 45000,
+      "use": "Fitness club",
+      "sprinklers": "yes",
+      "buildingValue": 7650000,
+      "contentsValue": 1250000
+    },
+    {
+      "address": "1955 Duck Creek Plz, Davenport, IA 52807",
+      "state": "IA",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2008,
+      "lastUpdateYear": 2021,
+      "floorArea": 41000,
+      "use": "Fitness club",
+      "sprinklers": "yes",
+      "buildingValue": 6150000,
+      "contentsValue": 1100000
+    },
+    {
+      "address": "88 Veterans Loop, Peoria, IL 61614",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1997,
+      "lastUpdateYear": 2017,
+      "floorArea": 36500,
+      "use": "Fitness club",
+      "sprinklers": "yes",
+      "buildingValue": 5475000,
+      "contentsValue": 950000
+    }
+  ],
+  "history": {
+    "insurer": "Continental Lakes Insurance",
+    "valuedOn": "2026-11-06",
+    "from": "2021-10-28",
+    "claims": [
+      {
+        "date": "2024-01-16",
+        "cause": "Frozen sprinkler pipe",
+        "amount": 52600,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Copperline Fitness Clubs LLC - 4 locations - Property - 2/1/2027",
+    "body": [
+      "Hi team,",
+      "Copperline runs four fitness clubs in Missouri, Iowa and Illinois.",
+      "They are happy with Continental Lakes but want to test the price now that all four clubs are on one policy.",
+      "The application, schedule of values and loss run are attached."
+    ]
+  },
+  "details": {
+    "phone": "(573) 555-0135",
+    "entity": "Limited liability company",
+    "started": 2005,
+    "employees": "62 full time, 148 part time",
+    "industry": "713940 Fitness centers",
+    "operations": "Runs four membership fitness clubs with weights, studios, pools and small cafes that serve cold food only. Pool chemicals are kept in separate, ventilated rooms and handled by trained staff. Clubs open from 5 am to 10 pm and are never open without staff. There are no overnight guests and no alcohol.",
+    "yes": {
+      "safety": "Written program with daily pool checks, staff first aid training and a yearly alarm test.",
+      "flammables": "Pool chlorine, about 60 gallons for each club, in ventilated rooms.",
+      "catastrophe": "The Davenport club is near Duck Creek and in a flood zone. It has not flooded since it opened."
+    },
+    "policy": "CLI 20958",
+    "premiums": [
+      96800,
+      93500,
+      88200,
+      84900,
+      71300
+    ],
+    "deductible": 25000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Locations: 4 clubs in MO, IA and IL, owner occupied, all sprinklered",
+      "Current insurer: Continental Lakes Insurance, expiring premium $96,800",
+      "Target premium: under $95,000",
+      "Losses: one frozen pipe in 2024, closed"
+    ],
+    "locations": [
+      {
+        "name": "Springfield club",
+        "county": "Greene",
+        "stories": 2,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "150 ft",
+        "fireStation": "0.9 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 120 ft. Right: restaurant, 80 ft. Front: road, 150 ft. Rear: stores, 95 ft."
+      },
+      {
+        "name": "Columbia club",
+        "county": "Boone",
+        "stories": 2,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "200 ft",
+        "fireStation": "1.1 miles",
+        "alarms": "Central station",
+        "exposures": "Left: bank, 100 ft. Right: parking, 90 ft. Front: road, 110 ft. Rear: homes, 140 ft."
+      },
+      {
+        "name": "Davenport club",
+        "county": "Scott",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "2021",
+        "protectionClass": 3,
+        "hydrant": "260 ft",
+        "fireStation": "1.7 miles",
+        "alarms": "Central station",
+        "exposures": "Left: hardware store, 70 ft. Right: road, 85 ft. Front: parking, 200 ft. Rear: creek, 90 ft.",
+        "comment": "Creek behind the site"
+      },
+      {
+        "name": "Peoria club",
+        "county": "Peoria",
+        "stories": 1,
+        "roof": "Built-up with gravel",
+        "wiring": "2017",
+        "plumbing": "Original",
+        "heating": "2017",
+        "protectionClass": 3,
+        "hydrant": "190 ft",
+        "fireStation": "1.4 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 110 ft. Right: offices, 75 ft. Front: road, 95 ft. Rear: parking, 60 ft."
+      }
+    ],
+    "claims": [
+      {
+        "number": "CL-24-006618",
+        "reported": "2024-01-16",
+        "location": 4,
+        "expense": 2700,
+        "description": "A sprinkler pipe froze above the changing rooms and burst. Ceilings and lockers replaced. Closed 08/30/2024."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total value is above $25 million, so a senior underwriter decides. The Davenport club is in a flood zone."
+  }
+}

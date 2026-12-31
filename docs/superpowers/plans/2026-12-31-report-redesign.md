@@ -112,8 +112,8 @@ export function missingDetails(facts: readonly Fact[], list: ReportDetails): Mis
 **Files:** create `data/cases/practice/practice-17…20-*.json`, `data/cases/final/final-17…20-*.json` and their generated papers; modify `tests/unit/cases.test.ts` counts.
 
 - Practice: one clean, one missing two small details, one with a fire and weather claims, one with four locations. Final: the same four kinds, with different businesses, brokers, states and wording. Layout D for practice, E for final.
-- [ ] Tests: the case checks pass, every rule result matches the answer key when the rules run on the correct facts, and no name is shared with another case.
-- [ ] Generate, run `npx vitest run tests/unit/cases.test.ts tests/unit/generated-files.test.ts`, commit.
+- [x] Tests: the case checks pass, every rule result matches the answer key when the rules run on the correct facts, and no name is shared with another case.
+- [x] Generate, run `npx vitest run tests/unit/cases.test.ts tests/unit/generated-files.test.ts`, commit.
 
 ---
 

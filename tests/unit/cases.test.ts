@@ -12,9 +12,10 @@ import {
 } from "@/domain/case-truth";
 import type { Fact } from "@/domain/facts";
 import { assess } from "@/domain/grouping";
+import { missingDetails } from "@/domain/missing-details";
 import { businessKey } from "@/domain/names";
 import { type RuleContext, runRules } from "@/domain/rules";
-import { DATA, loadBrokers, loadCases, loadGuide, loadPastDecisions, loadSanctions } from "../../scripts/data/load";
+import { DATA, loadBrokers, loadCases, loadGuide, loadPastDecisions, loadReportDetails, loadSanctions } from "../../scripts/data/load";
 
 const cases = loadCases(...CASE_SETS);
 const pastDecisions = loadPastDecisions();
@@ -80,8 +81,10 @@ it("has the planned number of each type in each set", () => {
     duplicate: 1,
   });
   expect(count("example")).toEqual({ clean: 1, missing: 1, contradictory: 1, outside_appetite: 1, above_authority: 1, judgment: 1 });
-  expect(count("practice")).toEqual(scored);
-  expect(count("final")).toEqual(scored);
+  // Each set also has four with full papers: two clean, one with claims and one above the limit.
+  const withFullPapers = { ...scored, clean: 4, above_authority: 3, judgment: 3 };
+  expect(count("practice")).toEqual(withFullPapers);
+  expect(count("final")).toEqual(withFullPapers);
   expect(pastDecisions).toHaveLength(40);
 });
 
@@ -95,16 +98,37 @@ it("prepares replies for the three demo cases that need one", () => {
   expect(cases.filter(({ reply }) => reply).map(({ title }) => title)).toEqual(["Delmar Print Works", "Two warehouses", "Orrin Cold Storage"]);
 });
 
-it("uses layout C for every final case and nowhere else", () => {
-  for (const { set, layout } of cases) expect(layout === "C").toBe(set === "final");
+const isFullPapers = (id: string) => id.startsWith("demo-") || /^(practice|final)-(17|18|19|20)-/.test(id);
+
+it("uses layout C for every short final case and nowhere else", () => {
+  for (const { id, set, layout } of cases) expect(layout === "C", id).toBe(set === "final" && !isFullPapers(id));
 });
 
-it("uses full broker papers for every demo case and nowhere else", () => {
-  for (const { id, set, layout, details, locations, history } of cases) {
-    expect(["D", "E"].includes(layout), id).toBe(set === "demo");
-    expect(details !== undefined, id).toBe(set === "demo");
+it("uses full broker papers for every demo case and the last four of each scored set, and nowhere else", () => {
+  expect(cases.filter(({ id }) => isFullPapers(id))).toHaveLength(16);
+  for (const { id, layout, details, locations, history } of cases) {
+    expect(["D", "E"].includes(layout), id).toBe(isFullPapers(id));
+    expect(details !== undefined, id).toBe(isFullPapers(id));
     if (details) expect([details.locations.length, details.claims.length], id).toEqual([locations.length, history.claims.length]);
   }
+});
+
+it("gives the full practice and final papers different layouts and brokers, so the final test looks unfamiliar", () => {
+  const full = (set: string) => cases.filter((truth) => truth.set === set && isFullPapers(truth.id));
+  expect(new Set(full("practice").map(({ layout }) => layout))).toEqual(new Set(["D"]));
+  expect(new Set(full("final").map(({ layout }) => layout))).toEqual(new Set(["E"]));
+  const states = (set: string) => full(set).map(({ locations }) => locations[0]!.state);
+  expect(states("final").filter((state) => states("practice").includes(state))).toEqual([]);
+});
+
+it.each([
+  ["practice-18-pennant", ["Target premium", "Alarms for Owensboro"]],
+  ["final-18-torrance", ["Deductible", "Roof year for Mansfield"]],
+])("%s misses two smaller details, and no other full papers miss any", (id, missing) => {
+  const list = loadReportDetails();
+  const found = (truth: CaseTruth) => missingDetails(expectedFacts(truth), list).map(({ text }) => text);
+  expect(found(cases.find((truth) => truth.id === id)!)).toEqual(missing);
+  for (const truth of cases.filter((each) => isFullPapers(each.id) && !/-18-/.test(each.id))) expect(found(truth), truth.id).toEqual([]);
 });
 
 it("files each case under its own set, with nothing reused between cases", () => {

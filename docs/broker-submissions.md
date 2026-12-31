@@ -58,5 +58,5 @@ This describes the samples before the change. The practice, example and final te
 
 ## What we didn't change
 
-- **The practice, example and final test papers.** The published scores describe them.
-- **The facts the product reads.** New ones, such as roof type or business income, would change the Reader's instructions and the rules, and need new test rounds.
+- **The first 16 practice and 16 final test papers, and the examples.** The published scores describe them. On 31 December 2026 each scored set gained four full submissions (17 to 20), written the same way as the demo papers.
+- **The rules.** The product now reads about 30 more facts, such as the roof year and past premiums, for the report. None of them changes a rule result.

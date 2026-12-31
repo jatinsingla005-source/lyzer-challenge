@@ -1,0 +1,1124 @@
+{
+  "id": "practice-18-pennant",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "7bb4f596153496a2b5a257b2a3f5d492d5b3ec6bbd64e25654f412d67569eaba",
+      "size": 39580
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "9b0013cebcef4af429fdb0ab3ef18e956c482eadf7f382a05838d0d891354a9d",
+      "size": 8589
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "61f3a1528880ef5f56a63d9d9dac28bbf40990b1706750ed121cac08fa8a14bd",
+      "size": 8506
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Pennant Sign Company LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Pennant Sign Company LLC",
+        "printed": "Pennant Sign Company LLC"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1999,
+      "place": {
+        "page": 1,
+        "line": "Entity type Limited liability company In business since 1999",
+        "printed": "1999"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "44 full time",
+      "place": {
+        "page": 1,
+        "line": "Owner Curtis Embry Employees 44 full time",
+        "printed": "44 full time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 6400000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $6,400,000 Industry code 339950 Sign makers",
+        "printed": "$6,400,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Makes and installs shop signs",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Makes and installs shop signs",
+        "printed": "Makes and installs shop signs"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Designs, cuts and assembles shop signs in aluminum and acrylic, then installs them across western Kentucky. Letters are cut by two routers and a laser with dust collection. Painting is done in one listed spray booth in Bowling Green. The Owensboro shop only assembles and sells.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Designs, cuts and assembles shop signs in aluminum and acrylic, then installs them across western Kentucky. Letters are cut by two routers and",
+          "a laser with dust collection. Painting is done in one listed spray booth in Bowling Green. The Owensboro shop only assembles and sells."
+        ],
+        "printed": "Designs, cuts and assembles shop signs in aluminum and acrylic, then installs them across western Kentucky. Letters are cut by two routers and a laser with dust collection. Painting is done in one listed spray booth in Bowling Green. The Owensboro shop only assembles and sells."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-01-20",
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/20/2027 Total insured value $7,675,000",
+        "printed": "01/20/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 7675000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 01/20/2027 Total insured value $7,675,000",
+        "printed": "$7,675,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $5,000",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 5000,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $5,000",
+        "printed": "$5,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "2% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "2% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 2% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Written program covering the spray booth, ladders and cranes, with training twice a year.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Written program covering the spray booth, ladders and cranes, with training twice a year."
+        ],
+        "printed": "Written program covering the spray booth, ladders and cranes, with training twice a year."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammablesDetail",
+      "value": "Paint and thinner, about 90 gallons, in a listed cabinet beside the spray booth.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Paint and thinner, about 90 gallons, in a listed cabinet beside the spray booth."
+        ],
+        "printed": "Paint and thinner, about 90 gallons, in a listed cabinet beside the spray booth."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2026 - 01/20/2027 Great Basin Mutual GBM 77014-26 $19,800",
+        "printed": "01/20/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2026 - 01/20/2027 Great Basin Mutual GBM 77014-26 $19,800",
+        "printed": "01/20/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "01/20/2026 - 01/20/2027 Great Basin Mutual GBM 77014-26 $19,800",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 19800,
+      "place": {
+        "page": 1,
+        "line": "01/20/2026 - 01/20/2027 Great Basin Mutual GBM 77014-26 $19,800",
+        "printed": "$19,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2025 - 01/20/2026 Great Basin Mutual GBM 77014-25 $19,100",
+        "printed": "01/20/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2025 - 01/20/2026 Great Basin Mutual GBM 77014-25 $19,100",
+        "printed": "01/20/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "01/20/2025 - 01/20/2026 Great Basin Mutual GBM 77014-25 $19,100",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 19100,
+      "place": {
+        "page": 1,
+        "line": "01/20/2025 - 01/20/2026 Great Basin Mutual GBM 77014-25 $19,100",
+        "printed": "$19,100"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2024 - 01/20/2025 Great Basin Mutual GBM 77014-24 $18,500",
+        "printed": "01/20/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2024 - 01/20/2025 Great Basin Mutual GBM 77014-24 $18,500",
+        "printed": "01/20/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "01/20/2024 - 01/20/2025 Great Basin Mutual GBM 77014-24 $18,500",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 18500,
+      "place": {
+        "page": 1,
+        "line": "01/20/2024 - 01/20/2025 Great Basin Mutual GBM 77014-24 $18,500",
+        "printed": "$18,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2023 - 01/20/2024 Great Basin Mutual GBM 77014-23 $17,600",
+        "printed": "01/20/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2023 - 01/20/2024 Great Basin Mutual GBM 77014-23 $17,600",
+        "printed": "01/20/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "01/20/2023 - 01/20/2024 Great Basin Mutual GBM 77014-23 $17,600",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 17600,
+      "place": {
+        "page": 1,
+        "line": "01/20/2023 - 01/20/2024 Great Basin Mutual GBM 77014-23 $17,600",
+        "printed": "$17,600"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2022 - 01/20/2023 Great Basin Mutual GBM 77014-22 $17,200",
+        "printed": "01/20/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-01-20",
+      "place": {
+        "page": 1,
+        "line": "01/20/2022 - 01/20/2023 Great Basin Mutual GBM 77014-22 $17,200",
+        "printed": "01/20/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Great Basin Mutual",
+      "place": {
+        "page": 1,
+        "line": "01/20/2022 - 01/20/2023 Great Basin Mutual GBM 77014-22 $17,200",
+        "printed": "Great Basin Mutual"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 17200,
+      "place": {
+        "page": 1,
+        "line": "01/20/2022 - 01/20/2023 Great Basin Mutual GBM 77014-22 $17,200",
+        "printed": "$17,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 0 Total of claims $0",
+        "printed": "$0"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "815 Tobacco Barn Rd, Bowling Green, KY 42101",
+      "place": {
+        "page": 2,
+        "line": "Address 815 Tobacco Barn Rd, Bowling Green, KY 42101",
+        "printed": "815 Tobacco Barn Rd, Bowling Green, KY 42101"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Workshop",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Workshop Interest Owner, 100% occupied",
+        "printed": "Workshop"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 4,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2001",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2001,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2001",
+        "printed": "2001"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 24500,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 24,500 Sprinklered Yes",
+        "printed": "24,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 24,500 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 3185000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,185,000 Contents limit $1,450,000",
+        "printed": "$3,185,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 1450000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $3,185,000 Contents limit $1,450,000",
+        "printed": "$1,450,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2018",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": 2018,
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2018,
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "2018",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2018 Plumbing Original Heating 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2018 Plumbing Original Heating 2018",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "2018",
+      "place": {
+        "page": 2,
+        "line": "Wiring 2018 Plumbing Original Heating 2018",
+        "printed": "2018"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "300 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "300 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "2.2 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "2.2 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 300 ft Fire station 2.2 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: tire dealer, 75 ft. Right: parking, 60 ft. Front: road, 70 ft. Rear: field.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: tire dealer, 75 ft. Right: parking, 60 ft. Front: road, 70 ft. Rear: field.",
+        "printed": "Left: tire dealer, 75 ft. Right: parking, 60 ft. Front: road, 70 ft. Rear: field."
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.address",
+      "value": "2207 Paddock Mill Ln, Owensboro, KY 42301",
+      "place": {
+        "page": 2,
+        "line": "Address 2207 Paddock Mill Ln, Owensboro, KY 42301",
+        "printed": "2207 Paddock Mill Ln, Owensboro, KY 42301"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.use",
+      "value": "Workshop and store",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Workshop and store Interest Owner, 100% occupied",
+        "printed": "Workshop and store"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.protectionClass",
+      "value": 4,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 4",
+        "printed": "4"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2009",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.yearBuilt",
+      "value": 2009,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2009",
+        "printed": "2009"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.floorArea",
+      "value": 16000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 16,000 Sprinklered Yes",
+        "printed": "16,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 16,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.buildingValue",
+      "value": 2160000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,160,000 Contents limit $880,000",
+        "printed": "$2,160,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.contentsValue",
+      "value": 880000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $2,160,000 Contents limit $880,000",
+        "printed": "$880,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.hydrant",
+      "value": "250 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1.9 miles Alarms",
+        "printed": "250 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.fireStation",
+      "value": "1.9 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 250 ft Fire station 1.9 miles Alarms",
+        "printed": "1.9 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.2.exposures",
+      "value": "Left: road, 65 ft. Right: farm supply, 80 ft. Front: parking, 90 ft. Rear: creek, 200 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: road, 65 ft. Right: farm supply, 80 ft. Front: parking, 90 ft. Rear: creek, 200 ft.",
+        "printed": "Left: road, 65 ft. Right: farm supply, 80 ft. Front: parking, 90 ft. Rear: creek, 200 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Pennant Sign Company LLC",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "815 Tobacco Barn Rd, Bowling Green, KY 42101",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.address",
+      "value": "2207 Paddock Mill Ln, Owensboro, KY 42301",
+      "place": {
+        "sheet": "SOV",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "KY",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.state",
+      "value": "KY",
+      "place": {
+        "sheet": "SOV",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Workshop",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.use",
+      "value": "Workshop and store",
+      "place": {
+        "sheet": "SOV",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "SOV",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.stories",
+      "value": 1,
+      "place": {
+        "sheet": "SOV",
+        "cell": "J8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2001,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.yearBuilt",
+      "value": 2009,
+      "place": {
+        "sheet": "SOV",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.lastUpdateYear",
+      "value": 2018,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.roofYear",
+      "value": 2018,
+      "place": {
+        "sheet": "SOV",
+        "cell": "L7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 24500,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.floorArea",
+      "value": 16000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "SOV",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 4,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.protectionClass",
+      "value": 4,
+      "place": {
+        "sheet": "SOV",
+        "cell": "O8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 3185000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.buildingValue",
+      "value": 2160000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "P8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1450000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q7"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.2.contentsValue",
+      "value": 880000,
+      "place": {
+        "sheet": "SOV",
+        "cell": "Q8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Pennant Sign Company LLC",
+      "place": {
+        "page": 1,
+        "line": "Named insured Pennant Sign Company LLC Valuation date 11/02/2026",
+        "printed": "Pennant Sign Company LLC"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-02",
+      "place": {
+        "page": 1,
+        "line": "Named insured Pennant Sign Company LLC Valuation date 11/02/2026",
+        "printed": "11/02/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-10-20",
+      "place": {
+        "page": 1,
+        "line": "Producer Stillwater Risk Services Loss period from 10/20/2021",
+        "printed": "10/20/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 0,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 0 Open claims 0",
+        "printed": "0"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Pennant Sign Company LLC",
+      "place": {
+        "line": "Insured: Pennant Sign Company LLC",
+        "printed": "Pennant Sign Company LLC"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-01-20",
+      "place": {
+        "line": "Effective: 1/20/2027",
+        "printed": "1/20/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 19800,
+      "place": {
+        "line": "Current insurer: Great Basin Mutual, expiring premium $19,800",
+        "printed": "$19,800"
+      }
+    }
+  ]
+}

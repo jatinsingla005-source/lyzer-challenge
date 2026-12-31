@@ -1,0 +1,207 @@
+{
+  "id": "final-20-bellwether",
+  "set": "final",
+  "type": "above_authority",
+  "layout": "E",
+  "title": "Bellwether Appliance Stores",
+  "receivedAt": "2026-12-17T14:25:00-05:00",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Bellwether Appliance Stores Inc",
+    "owner": "Colette Farnham",
+    "operations": "Sells home appliances from four stores",
+    "annualSales": 38700000
+  },
+  "coverStart": "2027-03-01",
+  "locations": [
+    {
+      "address": "5100 Cumberland Gate Pike, Knoxville, TN 37912",
+      "state": "TN",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2005,
+      "lastUpdateYear": 2020,
+      "floorArea": 52000,
+      "use": "Store and warehouse",
+      "sprinklers": "yes",
+      "buildingValue": 7280000,
+      "contentsValue": 3900000
+    },
+    {
+      "address": "1212 Bluegrass Commons Way, Lexington, KY 40509",
+      "state": "KY",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 2012,
+      "floorArea": 38000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 5510000,
+      "contentsValue": 2700000
+    },
+    {
+      "address": "3909 River Bottom Rd, Evansville, IN 47715",
+      "state": "IN",
+      "construction": "Non-combustible steel",
+      "yearBuilt": 2003,
+      "floorArea": 34500,
+      "use": "Store",
+      "sprinklers": "partial",
+      "buildingValue": 4140000,
+      "contentsValue": 2500000
+    },
+    {
+      "address": "640 Tinsmith Ave, Dayton, OH 45424",
+      "state": "OH",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1999,
+      "lastUpdateYear": 2016,
+      "floorArea": 29000,
+      "use": "Store",
+      "sprinklers": "yes",
+      "buildingValue": 3915000,
+      "contentsValue": 2200000
+    }
+  ],
+  "history": {
+    "insurer": "Prairie State Casualty",
+    "valuedOn": "2026-12-04",
+    "from": "2021-12-02",
+    "claims": [
+      {
+        "date": "2023-04-01",
+        "cause": "Storm water in stock room",
+        "amount": 61500,
+        "status": "closed"
+      },
+      {
+        "date": "2024-06-26",
+        "cause": "Wind damage to roof sign",
+        "amount": 11900,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Bellwether Appliance Stores Inc - 4 stores - property eff 3/1/2027",
+    "body": [
+      "Hi all,",
+      "Bellwether sells home appliances from four stores in Tennessee, Kentucky, Indiana and Ohio.",
+      "Prairie State is raising prices across retail. The family would like a quote from someone who will look at each store.",
+      "The application, property schedule and loss history are attached."
+    ]
+  },
+  "details": {
+    "phone": "(865) 555-0194",
+    "entity": "Corporation",
+    "started": 1978,
+    "employees": "96 full time, 31 part time",
+    "industry": "449210 Appliance stores",
+    "operations": "Sells and delivers refrigerators, ovens and washing machines from four stores, with small stock rooms behind each one. Repairs are done in customers' homes, not in the stores. Knoxville also holds spare stock for the others. No gas is stored, and nothing is sold online to other states.",
+    "yes": {
+      "safety": "Lifting and forklift training, monthly checks of stock rooms, and a storm plan for Evansville.",
+      "catastrophe": "Evansville is in a flood zone, behind a levee. New Madrid earthquake area for the same store."
+    },
+    "policy": "PSC 90417",
+    "premiums": [
+      104300,
+      97800,
+      92600,
+      86100,
+      82400
+    ],
+    "deductible": 10000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Locations: 4 stores in TN, KY, IN and OH, owner occupied",
+      "Current insurer: Prairie State Casualty, expiring premium $104,300",
+      "Target premium: about $98,000",
+      "Losses: two in five years, both closed"
+    ],
+    "locations": [
+      {
+        "name": "Knoxville store",
+        "county": "Knox",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "2020",
+        "plumbing": "Original",
+        "heating": "2020",
+        "protectionClass": 2,
+        "hydrant": "140 ft",
+        "fireStation": "1.0 miles",
+        "alarms": "Central station",
+        "exposures": "Left: parking, 130 ft. Right: car wash, 70 ft. Front: road, 160 ft. Rear: hillside, 45 ft."
+      },
+      {
+        "name": "Lexington store",
+        "county": "Fayette",
+        "stories": 1,
+        "roof": "Single-ply membrane",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 2,
+        "hydrant": "170 ft",
+        "fireStation": "1.3 miles",
+        "alarms": "Central station",
+        "exposures": "Left: pharmacy, 75 ft. Right: parking, 100 ft. Front: road, 120 ft. Rear: stores, 60 ft."
+      },
+      {
+        "name": "Evansville store",
+        "county": "Vanderburgh",
+        "stories": 1,
+        "roof": "Standing seam metal",
+        "wiring": "Original",
+        "plumbing": "Original",
+        "heating": "Original",
+        "protectionClass": 3,
+        "hydrant": "320 ft",
+        "fireStation": "2.0 miles",
+        "alarms": "Local bell",
+        "exposures": "Left: road, 90 ft. Right: field. Front: parking, 150 ft. Rear: levee, 600 ft.",
+        "comment": "Sprinklers in the stock room only"
+      },
+      {
+        "name": "Dayton store",
+        "county": "Montgomery",
+        "stories": 1,
+        "roof": "Built-up with gravel",
+        "wiring": "2016",
+        "plumbing": "Original",
+        "heating": "2016",
+        "protectionClass": 3,
+        "hydrant": "230 ft",
+        "fireStation": "1.6 miles",
+        "alarms": "Central station",
+        "exposures": "Left: tile store, 65 ft. Right: parking, 85 ft. Front: road, 105 ft. Rear: homes, 120 ft."
+      }
+    ],
+    "claims": [
+      {
+        "number": "PS-23-15560",
+        "reported": "2023-04-03",
+        "location": 3,
+        "expense": 3300,
+        "description": "Storm drains backed up and put 5 inches of water in the stock room. Appliances replaced. Stock is now on platforms. Closed 11/08/2023."
+      },
+      {
+        "number": "PS-24-29903",
+        "reported": "2024-06-27",
+        "location": 4,
+        "expense": 700,
+        "description": "Wind pulled the roof sign loose. Sign and flashing replaced. Closed 10/15/2024."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_referral",
+    "failed": [
+      "R01"
+    ],
+    "missing": [],
+    "reason": "The total value is above $25 million, so a senior underwriter decides. The Evansville store is in a flood zone, has flooded once, and has sprinklers in only part of the building."
+  }
+}

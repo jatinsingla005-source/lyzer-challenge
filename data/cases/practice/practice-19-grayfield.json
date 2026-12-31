@@ -1,0 +1,144 @@
+{
+  "id": "practice-19-grayfield",
+  "set": "practice",
+  "type": "judgment",
+  "layout": "D",
+  "title": "Grayfield Cannery",
+  "receivedAt": "2026-11-18T10:05:00-06:00",
+  "answerBy": "2027-01-08",
+  "broker": {
+    "firm": "Linden Grove Insurance",
+    "contact": "Hugh Marsden",
+    "email": "hugh.marsden@lindengrove.example.com"
+  },
+  "insured": {
+    "name": "Grayfield Cannery Inc",
+    "owner": "Rosemary Tuttle",
+    "operations": "Cans vegetables and soups for grocery chains",
+    "annualSales": 21500000
+  },
+  "coverStart": "2027-01-25",
+  "locations": [
+    {
+      "address": "600 Cannery Row Rd, Rochelle, IL 61068",
+      "state": "IL",
+      "construction": "Masonry non-combustible",
+      "yearBuilt": 1988,
+      "lastUpdateYear": 2012,
+      "floorArea": 61000,
+      "use": "Food processing",
+      "sprinklers": "yes",
+      "buildingValue": 9150000,
+      "contentsValue": 4600000
+    }
+  ],
+  "history": {
+    "insurer": "Lakeside Casualty",
+    "valuedOn": "2026-11-04",
+    "from": "2021-11-01",
+    "claims": [
+      {
+        "date": "2022-04-13",
+        "cause": "Hail damage to roof",
+        "amount": 96400,
+        "status": "closed"
+      },
+      {
+        "date": "2024-09-05",
+        "cause": "Fire in label store",
+        "amount": 71800,
+        "status": "closed"
+      },
+      {
+        "date": "2025-07-28",
+        "cause": "Wind damage to loading dock",
+        "amount": 38700,
+        "status": "closed"
+      }
+    ]
+  },
+  "email": {
+    "subject": "Grayfield Cannery Inc - Rochelle, IL - Property - Eff 1/25/2027 - Quote by 1/8",
+    "body": [
+      "Hi there,",
+      "Grayfield Cannery is a food processor in Rochelle that supplies three grocery chains.",
+      "Lakeside will renew, but wants a much larger wind and hail deductible after three claims. The client would rather move than accept 5%.",
+      "Application, statement of values and loss run attached. Happy to arrange a visit."
+    ]
+  },
+  "details": {
+    "phone": "(815) 555-0126",
+    "entity": "Corporation",
+    "started": 1971,
+    "employees": "118 full time, 60 in harvest season",
+    "industry": "311421 Fruit and vegetable canning",
+    "operations": "Washes, cooks and cans vegetables and soups for three grocery chains. Cooking is by steam from two gas boilers in an attached boiler house, inspected every year. There are no fryers and no frozen storage. Finished cans are kept on pallets. Two shifts for most of the year and three from July to October.",
+    "yes": {
+      "safety": "Written program, yearly boiler inspection, hot work permits, and battery charging moved to its own bay after the 2024 fire."
+    },
+    "policy": "LSC 44731",
+    "premiums": [
+      61200,
+      55400,
+      48900,
+      44100,
+      42600
+    ],
+    "deductible": 10000,
+    "windAndHail": "2% for each location",
+    "email": [
+      "Location: 1 in Rochelle, owner occupied, fully sprinklered",
+      "Current insurer: Lakeside Casualty, expiring premium $61,200",
+      "Target premium: around $60,000 if the wind and hail deductible stays at 2%",
+      "Losses: three in five years, all closed"
+    ],
+    "locations": [
+      {
+        "name": "Rochelle cannery",
+        "county": "Ogle",
+        "stories": 1,
+        "roof": "Built-up with gravel",
+        "wiring": "2012",
+        "plumbing": "Original",
+        "heating": "2012",
+        "protectionClass": 5,
+        "hydrant": "220 ft",
+        "fireStation": "2.4 miles",
+        "alarms": "Central station",
+        "exposures": "Left: grain silo, 140 ft. Right: road, 90 ft. Front: parking, 120 ft. Rear: rail spur, 60 ft.",
+        "comment": "Boiler house attached"
+      }
+    ],
+    "claims": [
+      {
+        "number": "LK-22-010452",
+        "reported": "2022-04-14",
+        "location": 1,
+        "expense": 4100,
+        "description": "Large hail dented the roof covering and broke 11 skylights. Roof repaired, not replaced. Closed 01/20/2023."
+      },
+      {
+        "number": "LK-24-018830",
+        "reported": "2024-09-05",
+        "location": 1,
+        "expense": 5200,
+        "description": "A battery charger overheated in the label store. Sprinklers held the fire. Labels and one wall replaced. Closed 05/02/2025."
+      },
+      {
+        "number": "LK-25-021196",
+        "reported": "2025-07-29",
+        "location": 1,
+        "expense": 1800,
+        "description": "Straight-line wind tore the canopy from the loading dock. Canopy replaced with a heavier one. Closed 02/11/2026."
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "needs_judgment",
+    "failed": [
+      "J02"
+    ],
+    "missing": [],
+    "reason": "There were three claims in five years: hail, wind and a fire. The hail-damaged roof was repaired, not replaced, and dates from 2012."
+  }
+}

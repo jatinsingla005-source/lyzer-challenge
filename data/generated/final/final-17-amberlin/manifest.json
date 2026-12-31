@@ -1,0 +1,866 @@
+{
+  "id": "final-17-amberlin",
+  "files": [
+    {
+      "name": "application.pdf",
+      "document": "application",
+      "sha256": "50307a6534ee9e84252142f257513aa8e2af3e49bdb2f9621975dd01c743bbd1",
+      "size": 33725
+    },
+    {
+      "name": "values.xlsx",
+      "document": "values",
+      "sha256": "25e0d41b935036208c3cbb2005bacd207300067a45a8fa346ab4301ad7ccf308",
+      "size": 8400
+    },
+    {
+      "name": "claims-history.pdf",
+      "document": "claims",
+      "sha256": "ba935de7dee094eea89192c340d6607596837809c1b692f090e82349cd63857e",
+      "size": 12255
+    }
+  ],
+  "facts": [
+    {
+      "document": "application",
+      "key": "insured.name",
+      "value": "Amberlin Stationery Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Amberlin Stationery Inc",
+        "printed": "Amberlin Stationery Inc"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.startedYear",
+      "value": 1987,
+      "place": {
+        "page": 1,
+        "line": "Entity type S corporation In business since 1987",
+        "printed": "1987"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.employees",
+      "value": "29 full time, 5 part time",
+      "place": {
+        "page": 1,
+        "line": "Owner Gwendolyn Ames Employees 29 full time, 5 part time",
+        "printed": "29 full time, 5 part time"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.annualSales",
+      "value": 8900000,
+      "place": {
+        "page": 1,
+        "line": "Annual sales $8,900,000 Industry code 424120 Stationery wholesalers",
+        "printed": "$8,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.operations",
+      "value": "Designs greeting cards and ships them to gift stores",
+      "place": {
+        "page": 1,
+        "line": "Nature of business Designs greeting cards and ships them to gift stores",
+        "printed": "Designs greeting cards and ships them to gift stores"
+      }
+    },
+    {
+      "document": "application",
+      "key": "insured.description",
+      "value": "Designs greeting cards and wrapping paper, has them printed by other companies, and ships them to about 1,100 gift stores. Nothing is printed on site. Stock is boxed paper on racks up to 12 ft, with sprinklers above. One shift, with longer hours in the fall.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Designs greeting cards and wrapping paper, has them printed by other companies, and ships them to about 1,100 gift stores. Nothing is printed",
+          "on site. Stock is boxed paper on racks up to 12 ft, with sprinklers above. One shift, with longer hours in the fall."
+        ],
+        "printed": "Designs greeting cards and wrapping paper, has them printed by other companies, and ships them to about 1,100 gift stores. Nothing is printed on site. Stock is boxed paper on racks up to 12 ft, with sprinklers above. One shift, with longer hours in the fall."
+      }
+    },
+    {
+      "document": "application",
+      "key": "cover.start",
+      "value": "2027-02-12",
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/12/2027 Total insured value $6,025,000",
+        "printed": "02/12/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "values.statedTotal",
+      "value": 6025000,
+      "place": {
+        "page": 1,
+        "line": "Effective date 02/12/2027 Total insured value $6,025,000",
+        "printed": "$6,025,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.valuation",
+      "value": "Replacement cost",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Replacement cost"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.causesOfLoss",
+      "value": "Special form",
+      "place": {
+        "page": 1,
+        "line": "Valuation Replacement cost Causes of loss Special form",
+        "printed": "Special form"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.coinsurance",
+      "value": "90%",
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $2,500",
+        "printed": "90%"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.deductible",
+      "value": 2500,
+      "place": {
+        "page": 1,
+        "line": "Coinsurance 90% Deductible $2,500",
+        "printed": "$2,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.windAndHail",
+      "value": "1% for each location",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "1% for each location"
+      }
+    },
+    {
+      "document": "application",
+      "key": "terms.businessIncome",
+      "value": "Not requested",
+      "place": {
+        "page": 1,
+        "line": "Wind and hail 1% for each location Business income Not requested",
+        "printed": "Not requested"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safety",
+      "value": "yes",
+      "place": {
+        "page": 1,
+        "line": "2. Is a written safety program in place? Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.safetyDetail",
+      "value": "Yearly fire drill, clear-aisle checks every Friday, and no smoking anywhere on site.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "Explanation: Yearly fire drill, clear-aisle checks every Friday, and no smoking anywhere on site."
+        ],
+        "printed": "Yearly fire drill, clear-aisle checks every Friday, and no smoking anywhere on site."
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.flammables",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "3. Any flammable liquids, explosives or chemicals on site? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.catastrophe",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "4. Any building in a flood zone or an earthquake zone? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "risk.declined",
+      "value": "no",
+      "place": {
+        "page": 1,
+        "line": "5. Any policy declined, cancelled or not renewed in the last 3 years? No",
+        "printed": "No"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.start",
+      "value": "2026-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2026 - 02/12/2027 Harborline Insurance HLP 70338-26 $17,400",
+        "printed": "02/12/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.end",
+      "value": "2027-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2026 - 02/12/2027 Harborline Insurance HLP 70338-26 $17,400",
+        "printed": "02/12/2027"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/12/2026 - 02/12/2027 Harborline Insurance HLP 70338-26 $17,400",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.1.premium",
+      "value": 17400,
+      "place": {
+        "page": 1,
+        "line": "02/12/2026 - 02/12/2027 Harborline Insurance HLP 70338-26 $17,400",
+        "printed": "$17,400"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.start",
+      "value": "2025-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2025 - 02/12/2026 Harborline Insurance HLP 70338-25 $16,900",
+        "printed": "02/12/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.end",
+      "value": "2026-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2025 - 02/12/2026 Harborline Insurance HLP 70338-25 $16,900",
+        "printed": "02/12/2026"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/12/2025 - 02/12/2026 Harborline Insurance HLP 70338-25 $16,900",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.2.premium",
+      "value": 16900,
+      "place": {
+        "page": 1,
+        "line": "02/12/2025 - 02/12/2026 Harborline Insurance HLP 70338-25 $16,900",
+        "printed": "$16,900"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.start",
+      "value": "2024-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2024 - 02/12/2025 Harborline Insurance HLP 70338-24 $16,200",
+        "printed": "02/12/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.end",
+      "value": "2025-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2024 - 02/12/2025 Harborline Insurance HLP 70338-24 $16,200",
+        "printed": "02/12/2025"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/12/2024 - 02/12/2025 Harborline Insurance HLP 70338-24 $16,200",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.3.premium",
+      "value": 16200,
+      "place": {
+        "page": 1,
+        "line": "02/12/2024 - 02/12/2025 Harborline Insurance HLP 70338-24 $16,200",
+        "printed": "$16,200"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.start",
+      "value": "2023-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2023 - 02/12/2024 Harborline Insurance HLP 70338-23 $15,800",
+        "printed": "02/12/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.end",
+      "value": "2024-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2023 - 02/12/2024 Harborline Insurance HLP 70338-23 $15,800",
+        "printed": "02/12/2024"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/12/2023 - 02/12/2024 Harborline Insurance HLP 70338-23 $15,800",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.4.premium",
+      "value": 15800,
+      "place": {
+        "page": 1,
+        "line": "02/12/2023 - 02/12/2024 Harborline Insurance HLP 70338-23 $15,800",
+        "printed": "$15,800"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.start",
+      "value": "2022-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2022 - 02/12/2023 Harborline Insurance HLP 70338-22 $15,500",
+        "printed": "02/12/2022"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.end",
+      "value": "2023-02-12",
+      "place": {
+        "page": 1,
+        "line": "02/12/2022 - 02/12/2023 Harborline Insurance HLP 70338-22 $15,500",
+        "printed": "02/12/2023"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.insurer",
+      "value": "Harborline Insurance",
+      "place": {
+        "page": 1,
+        "line": "02/12/2022 - 02/12/2023 Harborline Insurance HLP 70338-22 $15,500",
+        "printed": "Harborline Insurance"
+      }
+    },
+    {
+      "document": "application",
+      "key": "policies.5.premium",
+      "value": 15500,
+      "place": {
+        "page": 1,
+        "line": "02/12/2022 - 02/12/2023 Harborline Insurance HLP 70338-22 $15,500",
+        "printed": "$15,500"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $9,700",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "application.claims.total",
+      "value": 9700,
+      "place": {
+        "page": 1,
+        "line": "Number of claims 1 Total of claims $9,700",
+        "printed": "$9,700"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.address",
+      "value": "1420 Presque Landing Rd, Erie, PA 16506",
+      "place": {
+        "page": 2,
+        "line": "Address 1420 Presque Landing Rd, Erie, PA 16506",
+        "printed": "1420 Presque Landing Rd, Erie, PA 16506"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.use",
+      "value": "Warehouse and office",
+      "place": {
+        "page": 2,
+        "line": "Occupied as Warehouse and office Interest Owner, 100% occupied",
+        "printed": "Warehouse and office"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "Masonry non-combustible"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "page": 2,
+        "line": "Construction Masonry non-combustible Protection class 3",
+        "printed": "3"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2010",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.yearBuilt",
+      "value": 2010,
+      "place": {
+        "page": 2,
+        "line": "Stories 1 Year built 2010",
+        "printed": "2010"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.floorArea",
+      "value": 33000,
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 33,000 Sprinklered Yes",
+        "printed": "33,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "page": 2,
+        "line": "Area (sq ft) 33,000 Sprinklered Yes",
+        "printed": "Yes"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.buildingValue",
+      "value": 4125000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,125,000 Contents limit $1,900,000",
+        "printed": "$4,125,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.contentsValue",
+      "value": 1900000,
+      "place": {
+        "page": 2,
+        "line": "Building limit $4,125,000 Contents limit $1,900,000",
+        "printed": "$1,900,000"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roof",
+      "value": "Single-ply membrane",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Single-ply membrane"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.roofYear",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Roof Single-ply membrane Roof replaced Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.wiring",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.plumbing",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.heating",
+      "value": "Original",
+      "place": {
+        "page": 2,
+        "line": "Wiring Original Plumbing Original Heating Original",
+        "printed": "Original"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.hydrant",
+      "value": "210 ft",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 210 ft Fire station 1.2 miles Alarms Central station",
+        "printed": "210 ft"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.fireStation",
+      "value": "1.2 miles",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 210 ft Fire station 1.2 miles Alarms Central station",
+        "printed": "1.2 miles"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.alarms",
+      "value": "Central station",
+      "place": {
+        "page": 2,
+        "line": "Hydrant 210 ft Fire station 1.2 miles Alarms Central station",
+        "printed": "Central station"
+      }
+    },
+    {
+      "document": "application",
+      "key": "locations.1.exposures",
+      "value": "Left: parking, 80 ft. Right: dental office, 95 ft. Front: road, 70 ft. Rear: woods, 130 ft.",
+      "place": {
+        "page": 2,
+        "line": "Exposures Left: parking, 80 ft. Right: dental office, 95 ft. Front: road, 70 ft. Rear: woods, 130 ft.",
+        "printed": "Left: parking, 80 ft. Right: dental office, 95 ft. Front: road, 70 ft. Rear: woods, 130 ft."
+      }
+    },
+    {
+      "document": "values",
+      "key": "insured.name",
+      "value": "Amberlin Stationery Inc",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D2"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.address",
+      "value": "1420 Presque Landing Rd, Erie, PA 16506",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "B8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.state",
+      "value": "PA",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "C8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.floorArea",
+      "value": 33000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "D8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.yearBuilt",
+      "value": 2010,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "E8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.stories",
+      "value": 1,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "F8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.construction",
+      "value": "Masonry non-combustible",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "G8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.use",
+      "value": "Warehouse and office",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "I8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.sprinklers",
+      "value": "yes",
+      "place": {
+        "sheet": "Schedule",
+        "cell": "K8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.protectionClass",
+      "value": 3,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "L8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.buildingValue",
+      "value": 4125000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "M8"
+      }
+    },
+    {
+      "document": "values",
+      "key": "locations.1.contentsValue",
+      "value": 1900000,
+      "place": {
+        "sheet": "Schedule",
+        "cell": "N8"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "insured.name",
+      "value": "Amberlin Stationery Inc",
+      "place": {
+        "page": 1,
+        "line": "Named insured Amberlin Stationery Inc Losses valued as of 11/25/2026",
+        "printed": "Amberlin Stationery Inc"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.valuedOn",
+      "value": "2026-11-25",
+      "place": {
+        "page": 1,
+        "line": "Named insured Amberlin Stationery Inc Losses valued as of 11/25/2026",
+        "printed": "11/25/2026"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.from",
+      "value": "2021-11-20",
+      "place": {
+        "page": 1,
+        "line": "Producer Halden Brokerage Experience from 11/20/2021",
+        "printed": "11/20/2021"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.date",
+      "value": "2022-11-18",
+      "place": {
+        "page": 1,
+        "line": "HI-22-52204 11/18/2022 11/21/2022 Closed 1 Snow load damaged canopy 9,100 600 0 9,700",
+        "printed": "11/18/2022"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.status",
+      "value": "closed",
+      "place": {
+        "page": 1,
+        "line": "HI-22-52204 11/18/2022 11/21/2022 Closed 1 Snow load damaged canopy 9,100 600 0 9,700",
+        "printed": "Closed"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.location",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "HI-22-52204 11/18/2022 11/21/2022 Closed 1 Snow load damaged canopy 9,100 600 0 9,700",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.amount",
+      "value": 9700,
+      "place": {
+        "page": 1,
+        "line": "HI-22-52204 11/18/2022 11/21/2022 Closed 1 Snow load damaged canopy 9,100 600 0 9,700",
+        "printed": "9,700"
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.1.description",
+      "value": "Heavy lake-effect snow bent the entrance canopy. Canopy replaced. Closed 02/27/2023.",
+      "place": {
+        "page": 1,
+        "lines": [
+          "HI-22-52204: Heavy lake-effect snow bent the entrance canopy. Canopy replaced. Closed 02/27/2023."
+        ],
+        "printed": "Heavy lake-effect snow bent the entrance canopy. Canopy replaced. Closed 02/27/2023."
+      }
+    },
+    {
+      "document": "claims",
+      "key": "history.claims.count",
+      "value": 1,
+      "place": {
+        "page": 1,
+        "line": "Claims in period 1 Open claims 0",
+        "printed": "1"
+      }
+    },
+    {
+      "document": "email",
+      "key": "insured.name",
+      "value": "Amberlin Stationery Inc",
+      "place": {
+        "line": "Insured: Amberlin Stationery Inc",
+        "printed": "Amberlin Stationery Inc"
+      }
+    },
+    {
+      "document": "email",
+      "key": "cover.start",
+      "value": "2027-02-12",
+      "place": {
+        "line": "Effective: 2/12/2027",
+        "printed": "2/12/2027"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.expiring",
+      "value": 17400,
+      "place": {
+        "line": "Current insurer: Harborline Insurance, expiring premium $17,400",
+        "printed": "$17,400"
+      }
+    },
+    {
+      "document": "email",
+      "key": "premium.target",
+      "value": "anything below $17,000",
+      "place": {
+        "line": "Target premium: anything below $17,000",
+        "printed": "anything below $17,000"
+      }
+    }
+  ]
+}
