@@ -18,8 +18,8 @@ export default async function UploadPage() {
   return (
     <WorkspaceShell person={person}>
       <div className="grid gap-6">
-        <Link href="/cases" className="inline-flex min-h-6 items-center justify-self-start text-sm text-brand underline underline-offset-4">
-          Back to reports
+        <Link href="/cases" className="inline-flex min-h-6 items-center justify-self-start text-sm text-brand underline-offset-4 hover:underline">
+          Back to cases
         </Link>
         <h1 className="text-2xl font-semibold">New submission</h1>
         <UploadForm

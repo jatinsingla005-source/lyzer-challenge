@@ -39,15 +39,15 @@ export function Unfinished({ toReply, wroteAgain }: { toReply: readonly FileRow[
 function Report({ file }: { file: FileRow }) {
   const { id, details, daysOpen } = file;
   return (
-    <li className="relative grid gap-1 px-5 py-4 hover:bg-canvas">
+    <li className="group relative grid gap-1 px-5 py-4 hover:bg-canvas">
       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {/* The link covers the whole row, so there is one large thing to click. */}
-        <Link href={`/submissions/${id}`} className="font-medium text-brand wrap-anywhere after:absolute after:inset-0">
+        <Link href={`/submissions/${id}`} className="font-medium wrap-anywhere group-hover:text-brand after:absolute after:inset-0">
           {nameOf(file)}
         </Link>
         <Fresh file={file} />
       </span>
-      <span className="text-sm">
+      <span className="text-sm text-ink-muted">
         {valueOf(file)} · received {ago(daysOpen).toLowerCase()}
       </span>
       {details && details.standsOut.length > 0 && <span className="text-sm text-ink-muted">{details.standsOut.join(", ")}</span>}

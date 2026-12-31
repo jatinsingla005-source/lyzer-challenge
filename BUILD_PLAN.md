@@ -809,7 +809,7 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 | `ink` | `#1C1F24` | Main text |
 | `ink-muted` | `#5A616B` | Secondary text |
 | `line` | `#E6E9EE` | Dividers |
-| `control-line` | `#7D8694` | Input borders |
+| `control-line` | `#8B93A0` | Input borders |
 | `brand` | `#123F7A` | Primary button, selected item, focus ring, claims bars |
 | `brand-soft` | `#DCEAFB` | Behind a selected item |
 | `chart-soft` | `#9DBFE8` | Premium bars, always with a legend and values |
@@ -818,9 +818,9 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 | `bad` | `#A32018` on `#FDECEA` | Likely decline, error |
 | `info` | `#1F4E8C` on `#EAF1FA` | Needs referral, in progress |
 
-- **Background:** one soft gradient behind the page, `#CFE5FB` through `#F6F8FB` to `#FBEFE6`. Never inside a card.
+- **Background:** one soft gradient behind the page, `#E6F0FB` through `#F8FAFC` to `#FBF6F1`. Never inside a card.
 - **Type:** DM Sans, self-hosted. Digits come from Inter, because DM Sans has none of even width. 14px for tables, 16px for reading, 20px and 28px for headings.
-- **Spacing:** multiples of 4px. **Corners:** 12px on cards, 8px on controls. **Shadows:** only on menus, dialogs and the decision bar.
+- **Spacing:** multiples of 4px. **Corners:** 12px on cards, 8px on controls. **Shadows:** only on menus and dialogs. **Buttons:** soft fills with dark text, never solid blocks.
 - **Icons:** one set (Lucide), always with a label unless the meaning is universal.
 - **Motion:** 150ms or less, and none when the user prefers reduced motion.
 - **Avoid:** any other gradient, decorative illustrations, cards inside cards, more than one accent colour, sparkle icons to signal AI.
@@ -848,38 +848,36 @@ Contrast was calculated for each text pair, and all pass WCAG AA.
 
 ### The report
 ```text
-Kessler Machine Shop Inc                                          Received
-Saginaw, MI · Orchard Risk · TCI-1048                    December 31, 2026
-Replacing the aging roof is the key to writing this.                 Today
-( The second check disagreed on 1 point )
+Kessler Machine Shop Inc                         [ Quote ] [ Refer ] [ Decline ]
+Saginaw, MI · Orchard Risk · TCI-1048 · Received December 31, 2026, today
+Replacing the aging roof is the key.             Add a note or condition
 
 Report   Papers   Past cases (3)   History      ┌──────────────────────────┐
 ┌─────────┬─────────┬──────────┬──────────┐     │ Recommendation           │
 │ Insured │ Target  │ Claims,  │ Claims to│     │ Quote                    │
 │ value   │ premium │ 5 years  │ premium  │     │ Condition: one           │
 └─────────┴─────────┴──────────┴──────────┘     │ Why: two short reasons   │
-┌ Strengths ────────┐ ┌ Worst-case loss ──┐     │                          │
-└───────────────────┘ └───────────────────┘     │ Check before you decide  │
-┌ Claims against premium (chart) ─────────┐     │ Failed rules             │
-└─────────────────────────────────────────┘     │ Concerns                 │
-┌ Business ─────────┐ ┌ Building ─────────┐     └──────────────────────────┘
+┌ Strengths ────────┐ ┌ Concerns ─────────┐     │ The second check         │
+└───────────────────┘ └───────────────────┘     │ [ Ask a question ]       │
+┌ Claims against premium (chart) ─────────┐     │ [ Ask for more ]         │
+└─────────────────────────────────────────┘     └──────────────────────────┘
+┌ Business ─────────┐ ┌ Building ─────────┐
 ┌ Terms wanted ─────┐ ┌ Disaster risk ────┐
-┌──────────────────────────────────────────────────────────────────────────┐
-│ [Ask a question] [Ask for more information]     [Quote] [Refer] [Decline]│
-└──────────────────────────────────────────────────────────────────────────┘
+┌ Worst-case loss ──┐
 ```
 
-- **The decision stays in view** in a bar at the bottom, in solid green, amber and red of equal weight. It opens upwards for the reason, and the report stays readable behind it. The advice and what to check first are on the right. Below 1024px they move above the sections. At 1280 × 800 the recommendation and all three buttons show without scrolling, and the page has fewer than 300 words.
-- No choice is preselected, so the agent doesn't nudge it. Choosing one opens the reason, with **conditions** for a quote, such as "subject to a roof inspection". Conditions go into the record and the broker's email.
-- "Record decision" stays clickable. If a serious concern isn't acknowledged or the reason is empty, say what is missing and move focus there. Every serious concern always shows.
+- **The three choices are at the top**, beside the name, in soft green, amber and red of equal weight. Nothing floats over the report. Below 1024px they sit under the name, and the recommendation moves above the sections. At 1280 × 800 the recommendation and all three buttons show without scrolling, and the page has fewer than 300 words.
+- **One click decides.** No choice is preselected, so the agent doesn't nudge it. Nothing goes to the broker with that click: the drafted email opens, and a person sends it. A wrong click is undone with "Reopen this decision".
+- **The reason is written automatically.** The record says whether the person agreed with the agent, went against it, or had no recommendation. It never shows words in their name that they didn't write. "Add a note or condition" is optional, and a note replaces the automatic reason.
+- **Conditions** go into the record and the broker's email. The condition the agent recommends goes with a quote unless the person changes it.
+- If a serious concern isn't acknowledged, say so and move focus there. Serious concerns sit at the top of the panel, so they show whichever tab is open.
 - **Each row is one button.** It opens the document at the highlighted line, or what a calculation was made from.
 - An amber label, such as "Roof is 28 years old", appears only where a failed check or a concern cites that fact.
 - **Papers** holds every fact with its source, and the documents. **History** holds emails, notes, changes, questions, activity and the record.
-- "Prepared by hand", "Not double-checked", "Incomplete report", "On hold", "Updated after Maya's feedback" and a warning about hidden instructions show beside the headline when they apply.
+- "Prepared by hand", "Incomplete report", "On hold" and "Updated after Maya's feedback" show under the headline when they apply. "Not double-checked", or what the second check disagreed on, shows with the recommendation.
 - Disaster risk always says "Not checked against a flood map". A missing figure says "Not in the papers".
-- Someone who isn't deciding sees the concerns beside the strengths, and the worst-case loss lower down.
 - **The assistant's panel** shows, in this order: what is missing with the drafted email, or "Send to underwriter", then "Something to change?" and "Ask about this report".
-- After recording, show the drafted broker email with a "Send" button.
+- After deciding, show the drafted broker email with a "Send" button.
 - When there are no similar cases, say so. Never pad the list with weak matches. Similar cases always show **how they differ** from this one.
 
 ### Every screen needs these states
@@ -1235,7 +1233,7 @@ strict product designer. Remove anything that doesn't help the user decide or ac
 ```
 
 **Tests**
-- [ ] A decision can't be recorded until every serious concern is acknowledged and a reason is given. The API enforces this too
+- [ ] A decision can't be recorded until every serious concern is acknowledged. The API enforces this too, and writes a reason when the person gives none
 - [ ] No decision option is preselected
 - [ ] Every visible fact opens the right document at the right line
 - [ ] The queue order is correct: group, then longest open, then size
@@ -1378,7 +1376,7 @@ Read sections 9, 14 and 15 of BUILD_PLAN.md. Implement Phase 7 only. No new feat
 | 0:40 to 1:35 | **The old way** | Maya receives Delmar Print Works. She opens four documents, types the details, checks the guide, finds a gap and writes to the broker. The step counter climbs |
 | 1:35 to 2:15 | **The same email, today** | The agents read, check and draft. The activity log shows what was allowed and what is held for a person |
 | 2:15 to 3:15 | **Maya, assistant** | One gap is waiting. She sends the drafted query, the broker replies, and she sends the finished file |
-| 3:15 to 5:10 | **Daniel, underwriter** | Kessler Machine Shop: the finding, two concerns, the checker's disagreement and similar past cases. He decides and gives his reason |
+| 3:15 to 5:10 | **Daniel, underwriter** | Kessler Machine Shop: the finding, two concerns, the checker's disagreement and similar past cases. He decides with one click and sends the reply |
 | 5:10 to 5:45 | **Ellen, senior underwriter** | Benning Hotels reaches her because it is above Daniel's authority |
 | 5:45 to 6:25 | **Thomas, compliance lead** | He opens Daniel's decision and sees every step, then exports it |
 | 6:25 to 7:10 | **Dana and Victoria** | Dana drafts a lower referral limit and sees which files would change. Victoria approves it |
@@ -1391,7 +1389,7 @@ Read sections 9, 14 and 15 of BUILD_PLAN.md. Implement Phase 7 only. No new feat
 | | Old process | With Ledger |
 | --- | --- | --- |
 | Assistant | Open the email, read four documents, type the details, check the guide, spot the gap, write to the broker, read the reply, update the system, pass it on | Send the query, send the file |
-| Underwriter | Read the whole file, look up anything unclear, decide, write to the broker | Review the finding, decide with a reason, send the reply |
+| Underwriter | Read the whole file, look up anything unclear, decide, write to the broker | Review the finding, decide with one click, send the reply |
 | **Total** | **13 steps** | **5 steps** |
 
 The old steps are our reading of the brief, so call them that. Correct them if Dana describes the process differently.

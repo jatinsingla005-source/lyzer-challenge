@@ -334,11 +334,15 @@ Version `84ca197` went live on 31 December 2026. Every check passed first: 1,351
 | The received date and how long ago it was, in place of the reply due date. The longest open comes first | `tests/unit/{pace,screens}.test.ts`, `tests/e2e/report.spec.ts` |
 | The usual time to reply on Home, and the time each finished case took | `tests/unit/pace.test.ts`, `tests/e2e/report.spec.ts` |
 | Home, Cases, Approvals, Reports and Settings in the menu, with a count beside Approvals | `tests/unit/{approvals,screens}.test.ts`, `tests/e2e/{assistant,handoffs}.spec.ts` |
-| Quote, Refer and Decline in color, in a bar that stays in view | `tests/e2e/report.spec.ts` |
-| The underwriter's panel shows the advice and what to check before deciding. Questions open from the bar | `tests/e2e/report.spec.ts` |
+| Quote, Refer and Decline at the top of the report in soft colors. One click decides, and a note is optional | `tests/e2e/{report,delmar,screens}.spec.ts` |
+| The record says by itself whether the person agreed with the agent or went against it | `tests/unit/screens.test.ts`, `tests/integration/analysis.test.ts` |
+| The underwriter's panel shows only the advice, any serious concern to read first, and two ways to ask | `tests/e2e/{report,delmar}.spec.ts` |
 
 ### Decisions to check
 - **Settings is a placeholder**, as asked. The page says so.
+- **One click decides, but sends nothing.** The broker's email still needs "Send email", and "Reopen this decision" undoes a wrong click before that.
+- **A quote carries the condition the agent recommends** unless the person changes it. It shows in the panel and in the email before it goes.
+- **A serious concern still has to be acknowledged** before a quote or a decline.
 - **A case moves from Cases to Reports once the broker knows the decision**, or once it's closed.
 - **The received date is when the email reached us.** The sample emails were written earlier, so History shows older dates on them.
 - Deadline and urgency are still worked out and stored. No screen shows them now.

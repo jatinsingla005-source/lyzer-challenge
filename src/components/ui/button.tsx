@@ -9,11 +9,11 @@ type ButtonProps = ComponentProps<"button"> & {
 };
 
 const variants = {
-  primary: "bg-brand text-surface hover:bg-brand/90",
-  secondary: "border border-control-line bg-surface text-ink hover:bg-canvas",
-  good: "bg-good text-surface hover:bg-good/90",
-  warn: "bg-warn text-surface hover:bg-warn/90",
-  bad: "bg-bad text-surface hover:bg-bad/90",
+  primary: "border border-brand/20 bg-brand-soft text-brand hover:border-brand/60",
+  secondary: "border border-line bg-surface text-ink hover:border-control-line",
+  good: "border border-good/20 bg-good-soft text-good hover:border-good/60",
+  warn: "border border-warn/20 bg-warn-soft text-warn hover:border-warn/60",
+  bad: "border border-bad/20 bg-bad-soft text-bad hover:border-bad/60",
   quiet: "text-brand underline-offset-4 hover:underline",
 };
 

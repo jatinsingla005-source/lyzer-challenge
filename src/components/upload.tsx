@@ -54,7 +54,7 @@ export function UploadForm({ open }: { open: readonly { id: string; name: string
         void upload();
       }}
     >
-      <p className="rounded border border-warn bg-warn-soft p-3">
+      <p className="rounded border border-warn/20 bg-warn-soft p-3">
         Use invented data only. Documents are sent to Claude to be read.
       </p>
       {open.length > 0 && (

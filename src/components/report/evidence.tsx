@@ -87,7 +87,7 @@ export function Proven({ fileId, title, name, proof, className, arrow = true, ch
           )}
         >
           <span className="min-w-0 flex-1 wrap-anywhere">{children}</span>
-          {arrow && <ChevronRight aria-hidden className="mt-0.5 size-4 shrink-0 text-control-line group-hover:text-brand" />}
+          {arrow && <ChevronRight aria-hidden className="mt-0.5 size-4 shrink-0 text-control-line opacity-50 group-hover:text-brand group-hover:opacity-100" />}
         </button>
       }
     >

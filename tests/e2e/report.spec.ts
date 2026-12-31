@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { act, become, button, decisionBar, expect, expectAccessible, more, openFile, PATIENTLY, tab, test, wordsOnScreen, yourPart } from "../support/browser";
+import { act, become, button, decisionButtons, expect, expectAccessible, more, openFile, PATIENTLY, tab, test, wordsOnScreen, yourPart } from "../support/browser";
 
 const KESSLER = "Kessler Machine Shop Inc";
 
@@ -19,20 +19,20 @@ test("a report fits its decision on the first screen, says little, and opens eve
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 800 });
   await reportFor(page);
-  for (const choice of ["Quote", "Refer", "Decline"]) await expect(button(decisionBar(page), choice)).toBeInViewport({ ratio: 1 });
+  for (const choice of ["Quote", "Refer", "Decline"]) await expect(button(decisionButtons(page), choice)).toBeInViewport({ ratio: 1 });
   await expect(yourPart(page).getByRole("heading", { name: "Recommendation" })).toBeInViewport();
-  await expect(yourPart(page).getByRole("region", { name: "Check before you decide" })).toBeInViewport();
-  await expect(page.getByRole("definition").filter({ hasText: "Today" })).toBeVisible();
+  for (const part of ["Strengths", "Concerns"]) await expect(page.getByRole("region", { name: part })).toBeInViewport();
+  await expect(page.getByText(/Received \w+ \d+, \d{4}, today/)).toBeVisible();
   await expect(page.getByText(/reply due|urgent/i)).toHaveCount(0);
   for (const figure of ["Insured value", "Target premium", "Claims, 5 years", "Claims to premium"]) {
     await expect(page.getByRole("term").filter({ hasText: figure })).toBeInViewport();
   }
   expect(await wordsOnScreen(page)).toBeLessThan(300);
   await expectAccessible(page);
-  // The buttons stay in view all the way down.
+  // Nothing floats over the report while they read it.
   await page.mouse.move(600, 400);
   await page.mouse.wheel(0, 5_000);
-  for (const choice of ["Quote", "Refer", "Decline"]) await expect(button(decisionBar(page), choice)).toBeInViewport({ ratio: 1 });
+  await expect(button(decisionButtons(page), "Quote")).not.toBeInViewport();
 
   // Folded rows have sources too.
   await page.getByRole("main").locator("details").evaluateAll((all) => all.forEach((each) => each.setAttribute("open", "")));
@@ -78,25 +78,14 @@ test("the report reads well on a phone, a tablet and a laptop, with the decision
   }
 });
 
-test("the decision is recorded from the report, and reopening it brings the buttons back", async ({ page }) => {
+test("one click decides, writes to nobody yet, and reopening it brings the buttons back", async ({ page }) => {
   test.setTimeout(60_000);
   await reportFor(page);
-  const bar = decisionBar(page);
-  // Changing their mind costs nothing.
-  await button(bar, "Quote").click();
-  await expect(bar.getByRole("textbox", { name: /^Conditions/ })).toBeVisible();
-  // While they write, the only other things here are recording it, going back, and the other two choices.
-  await expect(bar.getByRole("button")).toHaveText(["Record decision", "Cancel", "Quote", "Refer", "Decline"]);
-  await button(bar, "Cancel").click();
-  await expect(bar.getByRole("textbox")).toHaveCount(0);
-  await button(bar, "Decline").click();
-  await expectAccessible(page);
-  await button(page, "Record decision").click();
-  await expect(page.getByText("Write your reason first.")).toBeVisible();
-  await expect(page.getByRole("textbox", { name: /^Reason/ })).toBeFocused();
-  await page.getByRole("textbox", { name: /^Reason/ }).fill("The roof has leaked twice.");
-  await button(page, "Record decision").click();
+  await expect(decisionButtons(page).getByRole("button")).toHaveText(["Quote", "Refer", "Decline", "Add a note or condition"]);
+  await button(page, "Decline").click();
   await expect(yourPart(page).getByRole("heading", { name: "Decision: Decline" })).toBeVisible();
+  await expect(yourPart(page)).toContainText("Went against the agent, which recommended quoting it.");
+  await expect(page.getByText("Reply not sent")).toBeVisible();
   await expect(button(page, "Quote")).toHaveCount(0);
   await expectAccessible(page);
   // Until the broker knows, it stays among the open cases, under its own filter.
@@ -107,6 +96,23 @@ test("the decision is recorded from the report, and reopening it brings the butt
   await page.getByRole("dialog").getByRole("textbox").fill("New photos of the roof.");
   await button(page, "Reopen this decision").last().click();
   await expect(button(page, "Quote")).toBeVisible();
+});
+
+test("a quote carries the agent's condition into the email, unless the underwriter changes it", async ({ page }) => {
+  test.setTimeout(60_000);
+  await reportFor(page);
+  await button(page, "Add a note or condition").click();
+  const extra = page.getByRole("dialog", { name: "Add a note or condition" });
+  const condition = extra.getByRole("textbox", { name: /^Conditions/ });
+  await expect(condition).not.toHaveValue("");
+  await condition.fill("A signed contract for the new roof.");
+  await extra.getByRole("textbox", { name: /^Note/ }).fill("Well run, apart from the roof.");
+  await expectAccessible(page);
+  await button(extra, "Done").click();
+  await button(page, "Quote").click();
+  await expect(yourPart(page)).toContainText("Well run, apart from the roof.");
+  await expect(page.getByLabel("Message")).toHaveValue(/A signed contract for the new roof\./);
+  await expect(page.getByLabel("Message")).not.toHaveValue(/Well run/);
 });
 
 test("a decision waits under Approvals until the broker is told, and is then a finished report", async ({ page }) => {
@@ -154,7 +160,7 @@ test("the panel says who has the report when it isn't this person's turn", async
 test("the underwriter asks about a report, opens the source, and can send an unanswered question back", async ({ page }) => {
   test.setTimeout(120_000);
   await reportFor(page);
-  await button(decisionBar(page), "Ask a question").click();
+  await button(yourPart(page), "Ask a question").click();
   const ask = page.getByRole("dialog", { name: "Ask about this report" });
   const box = ask.getByRole("textbox", { name: "Your question" });
   await button(ask, "Ask").click();
@@ -185,7 +191,7 @@ test("the underwriter asks about a report, opens the source, and can send an una
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await expect(button(page, "Quote")).toBeVisible();
-  await button(decisionBar(page), "Ask a question").click();
+  await button(yourPart(page), "Ask a question").click();
   await button(ask, "Ask the broker this").click();
   await button(back, "Send back").click();
   await expect(yourPart(page)).toContainText("Maya Brooks is getting the answer to a question.");

@@ -44,7 +44,5 @@ test("a new submission goes from an upload to a decision, read by the real agent
   await switchTo(page, "underwriter");
   await expect(page).toHaveURL(file);
   await button(page, "Quote").click();
-  await page.getByRole("textbox", { name: /^Reason/ }).fill("Low-hazard stock and a light claims record.");
-  await page.getByRole("button", { name: "Record decision" }).click();
   await expect(page.getByText("Reply not sent")).toBeVisible();
 });

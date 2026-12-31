@@ -48,7 +48,7 @@ export function FileTable({
   const showAssigned = !hide.includes("assigned");
   const columns = (advice ? 3 : 2) + (named ? 1 : 0) + (detailed ? 2 : 0) + (showStatus ? 1 : 0) + (waiting ? 1 : 0) + (showAssigned ? 1 : 0);
   const link = (file: FileRow, text: string) => (
-    <Link href={linkTo(file)} className="inline-flex min-h-6 items-center text-brand underline underline-offset-4">
+    <Link href={linkTo(file)} className="inline-flex min-h-6 items-center text-brand underline-offset-4 hover:underline">
       {text}
     </Link>
   );

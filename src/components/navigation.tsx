@@ -26,8 +26,8 @@ export function Navigation({ links, waiting }: { links: readonly NavigationLink[
             href={href}
             aria-current={href === current ? "page" : undefined}
             className={clsx(
-              "inline-flex min-h-10 items-center gap-3 rounded border px-3 text-sm font-medium",
-              href === current ? "border-line bg-surface text-brand" : "border-transparent text-ink-muted hover:bg-surface hover:text-ink",
+              "inline-flex min-h-10 items-center gap-3 rounded px-3 text-sm font-medium",
+              href === current ? "bg-brand-soft text-brand" : "text-ink-muted hover:bg-surface hover:text-ink",
             )}
           >
             {Icon && <Icon aria-hidden className="size-4 shrink-0" />}

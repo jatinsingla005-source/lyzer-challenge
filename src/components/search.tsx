@@ -1,5 +1,6 @@
 "use client";
 
+import { Search as Magnifier } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { searchFiles } from "@/domain/search";
@@ -42,15 +43,16 @@ export function Search() {
         box.current?.querySelector("input")?.focus();
       }}
     >
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="sr-only">
         Search
       </label>
+      <Magnifier aria-hidden className="pointer-events-none absolute left-3 size-4 text-ink-muted" />
       <input
         id={id}
         type="search"
         autoComplete="off"
-        placeholder="Business, broker or reference"
-        className="h-10 w-full min-w-0 rounded border border-control-line bg-surface px-3 text-sm placeholder:text-ink-muted"
+        placeholder="Search by business, broker or reference"
+        className="h-10 w-full min-w-0 rounded border border-control-line bg-surface pr-3 pl-9 text-sm placeholder:text-ink-muted"
         value={text}
         onFocus={() => {
           setOpen(true);

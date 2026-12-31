@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import type { ReactNode } from "react";
 import { type Report, reportOf } from "@/domain/report";
 import type { FullView } from "@/domain/views";
@@ -26,19 +25,18 @@ const Pair = ({ children }: { children: ReactNode }) => (
 const Stack = ({ children }: { children: ReactNode }) => <div className="grid content-start gap-4 empty:hidden">{children}</div>;
 
 /** What decides the case comes first: the figures, what speaks for and against it, and its claims. The details follow. */
-function Sections({ file, report, listMissing, deciding }: { file: FullView; report: Report; listMissing: boolean; deciding: boolean }) {
+function Sections({ file, report, listMissing }: { file: FullView; report: Report; listMissing: boolean }) {
   const business = (
     <Card title="Business" id="business">
       <Rows file={file} rows={report.business} extra={["Staff", "Annual sales", "Hazards on site", "Safety program"]} />
     </Card>
   );
   const building = <Building file={file} buildings={report.buildings} />;
-  const worstCase = <WorstCase file={file} worstCase={report.worstCase} />;
   const terms = <Terms file={file} terms={report.terms} />;
   const disaster = <Disaster file={file} report={report} />;
   const rest = (
     <>
-      {!deciding && worstCase}
+      <WorstCase file={file} worstCase={report.worstCase} />
       <Noticed file={file} />
     </>
   );
@@ -48,7 +46,7 @@ function Sections({ file, report, listMissing, deciding }: { file: FullView; rep
       {listMissing && <Missing file={file} />}
       <Pair>
         <Strengths file={file} strengths={report.strengths} />
-        {deciding ? worstCase : <Concerns file={file} report={report} />}
+        <Concerns file={file} report={report} />
       </Pair>
       <Claims file={file} claims={report.claims} />
       {report.buildings.length > 1 ? (
@@ -143,14 +141,14 @@ export function ReportPage({
   file,
   record,
   panel,
-  bar,
+  decide,
   listMissing = true,
 }: {
   file: FullView;
   record: readonly AuditLine[] | null;
   panel: ReactNode;
-  /** For the person deciding: their buttons, in view all the way down. Their panel then lists the concerns. */
-  bar?: ReactNode;
+  /** The buttons of the person whose turn it is to decide. */
+  decide?: ReactNode;
   /** Off when the panel already lists what's missing. */
   listMissing?: boolean;
 }) {
@@ -161,18 +159,12 @@ export function ReportPage({
   return (
     <div className="grid gap-6">
       <Viewing fileId={file.id} />
-      <ReportHeader file={file} report={report} working={working} />
+      <ReportHeader file={file} report={report} working={working} decide={decide} />
       {working ? (
         <Preparing file={file} />
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <aside
-            aria-label="Your part"
-            className={clsx(
-              "grid gap-6 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:overflow-y-auto",
-              bar ? "lg:max-h-[calc(100dvh-8.5rem)]" : "lg:max-h-[calc(100dvh-3rem)]",
-            )}
-          >
+          <aside aria-label="Your part" className="grid gap-6 rounded-card border border-line bg-surface p-5 lg:col-start-2 lg:row-start-1">
             {panel}
           </aside>
           <div className="lg:col-start-1 lg:row-start-1">
@@ -180,7 +172,7 @@ export function ReportPage({
               label="Parts of the report"
               defaultValue={unread ? "papers" : "report"}
               tabs={[
-                ...(unread ? [] : [{ value: "report", label: "Report", content: <Sections file={file} report={report} listMissing={listMissing} deciding={Boolean(bar)} /> }]),
+                ...(unread ? [] : [{ value: "report", label: "Report", content: <Sections file={file} report={report} listMissing={listMissing} /> }]),
                 {
                   value: "papers",
                   label: "Papers",
@@ -211,7 +203,6 @@ export function ReportPage({
           </div>
         </div>
       )}
-      {!working && bar}
     </div>
   );
 }

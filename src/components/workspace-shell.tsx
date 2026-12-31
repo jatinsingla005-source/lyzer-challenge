@@ -11,7 +11,7 @@ async function Waiting({ person }: { person: Person }) {
   const count = approvalCount(person.role, files);
   if (!count) return null;
   return (
-    <span className="ml-auto rounded-full bg-warn-soft px-2 text-sm font-medium text-warn">
+    <span className="ml-auto rounded-full bg-brand-soft px-2 text-sm font-medium text-brand">
       {count}
       <span className="sr-only"> waiting</span>
     </span>

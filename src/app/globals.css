@@ -16,7 +16,7 @@
   --ink: #1c1f24;
   --ink-muted: #5a616b;
   --line: #e6e9ee;
-  --control-line: #7d8694;
+  --control-line: #8b93a0;
   --brand: #123f7a;
   --brand-soft: #dceafb;
   --chart-soft: #9dbfe8;
@@ -77,7 +77,7 @@
 
 @layer base {
   body {
-    background: linear-gradient(135deg, #cfe5fb, #f6f8fb 50%, #fbefe6) fixed;
+    background: linear-gradient(135deg, #e6f0fb, #f8fafc 45%, #fbf6f1) fixed;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }

@@ -12,7 +12,7 @@ const NOT_SENT = "The email couldn't be sent. Your draft is saved, so you can tr
 /** Ticked once, before the first email to a firm we don't know. */
 export function ConfirmSender({ address, checked, onChange }: { address: string; checked: boolean; onChange: (checked: boolean) => void }) {
   return (
-    <label className="flex items-start gap-3 rounded border border-warn bg-warn-soft p-3 text-sm">
+    <label className="flex items-start gap-3 rounded border border-warn/20 bg-warn-soft p-3 text-sm">
       <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-brand" checked={checked} onChange={(event) => onChange(event.target.checked)} />
       <span>
         {address} isn&apos;t on our broker list. I&apos;ve checked who they are, and it&apos;s fine to write to them about this business.
@@ -66,6 +66,8 @@ export function LetterForm({
       <Textarea
         label="Message"
         rows={Math.min(18, letter.text.split("\n").length + 3)}
+        // The box is as tall as the email, so nothing hides below its edge.
+        className="field-sizing-content"
         value={letter.text}
         onChange={(event) => setLetter({ ...letter, text: event.target.value })}
       />

@@ -23,12 +23,13 @@ test("Delmar goes from an email to a recorded decision on the saved answers of t
   await page.getByRole("link", { name: "Delmar Print Works Inc" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Delmar Print Works Inc");
   await expect(page.getByText("Not double-checked")).toHaveCount(0);
-  for (const choice of ["Quote", "Refer", "Decline"]) await expect(button(page, choice)).toHaveAttribute("aria-pressed", "false");
+  for (const choice of ["Quote", "Refer", "Decline"]) await expect(button(page, choice)).toBeEnabled();
   await expectAccessible(page);
-  await button(page, "Quote").click();
-  await page.getByRole("textbox", { name: /^Reason/ }).fill("Sprinklers throughout and one small claim.");
+  await button(page, "Add a note or condition").click();
+  await page.getByRole("textbox", { name: /^Note/ }).fill("Sprinklers throughout and one small claim.");
   await page.getByRole("textbox", { name: /^Conditions/ }).fill("Confirm the press room pipe has been repaired.");
-  await button(page, "Record decision").click();
+  await button(page, "Done").click();
+  await button(page, "Quote").click();
 
   await expect(page.getByText("Reply not sent")).toBeVisible();
   await expect(page.getByLabel("Message")).toHaveValue(/press room pipe/);

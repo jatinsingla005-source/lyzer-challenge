@@ -78,8 +78,8 @@ export async function openFile(page: Page, name: string, status: string) {
 /** The reader's own part of a report, on the right. */
 export const yourPart = (page: Page) => page.getByRole("complementary", { name: "Your part" });
 
-/** What the person deciding can do, always in view at the bottom of the report. */
-export const decisionBar = (page: Page) => page.getByRole("region", { name: "Your decision" });
+/** The three choices, at the top of the report. */
+export const decisionButtons = (page: Page) => page.getByRole("region", { name: "Your decision" });
 export const mainMenu = (page: Page) => page.getByRole("navigation", { name: "Main" });
 
 export const tab = (page: Page, name: string) => page.getByRole("tab", { name: new RegExp(`^${name}`) });

@@ -9,7 +9,7 @@ export function Table({ caption, children, className, ...props }: ComponentProps
       role="region"
       aria-labelledby={captionId}
       tabIndex={0}
-      className="overflow-x-auto rounded border border-line bg-surface"
+      className="overflow-x-auto rounded-card border border-line bg-surface"
     >
       <table {...props} className={clsx("w-full border-collapse text-left text-sm", className)}>
         <caption id={captionId} className="px-4 py-3 text-left text-sm font-medium">

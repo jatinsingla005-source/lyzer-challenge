@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { fullDollars } from "@/domain/labels";
@@ -21,18 +20,17 @@ const received = ({ daysOpen }: FileRow) => `Received ${ago(daysOpen).toLowerCas
 /** A row that is one large link. */
 export function ListRow({ href, title, badge, text, aside }: { href: string; title: string; badge?: ReactNode; text?: ReactNode; aside?: ReactNode }) {
   return (
-    <li className="relative flex items-center gap-4 px-5 py-4 hover:bg-canvas">
+    <li className="group relative flex items-center gap-4 px-5 py-4 hover:bg-canvas">
       <span className="grid min-w-0 flex-1 gap-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <Link href={href} className="font-medium text-brand wrap-anywhere after:absolute after:inset-0">
+          <Link href={href} className="font-medium wrap-anywhere group-hover:text-brand after:absolute after:inset-0">
             {title}
           </Link>
           {badge}
         </span>
-        {text && <span className="text-sm">{text}</span>}
+        {text && <span className="text-sm text-ink-muted">{text}</span>}
       </span>
       {aside}
-      <ChevronRight aria-hidden className="size-4 shrink-0 text-control-line" />
     </li>
   );
 }
@@ -53,7 +51,7 @@ export function CaseRow({ file, text, recommend = false, markNew = false }: { fi
       aside={
         <span className="grid shrink-0 gap-1 text-sm text-ink-muted sm:flex sm:items-center">
           {recommend && <span className="sm:w-28">{advice && <Badge tone={RECOMMENDED[advice].tone}>{RECOMMENDED[advice].label}</Badge>}</span>}
-          <span className="sm:w-40">{received(file)}</span>
+          <span className="sm:w-32 sm:text-right">{received(file)}</span>
         </span>
       }
     />

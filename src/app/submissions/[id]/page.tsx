@@ -5,7 +5,7 @@ import { WorkspaceShell } from "@/components/workspace-shell";
 import { HandOn } from "@/components/demo";
 import { FileHeader } from "@/components/file/parts";
 import { AssistantPanel } from "@/components/report/assistant-panel";
-import { DecisionBar, DecisionPanel, isDeciding } from "@/components/report/decision-panel";
+import { Decide, DecisionPanel, isDeciding } from "@/components/report/decision-panel";
 import { ReportPage } from "@/components/report/page";
 import { holderOf } from "@/domain/handover";
 import { HOME } from "@/domain/navigation";
@@ -50,7 +50,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
           file={file}
           record={record}
           panel={<DecisionPanel file={file} record={record} signedBy={person.name} next={handOn} />}
-          bar={isDeciding(file) && <DecisionBar file={file} signedBy={person.name} />}
+          decide={isDeciding(file) && <Decide file={file} signedBy={person.name} />}
         />
       )}
     </WorkspaceShell>

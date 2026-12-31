@@ -28,7 +28,7 @@ function Finished({ file }: { file: FileRow }) {
   return (
     <TableRow>
       <TableCell className="min-w-44 font-medium wrap-anywhere">
-        <Link href={`/submissions/${file.id}`} className="inline-flex min-h-6 items-center text-brand underline underline-offset-4">
+        <Link href={`/submissions/${file.id}`} className="inline-flex min-h-6 items-center text-brand underline-offset-4 hover:underline">
           {nameOf(file)}
         </Link>
         <span className="block font-normal text-ink-muted">{[file.reference, details?.brokerFirm].filter(Boolean).join(" · ")}</span>

@@ -25,7 +25,7 @@ function Gap({ file, gap: { kind, text, keys, choices } }: { file: FullView; gap
   const key = keys[0];
   const verb = kind === "missing" ? "Enter it" : "Correct it";
   return (
-    <li className="grid justify-items-start gap-2 py-3">
+    <li className="grid justify-items-start gap-1 py-2">
       <span className="wrap-anywhere">{text}</span>
       {key && choices && file.actions.includes("settle_contradiction") && (
         <SettleFact

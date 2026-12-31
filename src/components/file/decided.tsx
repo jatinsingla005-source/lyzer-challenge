@@ -13,10 +13,10 @@ export function Decided({ file, signedBy }: { file: FullView; signedBy: string }
   const letter = file.emails.findLast(({ decisionId, status }) => decisionId === decision.id && status !== "sent");
   const written = draftDecision(decision.kind, decision.conditions, { contact: file.brokerContact, insured: file.insuredName, signedBy });
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-6">
       <Section title={decision.kind === "quote" ? "Decision: Quote" : "Decision: Decline"} id="decided">
-        <p className="whitespace-pre-line wrap-anywhere">{decision.reason}</p>
-        {decision.conditions && <p>Conditions: {decision.conditions}</p>}
+        <p className="text-sm whitespace-pre-line wrap-anywhere">{decision.reason}</p>
+        {decision.conditions && <p className="text-sm wrap-anywhere">Conditions: {decision.conditions}</p>}
         <p className="text-sm text-ink-muted">
           {decision.by}, {formatMoment(decision.at)}
         </p>
@@ -28,7 +28,7 @@ export function Decided({ file, signedBy }: { file: FullView; signedBy: string }
       {file.replyNotSent && file.actions.includes("send_decision_email") && (
         <Section title="Tell the broker" id="reply">
           {letter?.status === "failed" && <p className="text-bad">This email didn&apos;t go out last time. Nothing was lost.</p>}
-          <p className="text-sm text-ink-muted">Your reason isn&apos;t in this email. Add anything the broker should know.</p>
+          <p className="text-sm text-ink-muted">Nothing goes out until you send it.</p>
           <LetterForm
             key={decision.id}
             file={file}

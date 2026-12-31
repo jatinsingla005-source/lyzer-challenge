@@ -28,7 +28,7 @@ test("someone who starts as the underwriter gets a full desk, and can decide fro
   await page.getByRole("link", { name: "Kessler Machine Shop" }).click();
   await expect(heading(page)).toHaveText("Kessler Machine Shop Inc");
   for (const choice of ["Quote", "Refer", "Decline"]) {
-    await expect(button(page, choice)).toHaveAttribute("aria-pressed", "false");
+    await expect(button(page, choice)).toBeEnabled();
   }
   // The record says who sent it, as it would for any other file.
   await tab(page, "History").click();

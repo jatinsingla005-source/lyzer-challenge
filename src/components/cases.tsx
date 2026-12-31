@@ -15,7 +15,7 @@ import { EmptyState } from "./ui/states";
 export const OTHER_EMAILS = "emails";
 
 export const NewSubmission = () => (
-  <Link href="/submissions/new" className="inline-flex min-h-10 items-center rounded border border-control-line bg-surface px-4 py-2 text-sm font-medium hover:bg-canvas">
+  <Link href="/submissions/new" className="inline-flex min-h-10 items-center rounded border border-line bg-surface px-4 py-2 text-sm font-medium hover:border-control-line">
     New submission
   </Link>
 );
@@ -27,7 +27,7 @@ function Filter({ show, label, count, current }: { show?: string; label: string;
       aria-current={current ? "true" : undefined}
       className={clsx(
         "inline-flex min-h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium",
-        current ? "border-brand bg-brand-soft text-brand" : "border-control-line bg-surface hover:bg-canvas",
+        current ? "border-brand/20 bg-brand-soft text-brand" : "border-line bg-surface hover:border-control-line",
       )}
     >
       {label} <span className="font-normal">{count}</span>

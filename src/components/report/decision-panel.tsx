@@ -3,17 +3,17 @@ import type { ReactNode } from "react";
 import { handoverOf } from "@/domain/handover";
 import { draftReferred } from "@/domain/letters";
 import { ROLE_NAMES } from "@/domain/people";
-import { reportOf } from "@/domain/report";
 import type { FullView, Recommendation } from "@/domain/views";
 import type { AuditLine } from "@/server/files/read";
 import { Decided } from "../file/decided";
 import { ReasonAction } from "../file/forms";
 import { WhyHere } from "../file/handover";
-import { Section } from "../file/parts";
+import { More, Section } from "../file/parts";
 import { AskButton } from "./ask";
 import { DecisionForm } from "./decision-form";
-import { CheckFirst } from "./points";
+import { SeriousConcerns, seriousOf } from "./points";
 import { Said } from "./rows";
+import { SecondCheck } from "./second-check";
 
 const RECOMMENDED = {
   quote: { text: "Quote", color: "text-good" },
@@ -22,13 +22,19 @@ const RECOMMENDED = {
 } as const;
 
 /** What the agents advise, short enough to leave the decision in view. */
-export function Advice({ file, recommendation }: { file: FullView; recommendation: Recommendation }) {
+export const Advice = (props: { file: FullView; recommendation: Recommendation }) => (
+  <Section title="Recommendation" id="advice">
+    <AdviceBody {...props} />
+  </Section>
+);
+
+function AdviceBody({ file, recommendation }: { file: FullView; recommendation: Recommendation }) {
   const { recommendation: advice, condition, reasons } = recommendation;
   return (
-    <Section title="Recommendation" id="advice">
+    <>
       <p className={clsx("text-2xl font-semibold", RECOMMENDED[advice].color)}>{RECOMMENDED[advice].text}</p>
       {condition && (
-        <div>
+        <div className="grid gap-1">
           <h3 className="text-sm text-ink-muted">Condition</h3>
           <Said file={file} statement={condition} />
         </div>
@@ -36,7 +42,7 @@ export function Advice({ file, recommendation }: { file: FullView; recommendatio
       {advice === "refer" && file.status === "with_senior" && (
         <p className="text-sm">This has been done, so {file.people.senior} decides now. The agent doesn&apos;t say whether to quote or decline.</p>
       )}
-      <div>
+      <div className="grid gap-1">
         <h3 className="text-sm text-ink-muted">Why</h3>
         <ul className="grid gap-2">
           {reasons.map((reason) => (
@@ -46,7 +52,8 @@ export function Advice({ file, recommendation }: { file: FullView; recommendatio
           ))}
         </ul>
       </div>
-    </Section>
+      <SecondCheck file={file} />
+    </>
   );
 }
 
@@ -113,49 +120,52 @@ export function whereItIs({ status, people, closedReason }: FullView, asked: boo
 
 export const isDeciding = ({ status, actions }: FullView) => status !== "decided" && !actions.includes("clear_match") && actions.includes("decline");
 
-/** The decision, always in view at the bottom of the report. */
-export function DecisionBar({ file, signedBy }: { file: FullView; signedBy: string }) {
+/** The three choices, for the person whose turn it is. */
+export function Decide({ file, signedBy }: { file: FullView; signedBy: string }) {
   if (!isDeciding(file)) return null;
   const { recommendation } = file;
-  const unread = (recommendation?.concerns ?? []).filter(({ id, severity }) => severity === "high" && !recommendation!.acknowledged.includes(id));
+  const unread = seriousOf(file).filter(({ id }) => !recommendation!.acknowledged.includes(id));
   return (
-    <section aria-label="Your decision" className="sticky bottom-4 z-30 max-h-[80dvh] overflow-y-auto rounded-card border border-line bg-surface p-3 shadow-overlay sm:p-4">
-      <DecisionForm
-        file={file}
-        actions={file.actions}
-        whyNoQuote={file.whyNoQuote}
-        unread={unread.map(({ id }) => id)}
-        referral={draftReferred({ contact: file.brokerContact, insured: file.insuredName, signedBy })}
-      >
-        <AskButton file={file} signedBy={signedBy} />
-        {file.actions.includes("ask_for_more") && (
-          <ReasonAction
-            file={file}
-            action="ask_for_more"
-            field="questions"
-            label="Ask for more information"
-            title="Ask for more information"
-            description="The report goes back to the assistant, who writes to the broker."
-            reasonLabel="What do you need to know?"
-            submit="Send back"
-          />
-        )}
-      </DecisionForm>
-    </section>
+    <DecisionForm
+      file={{ id: file.id, version: file.version }}
+      actions={file.actions}
+      whyNoQuote={file.whyNoQuote}
+      unread={unread.map(({ id }) => id)}
+      condition={recommendation?.recommendation === "quote" ? (recommendation.condition?.text ?? "") : ""}
+      referral={draftReferred({ contact: file.brokerContact, insured: file.insuredName, signedBy })}
+    />
   );
 }
 
-/** What the person deciding needs beside the report: the advice, and what to check first. Their buttons are in the bar below. */
+/** What the agent advises and why, and the two ways to find out more. */
 export function DecisionPanel({ file, record, signedBy, next }: { file: FullView; record: readonly AuditLine[] | null; signedBy: string; next: ReactNode }) {
   const handover = handoverOf(file, record ?? []);
   const why = <WhyHere handover={handover} reader={signedBy} />;
   const advice = file.recommendation && <Advice file={file} recommendation={file.recommendation} />;
+  const questions = (
+    <div className="grid gap-2 empty:hidden">
+      <AskButton file={file} signedBy={signedBy} />
+      {file.actions.includes("ask_for_more") && (
+        <ReasonAction
+          file={file}
+          action="ask_for_more"
+          field="questions"
+          label="Ask for more information"
+          title="Ask for more information"
+          description="The report goes back to the assistant, who writes to the broker."
+          reasonLabel="What do you need to know?"
+          submit="Send back"
+        />
+      )}
+    </div>
+  );
   if (isDeciding(file)) {
     return (
       <>
         {why}
+        <SeriousConcerns file={file} />
         {advice}
-        <CheckFirst file={file} report={reportOf(file)} />
+        {questions}
         {next}
       </>
     );
@@ -165,10 +175,14 @@ export function DecisionPanel({ file, record, signedBy, next }: { file: FullView
       {why}
       {file.status === "decided" ? <Decided file={file} signedBy={signedBy} /> : file.actions.includes("clear_match") ? <Hold file={file} /> : <p>{whereItIs(file, handover?.kind === "asked")}</p>}
       {next}
-      {advice}
-      <div className="empty:hidden">
-        <AskButton file={file} signedBy={signedBy} />
-      </div>
+      {file.status === "decided" && file.recommendation ? (
+        <More title="What the agent recommended">
+          <AdviceBody file={file} recommendation={file.recommendation} />
+        </More>
+      ) : (
+        advice
+      )}
+      {questions}
     </>
   );
 }

@@ -6,24 +6,49 @@ import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 import { Said } from "./rows";
 
+/** The concerns someone has to say they've read before they decide. */
+export const seriousOf = ({ recommendation }: FullView) => (recommendation?.concerns ?? []).filter(({ severity }) => severity === "high");
+
 function ConcernItem({ file, concern }: { file: FullView; concern: Concern }) {
-  const { id, severity, title, text } = concern;
-  const recommendation = file.recommendation!;
-  const read = recommendation.acknowledged.includes(id);
+  const { severity, title, text } = concern;
   return (
-    <li className="grid gap-2 py-3">
-      {severity === "high" && <Badge tone="bad">Serious</Badge>}
+    <li className="grid gap-1 py-2">
       {title ? (
         <Said file={file} statement={concern} title={title}>
-          <span className="font-medium">{title}</span>
-          {severity === "high" && <span className="block">{text}</span>}
+          {title}
+          {severity === "high" && <span className="block text-ink-muted">{text}</span>}
         </Said>
       ) : (
         <Said file={file} statement={concern} />
       )}
-      {read && <Badge tone="good">You acknowledged this</Badge>}
-      {severity === "high" && !read && file.actions.includes("acknowledge_concern") && <AcknowledgeConcern file={file} recommendationId={recommendation.id} concernId={id} />}
+      {severity === "high" && <Badge tone="bad">Serious</Badge>}
     </li>
+  );
+}
+
+/** Beside the report, so they're in view whichever tab is open. */
+export function SeriousConcerns({ file }: { file: FullView }) {
+  const serious = seriousOf(file);
+  const { recommendation } = file;
+  if (!recommendation || !serious.length) return null;
+  return (
+    <Section title="Read this first" id="serious">
+      <ul className="grid gap-4">
+        {serious.map(({ id, title, text }) => (
+          <li key={id} className="grid justify-items-start gap-2 text-sm">
+            <p className="wrap-anywhere">
+              {title && <span className="block font-medium">{title}</span>}
+              {text}
+            </p>
+            {recommendation.acknowledged.includes(id) ? (
+              <Badge tone="good">You acknowledged this</Badge>
+            ) : (
+              file.actions.includes("acknowledge_concern") && <AcknowledgeConcern file={file} recommendationId={recommendation.id} concernId={id} />
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -33,7 +58,7 @@ export function Strengths({ file, strengths }: { file: FullView; strengths: Repo
     <Card title="Strengths" id="strengths">
       <ul className="divide-y divide-line">
         {strengths.map((strength) => (
-          <li key={strength.text} className="py-3">
+          <li key={strength.text} className="py-2">
             <Said file={file} statement={strength} />
           </li>
         ))}
@@ -50,9 +75,9 @@ function ConcernList({ file, report: { checks, concerns, moreConcerns } }: { fil
     <>
       <ul className="divide-y divide-line">
         {checks.map(({ id, title, text, sources }) => (
-          <li key={id} className="grid gap-2 py-3">
+          <li key={id} className="py-2">
             <Said file={file} statement={{ text, sources }} title={`Our rule: ${title}`}>
-              <span className="font-medium">{title}</span>
+              {title}
             </Said>
           </li>
         ))}
@@ -79,12 +104,4 @@ export const Concerns = ({ file, report }: { file: FullView; report: Report }) =
     <Card title="Concerns" id="concerns">
       <ConcernList file={file} report={report} />
     </Card>
-  ) : null;
-
-/** The same concerns beside the report, for the person who has to weigh them. */
-export const CheckFirst = ({ file, report }: { file: FullView; report: Report }) =>
-  hasConcerns(report) ? (
-    <Section title="Check before you decide" id="check">
-      <ConcernList file={file} report={report} />
-    </Section>
   ) : null;
